@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kvintesszencia — Papír &amp; Sárkány</title>
+<meta name="description" content="Kvintesszencia — öt könyv, öt világ: interaktív könyv-weboldal. Papír & Sárkány.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/kv.css">
+</head>
+<body>
+<!-- ===== ANIMÁLT BORÍTÓ ===== -->
+<div class="cover" id="cover" role="dialog" aria-label="A könyv borítója">
+  <canvas class="embers" id="embers" aria-hidden="true"></canvas>
+  <div class="cover-inner">
+    <div class="bookwrap">
+      <div class="cbook" id="cbook" title="Kattints a kinyitáshoz">
+        <div class="cbook-pages" aria-hidden="true"></div>
+        <div class="cbook-spine" aria-hidden="true"></div>
+        <div class="cbook-inside">
+          <div class="ci-content">
+            <span class="ci-k">Kvintesszencia</span>
+            <p class="ci-t">Lépj be a könyvbe</p>
+            <svg viewBox="0 0 70 10" fill="none" aria-hidden="true"><path d="M0 5h24M46 5h24" stroke="currentColor"/><path d="M35 1l3.5 4L35 9l-3.5-4z" fill="currentColor"/></svg>
+            <p class="ci-sub">öt könyv · öt világ</p>
+          </div>
+        </div>
+        <div class="cbook-front" id="cbookFront">
+          <div class="cf-frame">
+            <span class="cf-kicker">Kvintesszencia</span>
+            <svg class="cf-dragon" viewBox="0 0 340 220" aria-hidden="true">
+              <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                <circle class="ring" cx="170" cy="110" r="98" stroke-width="1" opacity=".32"/>
+                <circle class="ring" cx="170" cy="110" r="105" stroke-width="1" stroke-dasharray="1.5 7" opacity=".45"/>
+                <g stroke-width="3">
+                  <path class="dpath" pathLength="1" d="M22 156 C 50 100, 96 74, 134 102 C 166 126, 198 146, 228 112 C 244 94, 260 80, 284 82"/>
+                  <path class="dpath" pathLength="1" d="M22 156 C 12 154, 6 146, 4 134 M22 156 C 12 164, 8 172, 6 184 M22 156 C 8 156, 2 150, 2 140"/>
+                  <path class="dpath" pathLength="1" d="M64 104 l-9 -12 M92 84 l-2 -14 M122 94 l8 -11 M154 120 l11 -7 M184 137 l12 -4 M210 127 l12 -1"/>
+                  <path class="dpath" pathLength="1" d="M282 84 C 288 70, 306 60, 330 66 L338 74 L324 80 C 320 94, 306 102, 292 100 C 286 99, 282 94, 280 90"/>
+                  <path class="dpath" pathLength="1" d="M290 68 C 284 50, 272 38, 256 34 M300 64 C 298 48, 290 36, 276 28"/>
+                  <path class="dpath" pathLength="1" d="M332 76 C 342 84, 348 96, 344 110 M324 84 C 334 96, 336 110, 328 122"/>
+                  <path class="dpath" pathLength="1" d="M128 106 C 132 120, 128 134, 118 142 M118 142 l-10 2 M118 142 l3 -11 M118 142 l10 8"/>
+                  <path class="dpath" pathLength="1" d="M220 120 C 224 134, 220 148, 210 156 M210 156 l-10 2 M210 156 l3 -11 M210 156 l10 8"/>
+                </g>
+                <circle class="eye" cx="306" cy="76" r="2.6" fill="currentColor" stroke="none"/>
+              </g>
+            </svg>
+            <div>
+              <div class="cf-title">Papír <span class="amp">&amp;</span> Sárkány</div>
+              <p class="cf-sub">öt könyv · öt világ</p>
+            </div>
+            <div class="cf-seal" aria-hidden="true">
+              <svg viewBox="0 0 50 50">
+                <g class="wax">
+                  <path d="M25 3c4 0 6 2 9 2s8-1 9 3-2 5-2 8 3 5 3 9-3 5-3 9 1 7-3 9-5-1-9 1-5 4-9 4-5-3-9-4-5 2-9-1-2-5-2-9-3-5-3-9 3-5 3-9-1-5 2-8 5 1 9-2 5-3 8-3z" fill="#8c1d1d"/>
+                  <circle cx="25" cy="25" r="15.5" fill="none" stroke="#e8c9a0" stroke-width="1" opacity=".7"/>
+                  <text x="25" y="31" text-anchor="middle" font-family="Cinzel,serif" font-size="17" font-weight="600" fill="#f3e2c8">Q</text>
+                </g>
+              </svg>
+            </div>
+          </div>
+          <span class="cf-shine" aria-hidden="true"></span>
+        </div>
+      </div>
+    </div>
+    <button class="open-btn" id="openBook" type="button">Kinyitom a könyvet</button>
+    <p class="cover-hint">kattints a könyvre vagy a gombra</p>
+  </div>
+</div>
+
+<div class="frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<header class="site" data-label="otthon · papír &amp; sárkány"></header>
+
+<main class="home-main">
+  <section class="hero">
+    <svg class="hero-dragon" viewBox="0 0 340 220" aria-hidden="true">
+      <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <g stroke-width="1.6">
+          <path d="M22 156 C 50 100, 96 74, 134 102 C 166 126, 198 146, 228 112 C 244 94, 260 80, 284 82"/>
+          <path d="M22 156 C 12 154, 6 146, 4 134 M22 156 C 12 164, 8 172, 6 184 M22 156 C 8 156, 2 150, 2 140"/>
+          <path d="M282 84 C 288 70, 306 60, 330 66 L338 74 L324 80 C 320 94, 306 102, 292 100 C 286 99, 282 94, 280 90"/>
+          <path d="M290 68 C 284 50, 272 38, 256 34 M300 64 C 298 48, 290 36, 276 28"/>
+          <path d="M332 76 C 342 84, 348 96, 344 110 M324 84 C 334 96, 336 110, 328 122"/>
+        </g>
+      </g>
+    </svg>
+    <p class="kicker reveal" style="animation-delay:.1s">Kvintesszencia · öt könyv, öt világ</p>
+    <h1 class="reveal" style="animation-delay:.22s">Papír <span class="accent">&amp;</span> Sárkány</h1>
+    <p class="sub reveal" style="animation-delay:.36s">Öt könyv egy asztalon. Lapozz, nyomd meg, játszd el — a tudás itt kézzel fogható.</p>
+    <svg class="orn reveal" style="animation-delay:.48s" viewBox="0 0 360 14" fill="none" aria-hidden="true">
+      <path d="M0 7h140" stroke="currentColor" stroke-width="1"/>
+      <path d="M220 7h140" stroke="currentColor" stroke-width="1"/>
+      <path d="M150 7c5-6 10-6 15 0s10 6 15 0 10-6 15 0" stroke="currentColor" stroke-width="1.2"/>
+      <path d="M180 1l4 6-4 6-4-6z" fill="currentColor"/>
+    </svg>
+  </section>
+
+  <section aria-labelledby="shelfTitle">
+    <h2 class="shelf-title reveal" id="shelfTitle" style="animation-delay:.6s">A könyvtár <small>öt kötet</small></h2>
+    <ol class="books">
+
+      <li class="book-card reveal" style="animation-delay:.66s">
+        <a href="book-01.html" aria-label="A tér nyelve — Gilbert Strang — kinyitás">
+          <span class="bc-num">01</span>
+          <span class="bc-thumb" aria-hidden="true">
+            <span class="mini">
+              <span class="mi-page"><b>01</b><span>A linearitás a világ egyik legfontosabb szimmetriája.</span></span>
+              <span class="mf"><span class="mf-n">01</span><span class="mf-t">A tér<br>nyelve</span><span class="mf-a">G. Strang</span></span>
+            </span>
+          </span>
+          <span class="bc-body">
+            <span class="bc-kicker">Matematika · lineáris algebra</span>
+            <span class="bc-title">A tér nyelve</span>
+            <span class="bc-author">Gilbert Strang · Introduction to Linear Algebra</span>
+            <span class="bc-desc">A mátrix nem számok táblázata: mozgás. Sajátirányok, leképezések, determináns — a tér nyelvtana.</span>
+            <span class="bc-tags"><i>Mátrixok</i><i>Sajátirányok</i><i>Leképezések</i></span>
+          </span>
+          <span class="bc-go">Kinyitás <b>→</b></span>
+        </a>
+      </li>
+
+      <li class="book-card reveal soon" style="animation-delay:.72s">
+        <a aria-label="A görbület szépsége — Manfredo P. do Carmo — kinyitás">
+          <span class="bc-num">02</span>
+          <span class="bc-thumb" aria-hidden="true">
+            <span class="mini">
+              <span class="mi-page"><b>02</b><span>A forma, ahogy a természet rajzolja.</span></span>
+              <span class="mf"><span class="mf-n">02</span><span class="mf-t">A görbület<br>szépsége</span><span class="mf-a">M. P. do Carmo</span></span>
+            </span>
+          </span>
+          <span class="bc-body">
+            <span class="bc-kicker">Matematika · differenciálgeometria</span>
+            <span class="bc-title">A görbület szépsége</span>
+            <span class="bc-author">Manfredo P. do Carmo · Differential Geometry of Curves and Surfaces</span>
+            <span class="bc-desc">Görbék, felületek, görbületi kör és Gauss-görbület. Miért gömb a gömb, és miért nyereg a nyereg?</span>
+            <span class="bc-tags"><i>Görbék</i><i>Görbület</i><i>Felületek</i></span>
+          </span>
+          <span class="bc-go">Hamarosan</span>
+        </a>
+      </li>
+
+      <li class="book-card reveal soon" style="animation-delay:.78s">
+        <a aria-label="A mikrokozmosz — David J. Griffiths — kinyitás">
+          <span class="bc-num">03</span>
+          <span class="bc-thumb" aria-hidden="true">
+            <span class="mini">
+              <span class="mi-page"><b>03</b><span>A valóság mélyén hullámfüggvény van.</span></span>
+              <span class="mf"><span class="mf-n">03</span><span class="mf-t">A mikro-<br>kozmosz</span><span class="mf-a">D. J. Griffiths</span></span>
+            </span>
+          </span>
+          <span class="bc-body">
+            <span class="bc-kicker">Fizika · kvantummechanika</span>
+            <span class="bc-title">A mikrokozmosz</span>
+            <span class="bc-author">David J. Griffiths · Introduction to Quantum Mechanics</span>
+            <span class="bc-desc">Hullámfüggvény, részecske a dobozban, alagúteffektus. A valóság mélyén nem bizonyosság van, hanem valószínűség.</span>
+            <span class="bc-tags"><i>Hullámfüggvény</i><i>Alagúteffektus</i><i>Schrödinger</i></span>
+          </span>
+          <span class="bc-go">Hamarosan</span>
+        </a>
+      </li>
+
+      <li class="book-card reveal soon" style="animation-delay:.84s">
+        <a aria-label="A sokaság törvénye — Daniel V. Schroeder — kinyitás">
+          <span class="bc-num">04</span>
+          <span class="bc-thumb" aria-hidden="true">
+            <span class="mini">
+              <span class="mi-page"><b>04</b><span>A hő: rengeteg részecske együtt.</span></span>
+              <span class="mf"><span class="mf-n">04</span><span class="mf-t">A sokaság<br>törvénye</span><span class="mf-a">D. V. Schroeder</span></span>
+            </span>
+          </span>
+          <span class="bc-body">
+            <span class="bc-kicker">Fizika · termodinamika</span>
+            <span class="bc-title">A sokaság törvénye</span>
+            <span class="bc-author">Daniel V. Schroeder · An Introduction to Thermal Physics</span>
+            <span class="bc-desc">Entrópia, hőmérséklet, molekulák. Miért melegszik fel a tea, és miért nem fagy vissza magától?</span>
+            <span class="bc-tags"><i>Entrópia</i><i>Hőmérséklet</i><i>Maxwell</i></span>
+          </span>
+          <span class="bc-go">Hamarosan</span>
+        </a>
+      </li>
+
+      <li class="book-card reveal soon" style="animation-delay:.9s">
+        <a aria-label="A káosz peremén — Steven H. Strogatz — kinyitás">
+          <span class="bc-num">05</span>
+          <span class="bc-thumb" aria-hidden="true">
+            <span class="mini">
+              <span class="mi-page"><b>05</b><span>A kiszámíthatatlanság a rend sajátja.</span></span>
+              <span class="mf"><span class="mf-n">05</span><span class="mf-t">A káosz<br>peremén</span><span class="mf-a">S. H. Strogatz</span></span>
+            </span>
+          </span>
+          <span class="bc-body">
+            <span class="bc-kicker">Matematika · nemlineáris dinamika</span>
+            <span class="bc-title">A káosz peremén</span>
+            <span class="bc-author">Steven H. Strogatz · Nonlinear Dynamics and Chaos</span>
+            <span class="bc-desc">Ingák, leképezések, bifurkációk. Hogyan lesz a kiszámítható szabályból kiszámíthatatlan jövő?</span>
+            <span class="bc-tags"><i>Logisztikus leképezés</i><i>Inga</i><i>Fázistér</i></span>
+          </span>
+          <span class="bc-go">Hamarosan</span>
+        </a>
+      </li>
+
+    </ol>
+  </section>
+
+  <section class="home-quote reveal" style="animation-delay:.96s">
+    <span class="qmark">“</span>
+    <blockquote>A könyv nem kész tudás — meghívás. Lapozz, és a törvény a kezed alatt mozdul meg.</blockquote>
+    <cite>Kvintesszencia · Papír &amp; Sárkány</cite>
+  </section>
+</main>
+
+<footer class="site">
+  <span>Kvintesszencia — interaktív könyvkiadó</span>
+  <span>öt könyv · tíz kísérlet · egy asztal</span>
+  <span class="ver">v0.2.0 · Papír &amp; Sárkány</span>
+</footer>
+
+<script src="assets/kv.js"></script>
+</body>
+</html>

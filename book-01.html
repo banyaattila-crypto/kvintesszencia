@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A tér nyelve — Kvintesszencia · Papír &amp; Sárkány</title>
+<meta name="description" content="A tér nyelve — Gilbert Strang: interaktív fejezetek. 1. fejezet: A mátrix mint mozgás.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/kv.css">
+</head>
+<body>
+<div class="frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<header class="site" data-label="olvasás · 01 · a tér nyelve"></header>
+
+<main class="book-main">
+  <div class="booktop">
+    <div class="bt-left">
+      <span class="bt-k">01 · kötet</span>
+      <h1>A tér nyelve</h1>
+      <span class="bt-a">Gilbert Strang</span>
+    </div>
+    <div class="bt-right">
+      <span class="bt-now" id="btNow"></span>
+      <a class="bt-chip" href="index.html">← könyvtár</a>
+    </div>
+  </div>
+
+  <div class="stage">
+    <div class="book3d" id="book" role="group" aria-label="A tér nyelve — lapozható könyv">
+      <div class="page left"><div class="layer" id="pgLeft"></div></div>
+      <div class="page right"><div class="layer" id="pgRight"></div></div>
+      <div class="flipper" aria-hidden="true"><div class="ff"><div class="layer" id="ff"></div></div><div class="fb"><div class="layer" id="fb"></div></div></div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button class="btn" id="prev" type="button">← vissza</button>
+    <span class="pagecount" id="count">1 / 2</span>
+    <button class="btn" id="next" type="button">következő lap →</button>
+  </div>
+</main>
+
+<footer class="site">
+  <span>Kvintesszencia — Papír &amp; Sárkány</span>
+  <span><a href="index.html">← könyvtár</a></span>
+  <span class="ver">v0.2.0 · 01. kötet</span>
+</footer>
+
+<template id="pages">
+  <!-- ===== 1. lap (bal): címoldal ===== -->
+  <section class="pg tp" data-name="Címoldal">
+    <svg class="bigseal" viewBox="0 0 50 50" aria-hidden="true">
+      <path d="M25 3c4 0 6 2 9 2s8-1 9 3-2 5-2 8 3 5 3 9-3 5-3 9 1 7-3 9-5-1-9 1-5 4-9 4-5-3-9-4-5 2-9-1-2-5-2-9-3-5-3-9 3-5 3-9-1-5 2-8 5 1 9-2 5-3 8-3z" fill="#8c1d1d"/>
+      <circle cx="25" cy="25" r="15.5" fill="none" stroke="#e8c9a0" stroke-width="1" opacity=".7"/>
+      <text x="25" y="31" text-anchor="middle" font-family="Cinzel,serif" font-size="17" font-weight="600" fill="#f3e2c8">Q</text>
+    </svg>
+    <span class="tp-n">01 · MATEMATIKA</span>
+    <h2>A tér nyelve</h2>
+    <p class="tp-sub">Gilbert Strang · Introduction to Linear Algebra</p>
+    <svg class="tp-orn" viewBox="0 0 70 10" fill="none" aria-hidden="true"><path d="M0 5h24M46 5h24" stroke="currentColor"/><path d="M35 1l3.5 4L35 9l-3.5-4z" fill="currentColor"/></svg>
+    <blockquote>„A linearitás nem egyszerűsítés — ez a világ egyik legfontosabb szimmetriája.”</blockquote>
+    <span class="folio">1</span>
+  </section>
+
+  <!-- ===== 2. lap (jobb): a könyvről ===== -->
+  <section class="pg info-page" data-name="A könyvről">
+    <h2 class="h2">A könyvről</h2>
+    <p class="btitle">A tér nyelve</p>
+    <p class="borig">Gilbert Strang — Introduction to Linear Algebra, 6. kiadás</p>
+    <p class="bdesc dropcap">A lineáris algebra a világ leghasznosabb matematikája: mátrixok, vektorok, altterek, sajátértékek. Strang könyve azért különleges, mert nemcsak bizonyít, hanem meg is mutat: minden fogalomhoz rajz, példa és emberi magyarázat tartozik. Ebből a kötetből két csúcsot választottunk ki — egyelőre az elsőt.</p>
+    <div class="topics"><span>Mátrixok</span><span>Sajátirányok</span><span>Leképezések</span><span>Determináns</span></div>
+    <ul class="mini-toc">
+      <li><button type="button" data-goto="1"><span class="n">01</span><span>A mátrix mint mozgás</span><span class="dots"></span><span class="pgno">kísérlet →</span></button></li>
+      <li class="soon"><span class="n">02</span><span>A sajátirányok <em>hamarosan</em></span></li>
+    </ul>
+    <span class="folio">2</span>
+  </section>
+
+  <!-- ===== 3. lap (bal): 1. fejezet ===== -->
+  <section class="pg chap" data-name="1. fejezet · A mátrix mint mozgás">
+    <p class="kicker">1. fejezet · lineáris leképezések</p>
+    <h2>A mátrix mint mozgás</h2>
+    <p class="dropcap">Adj a síknak egy utasítást: „a vízszintes irányt nyújtsd meg, a függőlegest hagyd békén”. Ezt az utasítást egyetlen 2×2-es mátrix írja le. A mátrix nem számok halmaza: oszlopai megmondják, hova kerül a két egységvektor, a többi már következik.</p>
+    <p>A determináns egyetlen szám: megmutatja, hányszorosára változik a terület, és hogy megfordul-e az irányítás. A sajátvektorok pedig azok a különleges irányok, amelyeket a mozgás nem forgat el — csak nyújt vagy zsugorít rajtuk. Ők adják a leképezés vázát.</p>
+    <div class="formula">A·x = x₁·<b>első oszlop</b> + x₂·<b>második oszlop</b><br>det A = ad − bc</div>
+    <p class="takeaway"><b>A tanulság</b>A mátrix nem leírja a mozgást — ő maga a mozgás.</p>
+    <span class="folio">3</span>
+  </section>
+
+  <!-- ===== 4. lap (jobb): kísérlet ===== -->
+  <section class="pg demo-page" data-name="Kísérlet · A mátrix mozgása">
+    <div class="demo-head"><h3>A mátrix mozgása</h3><span>húzd a csúszkákat</span></div>
+    <div class="demo" data-demo="strang-a">
+      <div class="dcv"><canvas aria-label="A mátrixszal átalakított rács és egységnégyzet"></canvas></div>
+      <div class="demo-ctl">
+        <div class="chips" role="group" aria-label="Kész leképezések">
+          <button class="chip on" type="button" data-preset="stretch">Nyújtás</button>
+          <button class="chip" type="button" data-preset="rotate">Forgatás</button>
+          <button class="chip" type="button" data-preset="shear">Nyírás</button>
+          <button class="chip" type="button" data-preset="reflect">Tükrözés</button>
+          <button class="chip" type="button" data-preset="project">Vetítés</button>
+        </div>
+        <div class="rowc"><label for="sa-a">a</label><input id="sa-a" type="range" data-k="a" min="-2" max="2" step="0.05" value="1.8"><span class="val" data-v="a">1.80</span></div>
+        <div class="rowc"><label for="sa-b">b</label><input id="sa-b" type="range" data-k="b" min="-2" max="2" step="0.05" value="0"><span class="val" data-v="b">0.00</span></div>
+        <div class="rowc"><label for="sa-c">c</label><input id="sa-c" type="range" data-k="c" min="-2" max="2" step="0.05" value="0"><span class="val" data-v="c">0.00</span></div>
+        <div class="rowc"><label for="sa-d">d</label><input id="sa-d" type="range" data-k="d" min="-2" max="2" step="0.05" value="0.7"><span class="val" data-v="d">0.70</span></div>
+        <div class="readout"><span>det A = <b data-det>1.26</b></span><span>sajátértékek: <b data-eig>—</b></span></div>
+      </div>
+    </div>
+    <p class="demo-note">A barnás rács a sík képe: minden vonal a mátrixszal elmozdítva. Az arany négyzet az egységnégyzet képe — területe a determináns. A szaggatott vonalak a sajátirányok.</p>
+    <span class="folio">4</span>
+  </section>
+</template>
+
+<script src="assets/kv.js"></script>
+<script src="assets/demo-01.js"></script>
+</body>
+</html>
