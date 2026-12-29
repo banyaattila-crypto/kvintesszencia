@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A tér nyelve — Kvintesszencia · Papír &amp; Sárkány</title>
-<meta name="description" content="A tér nyelve — Gilbert Strang: interaktív könyv. 1. fejezet: A mátrix mint mozgás; 2. fejezet: A sajátirányok — részletes magyarázattal, ábrákkal és kísérletekkel.">
+<meta name="description" content="A tér nyelve — Gilbert Strang: interaktív könyv. 1. fejezet: A mátrix mint mozgás; 2. fejezet: A sajátvektorok — részletes magyarázattal, ábrákkal és kísérletekkel.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
@@ -73,9 +73,13 @@
 <div class="frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 <header class="site" data-label="a tér nyelve · interaktív kötet"></header>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-  <marker id="arrS" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 1.2L7 4L0 6.8" fill="none" stroke="#8c1d1d" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
-  <marker id="arrG" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 1.2L7 4L0 6.8" fill="none" stroke="#a9813a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
-  <marker id="arrK" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 1.2L7 4L0 6.8" fill="none" stroke="#2b2015" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  <marker id="arrS" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.2" markerHeight="5.2" orient="auto-start-reverse"><path d="M0 1.2L7 4L0 6.8" fill="none" stroke="#8c1d1d" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  <marker id="arrG" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.2" markerHeight="5.2" orient="auto-start-reverse"><path d="M0 1.2L7 4L0 6.8" fill="none" stroke="#856022" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  <marker id="arrK" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.2" markerHeight="5.2" orient="auto-start-reverse"><path d="M0 1.2L7 4L0 6.8" fill="none" stroke="#3a2c1c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  <linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e0bd78" stop-opacity=".85"/><stop offset=".55" stop-color="#c39a4c" stop-opacity=".55"/><stop offset="1" stop-color="#9c7730" stop-opacity=".4"/></linearGradient>
+  <linearGradient id="gSeal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c25a4a" stop-opacity=".55"/><stop offset="1" stop-color="#8c1d1d" stop-opacity=".35"/></linearGradient>
+  <radialGradient id="gGlow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#c9a45c" stop-opacity=".38"/><stop offset="1" stop-color="#c9a45c" stop-opacity="0"/></radialGradient>
+  <pattern id="pDots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="1.2" cy="1.2" r=".7" fill="rgba(90,68,38,.42)"/></pattern>
 </defs></svg>
 
 <main class="book-main">
@@ -95,7 +99,7 @@
 
   <footer class="site">
     <span>Kvintesszencia — Papír &amp; Sárkány</span>
-    <span class="ver">v0.4.0 · A tér nyelve</span>
+    <span class="ver">v0.4.1 · A tér nyelve</span>
   </footer>
 </main>
 
@@ -121,10 +125,10 @@
     <p class="btitle">A tér nyelve</p>
     <p class="borig">Gilbert Strang — Introduction to Linear Algebra, 6. kiadás</p>
     <p class="bdesc dropcap">A lineáris algebra a világ leghasznosabb matematikája: mátrixok, vektorok, altterek, sajátértékek. Strang könyve azért különleges, mert nemcsak bizonyít, hanem meg is mutat: minden fogalomhoz rajz, példa és emberi magyarázat tartozik. Ebből a kötetből két csúcsot választottunk ki: az 1. fejezet a mozgást, a 2. a megmaradó irányokat mutatja be.</p>
-    <div class="topics"><span>Mátrixok</span><span>Sajátirányok</span><span>Leképezések</span><span>Determináns</span></div>
+    <div class="topics"><span>Mátrixok</span><span>Sajátvektorok</span><span>Leképezések</span><span>Determináns</span></div>
     <ul class="mini-toc">
       <li><button type="button" data-goto="1"><span class="n">01</span><span>A mátrix mint mozgás</span><span class="dots"></span><span class="pgno">10 oldal →</span></button></li>
-      <li><button type="button" data-goto="6"><span class="n">02</span><span>A sajátirányok</span><span class="dots"></span><span class="pgno">10 oldal →</span></button></li>
+      <li><button type="button" data-goto="6"><span class="n">02</span><span>A sajátvektorok</span><span class="dots"></span><span class="pgno">10 oldal →</span></button></li>
     </ul>
     <span class="folio">2</span>
   </section>
@@ -133,36 +137,37 @@
   <section class="pg chap" data-name="1. fejezet · A mátrix mint mozgás">
     <p class="kicker">1. fejezet · lineáris leképezések</p>
     <h2>A mátrix mint mozgás</h2>
-    <p class="dropcap">Vedd kezedbe a síkot, és mondd ki az utasítást: „a vízszintes irányt nyújtsd a kétszeresére, a függőlegest hagyd békén”. Ez az egyetlen mondat minden, amit egy 2×2-es mátrix jelent. A mátrix nem számok halmaza, hanem gép: beadod neki a sík egy pontját, és más helyre teszi.</p>
+    <p class="dropcap">Vedd kezedbe a síkot, és mondd ki az utasítást: „a vízszintes irányt nyújtsd a kétszeresére, a függőlegest hagyd békén”. Ez a rövid utasítás mindent elmond, amit egy 2×2-es mátrix jelent. A mátrix nem csupán számok halmaza, hanem gép: beadod neki a sík egy pontját, és más helyre teszi.</p>
     <figure class="fig">
-      <svg viewBox="0 0 480 150" role="img" aria-label="Az egységnégyzet képe a 2 1, 0 1 mátrixszal: paralelogramma, területe 2">
-        <text class="flt" x="28" y="16">EREDETI</text>
-        <g class="fg">
-          <path d="M28 120V42M54 120V42M80 120V42M106 120V42M132 120V42"/>
-          <path d="M28 120H132M28 94H132M28 68H132M28 42H132"/>
-        </g>
-        <path d="M28 120H132M28 42V120" class="fax"/>
-        <rect x="28" y="94" width="26" height="26" class="fimg"/>
-        <path d="M28 120h26" class="fa1"/>
-        <path d="M28 120v-26" class="fa2"/>
-        <text class="fl" x="58" y="134">e₁</text>
-        <text class="fl" x="12" y="98">e₂</text>
-        <text class="flt" x="250" y="16">A KÉPE · DET = 2</text>
-        <g class="fg">
-          <path d="M250 120H398M250 94H398M250 68H398"/>
-          <path d="M276 120V42M302 120V42M328 120V42M354 120V42M380 120V42"/>
-        </g>
-        <path d="M250 120H398M250 42V120" class="fax"/>
-        <rect x="250" y="94" width="26" height="26" class="ford"/>
-        <path d="M250 120L302 120L328 94L276 94Z" class="fimg"/>
-        <path d="M250 120h52" class="fa1"/>
-        <path d="M250 120l26-26" class="fa2"/>
-        <text class="fl" x="288" y="136">(2, 0)</text>
-        <text class="fl" x="256" y="86">(1, 1)</text>
+      <svg viewBox="0 0 480 150" style="max-height:150px" role="img" aria-label="Az egységnégyzet képe a 2 1, 0 1 mátrixszal: paralelogramma, területe 2">
+        <rect class="fpanel" x="14" y="26" width="204" height="116" rx="4"/>
+        <rect class="fpanel" x="252" y="26" width="214" height="116" rx="4"/>
+        <text class="flt" x="26" y="16">EREDETI · EGYSÉGNÉGYZET</text>
+        <path class="fgl" d="M56 40V124M84 40V124M112 40V124M140 40V124M168 40V124M56 40H168M56 68H168M56 96H168M56 124H168"/>
+        <path class="fax faxa" d="M36 124H198M56 136V32"/>
+        <rect class="fimg" x="56" y="96" width="28" height="28"/>
+        <path class="fa1" d="M56 124H84"/>
+        <path class="fa2" d="M56 124V96"/>
+        <text class="fl" x="72" y="138" text-anchor="middle">e₁</text>
+        <text class="fl" x="48" y="116" text-anchor="end">e₂</text>
+        <text class="flt" x="264" y="16">A KÉPE · DET = 2</text>
+        <path class="fgl" d="M282 40V124M310 40V124M338 40V124M366 40V124M394 40V124M282 40H394M282 68H394M282 96H394M282 124H394"/>
+        <path class="fax faxa" d="M262 124H448M282 136V32"/>
+        <path class="ford" d="M282 96H310V124H282Z"/>
+        <path class="fimg" d="M282 124L338 124L366 96L310 96Z"/>
+        <path class="fa1" d="M282 124H338"/>
+        <path class="fa2" d="M282 124L310 96"/>
+        <path class="fak" d="M338 124L366 96" style="stroke-dasharray:2 3;opacity:.65"/>
+        <circle class="fdotg" cx="366" cy="96" r="3"/>
+        <text class="fl" x="346" y="138" text-anchor="middle">(2, 0)</text>
+        <text class="fl" x="296" y="88" text-anchor="middle">(1, 1)</text>
+        <text class="fl" x="372" y="90">(3, 1)</text>
+        <text class="ft" x="314" y="136">1</text>
+        <text class="ft" x="386" y="136">3</text>
       </svg>
       <figcaption>A mátrix az egységnégyzetet paralelogrammává mozdítja. A két oszlop mondja meg, hova kerül a két egységvektor.</figcaption>
     </figure>
-    <p>Strang könyvének alaptétele, hogy a mátrixszal végzett szorzás nem „számolás”, hanem <i>mozgás</i>. Ha ezt a képet magadévá teszed, a lineáris algebra többé nem képletek gyűjteménye lesz, hanem a tér tanulmányozása.</p>
+    <p>Strang könyvének egyik fő gondolata, hogy a mátrixszal végzett szorzás nem „számolás”, hanem <i>mozgás</i>. Ha ezt a képet magadévá teszed, a lineáris algebra többé nem képletek gyűjteménye lesz, hanem a tér tanulmányozása.</p>
     <p>Ebben a fejezetben lépésről lépésre építjük fel a képet: előbb a vektorok, aztán a mátrix oszlopai, majd a determináns és a nevezetes esetek, végül az, mi történik, ha két mozgást egymás után hajtunk végre. A fejezet végén a kísérlet és egy útmutató segít, hogy mindezt kézzel is kipróbáld.</p>
     <span class="folio">3</span>
   </section>
@@ -173,29 +178,32 @@
     <h2>Mi az a vektor?</h2>
     <p class="dropcap">A vektor két szám, semmi több. A (3, 2) vektor azt jelenti: „menj 3 egységet jobbra, és 2 egységet felfelé”. Az origóból éppen a (3, 2) pontba érkezel; a nyíl csak a kényelem, a két szám már mindent elmond.</p>
     <figure class="fig">
-      <svg viewBox="0 0 480 136" role="img" aria-label="Egy vektor: (3, 2). Összeadás: (2, 1) + (1, 3) = (3, 4)">
-        <text class="flt" x="30" y="12">EGY VEKTOR: (3, 2)</text>
-        <g class="fg">
-          <path d="M30 118V22M54 118V22M78 118V22M102 118V22M126 118V22M150 118V22"/>
-          <path d="M30 118H150M30 94H150M30 70H150M30 46H150M30 22H150"/>
-        </g>
-        <path d="M30 118H150M30 22V118" class="fax"/>
-        <path d="M30 118L102 70" class="fa1"/>
-        <circle class="fdot" cx="102" cy="70" r="2.6"/>
-        <text class="fl" x="108" y="64">(3, 2)</text>
-        <text class="flt" x="270" y="12">ÖSSZEADÁS: (2, 1) + (1, 3) = (3, 4)</text>
-        <g class="fg">
-          <path d="M270 118V22M294 118V22M318 118V22M342 118V22M366 118V22M390 118V22"/>
-          <path d="M270 118H390M270 94H390M270 70H390M270 46H390M270 22H390"/>
-        </g>
-        <path d="M270 118H390M270 22V118" class="fax"/>
-        <path d="M270 118L318 94" class="fa1"/>
-        <path d="M318 94L342 22" class="fa2"/>
-        <path d="M270 118L342 22" class="fak"/>
-        <circle class="fdot" cx="342" cy="22" r="2.6"/>
-        <text class="fl" x="282" y="114">(2, 1)</text>
-        <text class="fl" x="348" y="66">(1, 3)</text>
-        <text class="fl" x="318" y="38" text-anchor="end">(3, 4)</text>
+      <svg viewBox="0 0 480 150" style="max-height:142px" role="img" aria-label="Egy vektor: (3, 2). Összeadás: (2, 1) + (1, 3) = (3, 4)">
+        <rect class="fpanel" x="14" y="26" width="204" height="116" rx="4"/>
+        <rect class="fpanel" x="244" y="26" width="222" height="116" rx="4"/>
+        <text class="flt" x="26" y="16">EGY VEKTOR: (3, 2)</text>
+        <text class="flt" x="256" y="16">ÖSSZEADÁS · (2, 1) + (1, 3)</text>
+        <path class="fgl" d="M52 40V124M80 40V124M108 40V124M136 40V124M164 40V124M52 40H164M52 68H164M52 96H164M52 124H164"/>
+        <path class="fax faxa" d="M36 124H192M52 136V32"/>
+        <path d="M52 68H136M136 68V124" style="fill:none;stroke:#856022;stroke-width:.9;stroke-dasharray:2 3;opacity:.7"/>
+        <path class="fa1" d="M52 124L136 68"/>
+        <circle class="fdot" cx="136" cy="68" r="3"/>
+        <text class="fl" x="142" y="64">(3, 2)</text>
+        <text class="ft" x="82" y="136">1</text>
+        <text class="ft" x="110" y="136">2</text>
+        <text class="ft" x="138" y="136">3</text>
+        <text class="ft" x="47" y="100" text-anchor="end">1</text>
+        <text class="ft" x="47" y="72" text-anchor="end">2</text>
+        <path class="fgl" d="M286 36V128M309 36V128M332 36V128M355 36V128M378 36V128M286 36H378M286 59H378M286 82H378M286 105H378M286 128H378"/>
+        <path class="fax faxa" d="M270 128H456M286 138V30"/>
+        <path class="fak" d="M286 128L355 36"/>
+        <path class="fa1" d="M286 128L332 105"/>
+        <path class="fa2" d="M332 105L355 36"/>
+        <circle class="fdot" cx="355" cy="36" r="3"/>
+        <circle class="fdot" cx="332" cy="105" r="2.4"/>
+        <text class="fl" x="302" y="119" text-anchor="middle">(2, 1)</text>
+        <text class="fl" x="346" y="76" text-anchor="end">(1, 3)</text>
+        <text class="fl" x="361" y="34">(3, 4)</text>
       </svg>
       <figcaption>Balra: egyetlen vektor. Jobbra: a (2, 1) lépés, majd az (1, 3) lépés egymás után — a végpont a (3, 4).</figcaption>
     </figure>
@@ -214,36 +222,34 @@
     <p>Vedd a <span class="mat2"><span>2</span><span>1</span><span>0</span><span>1</span></span> mátrixot! Az első oszlop (2, 0): a jobbra mutató e₁ kétszeresére nyúlik. A második (1, 1): az e₂ ferdén jobbra dől.</p>
     <div class="formula">A·x = x₁·<b>első oszlop</b> + x₂·<b>második oszlop</b></div>
     <figure class="fig">
-      <svg viewBox="0 0 480 140" role="img" aria-label="Az e1 és e2 egységvektor képe a 2 1, 0 1 mátrixszal">
-        <text class="flt" x="34" y="14">EREDETI</text>
-        <g class="fg">
-          <path d="M34 116V38M60 116V38M86 116V38M112 116V38M138 116V38"/>
-          <path d="M34 116H138M34 90H138M34 64H138M34 38H138"/>
-        </g>
-        <path d="M34 116H138M34 38V116" class="fax"/>
-        <rect x="34" y="90" width="26" height="26" class="fimg"/>
-        <path d="M34 116h26" class="fa1"/>
-        <path d="M34 116v-26" class="fa2"/>
-        <text class="fl" x="64" y="128">e₁</text>
-        <text class="fl" x="18" y="94">e₂</text>
-        <text class="flt" x="268" y="14">A KÉPE</text>
-        <g class="fg">
-          <path d="M268 116V38M294 116V38M320 116V38M346 116V38M372 116V38M398 116V38"/>
-          <path d="M268 116H398M268 90H398M268 64H398M268 38H398"/>
-        </g>
-        <path d="M268 116H398M268 38V116" class="fax"/>
-        <path d="M268 116H294V90H268Z" class="ford"/>
-        <path d="M268 116L320 116L346 90L294 90Z" class="fimg"/>
-        <path d="M268 116h52" class="fa1"/>
-        <path d="M268 116l26-26" class="fa2"/>
-        <path d="M320 116l26-26M294 90h52" class="fak"/>
-        <text class="fl" x="324" y="130">(2, 0)</text>
-        <text class="fl" x="288" y="80">(1, 1)</text>
-        <text class="fl" x="352" y="86">(3, 1)</text>
+      <svg viewBox="0 0 480 150" role="img" aria-label="Az e1 és e2 egységvektor képe a 2 1, 0 1 mátrixszal">
+        <rect class="fpanel" x="14" y="26" width="200" height="116" rx="4"/>
+        <rect class="fpanel" x="244" y="26" width="222" height="116" rx="4"/>
+        <text class="flt" x="26" y="16">EREDETI · e₁ ÉS e₂</text>
+        <text class="flt" x="256" y="16">A KÉPE · ÚJ OSZLOPOK</text>
+        <path class="fgl" d="M52 40V124M80 40V124M108 40V124M136 40V124M164 40V124M52 40H164M52 68H164M52 96H164M52 124H164"/>
+        <path class="fax faxa" d="M36 124H192M52 136V32"/>
+        <rect class="fimg" x="52" y="96" width="28" height="28"/>
+        <path class="fa1" d="M52 124H80"/>
+        <path class="fa2" d="M52 124V96"/>
+        <text class="fl" x="68" y="116" text-anchor="middle">e₁</text>
+        <text class="fl" x="44" y="112" text-anchor="end">e₂</text>
+        <path class="fgl" d="M272 40V124M300 40V124M328 40V124M356 40V124M384 40V124M272 40H384M272 68H384M272 96H384M272 124H384"/>
+        <path class="fax faxa" d="M256 124H456M272 138V32"/>
+        <path class="ford" d="M272 96H300V124H272Z"/>
+        <path class="fimg" d="M272 124L328 124L356 96L300 96Z"/>
+        <path class="fa1" d="M272 124H328"/>
+        <path class="fa2" d="M272 124L300 96"/>
+        <path class="fak" d="M328 124L356 96" style="stroke-dasharray:2 3;opacity:.6"/>
+        <path class="fak" d="M272 124L356 96"/>
+        <circle class="fdotg" cx="356" cy="96" r="3"/>
+        <text class="fl" x="330" y="138" text-anchor="middle">(2, 0)</text>
+        <text class="fl" x="286" y="90" text-anchor="middle">(1, 1)</text>
+        <text class="fl" x="362" y="90">(3, 1)</text>
       </svg>
       <figcaption>e₁ → (2, 0), e₂ → (1, 1), ezért az (1, 1) pont → (3, 1).</figcaption>
     </figure>
-    <p>Minden pont képe a fenti képletből jön: a vízszintes koordináta az első oszlop szorzója, a függőleges a másodiké. Az (1, 1) ponté: 1·(2, 0) + 1·(1, 1) = (3, 1).</p>
+    <p>Minden pont képe a fenti képletből jön: az x₁ az első oszlop szorzója, az x₂ a másodiké. Az (1, 1) ponté: 1·(2, 0) + 1·(1, 1) = (3, 1).</p>
     <p>A leképezés <i>lineáris</i>: megőrzi az összeadást és a számmal szorzást. Ezért marad az origó a helyén, lesz egyenesből egyenes, és maradnak párhuzamosak a párhuzamosok.</p>
     <span class="folio">5</span>
   </section>
@@ -255,31 +261,29 @@
     <p class="dropcap">Az egységnégyzet sarkai (0, 0), (1, 0), (1, 1), (0, 1), területe 1. A mátrix elmozdítja; a képe paralelogramma lesz. A determináns megmondja, hányszorosa a kép területe az eredetinek.</p>
     <div class="formula">det A = a·d − b·c</div>
     <figure class="fig">
-      <svg viewBox="0 0 480 140" role="img" aria-label="Az egységnégyzet területe 1, a képé 2">
-        <text class="flt" x="36" y="14">TERÜLET = 1</text>
-        <g class="fg">
-          <path d="M36 116V38M62 116V38M88 116V38M114 116V38"/>
-          <path d="M36 116H114M36 90H114M36 64H114M36 38H114"/>
-        </g>
-        <path d="M36 116H114M36 38V116" class="fax"/>
-        <rect x="36" y="90" width="26" height="26" class="fimg"/>
-        <text class="fl" x="46" y="132">1</text>
-        <text class="fl" x="24" y="108">1</text>
-        <text class="flt" x="268" y="14">A KÉPE: TERÜLET = 2</text>
-        <g class="fg">
-          <path d="M268 116V38M294 116V38M320 116V38M346 116V38M372 116V38M398 116V38"/>
-          <path d="M268 116H398M268 90H398M268 64H398M268 38H398"/>
-        </g>
-        <path d="M268 116H398M268 38V116" class="fax"/>
-        <path d="M268 116L320 116L346 90L294 90Z" class="fimg"/>
-        <path d="M268 116H294V90H268Z" class="ford"/>
-        <path d="M280 90V116" class="ford"/>
-        <text class="fl" x="286" y="108">1</text>
-        <text class="fl" x="294" y="132">alap = 2</text>
+      <svg viewBox="0 0 480 150" role="img" aria-label="Az egységnégyzet területe 1, a képé 2">
+        <rect class="fpanel" x="14" y="26" width="204" height="116" rx="4"/>
+        <rect class="fpanel" x="244" y="26" width="222" height="116" rx="4"/>
+        <text class="flt" x="26" y="16">TERÜLET = 1</text>
+        <text class="flt" x="256" y="16">A KÉPE · TERÜLET = 2</text>
+        <path class="fgl" d="M56 32V116M84 32V116M112 32V116M140 32V116M168 32V116M56 32H168M56 60H168M56 88H168M56 116H168"/>
+        <path class="fax faxa" d="M40 116H196M56 130V30"/>
+        <rect class="fimg" x="56" y="88" width="28" height="28"/>
+        <text class="fl" x="70" y="106" text-anchor="middle">1</text>
+        <text class="fl" x="50" y="106" text-anchor="end">1</text>
+        <text class="fl" x="70" y="136" text-anchor="middle">1</text>
+        <path class="fgl" d="M282 32V116M310 32V116M338 32V116M366 32V116M394 32V116M282 32H394M282 60H394M282 88H394M282 116H394"/>
+        <path class="fax faxa" d="M266 116H452M282 132V30"/>
+        <path class="ford" d="M282 88H310V116H282Z"/>
+        <path class="fimg" d="M282 116L338 116L366 88L310 88Z"/>
+        <path d="M310 88V116" style="fill:none;stroke:#74531f;stroke-width:1.1;stroke-dasharray:3 2.5"/>
+        <path d="M282 122V126H338V122" style="fill:none;stroke:#74531f;stroke-width:1.1"/>
+        <text class="fl" x="304" y="106" text-anchor="end">h = 1</text>
+        <text class="fl" x="310" y="137" text-anchor="middle">alap = 2</text>
       </svg>
       <figcaption>A determináns a terület szorzója: itt det = 2, a kép területe 2·1 = 2.</figcaption>
     </figure>
-    <p>Miért ez a képlet? A paralelogramma oldalvektorai (a, c) és (b, d); területe a·d − b·c. Ha b = 0 vagy c = 0, a nyírás nem változtat (det = a·d); ha mindkettő ferde, a b·c tag levonódik.</p>
+    <p>Miért ez a képlet? A paralelogramma oldalvektorai (a, c) és (b, d); területe a·d − b·c. Ha a két oldal merőleges egymásra, a b·c tag nulla, és a terület a·d; ha a paralelogramma ferdén dől, a b·c tag levonódik.</p>
     <p>Ellenőrzés: det = 2·1 − 1·0 = 2; a kép területe 2·1 = 2.</p>
     <p class="takeaway"><b>A tanulság</b>A determináns a terület szorzója: értéke a nagyság, előjele a tájolás.</p>
     <span class="folio">6</span>
@@ -290,29 +294,35 @@
     <p class="kicker">1.4 · az előjel és a nulla</p>
     <h2>Előjel, nulla, visszaút</h2>
     <p class="dropcap">A determináns előjele tájékoztat. Ha pozitív, a körbejárás iránya marad. Ha negatív, a mozgás <i>tükröz</i>: a sík átfordul, mint egy kinyitott könyv lapja. A terület nagysága ilyenkor is |det|.</p>
-    <p>Nulla determinánsnál a sík egyenesre vagy pontra lapul: információ vész el. A vetítés az x-tengelyre a (3, 5) és a (3, −2) pontot is a (3, 0)-ba viszi.</p>
+    <p>Nulla determinánsnál a sík egyenesre vagy pontra lapul: információ vész el. A vetítés az x-tengelyre az (1, 2) és az (1, −1) pontot is az (1, 0)-ba viszi.</p>
     <figure class="fig">
-      <svg viewBox="0 0 480 140" role="img" aria-label="Tükrözés negatív determinánssal és vetítés nulla determinánssal">
-        <text class="flt" x="30" y="14">TÜKRÖZÉS · DET = −1</text>
-        <path d="M22 74H160" class="fax"/>
-        <rect x="50" y="48" width="26" height="26" class="ford"/>
-        <rect x="50" y="74" width="26" height="26" class="fimg"/>
-        <path d="M92 44V104" class="fa1"/>
-        <text class="fl" x="104" y="60">x-tengely</text>
-        <text class="flt" x="256" y="14">VETÍTÉS · DET = 0</text>
-        <path d="M246 74H448" class="fax"/>
-        <path d="M302 22V68" class="fa1"/>
-        <path d="M302 100V80" class="fa1"/>
-        <circle class="fdot" cx="302" cy="74" r="3"/>
-        <text class="fl" x="310" y="30">(1, 2)</text>
-        <text class="fl" x="310" y="74">(1, 0)</text>
-        <text class="fl" x="310" y="104">(1, −1)</text>
+      <svg viewBox="0 0 480 150" style="max-height:150px" role="img" aria-label="Tükrözés negatív determinánssal és vetítés nulla determinánssal">
+        <rect class="fpanel" x="14" y="26" width="212" height="116" rx="4"/>
+        <rect class="fpanel" x="244" y="26" width="222" height="116" rx="4"/>
+        <text class="flt" x="26" y="16">TÜKRÖZÉS · DET = −1</text>
+        <text class="flt" x="256" y="16">VETÍTÉS · DET = 0</text>
+        <path class="fax faxa" d="M40 92H214M88 132V36"/>
+        <path d="M100 64H128V92H100Z" class="ford"/>
+        <path d="M100 64V120M128 64V120" style="fill:none;stroke:#856022;stroke-width:.9;stroke-dasharray:2 3;opacity:.75"/>
+        <rect class="fimg" x="100" y="92" width="28" height="28"/>
+        <path d="M154 68C172 82 172 102 154 116" style="fill:none;stroke:#8c1d1d;stroke-width:1.8;stroke-linecap:round;marker-end:url(#arrS)"/>
+        <text class="fl" x="94" y="110" text-anchor="end">x-tengely</text>
+        <path class="fax faxa" d="M258 100H456M286 138V34"/>
+        <path d="M312 40V132" style="fill:none;stroke:#74531f;stroke-width:.9;stroke-dasharray:2 3;opacity:.65"/>
+        <path class="fa1" d="M312 48V98"/>
+        <path class="fa2" d="M312 126V102"/>
+        <circle class="fdot" cx="312" cy="48" r="3"/>
+        <circle class="fdot" cx="312" cy="126" r="3"/>
+        <circle class="fdotg" cx="312" cy="100" r="4"/>
+        <text class="fl" x="320" y="46">(1, 2)</text>
+        <text class="fl" x="320" y="104">(1, 0)</text>
+        <text class="fl" x="320" y="132">(1, −1)</text>
       </svg>
       <figcaption>Balra: negatív determináns — a sík tükröz. Jobbra: nulla determináns — a (1, 2) és a (1, −1) pont is a (1, 0)-ba esik.</figcaption>
     </figure>
     <p>Ezért inverz mátrix csak <i>det A ≠ 0</i> esetén van. A 2×2-es képlet: a főátló elemei helyet cserélnek, a két ferde előjelet vált, és az egészet elosztjuk a determinánssal:</p>
     <div class="formula">A⁻¹ = (1 / det A) · <span class="mat2"><span>d</span><span>−b</span><span>−c</span><span>a</span></span></div>
-    <p>Az 1/det éppen a terület-változás fordítottja: az inverz visszateszi a pontokat az eredeti helyükre.</p>
+    <p>Az 1/det éppen a terület-változás reciproka: az inverz visszateszi a pontokat az eredeti helyükre.</p>
     <span class="folio">7</span>
   </section>
 
@@ -320,45 +330,53 @@
   <section class="pg chap" data-name="1.5 · Öt alapmozgás">
     <p class="kicker">1.5 · öt alapmozgás</p>
     <h2>Öt alapmozgás</h2>
-    <p class="dropcap">A kísérlet öt gombja ugyanezt az öt mozgást mutatja. A táblázat: mátrix, determináns, látvány.</p>
+    <p class="dropcap">A kísérlet öt gombja ugyanezt az öt mozgást mutatja.</p>
     <table class="mtab">
       <thead><tr><th>mozgás</th><th>mátrix</th><th>det</th><th>mit látni</th></tr></thead>
       <tbody>
         <tr><td>Nyújtás</td><td><span class="mat2"><span>2</span><span>0</span><span>0</span><span>1</span></span></td><td class="n">2</td><td>terület ×2</td></tr>
         <tr><td>Forgatás</td><td><span class="mat2"><span>0</span><span>−1</span><span>1</span><span>0</span></span></td><td class="n">1</td><td>minden elfordul</td></tr>
         <tr><td>Nyírás</td><td><span class="mat2"><span>1</span><span>1</span><span>0</span><span>1</span></span></td><td class="n">1</td><td>ferdén dől, terület marad</td></tr>
-        <tr><td>Tükrözés</td><td><span class="mat2"><span>1</span><span>0</span><span>0</span><span>−1</span></span></td><td class="n">−1</td><td>a kép fejjel lefelé fordul</td></tr>
+        <tr><td>Tükrözés</td><td><span class="mat2"><span>1</span><span>0</span><span>0</span><span>−1</span></span></td><td class="n">−1</td><td>a kép függőlegesen tükröződik</td></tr>
         <tr><td>Vetítés</td><td><span class="mat2"><span>1</span><span>0</span><span>0</span><span>0</span></span></td><td class="n">0</td><td>minden egy vonalra lapul</td></tr>
       </tbody>
     </table>
     <figure class="fig">
-      <svg viewBox="0 0 480 84" role="img" aria-label="A négyzet képe az öt mozgásnál">
-        <g class="fax">
-          <path d="M18 58H78M114 58H174M210 58H270M306 58H366M402 58H462"/>
+      <svg viewBox="0 0 480 122" style="max-height:122px" role="img" aria-label="A négyszög képe az öt mozgásnál">
+        <g>
+          <rect class="fpanel" x="10" y="22" width="86" height="80" rx="4"/>
+          <rect class="fpanel" x="104" y="22" width="86" height="80" rx="4"/>
+          <rect class="fpanel" x="198" y="22" width="86" height="80" rx="4"/>
+          <rect class="fpanel" x="292" y="22" width="86" height="80" rx="4"/>
+          <rect class="fpanel" x="386" y="22" width="86" height="80" rx="4"/>
         </g>
-        <text class="flt" x="48" y="10" text-anchor="middle">NYÚJTÁS</text>
-        <text class="fl" x="48" y="21" text-anchor="middle" style="fill:#a9813a">det = 2</text>
-        <rect x="33" y="43" width="30" height="15" class="fimg"/>
-        <text class="flt" x="144" y="10" text-anchor="middle">FORGATÁS</text>
-        <text class="fl" x="144" y="21" text-anchor="middle" style="fill:#a9813a">det = 1</text>
-        <rect x="136.5" y="43" width="15" height="15" class="ford"/>
-        <path d="M136.5 58L151.5 43" class="ford"/>
-        <path d="M151.5 58L136.5 43" class="fa2"/>
-        <text class="flt" x="240" y="10" text-anchor="middle">NYÍRÁS</text>
-        <text class="fl" x="240" y="21" text-anchor="middle" style="fill:#a9813a">det = 1</text>
-        <path d="M225 58L240 58L255 43L240 43Z" class="fimg"/>
-        <text class="flt" x="336" y="10" text-anchor="middle">TÜKRÖZÉS</text>
-        <text class="fl" x="336" y="21" text-anchor="middle" style="fill:#a9813a">det = −1</text>
-        <rect x="328.5" y="43" width="15" height="15" class="ford"/>
-        <rect x="328.5" y="58" width="15" height="15" class="fimg"/>
-        <text class="flt" x="432" y="10" text-anchor="middle">VETÍTÉS</text>
-        <text class="fl" x="432" y="21" text-anchor="middle" style="fill:#a9813a">det = 0</text>
-        <rect x="424.5" y="43" width="15" height="15" class="ford"/>
-        <path d="M424 58H440" fill="none" stroke="#a9813a" stroke-width="3.5" stroke-linecap="round"/>
+        <path class="fgl" d="M14 90H92M27 26V102M108 90H186M135 26V102M202 90H280M215 26V102M296 90H374M309 26V102M390 90H468M403 26V102"/>
+        <text class="flt" x="53" y="13" text-anchor="middle">NYÚJTÁS</text>
+        <text class="flt" x="147" y="13" text-anchor="middle">FORGATÁS</text>
+        <text class="flt" x="241" y="13" text-anchor="middle">NYÍRÁS</text>
+        <text class="flt" x="335" y="13" text-anchor="middle">TÜKRÖZÉS</text>
+        <text class="flt" x="429" y="13" text-anchor="middle">VETÍTÉS</text>
+        <rect class="fimg" x="27" y="76" width="56" height="14"/>
+        <rect class="ford" x="27" y="76" width="28" height="14"/>
+        <rect class="fimg" x="121" y="62" width="14" height="28"/>
+        <rect class="ford" x="135" y="76" width="28" height="14"/>
+        <path class="fimg" d="M215 90L243 90L257 76L229 76Z"/>
+        <rect class="ford" x="215" y="76" width="28" height="14"/>
+        <rect class="ford" x="309" y="76" width="28" height="14"/>
+        <rect class="fseal" x="309" y="90" width="28" height="14"/>
+        <rect class="ford" x="403" y="76" width="28" height="14"/>
+        <path d="M403 90H431" fill="none" stroke="#856022" stroke-width="3.6" stroke-linecap="round"/>
+        <circle class="fdotg" cx="403" cy="90" r="2.4"/>
+        <circle class="fdotg" cx="431" cy="90" r="2.4"/>
+        <text class="fl" x="53" y="117" text-anchor="middle">det = 2</text>
+        <text class="fl" x="147" y="117" text-anchor="middle">det = 1</text>
+        <text class="fl" x="241" y="117" text-anchor="middle">det = 1</text>
+        <text class="fl" x="335" y="117" text-anchor="middle">det = −1</text>
+        <text class="fl" x="429" y="117" text-anchor="middle">det = 0</text>
       </svg>
-      <figcaption>A négyzet képe az öt mozgásnál. A terület csak a determinánssal változik.</figcaption>
+      <figcaption>A 2×1-es téglalap képe az öt mozgásnál. A terület csak a det-tel változik.</figcaption>
     </figure>
-    <p>Olvasd a táblázatot fordítva is! A nyírásnál (det = 1) a ferdeség ellenére sem változik a terület; a vetítésnél (det = 0) a rács összeesik.</p>
+    <p>A nyírás területe marad, a vetítésé nulla.</p>
     <p class="takeaway"><b>A tanulság</b>A determinánst nem kell fejből hinni: a négy számból kiszámolod, és megmondja, mi történik a területtel.</p>
     <span class="folio">8</span>
   </section>
@@ -370,38 +388,40 @@
     <p class="dropcap">A valódi világban a mozgások egymás után jönnek: először elfordítod a térképet, aztán kinagyítod. Két mátrix szorzata ezt jelenti: <i>AB</i> = először B, aztán A. A sorrend pedig nem mindegy.</p>
     <p>Legyen B a nyírás <span class="mat2"><span>1</span><span>1</span><span>0</span><span>1</span></span>, A pedig a tükrözés az x-tengelyre <span class="mat2"><span>1</span><span>0</span><span>0</span><span>−1</span></span>. Nézzük a (0, 1) pontot! Előbb B, aztán A: (0, 1) → (1, 1) → (1, −1). Fordított sorrendben, előbb A, aztán B: (0, 1) → (0, −1) → (−1, −1).</p>
     <figure class="fig">
-      <svg viewBox="0 0 480 140" role="img" aria-label="A (0, 1) pont képe két sorrendben: (1, -1) és (-1, -1)">
-        <text class="flt" x="28" y="14">ELŐBB B, AZTÁN A</text>
-        <g class="fg">
-          <path d="M30 46H118M30 68H118M30 90H118M30 112H118M30 134H118"/>
-          <path d="M30 46V134M52 46V134M74 46V134M96 46V134M118 46V134"/>
-        </g>
-        <path d="M30 90H118M74 46V134" class="fax"/>
-        <path d="M74 68H96" class="fa1"/>
-        <path d="M96 68V112" class="fa2"/>
-        <circle class="fdot" cx="74" cy="68" r="2.6"/>
-        <circle class="fdot" cx="96" cy="112" r="2.6"/>
-        <text class="fl" x="68" y="62" text-anchor="end">(0, 1)</text>
-        <text class="fl" x="100" y="62">(1, 1)</text>
-        <text class="fl" x="100" y="124">(1, −1)</text>
-        <text class="flt" x="262" y="14">ELŐBB A, AZTÁN B</text>
-        <g class="fg">
-          <path d="M260 46H348M260 68H348M260 90H348M260 112H348M260 134H348"/>
-          <path d="M260 46V134M282 46V134M304 46V134M326 46V134M348 46V134"/>
-        </g>
-        <path d="M260 90H348M304 46V134" class="fax"/>
-        <path d="M304 68V112" class="fa1"/>
-        <path d="M304 112H282" class="fa2"/>
-        <circle class="fdot" cx="304" cy="68" r="2.6"/>
-        <circle class="fdot" cx="282" cy="112" r="2.6"/>
-        <text class="fl" x="298" y="62" text-anchor="end">(0, 1)</text>
-        <text class="fl" x="298" y="124" text-anchor="end">(0, −1)</text>
-        <text class="fl" x="276" y="104" text-anchor="end">(−1, −1)</text>
+      <svg viewBox="0 0 480 150" style="max-height:142px" role="img" aria-label="A (0, 1) pont képe két sorrendben: (1, -1) és (-1, -1)">
+        <rect class="fpanel" x="14" y="26" width="212" height="116" rx="4"/>
+        <rect class="fpanel" x="244" y="26" width="222" height="116" rx="4"/>
+        <text class="flt" x="26" y="16">ELŐBB B, AZTÁN A</text>
+        <text class="flt" x="256" y="16">ELŐBB A, AZTÁN B</text>
+        <path class="fgl" d="M34 68V120M60 68V120M86 68V120M112 68V120M138 68V120M164 68V120M190 68V120M34 68H190M34 94H190M34 120H190"/>
+        <path class="fax faxa" d="M28 94H212M86 136V32"/>
+        <path class="fa1" d="M86 68H112"/>
+        <path class="fa2" d="M112 68V120"/>
+        <circle class="fdot" cx="86" cy="68" r="3"/>
+        <circle class="fdot" cx="112" cy="68" r="2.6"/>
+        <circle class="fdot" cx="112" cy="120" r="3.2"/>
+        <text class="fl" x="80" y="60" text-anchor="end">(0, 1)</text>
+        <text class="fl" x="117" y="58">(1, 1)</text>
+        <text class="fl" x="118" y="126">(1, −1)</text>
+        <text class="flg" x="99" y="82" text-anchor="middle">B</text>
+        <text class="flg" x="105" y="102" text-anchor="end">A</text>
+        <path class="fgl" d="M254 68V120M280 68V120M306 68V120M332 68V120M358 68V120M384 68V120M410 68V120M254 68H410M254 94H410M254 120H410"/>
+        <path class="fax faxa" d="M248 94H450M306 136V32"/>
+        <path class="fa1" d="M306 68V120"/>
+        <path class="fa2" d="M306 120H280"/>
+        <circle class="fdot" cx="306" cy="68" r="3"/>
+        <circle class="fdot" cx="306" cy="120" r="2.6"/>
+        <circle class="fdot" cx="280" cy="120" r="3.2"/>
+        <text class="fl" x="312" y="58">(0, 1)</text>
+        <text class="fl" x="312" y="128">(0, −1)</text>
+        <text class="fl" x="276" y="138" text-anchor="end">(−1, −1)</text>
+        <text class="flg" x="313" y="99">A</text>
+        <text class="flg" x="293" y="113" text-anchor="middle">B</text>
       </svg>
       <figcaption>A (0, 1) pontból (1, −1) vagy (−1, −1) lesz: a sorrend nem cserélhető fel.</figcaption>
     </figure>
     <p>Ez nem hiba, hanem a mindennapok ténye: a zokni és a cipő felvétele sem cserélhető fel. A mátrixszorzás: az új elemek sor-oszlop szorzatok, azaz A egy sora szorozva B egy oszlopával.</p>
-    <p>Hol találkozol ezzel? A számítógépes grafika minden elforgatása, nagyítása és mozgatása ilyen mátrix; a robotkar mozgása is. A fizikában a feszültség és az alakváltozás, a közgazdaságtanban a ráfordítás és a hozam kapcsolata — ugyanez a négy szám.</p>
+    <p>Hol találkozol ezzel? A számítógépes grafika minden elforgatása, méretezése és tükrözése ilyen mátrix; a robotkar mozgása is. A fizikában a feszültség és az alakváltozás, a közgazdaságtanban a Leontief-féle ráfordítás–hozam modell — ugyanez a négy szám.</p>
     <span class="folio">9</span>
   </section>
 
@@ -431,13 +451,13 @@
   <section class="pg chap" data-name="Kísérlet · útmutató">
     <p class="kicker">kísérlet · útmutató</p>
     <h2>Hogyan olvasd a kísérletet</h2>
-    <p class="dropcap">A következő lapon a mátrix működés közben látható. A barnás rács a sík képe, az arany négyzet az egységnégyzet képe, a szaggatott vonalak a sajátirányok. Mozgasd a csúszkákat, és figyeld, melyik szám vált el.</p>
+    <p class="dropcap">A következő lapon a mátrix működés közben látható. A barnás rács a sík képe, az arany négyzet az egységnégyzet képe, a szaggatott vonalak a sajátvektorok. Mozgasd a csúszkákat, és figyeld, hogyan változik a determináns!</p>
     <ol class="steps">
       <li><b>Nyújtás</b>a = 1,8, d = 0,7. A rács vízszintesen nyúlik, a det 1,26. Állítsd d-t 1,8-ra: minden irányban majdnem kétszeres (1,8-szoros) a nyújtás, det = 3,24 ≈ 3,2.</li>
       <li><b>Forgatás</b>a = 0,87, b = −0,5, c = 0,5, d = 0,87. A négyzet elfordul, a det csaknem 1 (0,76 + 0,25).</li>
       <li><b>Nyírás</b>a = 1, d = 1, c = 0, b = 0,9. A négyzet ferdén dől, de a det még mindig 1 — a terület marad.</li>
-      <li><b>Tükrözés</b>d = −1. A det negatív lesz, a rács fejjel fordul.</li>
-      <li><b>Vetítés</b>d = 0. A det nulla, a sík egy vonalra lapul, és a sajátirányok egyike eltűnik.</li>
+      <li><b>Tükrözés</b>d = −1. A det negatív lesz, a rács tükröződik.</li>
+      <li><b>Vetítés</b>d = 0. A det nulla, a sík egy vonalra lapul; a második sajátérték is nulla lesz, az e₂ iránya összenyomódik.</li>
     </ol>
     <p class="takeaway"><b>Jegyezd meg</b>A gombok ugyanazt az öt esetet adják, mint a táblázat. A det értéke mindig megmondja előre, mi történik a területtel.</p>
     <span class="folio">11</span>
@@ -463,80 +483,94 @@
         <div class="readout"><span>det A = <b data-det>1.26</b></span><span>sajátértékek: <b data-eig>—</b></span></div>
       </div>
     </div>
-    <p class="demo-note">A barnás rács a sík képe, az arany négyzet az egységnégyzet képe (területe a determináns), a szaggatott vonalak a sajátirányok.</p>
+    <p class="demo-note">A barnás rács a sík képe, az arany négyzet az egységnégyzet képe (területe a determináns), a szaggatott vonalak a sajátvektorok.</p>
     <span class="folio">12</span>
   </section>
 
   <!-- ===== 13. lap (bal): 2. fejezet nyitó ===== -->
-  <section class="pg chap" data-name="2. fejezet · A sajátirányok">
+  <section class="pg chap" data-name="2. fejezet · A sajátvektorok">
     <p class="kicker">2. fejezet · irányok, amelyek megmaradnak</p>
-    <h2>A sajátirányok</h2>
-    <p class="dropcap">A legtöbb vektor elfordul, ha a mátrix hozzáér. Van azonban néhány különleges irány: azok a vektorok, amelyek csak nyúlnak vagy zsugorodnak, de nem fordulnak el. Ezek a sajátirányok, és a hozzájuk tartozó számok a sajátértékek.</p>
+    <h2>A sajátvektorok</h2>
+    <p class="dropcap">A legtöbb vektor elfordul, ha a mátrix hozzáér. Van azonban néhány különleges irány: azok a vektorok, amelyek csak nyúlnak vagy zsugorodnak, de nem fordulnak el. Ezek a sajátvektorok, és a hozzájuk tartozó számok a sajátértékek.</p>
     <figure class="fig">
-      <svg viewBox="0 0 480 140" role="img" aria-label="A 2 1, 1 2 mátrix: a legtöbb vektor elfordul, két irány megmarad">
-        <text class="flt" x="28" y="14">A MÁTRIX ELFORDÍTJA</text>
-        <g class="fg">
-          <path d="M42 129V64M55 129V64M68 129V64M81 129V64M94 129V64M107 129V64M120 129V64"/>
-          <path d="M42 129H120M42 116H120M42 103H120M42 90H120M42 77H120M42 64H120"/>
-        </g>
-        <path d="M42 116H124M68 64V132" class="fax"/>
-        <path d="M68 116L94 103L107 77L81 90Z" class="fimg"/>
-        <path d="M68 116L94 103" class="fa1"/>
-        <path d="M68 116L81 90" class="fa2"/>
-        <text class="fl" x="98" y="118">(2, 1)</text>
-        <text class="fl" x="85" y="86">(1, 2)</text>
-        <text class="flt" x="256" y="14">DE KÉT IRÁNY MARAD</text>
-        <path d="M282 140L373 49" fill="none" stroke="#a9813a" stroke-width="1.2" stroke-dasharray="4 3"/>
-        <path d="M268 70L345 147" fill="none" stroke="#6b5334" stroke-width="1.2" stroke-dasharray="4 3"/>
-        <path d="M310 112L352 70" class="fa2"/>
-        <path d="M310 112L324 126" class="fa1"/>
+      <svg viewBox="0 0 480 150" role="img" aria-label="A 2 1, 1 2 mátrix: a legtöbb vektor elfordul, két irány megmarad">
+        <rect class="fpanel" x="14" y="26" width="200" height="116" rx="4"/>
+        <rect class="fpanel" x="244" y="26" width="222" height="116" rx="4"/>
+        <text class="flt" x="26" y="16">A MÁTRIX ELFORDÍTJA</text>
+        <text class="flt" x="256" y="16">DE KÉT IRÁNY MARAD</text>
+        <path class="fgl" d="M58 38V122M86 38V122M114 38V122M142 38V122M170 38V122M58 38H170M58 66H170M58 94H170M58 122H170"/>
+        <path class="fax faxa" d="M40 122H194M58 136V32"/>
+        <path class="ford" d="M58 94H86V122H58Z"/>
+        <path class="fimg" d="M58 122L114 94L142 38L86 66Z"/>
+        <path class="fa1" d="M58 122L114 94"/>
+        <path class="fa2" d="M58 122L86 66"/>
+        <circle class="fdotg" cx="142" cy="38" r="3"/>
+        <text class="fl" x="108" y="111" text-anchor="end">(2, 1)</text>
+        <text class="fl" x="66" y="58" text-anchor="end">(1, 2)</text>
+        <text class="ft" x="88" y="136">1</text>
+        <text class="ft" x="116" y="136">2</text>
+        <text class="ft" x="144" y="136">3</text>
+        <text class="ft" x="53" y="98" text-anchor="end">1</text>
+        <text class="ft" x="53" y="70" text-anchor="end">2</text>
+        <text class="ft" x="53" y="42" text-anchor="end">3</text>
+        <path class="fgl" d="M268 42V140M282 42V140M296 42V140M310 42V140M324 42V140M338 42V140M352 42V140M366 42V140M380 42V140M394 42V140M268 42H394M268 56H394M268 70H394M268 84H394M268 98H394M268 112H394M268 126H394M268 140H394"/>
+        <path class="fax faxa" d="M252 112H452M310 138V32"/>
+        <path d="M280 142L376 46" fill="none" stroke="#856022" stroke-width="1.6" stroke-dasharray="6 4"/>
+        <path d="M272 74L340 142" fill="none" stroke="#48351f" stroke-width="1.2" stroke-dasharray="3 4" opacity=".8"/>
+        <path class="fa2" d="M310 112L352 70"/>
+        <path class="fa1" d="M310 112L324 126"/>
+        <circle class="fdotg" cx="352" cy="70" r="3"/>
         <circle class="fdot" cx="324" cy="126" r="2.6"/>
-        <text class="fl" x="356" y="64">(3, 3) = 3·(1, 1)</text>
-        <text class="fl" x="330" y="130">(1, −1)</text>
+        <text class="fl" x="358" y="66">(3, 3)</text>
+        <text class="fl" x="358" y="81">= 3·(1, 1)</text>
+        <text class="fl" x="328" y="136">(1, −1)</text>
       </svg>
-      <figcaption>Balra: az egységnégyzet képe; a tengelyek elfordulnak. Jobbra: az (1, 1) háromszorosára nyúlik, az (1, −1) változatlan — ez a két sajátirány.</figcaption>
+      <figcaption>Balra: az egységnégyzet képe; az oldalai elfordulnak. Jobbra: az (1, 1) háromszorosára nyúlik, az (1, −1) változatlan — ez a két sajátvektor.</figcaption>
     </figure>
-    <p>A sajátirányokból érthető meg igazán, mi történik, ha a mátrixot sokszor egymás után alkalmazzuk.</p>
-    <p>Ebben a fejezetben: mi a sajátirány és a sajátérték, hogyan számoljuk ki őket, mi történik a mátrix hatványaival (Aᵏ), miből lesz az aranymetszés, és miért nyugszik meg egy ismételt lépéssor. A végén megint kísérlet és útmutató segít.</p>
+    <p>A sajátvektorokból érthető meg igazán, mi történik, ha a mátrixot sokszor egymás után alkalmazzuk.</p>
+    <p>Ebben a fejezetben: mi a sajátvektor és a sajátérték, hogyan számoljuk ki őket, mi történik a mátrix hatványaival (Aᵏ), miből lesz az aranymetszés, és miért nyugszik meg egy ismételt lépéssor. A végén megint kísérlet és útmutató segít.</p>
     <span class="folio">13</span>
   </section>
 
-  <!-- ===== 14. lap (jobb): 2.1 sajátirány és sajátérték ===== -->
-  <section class="pg chap" data-name="2.1 · Sajátirány és sajátérték">
-    <p class="kicker">2.1 · sajátirány és sajátérték</p>
-    <h2>Az irány, amely nem fordul el</h2>
+  <!-- ===== 14. lap (jobb): 2.1 sajátvektor és sajátérték ===== -->
+  <section class="pg chap" data-name="2.1 · Sajátvektor és sajátérték">
+    <p class="kicker">2.1 · sajátvektor és sajátérték</p>
+    <h2>A megmaradó irány</h2>
     <p class="dropcap">A <span class="mat2"><span>2</span><span>1</span><span>1</span><span>2</span></span> mátrixnál A(1, 1) = (3, 3): az (1, 1) ugyanabba az irányba mutat, csak háromszor olyan hosszú. Az (1, −1) pedig: A(1, −1) = (1, −1), változatlanul.</p>
     <div class="formula">A·v = λ·v</div>
     <figure class="fig">
-      <svg viewBox="0 0 480 140" style="max-height:106px" role="img" aria-label="Az (1,1) vektor háromszorosára nyúlik, az (1,-1) változatlan">
-        <text class="flt" x="28" y="14">A(1, 1) = 3·(1, 1)</text>
-        <g class="fg">
-          <path d="M66 128V32M90 128V32M114 128V32M138 128V32M162 128V32"/>
-          <path d="M66 128H162M66 104H162M66 80H162M66 56H162M66 32H162"/>
-        </g>
-        <path d="M60 104H170M90 28V132" class="fax"/>
-        <path d="M66 128L169 25" fill="none" stroke="#a9813a" stroke-width="1.2" stroke-dasharray="4 3"/>
-        <path d="M90 104L114 80" class="fa1"/>
-        <path d="M90 104L162 32" class="fa2"/>
-        <text class="fl" x="96" y="70">v</text>
-        <text class="fl" x="128" y="24">Av = (3, 3)</text>
-        <text class="flt" x="248" y="14">A(1, −1) = 1·(1, −1)</text>
-        <g class="fg">
-          <path d="M270 150V30M300 150V30M330 150V30M360 150V30M390 150V30"/>
-          <path d="M270 30H390M270 60H390M270 90H390M270 120H390"/>
-        </g>
-        <path d="M264 90H392M330 56V130" class="fax"/>
-        <path d="M300 60L378 138" fill="none" stroke="#6b5334" stroke-width="1.2" stroke-dasharray="4 3"/>
-        <path d="M330 90L360 120" class="fa2"/>
-        <circle class="fdot" cx="360" cy="120" r="2.6"/>
-        <text class="fl" x="368" y="110">Av = v</text>
-        <text class="fl" x="368" y="132">(1, −1)</text>
+      <svg viewBox="0 0 480 150" style="max-height:134px" role="img" aria-label="Az (1,1) vektor háromszorosára nyúlik, az (1,-1) változatlan">
+        <rect class="fpanel" x="14" y="26" width="216" height="116" rx="4"/>
+        <rect class="fpanel" x="244" y="26" width="222" height="116" rx="4"/>
+        <text class="flt" x="26" y="16">A(1, 1) = 3·(1, 1)</text>
+        <text class="flt" x="256" y="16">A(1, −1) = 1·(1, −1)</text>
+        <path class="fgl" d="M66 50V122M90 50V122M114 50V122M138 50V122M162 50V122M186 50V122M66 50H186M66 74H186M66 98H186M66 122H186"/>
+        <path class="fax faxa" d="M48 122H224M66 136V32"/>
+        <path d="M50 138L182 6" fill="none" stroke="#856022" stroke-width="1.5" stroke-dasharray="6 4"/>
+        <path class="fa1" d="M66 122L90 98"/>
+        <path class="fa2" d="M66 122L138 50"/>
+        <circle class="fdotg" cx="138" cy="50" r="3"/>
+        <text class="fl" x="84" y="112" text-anchor="end">v</text>
+        <text class="fl" x="144" y="46">Av = (3, 3)</text>
+        <text class="ft" x="92" y="136">1</text>
+        <text class="ft" x="116" y="136">2</text>
+        <text class="ft" x="140" y="136">3</text>
+        <text class="ft" x="61" y="102" text-anchor="end">1</text>
+        <text class="ft" x="61" y="78" text-anchor="end">2</text>
+        <text class="ft" x="61" y="54" text-anchor="end">3</text>
+        <path class="fgl" d="M280 76V128M306 76V128M332 76V128M358 76V128M384 76V128M280 50H410M280 76H410M280 102H410M280 128H410"/>
+        <path class="fax faxa" d="M270 76H452M306 132V34"/>
+        <path d="M276 46L356 126" fill="none" stroke="#48351f" stroke-width="1.4" stroke-dasharray="4 3" opacity=".85"/>
+        <path class="fa2" d="M306 76L332 102"/>
+        <circle class="fdotg" cx="332" cy="102" r="3"/>
+        <text class="fl" x="340" y="96">Av = v</text>
+        <text class="fl" x="340" y="112">(1, −1)</text>
       </svg>
-      <figcaption>A [2 1; 1 2] mátrix két sajátiránya: az (1, 1) háromszorosára nyúlik, az (1, −1) változatlan.</figcaption>
+      <figcaption>A [2 1; 1 2] mátrix két sajátvektora: az (1, 1) háromszorosára nyúlik, az (1, −1) változatlan.</figcaption>
     </figure>
-    <p>A <i>v</i> vektort sajátiránynak, a <i>λ</i> számot sajátértéknek hívjuk: a sajátirány nem fordul el, a sajátérték a nyúlás mértéke (pozitív nyújt, negatív visszafordít, nulla összenyom).</p>
+    <p>A <i>v</i> vektort sajátvektornak, a <i>λ</i> számot sajátértéknek hívjuk: a sajátvektor nem fordul el, a sajátérték a nyúlás mértéke. Pozitív λ esetén az irány marad, negatív λ esetén megfordul, nulla λ esetén a vektor nullává zsugorodik.</p>
     <p>A legtöbb vektor viszont elfordul: az (1, 0)-ból (2, 1) lesz.</p>
-    <p class="takeaway"><b>A tanulság</b>A sajátirány olyan irány, amelyet a mátrix nem fordít el, csak nyújt vagy zsugorít.</p>
+    <p class="takeaway"><b>A tanulság</b>A sajátvektor olyan irány, amelyet a mátrix nem fordít el, csak nyújt vagy zsugorít.</p>
     <span class="folio">14</span>
   </section>
 
@@ -549,90 +583,115 @@
     <p>A két gyök összege a <i>nyom</i> (a + d), szorzata a <i>determináns</i>. Ez kiváló ellenőrzés: ha a gyökök nem adják ki ezeket, hibáztál.</p>
     <p>Példa: A = <span class="mat2"><span>3</span><span>1</span><span>2</span><span>4</span></span>. A nyom 7, a determináns 10, tehát λ² − 7λ + 10 = 0. A gyökök: λ = 2 és λ = 5.</p>
     <figure class="fig">
-      <svg viewBox="0 0 480 140" role="img" aria-label="Az f(lambda) = lambda négyzet mínusz 7 lambda plusz 10 parabola nullahelyei: 2 és 5">
-        <text class="flt" x="30" y="16">f(λ) = det(A − λI) = λ² − 7λ + 10</text>
-        <path d="M40 30L69 52.8L98 72L127 87.8L156 100L185 108.8L214 114L243 115.8L272 114L301 108.8L330 100L359 87.8L388 72L417 52.8L446 30" fill="none" stroke="#a9813a" stroke-width="1.6"/>
-        <path d="M30 100H456" class="fax"/>
-        <circle class="fdot" cx="156" cy="100" r="3"/>
-        <circle class="fdot" cx="330" cy="100" r="3"/>
-        <text class="fl" x="150" y="116" text-anchor="end">λ = 2</text>
-        <text class="fl" x="336" y="116">λ = 5</text>
-        <text class="fl" x="456" y="94" text-anchor="end">λ</text>
+      <svg viewBox="0 0 480 150" role="img" aria-label="Az f(lambda) = lambda négyzet mínusz 7 lambda plusz 10 parabola nullahelyei: 2 és 5">
+        <rect class="fpanel" x="14" y="26" width="452" height="116" rx="4"/>
+        <text class="flt" x="26" y="16">f(λ) = det(A − λI) = λ² − 7λ + 10</text>
+        <path class="fgl" d="M76 34V126M136 34V126M196 34V126M256 34V126M316 34V126M376 34V126M436 34V126M50 60H456M50 96H456"/>
+        <path d="M196 96L220 102.2L244 106.6L268 109L286 109.5L304 109L328 106.6L352 102.2L376 96Z" fill="rgba(140,29,29,.10)"/>
+        <path class="fax faxa" d="M48 96H456M76 132V30"/>
+        <path d="M76 36L100 51.8L124 65.8L148 77.8L172 87.8L196 96L220 102.2L244 106.6L268 109L286 109.5L304 109L328 106.6L352 102.2L376 96L400 87.8L424 77.8L436 72L448 65.8" fill="none" stroke="#856022" stroke-width="2"/>
+        <path d="M136 96V101M196 96V101M256 96V101M316 96V101M376 96V101M436 96V101" style="stroke:#5f492a;stroke-width:1.1"/>
+        <circle class="fdot" cx="196" cy="96" r="4"/>
+        <circle class="fdot" cx="376" cy="96" r="4"/>
+        <text class="ft" x="136" y="112" text-anchor="middle">1</text>
+        <text class="ft" x="256" y="112" text-anchor="middle">3</text>
+        <text class="ft" x="316" y="112" text-anchor="middle">4</text>
+        <text class="ft" x="436" y="112" text-anchor="middle">6</text>
+        <text class="fl" x="196" y="126" text-anchor="middle">λ = 2</text>
+        <text class="fl" x="376" y="126" text-anchor="middle">λ = 5</text>
+        <text class="flg" x="70" y="36" text-anchor="end">f(λ)</text>
+        <text class="flg" x="450" y="88" text-anchor="end">λ</text>
       </svg>
       <figcaption>A sajátérték ott van, ahol a det(A − λI) nulla: a [3 1; 2 4] mátrixnál λ = 2 és λ = 5.</figcaption>
     </figure>
-    <p>Ellenőrzés: λ = 5-nél A − 5I = <span class="mat2"><span>−2</span><span>1</span><span>2</span><span>−1</span></span>, és a (1, 2) vektort nullába viszi. A sajátirány tehát (1, 2); a λ = 2-höz az (1, −1) tartozik.</p>
+    <p>Ellenőrzés: λ = 5-nél A − 5I = <span class="mat2"><span>−2</span><span>1</span><span>2</span><span>−1</span></span>, és a (1, 2) vektort nullába viszi. A sajátvektor tehát (1, 2); a λ = 2-höz az (1, −1) tartozik.</p>
     <span class="folio">15</span>
   </section>
 
   <!-- ===== 16. lap (jobb): 2.3 három eset ===== -->
   <section class="pg chap" data-name="2.3 · Valós, kétszeres, komplex">
     <p class="kicker">2.3 · három eset</p>
-    <h2>Valós, kétszeres, képzetes</h2>
+    <h2>Valós, kétszeres, komplex</h2>
     <p class="dropcap">A det(A − λI) = 0 egyenlet másodfokú, ezért két gyöke van. Lehet két külön valós szám, egy kétszeres szám, vagy két komplex szám. Mindháromra jut egy mozgás a kísérletből.</p>
     <figure class="fig">
-      <svg viewBox="0 0 480 140" role="img" aria-label="Három eset: két valós sajátérték, kétszeres gyök, komplex gyök">
-        <text class="flt" x="78" y="12" text-anchor="middle">KÉT VALÓS</text>
-        <path d="M42 104H122M78 30V130" class="fax"/>
-        <path d="M60 122L120 62" fill="none" stroke="#a9813a" stroke-width="1.2" stroke-dasharray="4 3"/>
-        <path d="M54 80L102 128" fill="none" stroke="#6b5334" stroke-width="1.2" stroke-dasharray="4 3"/>
-        <path d="M78 104L102 92L114 68L90 80Z" class="fimg"/>
-        <text class="fl" x="124" y="60" text-anchor="end">λ = 3</text>
-        <text class="fl" x="94" y="138" text-anchor="end">λ = 1</text>
-        <text class="flt" x="238" y="12" text-anchor="middle">KÉTSZERES</text>
-        <path d="M202 104H292M238 60V130" class="fax"/>
-        <path d="M204 104H290" fill="none" stroke="#a9813a" stroke-width="1.4" stroke-dasharray="4 3"/>
-        <path d="M238 104L250 104L274 92L262 92Z" class="fimg"/>
-        <path d="M238 104L250 104" class="fa1"/>
-        <path d="M238 104L262 92" class="fa2"/>
-        <text class="fl" x="276" y="122" text-anchor="end">λ = 1</text>
-        <text class="flt" x="400" y="12" text-anchor="middle">KOMPLEX</text>
-        <path d="M362 104H448M400 60V130" class="fax"/>
-        <path d="M400 104L400 92L388 92L388 104Z" class="fimg"/>
-        <path d="M422 104A22 22 0 0 0 400 82" class="fa2"/>
-        <text class="fl" x="406" y="72">λ = ±i</text>
+      <svg viewBox="0 0 480 150" style="max-height:150px" role="img" aria-label="Három eset: két valós sajátérték, kétszeres gyök, komplex gyök">
+        <rect class="fpanel" x="10" y="26" width="148" height="116" rx="4"/>
+        <rect class="fpanel" x="166" y="26" width="148" height="116" rx="4"/>
+        <rect class="fpanel" x="322" y="26" width="148" height="116" rx="4"/>
+        <text class="flt" x="84" y="16" text-anchor="middle">KÉT VALÓS</text>
+        <text class="flt" x="240" y="16" text-anchor="middle">KÉTSZERES</text>
+        <text class="flt" x="396" y="16" text-anchor="middle">KOMPLEX</text>
+        <path class="fgl" d="M52 54V118M84 54V118M116 54V118M148 54V118M52 54H148M52 86H148M52 118H148"/>
+        <path class="fax faxa" d="M34 86H154M84 124V34"/>
+        <path class="fimg" d="M84 86L116 70L132 38L100 54Z"/>
+        <path d="M52 118L132 38" fill="none" stroke="#856022" stroke-width="1.6" stroke-dasharray="5 4"/>
+        <path d="M56 58L112 114" fill="none" stroke="#48351f" stroke-width="1.2" stroke-dasharray="3 4" opacity=".85"/>
+        <text class="fl" x="38" y="134">λ = 3</text>
+        <text class="fl" x="36" y="40">λ = 1</text>
+        <path class="fgl" d="M180 60V120M200 60V120M220 60V120M240 60V120M260 60V120M280 60V120M300 60V120M180 80H300M180 100H300"/>
+        <path class="fax faxa" d="M176 100H304M200 126V36"/>
+        <path d="M178 100H300" fill="none" stroke="#856022" stroke-width="1.6" stroke-dasharray="6 4"/>
+        <path class="fimg" d="M200 100L220 100L240 80L220 80Z"/>
+        <circle class="fdotg" cx="220" cy="100" r="2.6"/>
+        <text class="fl" x="252" y="120" text-anchor="middle">λ = 1</text>
+        <path class="fgl" d="M348 68V120M374 68V120M400 68V120M426 68V120M348 94H452"/>
+        <path class="fax faxa" d="M334 94H458M400 130V34"/>
+        <path class="ford" d="M400 68H426V94H400Z"/>
+        <path class="fimg" d="M400 94L400 68L374 68L374 94Z"/>
+        <path class="fa1" d="M426 94A26 26 0 0 0 400 68"/>
+        <text class="fl" x="406" y="56">λ = ±i</text>
+        <text class="ft" x="432" y="80">90°</text>
       </svg>
-      <figcaption>Balra: két valós gyök (3 és 1), két megmaradó irány. Középen: a nyírásnál λ = 1 kétszeres, egy irány marad. Jobbra: a 90°-os forgatásnak nincs valós sajátiránya.</figcaption>
+      <figcaption>Balra: két valós gyök (3 és 1), két megmaradó irány. Középen: a nyírásnál λ = 1 kétszeres, egy irány marad. Jobbra: a 90°-os forgatásnak nincs valós sajátvektora.</figcaption>
     </figure>
-    <p><b>Két valós.</b> A <span class="mat2"><span>2</span><span>1</span><span>1</span><span>2</span></span> mátrixnál λ = 3 és λ = 1: két külön sajátirány, az (1, 1) és az (1, −1).</p>
+    <p><b>Két valós.</b> A <span class="mat2"><span>2</span><span>1</span><span>1</span><span>2</span></span> mátrixnál λ = 3 és λ = 1: két külön sajátvektor, az (1, 1) és az (1, −1).</p>
     <p><b>Kétszeres.</b> A nyírásnál <span class="mat2"><span>1</span><span>1</span><span>0</span><span>1</span></span> λ = 1 kétszer. Csak egy irány marad, a vízszintes; a sík elcsúszik.</p>
-    <p><b>Komplex.</b> A 90°-os forgatásnál <span class="mat2"><span>0</span><span>−1</span><span>1</span><span>0</span></span> λ = ±i. Valójában nincs valós sajátirány: minden vektor elfordul.</p>
-    <p>Ha a mátrix szimmetrikus (b = c), a sajátértékek mindig valósak, és a két sajátirány egymásra merőleges.</p>
+    <p><b>Komplex.</b> A 90°-os forgatásnál <span class="mat2"><span>0</span><span>−1</span><span>1</span><span>0</span></span> λ = ±i. Valójában nincs valós sajátvektor: minden vektor elfordul.</p>
+    <p>Ha a mátrix szimmetrikus (b = c), a sajátértékek mindig valósak; ha a két sajátérték különböző, a sajátvektorok egymásra merőlegesek.</p>
     <span class="folio">16</span>
   </section>
 
   <!-- ===== 17. lap (bal): 2.4 hatványok ===== -->
   <section class="pg chap" data-name="2.4 · Hatványok és a domináns irány">
     <p class="kicker">2.4 · hatványok</p>
-    <h2>Mi történik sok lépés után?</h2>
-    <p class="dropcap">Sok lépés után a vektor egyetlen irányba áll be: a legnagyobb sajátérték irányába. Ez a domináns sajátirány.</p>
+    <h2>Sok lépés után</h2>
+    <p class="dropcap">Sok lépés után a vektor egyetlen irányba áll be: a legnagyobb abszolút értékű sajátértékhez tartozó sajátvektor irányába. Ez a domináns sajátvektor.</p>
     <div class="formula">Aᵏ·v ≈ c₁·λ₁ᵏ·v₁ &nbsp;&nbsp;ha&nbsp;&nbsp; |λ₁| &gt; |λ₂|</div>
-    <p>Miért? Minden vektor két sajátirány keveréke: v = c₁v₁ + c₂v₂. Ekkor Aᵏv = c₁λ₁ᵏv₁ + c₂λ₂ᵏv₂; ha |λ₁| &gt; |λ₂|, az első tag elnyomja a másodikat.</p>
+    <p>Miért? Ha van két független valós sajátvektor, minden vektor a keverékük: v = c₁v₁ + c₂v₂. Ekkor Aᵏv = c₁λ₁ᵏv₁ + c₂λ₂ᵏv₂; ha |λ₁| &gt; |λ₂|, az első tag elnyomja a másodikat.</p>
     <p>Példa: <span class="mat2"><span>2</span><span>1</span><span>1</span><span>2</span></span>, λ₁ = 3, λ₂ = 1. A v₀ = (1, 0) = ½(1, 1) + ½(1, −1); egy lépés után (2, 1), kettő után (5, 4), három után (14, 13).</p>
     <figure class="fig">
-      <svg viewBox="0 0 480 140" style="max-height:124px" role="img" aria-label="A v0 = 1,0 vektor lépései: 2,1; 5,4; 14,13; az irány az 1,1 felé tart">
-        <text class="flt" x="30" y="14">A (1, 0) LÉPÉSEI: (1, 0) → (2, 1) → (5, 4) → (14, 13)</text>
-        <g class="fg">
-          <path d="M44 8V120M60 8V120M76 8V120M92 8V120M108 8V120M124 8V120M140 8V120M156 8V120M172 8V120M188 8V120"/>
-          <path d="M44 120H188M44 104H188M44 88H188M44 72H188M44 56H188M44 40H188M44 24H188M44 8H188"/>
-        </g>
-        <path d="M44 120H188M60 8V128" class="fax"/>
-        <path d="M44 136L180 0" fill="none" stroke="#a9813a" stroke-width="1.2" stroke-dasharray="4 3"/>
-        <path d="M68 120L76 112L100 88L172 16" fill="none" stroke="rgba(140,29,29,.35)" stroke-width="1"/>
-        <circle class="fdot" cx="68" cy="120" r="2.4"/>
-        <circle class="fdot" cx="76" cy="112" r="2.4"/>
-        <circle class="fdot" cx="100" cy="88" r="2.4"/>
-        <path d="M60 120L172 16" class="fa1"/>
-        <text class="fl" x="68" y="134" text-anchor="middle">0</text>
-        <text class="fl" x="83" y="124">1</text>
-        <text class="fl" x="106" y="102">2</text>
-        <text class="fl" x="166" y="30" text-anchor="end">3</text>
-        <text class="fl" x="140" y="133">λ₁ = 3 iránya</text>
+      <svg viewBox="0 0 480 150" style="max-height:138px" role="img" aria-label="A v0 = 1,0 vektor lépései: 2,1; 5,4; 14,13; az irány az 1,1 felé tart">
+        <rect class="fpanel" x="14" y="26" width="200" height="116" rx="4"/>
+        <rect class="fpanel" x="226" y="26" width="240" height="116" rx="4"/>
+        <text class="flt" x="26" y="16">A LÉPÉSEK ÚTJA</text>
+        <text class="flt" x="238" y="16">A HATVÁNYOK SORRENDE</text>
+        <path class="fgl" d="M84 34V118M98 34V118M112 34V118M126 34V118M140 34V118M154 34V118M168 34V118M182 34V118M196 34V118M84 34H196M84 48H196M84 62H196M84 76H196M84 90H196M84 104H196M84 118H196"/>
+        <path class="fax faxa" d="M68 118H208M84 132V32"/>
+        <path d="M56 146L200 2" fill="none" stroke="#856022" stroke-width="1.6" stroke-dasharray="6 4"/>
+        <path d="M91 118L98 111L119 90L182 27" fill="none" stroke="rgba(140,29,29,.5)" stroke-width="1.2"/>
+        <circle class="fdot" cx="91" cy="118" r="2.6"/>
+        <circle class="fdot" cx="98" cy="111" r="2.6"/>
+        <circle class="fdot" cx="119" cy="90" r="2.6"/>
+        <path class="fa1" d="M84 118L182 27"/>
+        <circle class="fdot" cx="182" cy="27" r="3.2"/>
+        <text class="fl" x="91" y="132" text-anchor="middle">0</text>
+        <text class="fl" x="104" y="120">1</text>
+        <text class="fl" x="125" y="98">2</text>
+        <text class="fl" x="176" y="40" text-anchor="end">3</text>
+        <circle class="fdot" cx="238" cy="46" r="2.6"/>
+        <text class="fl" x="248" y="50">v₀ = (1, 0)</text>
+        <circle class="fdot" cx="238" cy="64" r="2.6"/>
+        <text class="fl" x="248" y="68">v₁ = A·v₀ = (2, 1)</text>
+        <circle class="fdot" cx="238" cy="82" r="2.6"/>
+        <text class="fl" x="248" y="86">v₂ = A·v₁ = (5, 4)</text>
+        <circle class="fdot" cx="238" cy="100" r="2.6"/>
+        <text class="fl" x="248" y="104">v₃ = A·v₂ = (14, 13)</text>
+        <text class="flg" x="238" y="126">Aᵏ·v ≈ c₁·3ᵏ·(1, 1)</text>
       </svg>
-      <figcaption>A v₀ lépései; az arany szaggatott vonal a (1, 1) irány.</figcaption>
+      <figcaption>A v₀ lépései; az arany szaggatott vonal a (1, 1) sajátvektor iránya.</figcaption>
     </figure>
-    <p>Az arány dönt: |λ| &lt; 1 esetén a vektor elhalványul, |λ| &gt; 1 esetén felfúvódik.</p>
-    <p class="takeaway"><b>A tanulság</b>Sok lépés után csak a legnagyobb sajátérték marad.</p>
+    <p>Az arány dönt: |λ| &lt; 1 esetén a tag elhalványul, |λ| &gt; 1 esetén nő.</p>
+    <p class="takeaway"><b>A tanulság</b>Sok lépés után csak a legnagyobb abszolút értékű sajátérték tagja marad.</p>
     <span class="folio">17</span>
   </section>
 
@@ -640,27 +699,41 @@
   <section class="pg chap" data-name="2.5 · Fibonacci és az aranymetszés">
     <p class="kicker">2.5 · aranymetszés</p>
     <h2>Fibonacci és az aranymetszés</h2>
-    <p class="dropcap">A Fibonacci-sor: 1, 1, 2, 3, 5, 8, 13, 21, … Minden tag a két előző összege. A sor egy mátrix hatványa: a <span class="mat2"><span>1</span><span>1</span><span>1</span><span>0</span></span> mátrixé.</p>
+    <p class="dropcap">A Fibonacci-sor: 1, 1, 2, 3, 5, 8, 13, 21, … Minden tag a két előző összege. A sor a <span class="mat2"><span>1</span><span>1</span><span>1</span><span>0</span></span> mátrix hatványaiból származik.</p>
     <p>A mátrix az (1, 0) vektort a sorba viszi: A(1, 0) = (1, 1), A²(1, 0) = (2, 1), A³(1, 0) = (3, 2), A⁴(1, 0) = (5, 3). Általában Aᵏ(1, 0) = (Fₖ₊₁, Fₖ).</p>
-    <p>A sajátértékek a λ² − λ − 1 = 0 gyökei: λ₁ = (1 + √5)/2 ≈ 1,618 és λ₂ = (1 − √5)/2 ≈ −0,618. Az első az aranymetszés, a görög φ.</p>
+    <p>A sajátértékek a λ² − λ − 1 = 0 gyökei: λ₁ = (1 + √5)/2 ≈ 1,618 és λ₂ = (1 − √5)/2 ≈ −0,618. Az első a görög φ, az aranymetszés.</p>
     <figure class="fig">
-      <svg viewBox="0 0 480 140" role="img" aria-label="Fibonacci-négyzetek 1, 1, 2, 3, 5 és a belőlük növő spirál">
-        <rect x="180" y="53" width="75" height="75" class="fimg"/>
-        <rect x="255" y="83" width="45" height="45" class="fimg"/>
-        <rect x="270" y="53" width="30" height="30" class="fimg"/>
-        <rect x="255" y="53" width="15" height="15" class="fimg"/>
-        <rect x="255" y="68" width="15" height="15" class="fimg"/>
-        <path d="M180 53A75 75 0 0 0 255 128A45 45 0 0 0 300 83A30 30 0 0 0 270 53A15 15 0 0 0 255 68A15 15 0 0 0 270 83" fill="none" stroke="#8c1d1d" stroke-width="1.6"/>
-        <text class="fl" x="217" y="98" text-anchor="middle">5</text>
-        <text class="fl" x="277" y="111" text-anchor="middle">3</text>
-        <text class="fl" x="285" y="73" text-anchor="middle">2</text>
-        <text class="fl" x="262.5" y="64" text-anchor="middle">1</text>
-        <text class="fl" x="262.5" y="79" text-anchor="middle">1</text>
-        <text class="flt" x="330" y="22">ARÁNY: Fₖ₊₁ / Fₖ → φ</text>
-        <text class="fl" x="330" y="42">13 / 8 = 1,625</text>
-        <text class="fl" x="330" y="58">21 / 13 = 1,615</text>
-        <text class="fl" x="330" y="74">34 / 21 = 1,619</text>
-        <text class="fl" x="330" y="96" style="fill:#a9813a">φ = (1 + √5)/2 ≈ 1,618</text>
+      <svg viewBox="0 0 480 150" role="img" aria-label="Fibonacci-négyzetek 1, 1, 2, 3, 5 és a belőlük növő spirál">
+        <rect class="fpanel" x="14" y="26" width="202" height="116" rx="4"/>
+        <rect class="fpanel" x="228" y="26" width="238" height="116" rx="4"/>
+        <text class="flt" x="26" y="16">FIBONACCI-NÉGYZETEK</text>
+        <text class="flt" x="240" y="16">AZ ARÁNY A φ-HOZ TART</text>
+        <rect class="fimg" x="50" y="48" width="70" height="70"/>
+        <rect class="fimg" x="120" y="76" width="42" height="42"/>
+        <rect class="fimg" x="134" y="48" width="28" height="28"/>
+        <rect class="fimg" x="120" y="48" width="14" height="14"/>
+        <rect class="fimg" x="120" y="62" width="14" height="14"/>
+        <path class="fspiral" d="M50 48A70 70 0 0 0 120 118A42 42 0 0 0 162 76A28 28 0 0 0 134 48A14 14 0 0 0 120 62A14 14 0 0 0 134 76"/>
+        <text class="fl" x="85" y="90" text-anchor="middle" style="font-size:14px">5</text>
+        <text class="fl" x="141" y="103" text-anchor="middle">3</text>
+        <text class="fl" x="148" y="67" text-anchor="middle">2</text>
+        <text class="fl" x="127" y="60" text-anchor="middle" style="font-size:9px">1</text>
+        <text class="fl" x="127" y="74" text-anchor="middle" style="font-size:9px">1</text>
+        <circle class="fdot" cx="242" cy="46" r="2.4"/>
+        <text class="fl" x="252" y="50">13 / 8 = 1,625</text>
+        <circle class="fdot" cx="242" cy="64" r="2.4"/>
+        <text class="fl" x="252" y="68">21 / 13 = 1,615</text>
+        <circle class="fdot" cx="242" cy="82" r="2.4"/>
+        <text class="fl" x="252" y="86">34 / 21 = 1,619</text>
+        <path d="M252 112H448M252 107V117M448 107V117" style="fill:none;stroke:#5f492a;stroke-width:1.2"/>
+        <path d="M370 104V120" style="fill:none;stroke:#856022;stroke-width:2"/>
+        <circle class="fdot" cx="415" cy="112" r="2.4"/>
+        <circle class="fdot" cx="350" cy="112" r="2.4"/>
+        <circle class="fdot" cx="376" cy="112" r="2.4"/>
+        <circle class="fdotg" cx="370" cy="112" r="3"/>
+        <text class="flg" x="370" y="101" text-anchor="middle">φ = (1 + √5)/2 ≈ 1,618</text>
+        <text class="ft" x="252" y="132" text-anchor="middle">1,60</text>
+        <text class="ft" x="448" y="132" text-anchor="middle">1,63</text>
       </svg>
       <figcaption>Fibonacci-négyzetek (1, 1, 2, 3, 5) és a belőlük növő spirál; a szomszédos tagok aránya φ-hez tart.</figcaption>
     </figure>
@@ -672,34 +745,47 @@
   <!-- ===== 19. lap (bal): 2.6 Markov-lánc ===== -->
   <section class="pg chap" data-name="2.6 · Markov-lánc: az egyensúly">
     <p class="kicker">2.6 · Markov-lánc</p>
-    <h2>Amikor a mozgás megnyugszik</h2>
+    <h2>Az egyensúly felé</h2>
     <p class="dropcap">Minden évben a városiak 10%-a a faluba költözik, a falusiak 20%-a a városba. A mátrix oszlopai ezt mondják ki: az első a városból indul, a második a faluból; az oszlopok összege 1.</p>
     <div class="formula">M = <span class="mat2"><span>0,9</span><span>0,2</span><span>0,1</span><span>0,8</span></span></div>
-    <p>Az ilyen mátrix Markov-mátrix. Van egy különleges sajátértéke: λ₁ = 1, a hozzá tartozó irány pedig az egyensúly. M·v = v → 0,1·x = 0,2·y → x = 2y; x + y = 1 miatt <b>(2/3, 1/3)</b>.</p>
+    <p>Az ilyen mátrixot Markov-mátrixnak hívjuk. Van egy különleges sajátértéke: λ₁ = 1; a hozzá tartozó sajátvektor adja az egyensúlyt. M·v = v → 0,1·x = 0,2·y → x = 2y; x + y = 1 miatt <b>(2/3, 1/3)</b>.</p>
     <figure class="fig">
-      <svg viewBox="0 0 480 140" style="max-height:114px" role="img" aria-label="A városban élők aránya a 2/3-hoz tart">
-        <text class="flt" x="40" y="12">A VÁROSBAN ÉLŐK ARÁNYA</text>
-        <g class="fg">
-          <path d="M50 100H440M128 100H440M206 100H440M284 100H440M362 100H440"/>
-          <path d="M50 22H440M50 71H440" style="stroke-dasharray:2 3"/>
-        </g>
-        <path d="M40 120H452M50 14V128" class="fax"/>
-        <path d="M50 54.7H440" fill="none" stroke="#a9813a" stroke-width="1.2" stroke-dasharray="5 3"/>
-        <path d="M50 22L89 31.8L128 38.7L167 43.4L206 46.8L245 49.2L284 50.8L323 52L362 52.8L401 53.4L440 53.7" fill="none" stroke="#8c1d1d" stroke-width="1.5"/>
-        <circle class="fdot" cx="50" cy="22" r="2.2"/><circle class="fdot" cx="89" cy="31.8" r="2.2"/><circle class="fdot" cx="128" cy="38.7" r="2.2"/><circle class="fdot" cx="167" cy="43.4" r="2.2"/><circle class="fdot" cx="206" cy="46.8" r="2.2"/><circle class="fdot" cx="245" cy="49.2" r="2.2"/><circle class="fdot" cx="284" cy="50.8" r="2.2"/><circle class="fdot" cx="323" cy="52" r="2.2"/><circle class="fdot" cx="362" cy="52.8" r="2.2"/><circle class="fdot" cx="401" cy="53.4" r="2.2"/><circle class="fdot" cx="440" cy="53.7" r="2.2"/>
-        <text class="fl" x="444" y="50">2/3</text>
-        <text class="fl" x="44" y="26" text-anchor="end">1</text>
-        <text class="fl" x="44" y="124" text-anchor="end">0</text>
-        <text class="fl" x="50" y="134" text-anchor="middle">0</text>
-        <text class="fl" x="128" y="134" text-anchor="middle">2</text>
-        <text class="fl" x="206" y="134" text-anchor="middle">4</text>
-        <text class="fl" x="284" y="134" text-anchor="middle">6</text>
-        <text class="fl" x="362" y="134" text-anchor="middle">8</text>
-        <text class="fl" x="440" y="134" text-anchor="middle">10</text>
+      <svg viewBox="0 0 480 150" style="max-height:140px" role="img" aria-label="A városban élők aránya a 2/3-hoz tart">
+        <rect class="fpanel" x="14" y="26" width="452" height="116" rx="4"/>
+        <text class="flt" x="26" y="16">A VÁROSBAN ÉLŐK ARÁNYA AZ ÉVEK SZERINT</text>
+        <path class="fgl" d="M56 30V118M112 30V118M168 30V118M224 30V118M280 30V118M336 30V118M56 30H336M56 59.3H336M56 88.7H336"/>
+        <path d="M56 30L84 38.8L112 44.9L140 49.3L168 52.3L196 54.4L224 55.9L252 56.9L280 57.6L308 58.2L336 58.5L336 59.3L56 59.3Z" fill="rgba(140,29,29,.10)"/>
+        <path class="fax faxa" d="M42 118H354M56 134V30"/>
+        <path d="M46 59.3H360" fill="none" stroke="#856022" stroke-width="1.6" stroke-dasharray="6 4"/>
+        <path d="M56 30L84 38.8L112 44.9L140 49.3L168 52.3L196 54.4L224 55.9L252 56.9L280 57.6L308 58.2L336 58.5" fill="none" stroke="#8c1d1d" stroke-width="2"/>
+        <circle class="fdot" cx="56" cy="30" r="2.8"/>
+        <circle class="fdot" cx="84" cy="38.8" r="2.8"/>
+        <circle class="fdot" cx="112" cy="44.9" r="2.8"/>
+        <circle class="fdot" cx="140" cy="49.3" r="2.8"/>
+        <circle class="fdot" cx="168" cy="52.3" r="2.8"/>
+        <circle class="fdot" cx="196" cy="54.4" r="2.8"/>
+        <circle class="fdot" cx="224" cy="55.9" r="2.8"/>
+        <circle class="fdot" cx="252" cy="56.9" r="2.8"/>
+        <circle class="fdot" cx="280" cy="57.6" r="2.8"/>
+        <circle class="fdot" cx="308" cy="58.2" r="2.8"/>
+        <circle class="fdot" cx="336" cy="58.5" r="2.8"/>
+        <text class="fl" x="364" y="63">2/3</text>
+        <text class="ft" x="50" y="34" text-anchor="end">1</text>
+        <text class="ft" x="50" y="92" text-anchor="end">1/3</text>
+        <text class="ft" x="50" y="122" text-anchor="end">0</text>
+        <text class="ft" x="56" y="132" text-anchor="middle">0</text>
+        <text class="ft" x="112" y="132" text-anchor="middle">2</text>
+        <text class="ft" x="168" y="132" text-anchor="middle">4</text>
+        <text class="ft" x="224" y="132" text-anchor="middle">6</text>
+        <text class="ft" x="280" y="132" text-anchor="middle">8</text>
+        <text class="ft" x="336" y="132" text-anchor="middle">10</text>
+        <text class="flg" x="364" y="92">λ₂ = 0,7</text>
+        <text class="ft" x="364" y="108">különbség ×0,7</text>
+        <text class="ft" x="364" y="122">minden évben</text>
       </svg>
       <figcaption>A városban élők aránya a 2/3-hoz tart; a különbség évente 0,7-szeres.</figcaption>
     </figure>
-    <p>Mindenki a városban él: v₀ = (1, 0). Egy év után (0,9; 0,1), tíz után (0,68; 0,32). A második sajátérték 0,7, ezért a különbség gyorsan elhalványul.</p>
+    <p>Kezdetben mindenki a városban él: v₀ = (1, 0). Egy év után (0,9; 0,1), tíz után (0,68; 0,32). A második sajátérték 0,7, ezért a különbség gyorsan elhalványul.</p>
     <p class="takeaway"><b>A tanulság</b>A Markov-mátrix minden állapotot az egyensúly felé terel: λ = 1.</p>
     <span class="folio">19</span>
   </section>
@@ -709,17 +795,17 @@
     <p class="kicker">2. fejezet · összefoglaló</p>
     <h2>Amit ebből a fejezetből magaddal viszel</h2>
     <ul class="sumlist">
-      <li><b>Sajátirány</b>A v = λv. Olyan irány, amelyet a mátrix nem fordít el, csak nyújt.</li>
+      <li><b>Sajátvektor</b>Av = λv. Olyan vektor, amelyet a mátrix nem fordít el, csak nyújt.</li>
       <li><b>Sajátérték</b>A nyúlás mértéke. A det(A − λI) = 0 adja; a gyökök összege a nyom (a + d), szorzata a determináns.</li>
-      <li><b>Három eset</b>Két valós, kétszeres vagy komplex. A tiszta forgatásnak nincs valós sajátiránya.</li>
-      <li><b>Hatvány</b>Aᵏv a domináns sajátirány felé fordul, mert |λ₁| &gt; |λ₂|. Az aranymetszés a [1 1; 1 0] mátrix sajátértéke.</li>
-      <li><b>Markov</b>Az oszlopok összege 1, a λ = 1 sajátirány az egyensúly; a többi tag elhalványul.</li>
+      <li><b>Három eset</b>Két valós, kétszeres vagy komplex. A tiszta forgatásnak nincs valós sajátvektora.</li>
+      <li><b>Hatvány</b>Aᵏv a domináns sajátvektor felé fordul, mert |λ₁| &gt; |λ₂|. Az aranymetszés a [1 1; 1 0] mátrix sajátértéke.</li>
+      <li><b>Markov</b>Az oszlopok összege 1; a λ = 1-hez tartozó sajátvektor az egyensúly, a többi tag elhalványul.</li>
     </ul>
     <div class="qs">
       <p class="qs-h">Gondold tovább</p>
       <ol>
-        <li>A [2 1; 1 2] mátrixnál miért a (1, 1) a domináns irány? Mi a második sajátirány?</li>
-        <li>Miért nincs a 90°-os forgatásnak valós sajátiránya? Mi a determinánsa és a nyoma?</li>
+        <li>A [2 1; 1 2] mátrixnál miért a (1, 1) a domináns irány? Mi a második sajátvektor?</li>
+        <li>Miért nincs a 90°-os forgatásnak valós sajátvektora? Mi a determinánsa és a nyoma?</li>
         <li>A [0,8 0,2; 0,2 0,8] mátrixnál mi az egyensúly? Miért 1 a sajátérték?</li>
       </ol>
     </div>
@@ -730,12 +816,12 @@
   <section class="pg chap" data-name="Kísérlet · útmutató (2. fejezet)">
     <p class="kicker">kísérlet · útmutató</p>
     <h2>Hogyan olvasd a kísérletet</h2>
-    <p class="dropcap">A következő lapon ugyanazt a mátrixot alkalmazzuk újra és újra. A vörös nyíl a <i>k</i>. lépés vektora, a kis pontok az előző lépések, az arany szaggatott vonal a domináns sajátirány. A csúszkákkal a mátrixot és a lépések számát állítod.</p>
+    <p class="dropcap">A következő lapon ugyanazt a mátrixot alkalmazzuk újra és újra. A vörös nyíl a <i>k</i>. lépés vektora, a kis pontok az előző lépések, az arany szaggatott vonal a domináns sajátvektor. A csúszkákkal a mátrixot és a lépések számát állítod.</p>
     <ol class="steps">
-      <li><b>Nyújtás</b>a = 2, b = 1, c = 1, d = 2. Állítsd k-t 0-ról 6-ra! A (1, 0) vektor a (1, 1) felé fordul: ez a domináns irány (λ₁ = 3). A második sajátérték 1, ezért az eltűnik.</li>
+      <li><b>Nyújtás</b>a = 2, b = 1, c = 1, d = 2. Állítsd k-t 0-ról 6-ra! A (1, 0) vektor a (1, 1) felé fordul: ez a domináns sajátvektor (λ₁ = 3). A második tag (λ₂ = 1) elhalványul.</li>
       <li><b>Fibonacci</b>a = 1, b = 1, c = 1, d = 0. k = 8: a vektor (34, 21). A két szám aránya az aranymetszéshez tart.</li>
       <li><b>Markov</b>a = 0,9, b = 0,2, c = 0,1, d = 0,8. k = 10: a (2/3, 1/3) egyensúly közelében járunk; λ₁ = 1.</li>
-      <li><b>Forgatás</b>a = 0, b = −1, c = 1, d = 0. A vektor körbe jár, nem áll be: nincs valós sajátirány.</li>
+      <li><b>Forgatás</b>a = 0, b = −1, c = 1, d = 0. A vektor körbe jár, nem áll be: nincs valós sajátvektor.</li>
     </ol>
     <p class="takeaway"><b>Jegyezd meg</b>A gombok a fejezet négy fő esetét adják. A k csúszka mutatja meg, mi történik sok lépés után.</p>
     <span class="folio">21</span>
@@ -745,7 +831,7 @@
   <section class="pg demo-page" data-name="Kísérlet · A hatványok">
     <div class="demo-head"><h3>A hatványok</h3><span>húzd a csúszkákat</span></div>
     <div class="demo" data-demo="strang-b">
-      <div class="dcv"><canvas aria-label="A mátrix hatványai: a vektor lépései és a sajátirányok"></canvas></div>
+      <div class="dcv"><canvas aria-label="A mátrix hatványai: a vektor lépései és a sajátvektorok"></canvas></div>
       <div class="demo-ctl">
         <div class="chips" role="group" aria-label="Kész példák">
           <button class="chip on" type="button" data-preset="stretch">Nyújtás</button>
@@ -761,7 +847,7 @@
         <div class="readout"><span>sajátértékek: <b data-eig>—</b></span><span>v<sub>k</sub> = <b data-vk>—</b></span></div>
       </div>
     </div>
-    <p class="demo-note">A vörös nyíl a k. lépés vektora, a pontok az előző lépések. A szaggatott vonalak a sajátirányok; az arany a domináns.</p>
+    <p class="demo-note">A vörös nyíl a k. lépés vektora, a pontok az előző lépések. A szaggatott vonalak a sajátvektorok; az arany a domináns.</p>
     <span class="folio">22</span>
   </section>
 </template>

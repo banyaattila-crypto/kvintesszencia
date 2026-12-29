@@ -5,6 +5,18 @@
   'use strict';
   var KV = window.KV, C = KV.colors;
 
+  function drawLabel(ctx, text, x, y, color, size) {
+    ctx.save();
+    ctx.font = '600 ' + (size || 12) + 'px "JetBrains Mono", monospace';
+    ctx.lineJoin = 'round';
+    ctx.lineWidth = 3.5;
+    ctx.strokeStyle = 'rgba(251,246,234,.92)';
+    ctx.strokeText(text, x, y);
+    ctx.fillStyle = color;
+    ctx.fillText(text, x, y);
+    ctx.restore();
+  }
+
   /* ---------- 1. kísérlet: A mátrix mozgása ---------- */
   function eigen(a, b, c, d) {
     var tr = a + d, det = a * d - b * c, disc = tr * tr - 4 * det;
@@ -49,7 +61,7 @@
       var det = t.a * t.d - t.b * t.c;
       detEl.textContent = det.toFixed(2) + (Math.abs(det) < 0.01 ? ' (összenyomva)' : det < 0 ? ' (tükröz)' : '');
       var e = eigen(t.a, t.b, t.c, t.d);
-      if (!e.real) eigEl.textContent = 'nincs valós sajátirány';
+      if (!e.real) eigEl.textContent = 'nincs valós sajátvektor';
       else if (Math.abs(e.l1 - e.l2) < 1e-3) eigEl.textContent = 'λ = ' + e.l1.toFixed(2) + ' (kétszeres)';
       else eigEl.textContent = 'λ₁ = ' + e.l1.toFixed(2) + ', λ₂ = ' + e.l2.toFixed(2);
     }
@@ -106,14 +118,15 @@
 
       /* átalakított rács */
       ctx.lineWidth = 1;
-      ctx.strokeStyle = 'rgba(107,83,52,.30)';
+      ctx.strokeStyle = 'rgba(72,53,31,.36)';
       for (var k = -4; k <= 4; k++) {
         seg(P(k, -4), P(k, 4));
         seg(P(-4, k), P(4, k));
       }
 
       /* tengelyek */
-      ctx.strokeStyle = 'rgba(43,32,21,.45)';
+      ctx.strokeStyle = 'rgba(35,25,16,.58)';
+      ctx.lineWidth = 1.2;
       seg(P(-4, 0), P(4, 0));
       seg(P(0, -4), P(0, 4));
 
@@ -121,46 +134,47 @@
       var p0 = P(0, 0), p1 = P(1, 0), p2 = P(1, 1), p3 = P(0, 1);
       ctx.beginPath();
       ctx.moveTo(p0[0], p0[1]); ctx.lineTo(p1[0], p1[1]); ctx.lineTo(p2[0], p2[1]); ctx.lineTo(p3[0], p3[1]); ctx.closePath();
-      ctx.fillStyle = 'rgba(169,129,58,.28)';
+      var grd = ctx.createLinearGradient(p0[0], p0[1], p2[0], p2[1]);
+      grd.addColorStop(0, 'rgba(224,189,120,.65)');
+      grd.addColorStop(1, 'rgba(156,119,48,.38)');
+      ctx.fillStyle = grd;
       ctx.fill();
       ctx.strokeStyle = C.gold;
-      ctx.lineWidth = 1.4;
+      ctx.lineWidth = 1.8;
       ctx.stroke();
 
-      /* sajátirányok */
+      /* sajátvektorok */
       var e = eigen(D.a, D.b, D.c, D.d);
       if (e.real && Math.abs(D.a * D.d - D.b * D.c) > 0.02) {
         ctx.save();
-        ctx.setLineDash([5, 4]);
-        ctx.lineWidth = 1.3;
         var same = Math.abs(e.l1 - e.l2) < 1e-3;
-        [[e.v1, e.l1, C.ink], [e.v2, e.l2, e.l1 < e.l2 && !same ? C.gold : C.seal]].forEach(function (pair, i) {
+        var dom = Math.abs(e.l2) > Math.abs(e.l1) ? 1 : 0;
+        [[e.v1, e.l1], [e.v2, e.l2]].forEach(function (pair, i) {
           if (i === 1 && same) return;
           var v = pair[0], l = Math.hypot(v[0], v[1]);
           if (l < 1e-6) return;
           var vx = v[0] / l, vy = v[1] / l;
-          ctx.strokeStyle = pair[2];
+          ctx.strokeStyle = i === dom ? C.gold : 'rgba(72,53,31,.72)';
+          ctx.lineWidth = i === dom ? 1.9 : 1.3;
+          ctx.setLineDash(i === dom ? [7, 4] : [2.5, 4]);
           seg(P(vx * 4, vy * 4), P(-vx * 4, -vy * 4));
         });
         ctx.restore();
       }
 
       /* bázisvektorok képe */
-      drawArrow(ctx, p0[0], p0[1], p1[0], p1[1], C.seal, 2.2);
-      drawArrow(ctx, p0[0], p0[1], p3[0], p3[1], '#8a6a24', 2.2);
+      drawArrow(ctx, p0[0], p0[1], p1[0], p1[1], C.seal, 2.5);
+      drawArrow(ctx, p0[0], p0[1], p3[0], p3[1], '#7a5a20', 2.5);
 
       /* origó */
       ctx.beginPath();
       ctx.fillStyle = C.ink;
-      ctx.arc(p0[0], p0[1], 2.6, 0, Math.PI * 2);
+      ctx.arc(p0[0], p0[1], 3, 0, Math.PI * 2);
       ctx.fill();
 
       /* címkék */
-      ctx.font = '10px "JetBrains Mono", monospace';
-      ctx.fillStyle = C.seal;
-      ctx.fillText('e₁', p1[0] + 7, p1[1] - 5);
-      ctx.fillStyle = '#8a6a24';
-      ctx.fillText('e₂', p3[0] + 7, p3[1] - 5);
+      drawLabel(ctx, 'e₁', p1[0] + 8, p1[1] + 18, C.seal, 13);
+      drawLabel(ctx, 'e₂', p3[0] + 8, p3[1] - 7, '#7a5a20', 13);
     }
 
     function loop() {
@@ -224,7 +238,7 @@
 
     function updateReadout() {
       var e = eigen(A.a, A.b, A.c, A.d);
-      if (!e.real) eigEl.textContent = 'nincs valós sajátirány';
+      if (!e.real) eigEl.textContent = 'nincs valós sajátvektor';
       else if (Math.abs(e.l1 - e.l2) < 1e-3) eigEl.textContent = 'λ = ' + e.l1.toFixed(2) + ' (kétszeres)';
       else eigEl.textContent = 'λ₁ = ' + e.l1.toFixed(2) + ', λ₂ = ' + e.l2.toFixed(2);
       var v = v0.slice();
@@ -284,7 +298,7 @@
       [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000].some(function (cand) { g = cand; return cand * s >= 24; });
       var xr = (w / 2) / s, yr = (h / 2) / s;
       ctx.lineWidth = 1;
-      ctx.strokeStyle = 'rgba(107,83,52,.16)';
+      ctx.strokeStyle = 'rgba(72,53,31,.22)';
       for (var gx = Math.ceil(-xr / g) * g; gx <= xr; gx += g) {
         var pa = P(gx, -yr), pb = P(gx, yr);
         ctx.beginPath(); ctx.moveTo(pa[0], pa[1]); ctx.lineTo(pb[0], pb[1]); ctx.stroke();
@@ -294,12 +308,13 @@
         ctx.beginPath(); ctx.moveTo(pc[0], pc[1]); ctx.lineTo(pd[0], pd[1]); ctx.stroke();
       }
       /* tengelyek */
-      ctx.strokeStyle = 'rgba(43,32,21,.40)';
+      ctx.strokeStyle = 'rgba(35,25,16,.55)';
+      ctx.lineWidth = 1.2;
       var ax0 = P(-xr, 0), ax1 = P(xr, 0), ay0 = P(0, -yr), ay1 = P(0, yr);
       ctx.beginPath(); ctx.moveTo(ax0[0], ax0[1]); ctx.lineTo(ax1[0], ax1[1]); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(ay0[0], ay0[1]); ctx.lineTo(ay1[0], ay1[1]); ctx.stroke();
 
-      /* sajátirányok */
+      /* sajátvektorok */
       var e = eigen(A.a, A.b, A.c, A.d);
       if (e.real) {
         var same = Math.abs(e.l1 - e.l2) < 1e-3;
@@ -314,36 +329,36 @@
           var q1 = P(-ux * tmax, -uy * tmax), q2 = P(ux * tmax, uy * tmax);
           var dom = idx === domIdx;
           ctx.save();
-          ctx.setLineDash(dom ? [6, 4] : [2.5, 4]);
-          ctx.lineWidth = dom ? 1.5 : 1.1;
-          ctx.strokeStyle = dom ? C.gold : 'rgba(107,83,52,.55)';
+          ctx.setLineDash(dom ? [7, 4] : [2.5, 5]);
+          ctx.lineWidth = dom ? 1.9 : 1.3;
+          ctx.strokeStyle = dom ? C.gold : 'rgba(72,53,31,.7)';
           ctx.beginPath(); ctx.moveTo(q1[0], q1[1]); ctx.lineTo(q2[0], q2[1]); ctx.stroke();
           ctx.restore();
         });
       }
 
       /* lépések útja */
-      ctx.strokeStyle = 'rgba(140,29,29,.30)';
-      ctx.lineWidth = 1;
+      ctx.strokeStyle = 'rgba(140,29,29,.45)';
+      ctx.lineWidth = 1.3;
       ctx.beginPath();
       pts.forEach(function (p, i) { var q = P(p[0], p[1]); if (i === 0) ctx.moveTo(q[0], q[1]); else ctx.lineTo(q[0], q[1]); });
       ctx.stroke();
       ctx.fillStyle = C.seal;
+      ctx.strokeStyle = 'rgba(251,246,234,.92)';
+      ctx.lineWidth = 1.4;
       for (var j = 0; j < pts.length - 1; j++) {
         var q = P(pts[j][0], pts[j][1]);
-        ctx.beginPath(); ctx.arc(q[0], q[1], 2.4, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(q[0], q[1], 3, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
       }
       var o = P(0, 0), last = P(pts[pts.length - 1][0], pts[pts.length - 1][1]);
-      drawArrow(ctx, o[0], o[1], last[0], last[1], C.seal, 2.2);
-      ctx.beginPath(); ctx.fillStyle = C.ink; ctx.arc(o[0], o[1], 2.6, 0, Math.PI * 2); ctx.fill();
+      drawArrow(ctx, o[0], o[1], last[0], last[1], C.seal, 2.5);
+      ctx.beginPath(); ctx.fillStyle = C.ink; ctx.arc(o[0], o[1], 3, 0, Math.PI * 2); ctx.fill();
 
       /* címkék */
-      ctx.font = '10px "JetBrains Mono", monospace';
-      ctx.fillStyle = C.mut;
       var p0 = P(pts[0][0], pts[0][1]);
-      ctx.fillText('v₀', p0[0] + 6, p0[1] + 14);
-      ctx.fillStyle = C.seal;
-      ctx.fillText('v' + subNum(kStep), last[0] + 7, last[1] - 6);
+      drawLabel(ctx, 'v₀', p0[0] + 8, p0[1] + 18, '#5a4426', 14);
+      drawLabel(ctx, 'v' + subNum(kStep), last[0] + 9, last[1] - 8, C.seal, 14);
+      drawLabel(ctx, 'k = ' + kStep, 14, 24, '#5a4426', 12);
     }
 
     function loop() { draw(); requestAnimationFrame(loop); }

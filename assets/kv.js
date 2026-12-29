@@ -6,7 +6,7 @@
   'use strict';
 
   var KV = window.KV = window.KV || {};
-  KV.colors = { paper: '#f2e9d5', ink: '#2b2015', mut: '#6b5334', gold: '#a9813a', gold2: '#c9a45c', seal: '#8c1d1d' };
+  KV.colors = { paper: '#f2e9d5', ink: '#231910', mut: '#48351f', gold: '#856022', gold2: '#c9a45c', seal: '#8c1d1d' };
   KV.isMobile = function () { return window.matchMedia('(max-width: 820px)').matches; };
 
   /* ---------- fejléc ---------- */

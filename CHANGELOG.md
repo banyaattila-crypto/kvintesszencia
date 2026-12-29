@@ -1,5 +1,13 @@
 # Változások
 
+## v0.4.1 — olvashatóbb szöveg, gazdagabb ábrák, pontosabb magyar szöveg
+
+- Sötétebb szöveg- és jelzőszínek: a törzsszöveg, a feliratok, az ábrák címkéi és a kísérletek feliratai jobban elválnak a papírtól; a kis betűk és az ábracímkék nagyobbak lettek.
+- Mind a 14 ábra újra készült: világos lap, rács és koordinátatengelyek, kitöltött képalakzatok, szaggatott eredeti alak, jelölt pontok és lépések, feliratok. Új részlet a Fibonacci-ábrán a φ-hez tartó arányok számegyenese, a 2.4 ábrán a lépések listája.
+- Pontosabb magyar szöveg és szakkifejezések: a *sajátirány* helyett a szabványos *sajátvektor*; a mátrix-vektor szorzás magyarázata az 1.2-ben (x₁, x₂); a vetítés pontjai a szövegben és az ábrában azonosak; a tükrözés, a sorrend és a Leontief-modell leírása pontosabb; a szimmetrikus mátrix és a domináns sajátérték állítása pontosítva.
+- A 2.1, 2.4 és 2.6 alcím rövidebb lett, hogy egy sorba férjen; a 2.3 alcíme *Valós, kétszeres, komplex*. A kísérletek vásznán sötétebb feliratok és halos címkék, látható lépésszám.
+- 1440×900-on mind a 22 lap kifér (`over:false`), mobilon (390×844) nincs hiba.
+
 ## v0.4.0 — 2. fejezet: A sajátirányok
 
 - Új fejezet tíz oldalon: fejezetnyitó, 2.1 sajátirány és sajátérték, 2.2 számolás (det(A − λI) = 0, nyom és determináns), 2.3 valós / kétszeres / komplex eset, 2.4 hatványok és a domináns sajátirány, 2.5 Fibonacci és az aranymetszés, 2.6 Markov-lánc és az egyensúly, összefoglaló, kísérlet-útmutató és kísérlet.
