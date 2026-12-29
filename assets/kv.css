@@ -264,7 +264,7 @@ footer.site a:hover{color:var(--seal)}
 /* fejezetoldal (bal) */
 .chap .kicker{font-family:var(--mono);font-size:9px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin-bottom:8px;flex:none}
 .chap h2{font-family:var(--caps);font-weight:400;font-size:clamp(19px,2.2vw,29px);letter-spacing:.06em;line-height:1.14;margin-bottom:10px;flex:none}
-.chap p{font-size:clamp(14px,1.22vw,17px);line-height:1.5;color:#3a2c1c;margin-bottom:.55em}
+.chap p{font-size:clamp(13.5px,1.08vw,15.5px);line-height:1.52;color:#3a2c1c;margin-bottom:.55em}
 .chap p i{color:var(--ink)}
 .chap .formula{font-family:var(--serif);text-align:center;font-size:clamp(15px,1.45vw,20px);font-style:italic;color:var(--ink);
   border-top:1px solid rgba(169,129,58,.5);border-bottom:1px solid rgba(169,129,58,.5);padding:8px 6px;margin:8px 0 10px;flex:none}
@@ -272,8 +272,31 @@ footer.site a:hover{color:var(--seal)}
 .chap .takeaway{font-size:clamp(13px,1.15vw,15.5px);line-height:1.42;color:var(--mut);border-left:2px solid var(--gold);padding:2px 0 2px 12px;margin-top:6px}
 .chap .takeaway b{font-family:var(--caps);font-weight:500;letter-spacing:.14em;font-size:.84em;color:var(--gold);text-transform:uppercase;display:block;margin-bottom:2px}
 
+/* szövegblokkok a fejezetoldalakon */
+.mat2{display:inline-grid;grid-template-columns:auto auto;column-gap:.45em;padding:0 .32em;border-left:1.5px solid currentColor;border-right:1.5px solid currentColor;
+  font-style:normal;line-height:1.22;vertical-align:middle;font-family:var(--mono);font-size:.8em}
+.mat2 span{text-align:center}
+.chap ol.steps{list-style:none;counter-reset:st;display:flex;flex-direction:column;gap:.5em;margin:.2em 0 .6em;flex:none}
+.chap ol.steps li{counter-increment:st;position:relative;padding-left:30px;font-size:clamp(13px,1.02vw,14.5px);line-height:1.45;color:#3a2c1c}
+.chap ol.steps li::before{content:counter(st,decimal-leading-zero);position:absolute;left:0;top:2px;font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--gold)}
+.chap ol.steps b{font-family:var(--caps);font-weight:500;letter-spacing:.08em;font-size:.86em;color:var(--seal);text-transform:uppercase;margin-right:4px}
+.chap table.mtab{width:100%;border-collapse:collapse;margin:.2em 0 .7em;flex:none}
+.mtab th{font-family:var(--mono);font-weight:400;font-size:8.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);text-align:left;padding:4px 6px;border-bottom:1px solid rgba(169,129,58,.6)}
+.mtab td{font-size:clamp(12px,.98vw,14px);line-height:1.32;color:#3a2c1c;padding:5px 6px;border-bottom:1px dotted rgba(107,83,52,.3);vertical-align:middle}
+.mtab td:first-child{font-family:var(--caps);font-size:.88em;letter-spacing:.05em;color:var(--ink);white-space:nowrap}
+.mtab td.n{font-family:var(--mono);font-size:.84em;color:var(--seal)}
+.chap ul.sumlist{list-style:none;display:flex;flex-direction:column;gap:.55em;margin:.2em 0 .7em}
+.chap ul.sumlist li{font-size:clamp(13px,1.02vw,14.5px);line-height:1.45;color:#3a2c1c;padding-left:16px;position:relative}
+.chap ul.sumlist li::before{content:"";position:absolute;left:0;top:.55em;width:6px;height:6px;background:var(--gold);transform:rotate(45deg)}
+.chap ul.sumlist b{font-family:var(--caps);font-weight:500;letter-spacing:.1em;font-size:.88em;color:var(--ink);margin-right:4px}
+.chap .qs{margin-top:.2em;border-top:1px solid rgba(169,129,58,.4);padding-top:.55em}
+.chap .qs-h{font-family:var(--caps);font-size:.78em;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:.35em}
+.chap .qs ol{list-style:none;counter-reset:q;display:flex;flex-direction:column;gap:.45em}
+.chap .qs li{counter-increment:q;position:relative;padding-left:24px;font-size:clamp(12.5px,.98vw,14px);line-height:1.42;color:#3a2c1c}
+.chap .qs li::before{content:counter(q) ".";position:absolute;left:0;top:0;font-family:var(--mono);font-size:10px;color:var(--seal)}
+
 /* demó oldal (jobb) */
-.pg.demo-page{padding:clamp(12px,1.5vw,20px) clamp(12px,1.6vw,22px) 26px;overflow:hidden}
+.pg.demo-page{padding:clamp(12px,1.5vw,20px) clamp(12px,1.6vw,22px) 34px;overflow:hidden}
 .demo-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex:none;margin-bottom:8px}
 .demo-head h3{font-family:var(--caps);font-weight:500;font-size:clamp(11px,1.05vw,14px);letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
 .demo-head span{font-family:var(--mono);font-size:8.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);white-space:nowrap}

@@ -1,5 +1,12 @@
 # Változások
 
+## v0.2.1 — részletesebb magyarázat (01/1. fejezet)
+
+- A 01. kötet 1. fejezete hét oldalra bővült: vektorok, a mátrix két oszlopa, determináns, előjel és nulla, öt alapmozgás táblázatban, sorrend és szorzás, összefoglaló és továbbgondoló kérdések.
+- Kísérlet-útmutató oldal: lépésenként mit állíts a csúszkákon, és mit figyelj.
+- Új szövegblokkok: kiemelt példa-dobozok, lépéslista, táblázat, összefoglaló-lista, kérdések.
+- A törzsszöveg kisebb betűvel fut, hogy több magyarázat férjen a lapra.
+
 ## v0.2.0 — Papír & Sárkány alap
 
 - Animált borító a főoldalon: arany sárkány rajzolódik, parázs száll, viaszpecsét lüktet; kattintásra kinyílik.
