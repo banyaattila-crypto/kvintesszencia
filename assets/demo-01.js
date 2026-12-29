@@ -10,7 +10,7 @@
     ctx.font = '600 ' + (size || 12) + 'px "JetBrains Mono", monospace';
     ctx.lineJoin = 'round';
     ctx.lineWidth = 3.5;
-    ctx.strokeStyle = 'rgba(251,246,234,.92)';
+    ctx.strokeStyle = 'rgba(9,11,17,.92)';
     ctx.strokeText(text, x, y);
     ctx.fillStyle = color;
     ctx.fillText(text, x, y);
@@ -59,17 +59,17 @@
     function updateReadout() {
       var t = target;
       var det = t.a * t.d - t.b * t.c;
-      detEl.textContent = det.toFixed(2) + (Math.abs(det) < 0.01 ? ' (összenyomva)' : det < 0 ? ' (tükröz)' : '');
+      detEl.textContent = det.toFixed(2).replace('.', ',') + (Math.abs(det) < 0.01 ? ' (összenyomva)' : det < 0 ? ' (tükröz)' : '');
       var e = eigen(t.a, t.b, t.c, t.d);
       if (!e.real) eigEl.textContent = 'nincs valós sajátvektor';
-      else if (Math.abs(e.l1 - e.l2) < 1e-3) eigEl.textContent = 'λ = ' + e.l1.toFixed(2) + ' (kétszeres)';
-      else eigEl.textContent = 'λ₁ = ' + e.l1.toFixed(2) + ', λ₂ = ' + e.l2.toFixed(2);
+      else if (Math.abs(e.l1 - e.l2) < 1e-3) eigEl.textContent = 'λ = ' + e.l1.toFixed(2).replace('.', ',') + ' (kétszeres)';
+      else eigEl.textContent = 'λ₁ = ' + e.l1.toFixed(2).replace('.', ',') + ', λ₂ = ' + e.l2.toFixed(2).replace('.', ',');
     }
 
     function syncInputs() {
       ['a', 'b', 'c', 'd'].forEach(function (k) {
         inputs[k].value = target[k];
-        vals[k].textContent = (+target[k]).toFixed(2);
+        vals[k].textContent = (+target[k]).toFixed(2).replace('.', ',');
       });
     }
 
@@ -87,7 +87,7 @@
     ['a', 'b', 'c', 'd'].forEach(function (k) {
       inputs[k].addEventListener('input', function () {
         target[k] = +inputs[k].value;
-        vals[k].textContent = (+inputs[k].value).toFixed(2);
+        vals[k].textContent = (+inputs[k].value).toFixed(2).replace('.', ',');
         Array.prototype.forEach.call(chips, function (ch) { ch.classList.remove('on'); });
         updateReadout();
       });
@@ -118,14 +118,14 @@
 
       /* átalakított rács */
       ctx.lineWidth = 1;
-      ctx.strokeStyle = 'rgba(72,53,31,.36)';
+      ctx.strokeStyle = 'rgba(150,168,210,.36)';
       for (var k = -4; k <= 4; k++) {
         seg(P(k, -4), P(k, 4));
         seg(P(-4, k), P(4, k));
       }
 
       /* tengelyek */
-      ctx.strokeStyle = 'rgba(35,25,16,.58)';
+      ctx.strokeStyle = 'rgba(222,228,242,.58)';
       ctx.lineWidth = 1.2;
       seg(P(-4, 0), P(4, 0));
       seg(P(0, -4), P(0, 4));
@@ -135,8 +135,8 @@
       ctx.beginPath();
       ctx.moveTo(p0[0], p0[1]); ctx.lineTo(p1[0], p1[1]); ctx.lineTo(p2[0], p2[1]); ctx.lineTo(p3[0], p3[1]); ctx.closePath();
       var grd = ctx.createLinearGradient(p0[0], p0[1], p2[0], p2[1]);
-      grd.addColorStop(0, 'rgba(224,189,120,.65)');
-      grd.addColorStop(1, 'rgba(156,119,48,.38)');
+      grd.addColorStop(0, 'rgba(255,194,74,.5)');
+      grd.addColorStop(1, 'rgba(255,140,50,.2)');
       ctx.fillStyle = grd;
       ctx.fill();
       ctx.strokeStyle = C.gold;
@@ -154,7 +154,7 @@
           var v = pair[0], l = Math.hypot(v[0], v[1]);
           if (l < 1e-6) return;
           var vx = v[0] / l, vy = v[1] / l;
-          ctx.strokeStyle = i === dom ? C.gold : 'rgba(72,53,31,.72)';
+          ctx.strokeStyle = i === dom ? C.gold : 'rgba(150,168,210,.72)';
           ctx.lineWidth = i === dom ? 1.9 : 1.3;
           ctx.setLineDash(i === dom ? [7, 4] : [2.5, 4]);
           seg(P(vx * 4, vy * 4), P(-vx * 4, -vy * 4));
@@ -164,7 +164,7 @@
 
       /* bázisvektorok képe */
       drawArrow(ctx, p0[0], p0[1], p1[0], p1[1], C.seal, 2.5);
-      drawArrow(ctx, p0[0], p0[1], p3[0], p3[1], '#7a5a20', 2.5);
+      drawArrow(ctx, p0[0], p0[1], p3[0], p3[1], '#ffc24a', 2.5);
 
       /* origó */
       ctx.beginPath();
@@ -174,7 +174,7 @@
 
       /* címkék */
       drawLabel(ctx, 'e₁', p1[0] + 8, p1[1] + 18, C.seal, 13);
-      drawLabel(ctx, 'e₂', p3[0] + 8, p3[1] - 7, '#7a5a20', 13);
+      drawLabel(ctx, 'e₂', p3[0] + 8, p3[1] - 7, '#ffc24a', 13);
     }
 
     function loop() {
@@ -231,16 +231,16 @@
     function applyM(m, v) { return [m.a * v[0] + m.b * v[1], m.c * v[0] + m.d * v[1]]; }
     function fmt(x) {
       var ax = Math.abs(x);
-      if (ax >= 1000) return x.toFixed(0);
-      if (ax >= 100) return x.toFixed(1);
-      return x.toFixed(2);
+      if (ax >= 1000) return x.toFixed(0).replace('.', ',');
+      if (ax >= 100) return x.toFixed(1).replace('.', ',');
+      return x.toFixed(2).replace('.', ',');
     }
 
     function updateReadout() {
       var e = eigen(A.a, A.b, A.c, A.d);
       if (!e.real) eigEl.textContent = 'nincs valós sajátvektor';
-      else if (Math.abs(e.l1 - e.l2) < 1e-3) eigEl.textContent = 'λ = ' + e.l1.toFixed(2) + ' (kétszeres)';
-      else eigEl.textContent = 'λ₁ = ' + e.l1.toFixed(2) + ', λ₂ = ' + e.l2.toFixed(2);
+      else if (Math.abs(e.l1 - e.l2) < 1e-3) eigEl.textContent = 'λ = ' + e.l1.toFixed(2).replace('.', ',') + ' (kétszeres)';
+      else eigEl.textContent = 'λ₁ = ' + e.l1.toFixed(2).replace('.', ',') + ', λ₂ = ' + e.l2.toFixed(2).replace('.', ',');
       var v = v0.slice();
       for (var i = 0; i < kStep; i++) v = applyM(A, v);
       vkEl.textContent = '(' + fmt(v[0]) + ', ' + fmt(v[1]) + ')';
@@ -249,7 +249,7 @@
     function syncInputs() {
       ['a', 'b', 'c', 'd'].forEach(function (k) {
         inputs[k].value = A[k];
-        vals[k].textContent = (+A[k]).toFixed(2);
+        vals[k].textContent = (+A[k]).toFixed(2).replace('.', ',');
       });
       inputs.k.value = kStep;
       vals.k.textContent = String(kStep);
@@ -269,7 +269,7 @@
     ['a', 'b', 'c', 'd'].forEach(function (k) {
       inputs[k].addEventListener('input', function () {
         A[k] = +inputs[k].value;
-        vals[k].textContent = (+inputs[k].value).toFixed(2);
+        vals[k].textContent = (+inputs[k].value).toFixed(2).replace('.', ',');
         Array.prototype.forEach.call(chips, function (ch) { ch.classList.remove('on'); });
         updateReadout();
       });
@@ -298,7 +298,7 @@
       [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000].some(function (cand) { g = cand; return cand * s >= 24; });
       var xr = (w / 2) / s, yr = (h / 2) / s;
       ctx.lineWidth = 1;
-      ctx.strokeStyle = 'rgba(72,53,31,.22)';
+      ctx.strokeStyle = 'rgba(150,168,210,.28)';
       for (var gx = Math.ceil(-xr / g) * g; gx <= xr; gx += g) {
         var pa = P(gx, -yr), pb = P(gx, yr);
         ctx.beginPath(); ctx.moveTo(pa[0], pa[1]); ctx.lineTo(pb[0], pb[1]); ctx.stroke();
@@ -308,7 +308,7 @@
         ctx.beginPath(); ctx.moveTo(pc[0], pc[1]); ctx.lineTo(pd[0], pd[1]); ctx.stroke();
       }
       /* tengelyek */
-      ctx.strokeStyle = 'rgba(35,25,16,.55)';
+      ctx.strokeStyle = 'rgba(222,228,242,.55)';
       ctx.lineWidth = 1.2;
       var ax0 = P(-xr, 0), ax1 = P(xr, 0), ay0 = P(0, -yr), ay1 = P(0, yr);
       ctx.beginPath(); ctx.moveTo(ax0[0], ax0[1]); ctx.lineTo(ax1[0], ax1[1]); ctx.stroke();
@@ -331,20 +331,20 @@
           ctx.save();
           ctx.setLineDash(dom ? [7, 4] : [2.5, 5]);
           ctx.lineWidth = dom ? 1.9 : 1.3;
-          ctx.strokeStyle = dom ? C.gold : 'rgba(72,53,31,.7)';
+          ctx.strokeStyle = dom ? C.gold : 'rgba(150,168,210,.7)';
           ctx.beginPath(); ctx.moveTo(q1[0], q1[1]); ctx.lineTo(q2[0], q2[1]); ctx.stroke();
           ctx.restore();
         });
       }
 
       /* lépések útja */
-      ctx.strokeStyle = 'rgba(140,29,29,.45)';
+      ctx.strokeStyle = 'rgba(255,106,80,.45)';
       ctx.lineWidth = 1.3;
       ctx.beginPath();
       pts.forEach(function (p, i) { var q = P(p[0], p[1]); if (i === 0) ctx.moveTo(q[0], q[1]); else ctx.lineTo(q[0], q[1]); });
       ctx.stroke();
       ctx.fillStyle = C.seal;
-      ctx.strokeStyle = 'rgba(251,246,234,.92)';
+      ctx.strokeStyle = 'rgba(9,11,17,.92)';
       ctx.lineWidth = 1.4;
       for (var j = 0; j < pts.length - 1; j++) {
         var q = P(pts[j][0], pts[j][1]);
@@ -356,9 +356,9 @@
 
       /* címkék */
       var p0 = P(pts[0][0], pts[0][1]);
-      drawLabel(ctx, 'v₀', p0[0] + 8, p0[1] + 18, '#5a4426', 14);
+      drawLabel(ctx, 'v₀', p0[0] + 8, p0[1] + 18, '#b9c3dc', 14);
       drawLabel(ctx, 'v' + subNum(kStep), last[0] + 9, last[1] - 8, C.seal, 14);
-      drawLabel(ctx, 'k = ' + kStep, 14, 24, '#5a4426', 12);
+      drawLabel(ctx, 'k = ' + kStep, 14, 24, '#b9c3dc', 12);
     }
 
     function loop() { draw(); requestAnimationFrame(loop); }
@@ -417,14 +417,14 @@
       var r = analyzeM(A, bv);
       rankEl.textContent = String(r.rank);
       nullEl.textContent = String(2 - r.rank);
-      detEl.textContent = r.det.toFixed(2);
+      detEl.textContent = r.det.toFixed(2).replace('.', ',');
       bEl.textContent = r.solvable ? 'van megoldás' : 'nincs megoldás';
     }
 
     function syncInputs() {
-      ['a', 'b', 'c', 'd'].forEach(function (k) { inputs[k].value = A[k]; vals[k].textContent = (+A[k]).toFixed(2); });
+      ['a', 'b', 'c', 'd'].forEach(function (k) { inputs[k].value = A[k]; vals[k].textContent = (+A[k]).toFixed(2).replace('.', ','); });
       inputs.p.value = bv[0]; inputs.q.value = bv[1];
-      vals.p.textContent = (+bv[0]).toFixed(2); vals.q.textContent = (+bv[1]).toFixed(2);
+      vals.p.textContent = (+bv[0]).toFixed(2).replace('.', ','); vals.q.textContent = (+bv[1]).toFixed(2).replace('.', ',');
     }
 
     function setPreset(name) {
@@ -441,7 +441,7 @@
     ['a', 'b', 'c', 'd'].forEach(function (k) {
       inputs[k].addEventListener('input', function () {
         A[k] = +inputs[k].value;
-        vals[k].textContent = (+inputs[k].value).toFixed(2);
+        vals[k].textContent = (+inputs[k].value).toFixed(2).replace('.', ',');
         Array.prototype.forEach.call(chips, function (ch) { ch.classList.remove('on'); });
         updateReadout();
       });
@@ -449,7 +449,7 @@
     ['p', 'q'].forEach(function (k, i) {
       inputs[k].addEventListener('input', function () {
         bv[i] = +inputs[k].value;
-        vals[k].textContent = (+inputs[k].value).toFixed(2);
+        vals[k].textContent = (+inputs[k].value).toFixed(2).replace('.', ',');
         updateReadout();
       });
     });
@@ -459,7 +459,7 @@
       ctx.font = '600 ' + (size || 11) + 'px "JetBrains Mono", monospace';
       ctx.textAlign = align || 'left';
       ctx.lineJoin = 'round'; ctx.lineWidth = 3.4;
-      ctx.strokeStyle = 'rgba(251,246,234,.92)';
+      ctx.strokeStyle = 'rgba(9,11,17,.92)';
       ctx.strokeText(text, x, y);
       ctx.fillStyle = color; ctx.fillText(text, x, y);
       ctx.restore();
@@ -497,18 +497,18 @@
 
         ctx.save();
         ctx.beginPath(); ctx.rect(x0, top, pw, ph); ctx.clip();
-        ctx.fillStyle = 'rgba(255,252,244,.45)';
+        ctx.fillStyle = 'rgba(24,29,42,.4)';
         ctx.fillRect(x0, top, pw, ph);
 
         /* rács és tengelyek */
-        ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(72,53,31,.16)';
+        ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(150,168,210,.28)';
         for (var kk = -3; kk <= 3; kk++) {
           var g1 = p(kk, -R), g2 = p(kk, R), g3 = p(-R, kk), g4 = p(R, kk);
           ctx.beginPath(); ctx.moveTo(g1[0], g1[1]); ctx.lineTo(g2[0], g2[1]); ctx.stroke();
           ctx.beginPath(); ctx.moveTo(g3[0], g3[1]); ctx.lineTo(g4[0], g4[1]); ctx.stroke();
         }
-        lineP(p(-R, 0), p(R, 0), 'rgba(35,25,16,.55)', 1.2);
-        lineP(p(0, -R), p(0, R), 'rgba(35,25,16,.55)', 1.2);
+        lineP(p(-R, 0), p(R, 0), 'rgba(222,228,242,.55)', 1.2);
+        lineP(p(0, -R), p(0, R), 'rgba(222,228,242,.55)', 1.2);
 
         var o = p(0, 0);
 
@@ -516,30 +516,30 @@
           if (res.rank === 2) {
             ctx.fillStyle = 'rgba(201,164,92,.16)';
             ctx.fillRect(x0, top, pw, ph);
-            lab(ctx, 'sortér = sík', x0 + pw - 8, top + 16, '#856022', 11, 'right');
+            lab(ctx, 'sortér = sík', x0 + pw - 8, top + 16, '#ffc24a', 11, 'right');
           } else if (res.rank === 0) {
-            ctx.fillStyle = 'rgba(140,29,29,.10)';
+            ctx.fillStyle = 'rgba(255,106,80,.10)';
             ctx.fillRect(x0, top, pw, ph);
-            lab(ctx, 'nulla tér = sík', x0 + pw - 8, top + 16, '#8c1d1d', 11, 'right');
+            lab(ctx, 'nulla tér = sík', x0 + pw - 8, top + 16, '#ff6a50', 11, 'right');
           } else {
             var ur = unit(res.row);
-            lineP(extentP([-ur[0], -ur[1]]), extentP(ur), '#856022', 2, [7, 4]);
+            lineP(extentP([-ur[0], -ur[1]]), extentP(ur), '#ffc24a', 2, [7, 4]);
             var un = [-ur[1], ur[0]];
-            lineP(extentP([-un[0], -un[1]]), extentP(un), '#8c1d1d', 2, [7, 4]);
+            lineP(extentP([-un[0], -un[1]]), extentP(un), '#ff6a50', 2, [7, 4]);
             if (res.solvable && res.xp) {
               var dl = R * 1.7;
-              lineP(p(res.xp[0] - un[0] * dl, res.xp[1] - un[1] * dl), p(res.xp[0] + un[0] * dl, res.xp[1] + un[1] * dl), 'rgba(35,25,16,.7)', 1.5, [3, 4]);
+              lineP(p(res.xp[0] - un[0] * dl, res.xp[1] - un[1] * dl), p(res.xp[0] + un[0] * dl, res.xp[1] + un[1] * dl), 'rgba(222,228,242,.7)', 1.5, [3, 4]);
             }
             var er = extentP(ur), en = extentP(un);
-            lineLabelP('sortér', er, '#856022');
-            lineLabelP('nulla tér', en, '#8c1d1d');
+            lineLabelP('sortér', er, '#ffc24a');
+            lineLabelP('nulla tér', en, '#ff6a50');
           }
           if (res.solvable && res.xp) {
             var xp = res.xp, xi = p(xp[0], xp[1]);
             if (Math.hypot(xp[0], xp[1]) < R * 1.15) {
-              drawArrow(ctx, o[0], o[1], xi[0], xi[1], '#231910', 2);
-              ctx.beginPath(); ctx.fillStyle = '#231910'; ctx.arc(xi[0], xi[1], 3, 0, Math.PI * 2); ctx.fill();
-              lab(ctx, 'x_p', xi[0] + 8, xi[1] - 8, '#231910', 12);
+              drawArrow(ctx, o[0], o[1], xi[0], xi[1], '#f6f1e7', 2);
+              ctx.beginPath(); ctx.fillStyle = '#f6f1e7'; ctx.arc(xi[0], xi[1], 3, 0, Math.PI * 2); ctx.fill();
+              lab(ctx, 'x_p', xi[0] + 8, xi[1] - 8, '#f6f1e7', 12);
             }
           }
           ctx.beginPath(); ctx.fillStyle = C.ink; ctx.arc(o[0], o[1], 2.8, 0, Math.PI * 2); ctx.fill();
@@ -547,22 +547,22 @@
           if (res.rank === 2) {
             ctx.fillStyle = 'rgba(201,164,92,.16)';
             ctx.fillRect(x0, top, pw, ph);
-            lab(ctx, 'oszlopok tere = sík', x0 + pw - 8, top + 16, '#856022', 11, 'right');
+            lab(ctx, 'oszlopok tere = sík', x0 + pw - 8, top + 16, '#ffc24a', 11, 'right');
           } else if (res.rank === 0) {
-            ctx.fillStyle = 'rgba(140,29,29,.10)';
+            ctx.fillStyle = 'rgba(255,106,80,.10)';
             ctx.fillRect(x0, top, pw, ph);
-            lab(ctx, 'bal-nulla tér = sík', x0 + pw - 8, top + 16, '#8c1d1d', 11, 'right');
+            lab(ctx, 'bal-nulla tér = sík', x0 + pw - 8, top + 16, '#ff6a50', 11, 'right');
           } else {
             var uc = unit(res.col);
-            lineP(extentP([-uc[0], -uc[1]]), extentP(uc), '#856022', 2, [7, 4]);
+            lineP(extentP([-uc[0], -uc[1]]), extentP(uc), '#ffc24a', 2, [7, 4]);
             var uln = [-uc[1], uc[0]];
-            lineP(extentP([-uln[0], -uln[1]]), extentP(uln), '#8c1d1d', 2, [7, 4]);
+            lineP(extentP([-uln[0], -uln[1]]), extentP(uln), '#ff6a50', 2, [7, 4]);
             var ec = extentP(uc), el = extentP(uln);
-            lineLabelP('oszlopok tere', ec, '#856022');
-            lineLabelP('bal-nulla tér', el, '#8c1d1d');
+            lineLabelP('oszlopok tere', ec, '#ffc24a');
+            lineLabelP('bal-nulla tér', el, '#ff6a50');
           }
           if (res.rank > 0) {
-            [[[A.a, A.c], '#48351f', 'a₁'], [[A.b, A.d], '#856022', 'a₂']].forEach(function (item) {
+            [[[A.a, A.c], '#b9c3dc', 'a₁'], [[A.b, A.d], '#ffc24a', 'a₂']].forEach(function (item) {
               var v = item[0];
               if (Math.hypot(v[0], v[1]) < 0.15) return;
               var q = p(v[0], v[1]);
@@ -572,21 +572,21 @@
             });
           }
           var bp = p(bv[0], bv[1]);
-          drawArrow(ctx, o[0], o[1], bp[0], bp[1], '#8c1d1d', 2.6);
-          ctx.beginPath(); ctx.fillStyle = '#8c1d1d'; ctx.arc(bp[0], bp[1], 3, 0, Math.PI * 2); ctx.fill();
-          lab(ctx, 'b', bp[0] + 7, bp[1] - 7, '#8c1d1d', 12);
+          drawArrow(ctx, o[0], o[1], bp[0], bp[1], '#ff6a50', 2.6);
+          ctx.beginPath(); ctx.fillStyle = '#ff6a50'; ctx.arc(bp[0], bp[1], 3, 0, Math.PI * 2); ctx.fill();
+          lab(ctx, 'b', bp[0] + 7, bp[1] - 7, '#ff6a50', 12);
           if (!res.solvable) {
-            lab(ctx, 'b nincs a képtérben', x0 + 8, top + 16, '#8c1d1d', 11);
+            lab(ctx, 'b nincs a képtérben', x0 + 8, top + 16, '#ff6a50', 11);
           }
           ctx.beginPath(); ctx.fillStyle = C.ink; ctx.arc(o[0], o[1], 2.8, 0, Math.PI * 2); ctx.fill();
         }
         ctx.restore();
 
         ctx.save();
-        ctx.strokeStyle = 'rgba(104,80,44,.32)'; ctx.lineWidth = 1;
+        ctx.strokeStyle = 'rgba(150,168,210,.32)'; ctx.lineWidth = 1;
         ctx.strokeRect(x0 + .5, top + .5, pw - 1, ph - 1);
         ctx.restore();
-        lab(ctx, i === 0 ? 'BEMENET · x sík' : 'KIMENET · b sík', x0 + 4, 15, '#74531f', 11);
+        lab(ctx, i === 0 ? 'BEMENET · x sík' : 'KIMENET · b sík', x0 + 4, 15, '#d9b56a', 11);
       }
 
       panel(0);
@@ -629,15 +629,15 @@
 
     function updateReadout() {
       var v = vec();
-      dotEl.textContent = v.dot.toFixed(2);
-      pnEl.textContent = Math.hypot(v.p[0], v.p[1]).toFixed(2);
-      rnEl.textContent = Math.hypot(v.r[0], v.r[1]).toFixed(2);
+      dotEl.textContent = v.dot.toFixed(2).replace('.', ',');
+      pnEl.textContent = Math.hypot(v.p[0], v.p[1]).toFixed(2).replace('.', ',');
+      rnEl.textContent = Math.hypot(v.r[0], v.r[1]).toFixed(2).replace('.', ',');
     }
 
     function syncInputs() {
       inputs.t.value = S.t; vals.t.textContent = S.t + '°';
-      inputs.x.value = S.x; vals.x.textContent = (+S.x).toFixed(2);
-      inputs.y.value = S.y; vals.y.textContent = (+S.y).toFixed(2);
+      inputs.x.value = S.x; vals.x.textContent = (+S.x).toFixed(2).replace('.', ',');
+      inputs.y.value = S.y; vals.y.textContent = (+S.y).toFixed(2).replace('.', ',');
     }
 
     function setPreset(name) {
@@ -656,11 +656,11 @@
       updateReadout();
     });
     inputs.x.addEventListener('input', function () {
-      S.x = +inputs.x.value; vals.x.textContent = (+inputs.x.value).toFixed(2);
+      S.x = +inputs.x.value; vals.x.textContent = (+inputs.x.value).toFixed(2).replace('.', ',');
       updateReadout();
     });
     inputs.y.addEventListener('input', function () {
-      S.y = +inputs.y.value; vals.y.textContent = (+inputs.y.value).toFixed(2);
+      S.y = +inputs.y.value; vals.y.textContent = (+inputs.y.value).toFixed(2).replace('.', ',');
       updateReadout();
     });
 
@@ -675,21 +675,21 @@
       function P(x, y) { return [cx + x * s, cy - y * s]; }
 
       /* rács */
-      ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(72,53,31,.18)';
+      ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(150,168,210,.28)';
       for (var k = -3; k <= 3; k++) {
         var g1 = P(k, -R), g2 = P(k, R), g3 = P(-R, k), g4 = P(R, k);
         ctx.beginPath(); ctx.moveTo(g1[0], g1[1]); ctx.lineTo(g2[0], g2[1]); ctx.stroke();
         ctx.beginPath(); ctx.moveTo(g3[0], g3[1]); ctx.lineTo(g4[0], g4[1]); ctx.stroke();
       }
       /* tengelyek */
-      ctx.strokeStyle = 'rgba(35,25,16,.55)'; ctx.lineWidth = 1.2;
+      ctx.strokeStyle = 'rgba(222,228,242,.55)'; ctx.lineWidth = 1.2;
       ctx.beginPath(); ctx.moveTo(P(-R, 0)[0], P(-R, 0)[1]); ctx.lineTo(P(R, 0)[0], P(R, 0)[1]); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(P(0, -R)[0], P(0, -R)[1]); ctx.lineTo(P(0, R)[0], P(0, R)[1]); ctx.stroke();
 
       /* egyenes */
       var u = v.u;
       var e1 = P(-u[0] * R, -u[1] * R), e2 = P(u[0] * R, u[1] * R);
-      ctx.save(); ctx.setLineDash([7, 4]); ctx.strokeStyle = '#856022'; ctx.lineWidth = 2;
+      ctx.save(); ctx.setLineDash([7, 4]); ctx.strokeStyle = '#ffc24a'; ctx.lineWidth = 2;
       ctx.beginPath(); ctx.moveTo(e1[0], e1[1]); ctx.lineTo(e2[0], e2[1]); ctx.stroke();
       ctx.restore();
 
@@ -709,14 +709,14 @@
 
       /* b vektor */
       var bp = P(v.b[0], v.b[1]);
-      arrow(o[0], o[1], bp[0], bp[1], '#856022', 2.6);
+      arrow(o[0], o[1], bp[0], bp[1], '#ffc24a', 2.6);
       /* p vetítés */
       var pp = P(v.p[0], v.p[1]);
-      arrow(o[0], o[1], pp[0], pp[1], '#8c1d1d', 2.6);
+      arrow(o[0], o[1], pp[0], pp[1], '#ff6a50', 2.6);
       /* r maradék */
       var rp = P(v.r[0], v.r[1]);
       ctx.save(); ctx.setLineDash([4, 3]);
-      arrow(bp[0], bp[1], pp[0], pp[1], '#48351f', 1.8);
+      arrow(bp[0], bp[1], pp[0], pp[1], '#b9c3dc', 1.8);
       ctx.restore();
 
       ctx.beginPath(); ctx.fillStyle = C.ink; ctx.arc(o[0], o[1], 3, 0, Math.PI * 2); ctx.fill();
@@ -726,15 +726,15 @@
         ctx.font = '600 ' + (size || 12) + 'px "JetBrains Mono", monospace';
         ctx.textAlign = align || 'left';
         ctx.lineJoin = 'round'; ctx.lineWidth = 3.4;
-        ctx.strokeStyle = 'rgba(251,246,234,.92)';
+        ctx.strokeStyle = 'rgba(9,11,17,.92)';
         ctx.strokeText(text, x, y);
         ctx.fillStyle = color; ctx.fillText(text, x, y);
         ctx.restore();
       }
-      lab('b', bp[0] + 8, bp[1] - 8, '#856022', 13);
-      lab('p', pp[0] + 8, pp[1] + 14, '#8c1d1d', 13);
-      lab('r', (bp[0] + pp[0]) / 2 + 8, (bp[1] + pp[1]) / 2, '#48351f', 12);
-      lab('egyenes', e2[0] - 60, e2[1] + 18, '#856022', 11);
+      lab('b', bp[0] + 8, bp[1] - 8, '#ffc24a', 13);
+      lab('p', pp[0] + 8, pp[1] + 14, '#ff6a50', 13);
+      lab('r', (bp[0] + pp[0]) / 2 + 8, (bp[1] + pp[1]) / 2, '#b9c3dc', 12);
+      lab('egyenes', e2[0] - 60, e2[1] + 18, '#ffc24a', 11);
     }
 
     function loop() { draw(); requestAnimationFrame(loop); }

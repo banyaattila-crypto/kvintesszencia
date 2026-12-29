@@ -1,5 +1,18 @@
 # Változások
 
+## v0.7.0 — Végleges arculat: porfelhő és papír
+
+- Új főoldal fekete térben: 110 000 részecskés WebGL2 porfelhő, amely hét alakot vesz fel. Nyitókép a Lorenz-attraktor.
+- Hét kötet, kötetenként egy alak: Schroeder, Strang, MacKay, do Carmo, Strogatz, Carter, Kittel. Mindegyiknek saját borítója, gerincszíne, aranyrajza, címlapja és témalistája van; a témák a forráskönyvek tartalomjegyzékét követik.
+- Könyvnyitás: a por sárkánnyá áll össze, előemelkedik a borító, kinyílik, és teljes oldalas könyvvé válik. Kattintással, Enterrel vagy Esc-kel átugorható.
+- Új sárkányrajz, egyetlen leírásból készül a részecskealak és az arany vonalrajz (`assets/sarkany.js`).
+- Olvasó: a lapok a fejléc és a lapozósáv között férnek el, alacsony ablakban arányosan kisebbek lesznek. Visszafelé is van lapfordítás. Minden terjedelemnek saját címe van (`#strang-17`).
+- A kísérletek sötét, világító táblára kerültek.
+- Átjárók: kilenc kapcsolat a kötetek között.
+- A Strang-kötet lapjai külön fájlba kerültek (`konyvek/strang.js`), és csak nyitáskor töltődnek be.
+- Javítva: nyers LaTeX a gombokon és az oldalcímben; „cdot” felirat a 4. fejezet 15 helyén; képletbe csúszott toldalékok 8 helyen; tizedespont helyett tizedesvessző a kísérletekben; a lapozósáv nem takar ki szöveget; egyértelmű számjegyek a törzsszövegben.
+
+
 ## v0.6.0 — 4. fejezet: Az ortogonalitás
 
 - Új fejezet tíz oldalon: fejezetnyitó, 4.1 skalárszorzat és merőlegesség, 4.2 vetítés egyenesre, 4.3 vetítés alterekre (projekciós mátrix), 4.4 legkisebb négyzetek, 4.5 Gram–Schmidt, 4.6 ortogonális mátrixok és a négy altér párai, összefoglaló, kísérlet-útmutató és kísérlet.

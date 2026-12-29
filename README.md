@@ -1,40 +1,38 @@
-# Kvintesszencia — Papír & Sárkány
+# Kvintesszencia
 
-Interaktív könyv-weboldal. Egyetlen könyv, egyetlen webcím: *A tér nyelve* (Gilbert Strang).
-A dizájn a 3. minta (Papír & Sárkány) alapján készült.
-A minták: https://banyaattila-crypto.github.io/konyvek-mintak/
+Interaktív könyvsorozat: hét matematikai és fizikai alapkönyv magyar nyelvű, lapozható feldolgozása. Statikus oldal, build lépés nélkül.
 
-## Mi van benne most (v0.6.0)
-
-- `index.html` — minden egy helyen: animált borító (sárkány, parázs, pecsét), kattintásra kinyílik, majd a lapozható könyv teljes oldalként jelenik meg: a két lap kitölti az egész ablakot, a fejléc, a lapozó sáv és a lábléc a lapok fölött lebeg.
-- *A tér nyelve* (Gilbert Strang):
-  - címoldal + „A könyvről”,
-  - 1. fejezet: *A mátrix mint mozgás* — hét oldal magyarázat (vektorok, a mátrix két oszlopa, determináns, előjel és nulla, öt alapmozgás, sorrend és szorzás, összefoglaló), kísérlet-útmutató és kísérlet.
-  - 2. fejezet: *A sajátvektorok* — tíz oldal (fejezetnyitó, sajátvektor és sajátérték, számolás, három eset, hatványok és domináns irány, Fibonacci és aranymetszés, Markov-lánc, összefoglaló), kísérlet-útmutató és a *Hatványok* kísérlet.
-  - 3. fejezet: *A négy altér* — tíz oldal (fejezetnyitó, altér, oszlopok tere, nulla tér, rang, bázis és dimenzió, teljes megoldás, összefoglaló), kísérlet-útmutató és a *Négy altér* kísérlet.
-  - 4. fejezet: *Az ortogonalitás* — tíz oldal (fejezetnyitó, skalárszorzat és merőlegesség, vetítés egyenesre, vetítés alterekre, legkisebb négyzetek, Gram–Schmidt, ortogonális mátrixok, összefoglaló), kísérlet-útmutató és az *Ortogonalitás* kísérlet.
-  - Minden fejezetoldalon és a fejezetnyitón részletes ábra mutatja a fogalmat (vektorok, oszlopok, terület, tükrözés, sorrend, megmaradó irányok, lépések útja, spirál). Az ábrák rácson, tengelyeken és feliratokon állnak, a hátterük világos lap.
-- A lapok egy képernyőre méretezve, nagy betűvel. A szöveg és az ábrák feliratai sötétbarnák, jó kontraszttal olvashatók.
-- `book-01.html` már csak átirányít az `index.html`-re (régi link miatt).
+| Kötet | Forrás | Alak | Állapot |
+|---|---|---|---|
+| I. A rend ára | Schroeder: Thermal Physics | szétterjedő por | címlap és témák |
+| II. A tér nyelve | Strang: Linear Algebra | összeadódó körök | 4 fejezet, 42 lap |
+| III. Üzenet a zajban | MacKay: Information Theory | utak A és B között | címlap és témák |
+| IV. A hajló tér | do Carmo: Differential Geometry | hajló felület | címlap és témák |
+| V. A káosz rendje | Strogatz: Nonlinear Dynamics | Lorenz-attraktor | címlap és témák |
+| VI. A szimmetria arca | Carter: Visual Group Theory | forgó gyűrűk | címlap és témák |
+| VII. A kristály belseje | Kittel: Solid State Physics | elektronpálya | címlap és témák |
 
 ## Fájlok
 
 ```
-index.html            borító + könyv (lapozható, 2 lap egy terjedelem)
-book-01.html          átirányítás az index.html-re
-assets/kv.css         stílus
-assets/kv.js          fejléc, óra, borító, lapozó, vászon-segédek
-assets/demo-01.js     a könyv kísérletei
+index.html           főoldal, borító és olvasó váza
+assets/konyvek.js    a hét kötet adatai, átjárók, borítórajzok
+assets/ter.js        porfelhő (WebGL2)
+assets/sarkany.js    a sárkány leírása (SVG és részecskék)
+assets/kv.js         könyvnyitás, lapozó, útvonalak, kísérletek alapja
+assets/fo.css        főoldal (sötét)
+assets/kv.css        borító és olvasó (papír)
+assets/demo-01.js    a Strang-kötet kísérletei
+konyvek/strang.js    a Strang-kötet lapjai
 ```
 
-## Helyi megnyitás
+## Új kötet lapjai
 
-Elég megnyitni az `index.html`-t böngészőben. Webszerverrel:
+1. `konyvek/<id>.js`: `KV.lapok("<id>", String.raw`…`)`, benne `<section class="pg chap" data-name="…">` lapok. Képlet: `$…$` vagy `$$…$$`.
+2. `assets/konyvek.js`: a kötethez `kesz: [["Fejezetcím", kezdő terjedelem], …]`.
+3. `assets/kv.js`: a `SZKRIPT` táblába a betöltendő fájlok.
+4. Kísérlet: `KV.reg("nev", gyoker => …)`, a lapon `data-demo="nev"`. Rajzolás előtt `KV.fit(canvas)`, a fényudvar magától rákerül.
 
-```
-python3 -m http.server 8080
-```
+## Futtatás
 
-## Verzió
-
-v0.6.0 — 4. fejezet: Az ortogonalitás (skalárszorzat, vetítés egyenesre és alterekre, legkisebb négyzetek, Gram–Schmidt, ortogonális mátrixok) ábrákkal, útmutatóval és új kísérlettel (strang-d).
+Elég megnyitni az `index.html` fájlt. A KaTeX és a betűtípusok CDN-ről jönnek.
