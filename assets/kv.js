@@ -19,9 +19,9 @@
   function mountHeader(el) {
     var label = el.getAttribute('data-label') || 'papír & sárkány';
     el.innerHTML =
-      '<a class="brand" href="index.html" title="Kvintesszencia — könyvtár">' + SEAL_SVG +
+      '<a class="brand" href="index.html" title="Vissza a borítóhoz">' + SEAL_SVG +
       '<span class="brand-text"><strong>Kvintesszencia</strong><small>papír &amp; sárkány</small></span></a>' +
-      '<nav class="topnav" aria-label="Navigáció"><a href="index.html">Könyvtár</a></nav>' +
+      '<span class="hnow" id="btNow"></span>' +
       '<div class="clock" aria-label="Pontos idő"><b data-clock>00:00:00</b><span data-clock-label></span></div>';
     var lab = el.querySelector('[data-clock-label]');
     if (lab) lab.textContent = label;
