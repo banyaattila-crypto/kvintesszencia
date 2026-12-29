@@ -1,5 +1,12 @@
 # Változások
 
+## v0.12.0 — A káosz rendje, 5. fejezet: Lineáris rendszerek
+
+- Új fejezet tizennégy lapon: fázissík, csomó és nyereg, sajátirányok két szoba hőfokán, a lengő épület csillapítása (EN 1998-1 szerinti lengésidővel), kritikus csillapítás, a seprű mint nyereg, a nyom–determináns térkép, a stabilitás szavai, két bolt árversenye, három kidolgozott feladat, összefoglaló, útmutató, kísérlet.
+- Új kísérlet: *Merevség és csillapítás* (`strogatz-e`). Húzható pont a térképen, mellette élő fázissík és időbeli lefutás.
+- Kereszthivatkozás A tér nyelve és A káosz rendje sajátértékes lapjai között.
+- Tömörebb, személyesebb szövegstílus.
+
 ## v0.11.0 — A káosz rendje, 4. fejezet: Áramlások a körön
 
 - Új fejezet tizennégy lapon: vektormező a körön, egyenletes és egyenetlen forgás, a szűk keresztmetszet négyzetgyökös törvénye, a motoros inga és a Josephson-átmenet, a bogár és a lámpa, két futó, a Millennium híd, kitekintés a Kuramoto-modellre, három kidolgozott feladat, összefoglaló, útmutató, kísérlet.

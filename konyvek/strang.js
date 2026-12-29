@@ -520,7 +520,7 @@ KV.lapok("strang", String.raw`
     <p><b>Két valós.</b> A <span class="mat2"><span>2</span><span>1</span><span>1</span><span>2</span></span> mátrixnál $\lambda $ $= 3$ és $\lambda $ $= 1:$ két külön sajátvektor, az (1, 1) és az (1, $-1).$</p>
     <p><b>Kétszeres.</b> A nyírásnál <span class="mat2"><span>1</span><span>1</span><span>0</span><span>1</span></span> $\lambda $ $= 1$ kétszer. Csak egy irány marad, a vízszintes; a sík elcsúszik.</p>
     <p><b>Komplex.</b> A $90^\circ $-os forgatásnál <span class="mat2"><span>0</span><span>$-1$</span><span>1</span><span>0</span></span> $\lambda $ $=$ $\pm i.$ Valójában nincs valós sajátvektor: minden vektor elfordul.</p>
-    <p>Ha a mátrix szimmetrikus (b $=$ c), a sajátértékek mindig valósak; ha a két sajátérték különböző, a sajátvektorok egymásra merőlegesek.</p>
+    <p>Ha a mátrix szimmetrikus (b $=$ c), a sajátértékek mindig valósak; ha a két sajátérték különböző, a sajátvektorok egymásra merőlegesek. Hogy mit jelent ez a három eset egy lengő szerkezetnél, azt <a href="#strogatz-31">A káosz rendje 62. lapjától</a> találod.</p>
     <span class="folio">16</span>
   </section>
 
