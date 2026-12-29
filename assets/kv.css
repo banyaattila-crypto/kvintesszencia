@@ -16,6 +16,9 @@ body{background:var(--paper);color:var(--ink);font-family:var(--serif);min-heigh
 a{color:inherit}
 button{font:inherit}
 
+/* KaTeX matematikai kifejezések: kisebb, a szöveghez igazítva */
+.katex{font-size:1em}
+
 /* arany keret az ablak szélén */
 .frame{position:fixed;inset:14px;border:1px solid rgba(107,83,52,.55);pointer-events:none;z-index:30}
 .frame::before{content:"";position:absolute;inset:4px;border:1px solid rgba(107,83,52,.25)}
