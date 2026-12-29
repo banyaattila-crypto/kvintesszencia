@@ -77,17 +77,17 @@ KV.lapok('strogatz',String.raw`
 <section class="pg chap" data-name="1. fejezet · Ami mozog, annak alakja van">
   <p class="kicker">1. fejezet, áttekintés</p>
   <h2>Ami mozog, annak alakja van</h2>
-  <p class="dropcap">Egy inga, egy szív, egy nyúlpopuláció, a légkör. Négy külön tudomány, mégis ugyanaz a kérdés: ha tudom, milyen most, meg tudom-e mondani, mi lesz belőle? Az a tudomány, amely az időben változó dolgok sorsát kutatja, a <i>dinamika</i>.</p>
+  <p class="dropcap">Inga, szív, nyúlpopuláció, légkör. Négy külön tudomány, és mind ugyanazt kérdezi. Ha tudom, milyen most, meg tudom-e mondani, mi lesz belőle? Ezzel foglalkozik a <i>dinamika</i>.</p>
   <figure class="fig">${sors}<figcaption>Csillapított inga, önfenntartó rezgés és a Lorenz-egyenletek első változója. Mindhárom görbe az egyenletéből számolva.</figcaption></figure>
-  <p>A lehetséges sorsok száma meglepően kicsi. A rendszer elcsendesedik, beáll egy ritmusra, vagy egyikre sem hajlandó. A harmadik eset a káosz: nincs benne véletlen, mégsem ismétli önmagát.</p>
-  <p>Strogatz könyve ezt képekkel tanítja. Nem az a cél, hogy minden egyenletet megoldjunk, hanem hogy <i>ránézésre</i> lássuk, merre visz.</p>
+  <p>A lehetséges sorsok száma kicsi. A rendszer elcsendesedik, beáll egy ritmusra, vagy egyikre sem hajlandó. Az utóbbi a káosz. Nincs benne véletlen, mégsem ismétli önmagát.</p>
+  <p>Strogatz képekkel tanítja ezt, és igaza van. A legtöbb ilyen egyenletet úgysem tudjuk képlettel megoldani. Azt viszont le lehet olvasni róla, <i>merre visz</i>.</p>
   <span class="folio">3</span>
 </section>
 
 <section class="pg chap" data-name="1.1 · Háromszáz év egy lapon">
   <p class="kicker">1.1, a dinamika rövid története</p>
   <h2>Háromszáz év egy lapon</h2>
-  <p class="dropcap">Newton két égitest mozgását képlettel írta le. Három égitestre ugyanez nem sikerült, sem neki, sem az utódainak. A kudarcból új kérdés született, és az új kérdésből új tudomány.</p>
+  <p class="dropcap">Newton két égitest mozgását képlettel írta le. Háromra ez nem sikerült, sem neki, sem az utódainak. Kétszáz évig próbálták, aztán Poincaré más kérdést tett fel.</p>
   <table class="mtab">
     <tr><th>Mikor</th><th>Ki</th><th>Mi változott</th></tr>
     <tr><td>1666</td><td>Newton</td><td>A mozgás differenciálegyenlet, a bolygópálya a megoldása.</td></tr>
@@ -97,89 +97,89 @@ KV.lapok('strogatz',String.raw`
     <tr><td>1970-es évek</td><td>Ruelle, Takens, May, Feigenbaum</td><td>Örvénylés, állatpopulációk, és közös törvény a káoszhoz vezető úton.</td></tr>
     <tr><td>1970-es évek</td><td>Mandelbrot, Winfree</td><td>A fraktálok nyelve; a szív és a napi ritmus geometriája.</td></tr>
   </table>
-  <div class="takeaway"><b>A fordulat</b>Newton menetrendet írt az égnek. Poincaré térképet rajzolt hozzá: nem az érkezés percét olvasod le róla, hanem azt, hová vezethet egyáltalán út.</div>
+  <div class="takeaway"><b>A fordulat</b>Newton menetrendet írt az égnek, Poincaré térképet. A térképről nem olvasod le az érkezés percét, csak azt, hová vezet egyáltalán út. Sokszor ez a fontosabb.</div>
   <span class="folio">4</span>
 </section>
 
 <section class="pg chap" data-name="1.2 · Az állapot">
   <p class="kicker">1.2, az állapot</p>
   <h2>Mennyi tudás kell a jövőhöz?</h2>
-  <p class="dropcap">Egy rugóra kötött testről elég-e tudni, hol van? Nem. Ugyanazon a helyen lehet kifelé és befelé menet is. Kell a sebessége. A kettő együtt az <i>állapot</i>: a legkevesebb szám, amelyből a folytatás már következik.</p>
-  <figure class="fig">${lengo}<figcaption>Tömeg, rugó és csillapító. A test egy, a leíró szám kettő.</figcaption></figure>
-  <p>A mozgásegyenlet másodrendű: $m\ddot x+b\dot x+kx=0.$ Nevezzük el az állapot két számát, legyen $x_1=x$ és $x_2=\dot x.$ Ekkor az egy egyenletből két elsőrendű lesz:</p>
+  <p class="dropcap">Egy rugóra kötött testről nem elég tudni, hol van. Ugyanazon a helyen járhat kifelé is, befelé is, tehát a sebessége is kell. A kettő együtt az <i>állapot</i>, vagyis a legkevesebb szám, amelyből a folytatás már következik.</p>
+  <figure class="fig">${lengo}<figcaption>Tömeg, rugó és csillapító. Egy test, két szám.</figcaption></figure>
+  <p>A mozgásegyenlet másodrendű: $m\ddot x+b\dot x+kx=0.$ Ha az állapot két számát külön elnevezzük, $x_1=x$ és $x_2=\dot x,$ akkor egy egyenletből két elsőrendű lesz:</p>
   <div class="formula">$$\dot x_1=x_2,\qquad \dot x_2=-\frac{k}{m}\,x_1-\frac{b}{m}\,x_2$$</div>
-  <p>Ez a fogás mindig működik. Bármely ilyen rendszer felírható így, ahol a jobb oldal megmondja, <i>merre és milyen gyorsan</i> változik az állapot:</p>
+  <p>Bármely ilyen rendszer átírható így. A jobb oldal mondja meg, <i>merre és milyen gyorsan</i> változik az állapot:</p>
   <div class="formula">$$\dot x_i=f_i(x_1,\dots,x_n),\qquad i=1,\dots,n$$</div>
-  <p class="takeaway"><b>A tanulság</b>Az $n$ a rendszer dimenziója: ennyi számot kell most megmérned, hogy a jövő meg legyen határozva.</p>
+  <p class="takeaway"><b>Dimenzió</b>Az $n$ a rendszer dimenziója. Ennyi számot kell most megmérned ahhoz, hogy a jövő meg legyen határozva.</p>
   <span class="folio">5</span>
 </section>
 
 <section class="pg chap" data-name="1.2 · A fázistér">
   <p class="kicker">1.2, a fázistér</p>
   <h2>A mozgásból rajz lesz</h2>
-  <p class="dropcap">Az állapot két szám, két szám pedig egy pont a síkon. Amíg a test mozog, a pont vándorol, és nyomot hagy. Ez a nyom a <i>pálya</i>, a sík, amelyen fut, a <i>fázissík</i>. Több változónál fázistérnek hívjuk.</p>
+  <p class="dropcap">Két szám egy pont a síkon. Ha a test mozog, a pont is vándorol, és nyomot hagy. A nyom a <i>pálya</i>, a sík a <i>fázissík</i>. Több változónál fázistérnek hívjuk.</p>
   <figure class="fig">${palya}<figcaption>Csillapított rugó. Balra két görbe az időben, jobbra ugyanez egyetlen spirál. A vörös pontok ugyanahhoz a pillanathoz tartoznak.</figcaption></figure>
-  <p>A fázissík nem az a tér, amelyben a test mozog. A vízszintes tengely a hely, a függőleges a sebesség. A spirál azt meséli el, hogy a lengés egyre kisebb, és a pont az origóba, a nyugalomba tart.</p>
-  <p>Bökj rá a sík bármely pontjára: ott is átfut egy pálya, és csak egy. Ha kettő keresztezné egymást, a kereszteződésben a test nem tudná, merre menjen tovább. Az egyenlet viszont mindenhol egyetlen irányt ad.</p>
-  <p class="takeaway"><b>Megfordítjuk az irányt</b>Az egyenlet minden pontba egy kis nyilat tesz. Ha elég nyilat látsz, a pályát szemmel is végig tudod követni, képletre nincs szükség.</p>
+  <p>A fázissík nem az a tér, amelyben a test mozog. Vízszintesen a hely van rajta, függőlegesen a sebesség. A spirál azt jelenti, hogy a lengés egyre kisebb, és a pont az origóba, a nyugalomba tart.</p>
+  <p>A sík minden pontján átmegy egy pálya, és csak egy. Ha kettő keresztezné egymást, a kereszteződésben a test nem tudná, merre menjen tovább. Az egyenlet viszont mindenhol egyetlen irányt ad.</p>
+  <p class="takeaway"><b>Visszafelé is működik</b>Az egyenlet minden pontba egy kis nyilat tesz. Ha elég nyilat felrajzolsz, a pályát szemmel is végigköveted, képlet nélkül.</p>
   <span class="folio">6</span>
 </section>
 
 <section class="pg chap" data-name="1.2 · Az inga teljes képe">
   <p class="kicker">1.2, az inga</p>
   <h2>Az inga minden mozgása egyszerre</h2>
-  <p class="dropcap">A súrlódásmentes inga egyenlete rövid, mégsem oldható meg szinusszal és koszinusszal. A képe viszont elsőre olvasható.</p>
+  <p class="dropcap">A súrlódásmentes inga egyenlete egy sor, mégsem oldható meg szinusszal és koszinusszal. A képe viszont olvasható.</p>
   <div class="formula">$$\ddot x+\frac{g}{L}\sin x=0\;\Longrightarrow\;\dot x_1=x_2,\;\; \dot x_2=-\frac{g}{L}\sin x_1$$</div>
   <figure class="fig">${fazis}<figcaption>Vízszintesen a kitérés szöge, függőlegesen a szögsebesség. Arany: lengés. Barna: átfordulás. Vörös: a határ a kettő között.</figcaption></figure>
-  <p>A zárt görbéken az inga ide-oda leng. A hullámzó vonalakon annyi az energiája, hogy átpördül, és mindig egy irányba forog. A vörös görbén éppen a tetőig jutna, de odaérni végtelen időbe telik.</p>
-  <p>A közepén a nyugvó inga áll, a két szélső pontban a fejjel lefelé egyensúlyozó. Mindkettő egyensúly, de az egyik köré gyűrűk rajzolódnak, a másikról minden lecsúszik. Ezt a különbséget hívjuk <i>stabilitásnak</i>.</p>
+  <p>A zárt görbéken az inga ide-oda leng. A hullámzó vonalakon elég az energiája ahhoz, hogy átpördüljön, ezért mindig egy irányba forog. A vörös görbén éppen a tetőig jutna, csak végtelen ideig tart odaérnie.</p>
+  <p>Középen a nyugvó inga van, a két szélső pontban a fejjel lefelé egyensúlyozó. Mindkettő egyensúly. Az egyik köré gyűrűk rajzolódnak, a másikról minden lecsúszik. Ez a <i>stabilitás</i>, és a könyv jó része erről szól.</p>
   <span class="folio">7</span>
 </section>
 
 <section class="pg chap" data-name="1.2 · Mennyit ér a kis szög?">
   <p class="kicker">1.2, a kis szögű közelítés</p>
   <h2>Mennyit ér a kis szög?</h2>
-  <p class="dropcap">Az iskolában az inga lengésideje nem függ attól, mekkorát leng. Ez csak azért jön ki, mert a $\sin x$ helyére $x$ kerül. A csere kényelmes, de ára van.</p>
+  <p class="dropcap">Az iskolában az inga lengésideje nem függ attól, mekkorát leng. Ez csak azért jön ki, mert a $\sin x$ helyére $x$ kerül. Kényelmes csere, de nem ingyenes.</p>
   <figure class="fig">${ido}<figcaption>A valódi lengésidő a kis szögű értékhez mérve. A szaggatott vonal az iskolai jóslat.</figcaption></figure>
   <div class="formula">$$T_0=2\pi\sqrt{\frac{L}{g}},\qquad \frac{T}{T_0}=\frac{1}{\operatorname{agm}\bigl(1,\cos\tfrac{A}{2}\bigr)}$$</div>
-  <p>Itt $A$ a legnagyobb kitérés, az agm pedig a számtani–mértani közép: a két szám számtani és mértani közepét addig ismételjük, amíg össze nem érnek.</p>
+  <p>Az $A$ a legnagyobb kitérés. Az agm a számtani–mértani közép: a két szám számtani és mértani közepét addig ismételjük, amíg össze nem érnek. Néhány lépés elég.</p>
   <table class="mtab">
     <tr><th>Kitérés</th><th>T / T₀</th><th>Mit jelent?</th></tr>
     <tr><td>10°</td><td class="n">1,0019</td><td>Egy ingaóra naponta 2,7 percet tévedne.</td></tr>
     <tr><td>90°</td><td class="n">1,1803</td><td>18 százalék hiba, szabad szemmel is látszik.</td></tr>
     <tr><td>179°</td><td class="n">3,9011</td><td>Az inga szinte megáll a tetőn.</td></tr>
   </table>
-  <p>A lengésidő hibája még csak pontatlanság. A közelítés súlyosabb bűne, hogy az átfordulást <i>egyáltalán nem ismeri</i>.</p>
+  <p>A lengésidő hibája még csak pontatlanság. Nagyobb baj, hogy a közelítés az átfordulást <i>egyáltalán nem ismeri</i>.</p>
   <span class="folio">8</span>
 </section>
 
 <section class="pg chap" data-name="1.2 · Ahol az összeadás elromlik">
   <p class="kicker">1.2, a nemlinearitás</p>
   <h2>Ahol az összeadás elromlik</h2>
-  <p class="dropcap">Egy rendszer <i>lineáris</i>, ha a jobb oldalon a változók csak első hatványon, számmal szorozva állnak. Amint két változó összeszorzódik, vagy valamelyik négyzetre emelve, gyök alatt vagy szinuszban áll, például $x_2^2$ vagy $\sin x_1,$ a rendszer nemlineáris.</p>
-  <p>A lineáris rendszer darabokra szedhető. Megoldod a részeket, összeadod, és kész: ez a <i>szuperpozíció</i>. Erre épül a hídon a terhek összegzése és a hang felbontása tiszta hangokra.</p>
+  <p class="dropcap">Egy rendszer <i>lineáris</i>, ha a jobb oldalon a változók csak első hatványon, számmal szorozva állnak. Ha két változó összeszorzódik, vagy valamelyik négyzeten, gyök alatt vagy szinuszban áll, például $x_2^2$ vagy $\sin x_1,$ akkor nemlineáris.</p>
+  <p>A lineáris rendszer szétszedhető. Megoldod a részeket, összeadod, kész. Ez a <i>szuperpozíció</i>. Erre épül a terhek összegzése egy hídon, és a hang felbontása is tiszta hangokra.</p>
   <figure class="fig">${osszeg}<figcaption>Arany: indítás 120 fokról. Vörös szaggatott: a 40 és a 80 fokos indítás összege. Két kis szögű lengésidőnyi mozgás.</figcaption></figure>
-  <p>A rugónál a két görbe fedi egymást. Az ingánál eleinte még hasonlítanak, aztán a legnagyobb eltérés eléri a 181 fokot: az összeg már az ellenkező oldalra teszi az ingát.</p>
-  <p class="takeaway"><b>Miért nehéz a nemlineáris?</b>Mert a részek hatnak egymásra. Az egész nem a részek összege, ezért nem lehet részenként kiszámolni. Egyben kell megérteni, és erre való a kép.</p>
+  <p>A rugónál a két görbe fedi egymást. Az ingánál eleinte még hasonlítanak, aztán a legnagyobb eltérés eléri a 181 fokot. Az összeg ekkor már az ellenkező oldalra teszi az ingát.</p>
+  <p class="takeaway"><b>Miért nehéz?</b>Mert a részek hatnak egymásra, és nem lehet őket külön kiszámolni. Aki másodrendű hatásokkal méretezett, az ismeri: ott a terheket kell összeadni, nem az eredményeket.</p>
   <span class="folio">9</span>
 </section>
 
 <section class="pg chap" data-name="1.2 · Az idő mint harmadik irány">
   <p class="kicker">1.2, időfüggő rendszerek</p>
   <h2>Az idő mint harmadik irány</h2>
-  <p class="dropcap">Mi van, ha kívülről lökdösik a rendszert? Az inga jövője ekkor attól is függ, éppen hol tart a lökés. Két szám kevés, kell egy harmadik is: legyen az idő maga is változó, $x_3=t.$</p>
+  <p class="dropcap">Ha kívülről lökdösik az ingát, a jövője attól is függ, hol tart éppen a lökés. Két szám ehhez kevés. A harmadik maga az idő, $x_3=t.$</p>
   <div class="formula">$$\begin{aligned}\dot x_1&=x_2,\qquad \dot x_3=1\\ \dot x_2&=-\sin x_1-b\,x_2+F\cos(\omega x_3)\end{aligned}$$</div>
-  <p>Az új egyenlet semmitmondónak látszik: az idő egységnyi sebességgel telik. Mégis sokat nyerünk vele. A pályák egy mozdulatlan háromdimenziós képbe kerülnek, és megint érvényes, hogy nem metszik egymást.</p>
+  <p>Az új egyenlet szinte semmit nem mond, csak annyit, hogy az idő egységnyi sebességgel telik. Mégis megéri. A pályák egy mozdulatlan háromdimenziós képbe kerülnek, és megint érvényes, hogy nem metszik egymást.</p>
   <figure class="fig">${hajtott}<figcaption>Hajtott, csillapított inga ($b=0{,}5,$ $F=1{,}15,$ $\omega=2/3).$ A két indítás szabad szemmel azonos.</figcaption></figure>
-  <p>Síkban a pályák útját állják egymásnak, ezért ott nem fér el a káosz. Három irányban már kikerülhetik egymást. A két inga nagyjából nyolc kis szögű lengésidőnyi ideig együtt jár, azután mindkettő a maga útját járja.</p>
-  <p class="takeaway"><b>A tanulság</b>A káoszhoz nem kell sok alkatrész. Három változó és egy kevés nemlinearitás elég.</p>
+  <p>Síkban a pályák elállják egymás útját, ezért ott nem fér el a káosz. Három irányban kikerülhetik egymást. Az ábrán a két inga nagyjából nyolc kis szögű lengésidőnyi ideig együtt jár, aztán elválnak.</p>
+  <p class="takeaway"><b>Mennyi kell hozzá?</b>Kevés. Három változó és egy kis nemlinearitás már elég lehet a káoszhoz.</p>
   <span class="folio">10</span>
 </section>
 
 <section class="pg chap" data-name="1.3 · A dinamika térképe">
   <p class="kicker">1.3, a dinamika térképe</p>
   <h2>A dinamika térképe</h2>
-  <p class="dropcap">Strogatz egyetlen táblára rendezi az egész tárgyat. Lefelé az számít, hány szám az állapot, oldalra az, hogy a részek összeadhatók-e. Íme a felosztás, rövidítve.</p>
+  <p class="dropcap">Strogatz egyetlen táblára rendezi az egész tárgyat. Lefelé az számít, hány szám az állapot, oldalra az, hogy a részek összeadhatók-e. Rövidítve így néz ki.</p>
   <table class="mtab terkep">
     <tr><th>Változók</th><th>Lineáris</th><th>Nemlineáris</th></tr>
     <tr><td>n = 1</td><td>növekedés, bomlás, kondenzátor kisülése</td><td>telítődő populáció, átbillenés</td></tr>
@@ -188,27 +188,27 @@ KV.lapok('strogatz',String.raw`
     <tr><td>n ≫ 1</td><td>kristályrács rezgései</td><td>ideghálózat, összehangolódó lézerek</td></tr>
     <tr><td>folytonos</td><td>hullám, hővezetés, kvantummechanika</td><td>örvénylés, általános relativitás, élet</td></tr>
   </table>
-  <p>Balról jobbra eltűnik az összeadhatóság, fentről lefelé nő a szabadság. Egyetlen változóval nincs rezgés, mert az egyenesen a pont nem fordulhat vissza. Kettővel lehet ritmus, hárommal már káosz is.</p>
+  <p>Egyetlen változóval nincs rezgés, mert az egyenesen a pont nem fordulhat vissza. Kettővel már lehet ritmus, hárommal káosz is. A mérnöki képzés nagy része a bal oldali oszlopban zajlik. A szerkezetek nem mindig maradnak ott.</p>
   <figure class="fig hatar">${sarkany}<figcaption>A régi térképek szélére szörnyeket rajzoltak. A jobb alsó sarok ma is ilyen vidék.</figcaption></figure>
-  <p class="takeaway"><b>Merre megyünk?</b>A nemlineáris oszlopon haladunk lefelé: előbb az egyenes, aztán a sík, végül a három dimenzió és a káosz.</p>
+  <p class="takeaway"><b>Merre megyünk?</b>A nemlineáris oszlopon lefelé. Előbb az egyenes, aztán a sík, végül a három dimenzió és a káosz.</p>
   <span class="folio">11</span>
 </section>
 
 <section class="pg chap" data-name="Összefoglaló · 1. fejezet">
   <p class="kicker">1. fejezet, összefoglaló</p>
-  <h2>Amit ebből a fejezetből magaddal viszel</h2>
+  <h2>Ami ebből megmarad</h2>
   <ul class="sumlist">
-    <li><b>Állapot.</b> A legkevesebb szám, amelyből a jövő már következik. Az ingánál kettő: szög és szögsebesség.</li>
+    <li><b>Állapot.</b> A legkevesebb szám, amelyből a jövő már következik. Az ingánál kettő, a szög és a szögsebesség.</li>
     <li><b>Fázistér.</b> Az állapotok tere. A mozgás itt pálya, és két pálya nem metszi egymást.</li>
     <li><b>Nemlineáris.</b> A részek hatnak egymásra, ezért a megoldások nem adhatók össze.</li>
     <li><b>Dimenzió.</b> Egy változónál nincs rezgés, kettőnél nincs káosz, háromnál már lehet.</li>
-    <li><b>Kép a képlet helyett.</b> Nem a pontos helyet keressük, hanem azt, milyen sorsok lehetségesek.</li>
+    <li><b>Rajz.</b> A pontos hely helyett először azt keressük, milyen sorsok lehetségesek.</li>
   </ul>
   <div class="qs">
     <p class="qs-h">Gondold tovább</p>
     <ol>
-      <li>Egy pohár forró tea hűl a szobában. Hány szám az állapota? Lehet-e benne lengés?</li>
-      <li>Az inga fázisképén miért óramutató járása szerint futnak a zárt görbék? Nézd meg az előjelet a felső félsíkon!</li>
+      <li>Egy pohár forró tea hűl a szobában. Hány szám az állapota, és lehet-e benne lengés?</li>
+      <li>Az inga fázisképén a zárt görbék az óramutató járása szerint futnak. Miért? A felső félsíkon az előjel elárulja.</li>
       <li>Írd át elsőrendű rendszerré: $\ddot x=-x^3.$ Lineáris vagy nemlineáris? Hány dimenziós?</li>
     </ol>
   </div>
@@ -217,17 +217,17 @@ KV.lapok('strogatz',String.raw`
 
 <section class="pg chap" data-name="Kísérlet · útmutató">
   <p class="kicker">kísérlet, útmutató</p>
-  <h2>Hogyan olvasd a kísérletet?</h2>
-  <p class="dropcap">A következő lapon két inga indul ugyanabból az állapotból. Az arany a valódi, a kék az iskolai, kis szögű. A háttérben fénypontok sodródnak az inga fázissíkján: megmutatják, merre visz az egyenlet.</p>
+  <h2>Mire figyelj a kísérletben?</h2>
+  <p class="dropcap">Két inga indul ugyanabból az állapotból. Az arany a valódi, a kék az iskolai, kis szögű. A háttérben fénypontok sodródnak az inga fázissíkján, arra, amerre az egyenlet viszi őket.</p>
   <ol class="steps">
     <li><b>Kis lengés.</b> Tíz fokról a két inga együtt jár. Ezért hiszünk a közelítésnek.</li>
-    <li><b>Nagy lengés.</b> 120 fokról a kék siet. Az arany pálya nem kör, hanem szem alakú.</li>
-    <li><b>Majdnem a tetőn.</b> 179 fokról az arany sokáig habozik. A pálya a határgörbéhez simul.</li>
-    <li><b>Átfordulás.</b> Az arany körbeforog, a kék csak nagyobbat leng: a közelítés ezt a mozgást nem ismeri.</li>
+    <li><b>Nagy lengés.</b> 120 fokról a kék siet. Az arany pálya nem kör, inkább szem alakú.</li>
+    <li><b>Majdnem a tetőn.</b> 179 fokról az arany sokáig alig mozdul. A pályája a határgörbéhez simul.</li>
+    <li><b>Átfordulás.</b> Az arany körbeforog, a kék csak nagyobbat leng. Ezt a mozgást a közelítés nem ismeri.</li>
     <li><b>Csillapítás.</b> A gyűrűkből spirál lesz, és mindkét inga a középpontba tart.</li>
   </ol>
-  <p>A képre is kattinthatsz: az inga onnan indul, ahová böktél. Vízszintesen a szöget, függőlegesen a szögsebességet választod. A szögsebesség egysége $\sqrt{g/L}.$</p>
-  <p class="takeaway"><b>Figyeld meg</b>Az energia egyetlen száma eldönti a sorsot. Csillapítás nélkül 1 alatt leng, 1 fölött átfordul, 1-nél a határon jár.</p>
+  <p>A képre kattintva az inga onnan indul, ahová böktél. Vízszintesen a szöget, függőlegesen a szögsebességet választod, ennek egysége $\sqrt{g/L}.$</p>
+  <p class="takeaway"><b>Figyeld az energiát</b>Csillapítás nélkül ez az egy szám dönt. 1 alatt leng, 1 fölött átfordul, 1-nél a határon jár.</p>
   <span class="folio">13</span>
 </section>
 

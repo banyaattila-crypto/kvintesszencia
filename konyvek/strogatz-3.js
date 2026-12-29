@@ -71,11 +71,11 @@ KV.lapok('strogatz',String.raw`
 <section class="pg chap" data-name="3. fejezet · Bifurkációk">
   <p class="kicker">3. fejezet, bifurkációk</p>
   <h2>Egy csavar, amelyen minden múlik</h2>
-  <p class="dropcap">Tegyél egy könyvet egy álló vonalzóra. Még egyet, és még egyet. Sokáig semmi sem történik, a vonalzó egyenes marad. Aztán egy újabb vékony füzet, és a vonalzó hirtelen kihajlik. A teher alig változott, a szerkezet viselkedése teljesen.</p>
-  <figure class="fig">${nyito}<figcaption>Merev rúd, alul rugalmas csukló. A kritikus teher fölött már csak dőlve tud megállni, de hogy merre, azt egy lehelet dönti el.</figcaption></figure>
-  <p>Eddig rögzített görbéket olvastunk. Most egy csavart is adunk melléjük, vagyis egy <i>paramétert</i>: terhet, halászatot, pumpálást. Ahogy tekerjük, a görbe elmozdul, és egyszer csak fixpontok tűnnek el, születnek, vagy szerepet cserélnek.</p>
+  <p class="dropcap">Állíts fel egy vonalzót, és tegyél a tetejére egy könyvet. Még egyet, és még egyet. Sokáig semmi sem történik. Aztán jön egy vékony füzet, és a vonalzó kihajlik. A teher alig változott, a szerkezet viselkedése teljesen.</p>
+  <figure class="fig">${nyito}<figcaption>Merev rúd, alul rugalmas csukló. A kritikus teher fölött már csak dőlve tud megállni. Hogy merre, az egy leheleten múlik.</figcaption></figure>
+  <p>Eddig rögzített görbéket olvastunk. Most egy csavart is adunk melléjük, egy <i>paramétert</i>. Lehet teher, halászat vagy pumpálás. Ahogy tekerjük, a görbe elmozdul, és egyszer csak fixpontok tűnnek el, születnek, vagy szerepet cserélnek.</p>
   <div class="formula">$$\dot x=f(x,r)$$</div>
-  <p>Ezt a fordulatot hívjuk <i>bifurkációnak</i>, azaz elágazásnak. A fejezet három alaptípust mutat be, és egy mérnöki kérdést jár körbe: miért nem figyelmeztet a baj?</p>
+  <p>Ez a <i>bifurkáció</i>, magyarul elágazás. Három alaptípusa lesz, és egy kérdés, amely minden mérnököt érdekel: miért nem szól előre a baj?</p>
   <span class="folio">29</span>
 </section>
 
@@ -85,16 +85,16 @@ KV.lapok('strogatz',String.raw`
   <p class="dropcap">Vissza a pontyos tóhoz, amely ezer halat tart el, és magától évi 50 százalékkal gyarapodna. Mostantól minden évben kifogunk belőle $H$ darabot, akármennyien vannak.</p>
   <div class="formula">$$\dot N=0{,}5\,N\left(1-\frac N{1000}\right)-H$$</div>
   <figure class="fig">${halasz}<figcaption>Balra évi 60, 125 és 160 hal. Jobbra ugyanez egy képen: folytonos a stabil, szaggatott az instabil egyensúly.</figcaption></figure>
-  <p>A halászat lefelé tolja a parabolát. Két metszéspont közül a jobb oldali stabil, ez a tó állománya. A bal oldali a küszöb. Minél többet halászunk, annál közelebb kerülnek egymáshoz. Évi 125 halnál összeérnek, fölötte egyik sincs. Nincs hol megállni: a tó kiürül.</p>
+  <p>A halászat lefelé tolja a parabolát. A jobb oldali metszéspont stabil, ez a tó állománya. A bal oldali a küszöb. Minél többet halászunk, annál közelebb kerülnek egymáshoz. Évi 125 halnál összeérnek, fölötte egyik sincs, és a tó kiürül.</p>
   <p>A neve <i>nyereg–csomó bifurkáció</i>. Közelről mindig parabolát látunk, ezért az egyszerűsített alakja $\dot x=r-x^2.$</p>
-  <p class="takeaway"><b>A csalóka rész</b>Évi 120 halnál még 600 hal él a tóban, szemre rendben van. Öttel több, és nincs többé egyensúly.</p>
+  <p class="takeaway"><b>A csalóka rész</b>Évi 120 halnál még 600 hal él a tóban, szemre minden rendben. Öttel több még éppen elmegy, afölött nincs egyensúly.</p>
   <span class="folio">30</span>
 </section>
 
 <section class="pg chap" data-name="3.1 · A baj előjele">
   <p class="kicker">3.1, a kritikus lelassulás</p>
   <h2>Van-e előjele az összeomlásnak?</h2>
-  <p class="dropcap">Van, csak nem ott, ahol keresnéd. Nem a halak számát kell nézni, hanem azt, milyen gyorsan tér vissza az állomány egy kis zavar után.</p>
+  <p class="dropcap">Van, csak máshol kell keresni. A halak száma keveset árul el. Azt kell nézni, milyen gyorsan tér vissza az állomány egy kis zavar után.</p>
   <table class="mtab">
     <tr><th>Halászat, hal/év</th><th>Egyensúlyi állomány</th><th>Időállandó, év</th></tr>
     <tr><td>0</td><td class="n">1000</td><td class="n">2,0</td></tr>
@@ -102,81 +102,81 @@ KV.lapok('strogatz',String.raw`
     <tr><td>120</td><td class="n">600</td><td class="n">10,0</td></tr>
     <tr><td>124</td><td class="n">545</td><td class="n">22,4</td></tr>
   </table>
-  <p>Az állomány szelíden fogy, az időállandó viszont elszáll. A két fixpont közeledtével a görbe egyre laposabb a stabil pontnál, és a lapos görbe lassan húz vissza. Ez a <i>kritikus lelassulás</i>.</p>
+  <p>Az állomány szelíden fogy, az időállandó viszont elszáll. Ahogy a két fixpont közeledik, a görbe egyre laposabb a stabil pontnál, és a lapos görbe lassan húz vissza. Ez a <i>kritikus lelassulás</i>.</p>
   <figure class="fig">${omlik}<figcaption>Ezer halról indulva. Évi 100-nál megáll. Évi 130-nál a tó 55 év alatt ürül ki, és ebből 44 évet 700 és 300 között tölt.</figcaption></figure>
-  <p>A határon túl még egy meglepetés vár. A fixpont eltűnt, de a helyén a görbe alig negatív, ezért a rendszer ott hosszan elidőz. Évtizedekig úgy tűnik, hogy csak lassú fogyásról van szó.</p>
-  <p class="takeaway"><b>A tanulság</b>Ha egy rendszer egyre nehezebben heveri ki az apró zavarokat, közel járhat a határhoz, akármilyen jó az állapota.</p>
+  <p>A határon túl sem borul minden azonnal. A fixpont eltűnt, de a helyén a görbe alig negatív, ezért a rendszer ott hosszan elidőz. Évtizedekig lassú fogyásnak látszik, pedig már nincs hol megállnia.</p>
+  <p class="takeaway"><b>Mit érdemes mérni?</b>A visszatérés idejét. Ha egy rendszer egyre nehezebben heveri ki az apró zavarokat, közel járhat a határhoz, akármilyen jónak látszik az állapota.</p>
   <span class="folio">31</span>
 </section>
 
 <section class="pg chap" data-name="3.2–3.3 · Átváltás a küszöbön">
   <p class="kicker">3.2 és 3.3, transzkritikus bifurkáció</p>
   <h2>A lézer és a járvány közös képlete</h2>
-  <p class="dropcap">Van, amikor a nulla mindig egyensúly. Ha nincs foton, nem lesz lézerfény, ha nincs beteg, nem lesz járvány. Ez a fixpont nem tűnhet el, de elveszítheti a stabilitását.</p>
+  <p class="dropcap">Van, amikor a nulla mindig egyensúly. Foton nélkül nincs lézerfény, beteg nélkül nincs járvány. Ez a fixpont nem tűnhet el, de elveszítheti a stabilitását.</p>
   <figure class="fig">${valt}<figcaption>A küszöb alatt a nulla stabil. Fölötte instabil lesz, és egy új állapot veszi át a szerepét.</figcaption></figure>
-  <p><b>Lézer.</b> Minden foton újabbakat vált ki a gerjesztett atomokból, közben sok kiszökik a tükrökön. Gyenge pumpálásnál a szökés győz. A küszöb fölött a sokszorozódás, és a lámpából lézer lesz. A fény saját magát fékezi, mert elhasználja a gerjesztést.</p>
+  <p><b>Lézer.</b> Minden foton újabbakat vált ki a gerjesztett atomokból, közben sok kiszökik a tükrökön. Gyenge pumpálásnál a szökés győz, a küszöb fölött a sokszorozódás. Ekkor lesz a lámpából lézer. A fény saját magát fékezi, mert elhasználja a gerjesztést.</p>
   <p><b>Járvány.</b> Legyen $R$ az, hány embert fertőz meg egy beteg, amíg meggyógyul, és tegyük fel, hogy a betegség nem hagy védettséget. A betegek $i$ arányára, a gyógyulás idejével mérve:</p>
   <div class="formula">$$\frac{di}{d\tau}=(R-1)\,i-R\,i^2,\qquad i^*=1-\frac1R$$</div>
   <p>Ha $R<1,$ a járvány magától kihal. Ha $R=1{,}5,$ hosszú távon a népesség harmada beteg. A lézer egyenletének ugyanez az alakja, csak más betűkkel.</p>
-  <p class="takeaway"><b>Átváltás, nem eltűnés</b>A két fixpont áthalad egymáson, és szerepet cserél. Az egyszerűsített alak: $\dot x=rx-x^2.$</p>
+  <p class="takeaway"><b>Szerepcsere</b>A két fixpont áthalad egymáson, és a stabilitás átkerül a másikra. Az egyszerűsített alak $\dot x=rx-x^2.$</p>
   <span class="folio">32</span>
 </section>
 
 <section class="pg chap" data-name="3.4 · A rúd egyenlete">
   <p class="kicker">3.4, a nyomott rúd</p>
   <h2>Két nyomaték párviadala</h2>
-  <p class="dropcap">Vegyük a lehető legegyszerűbb nyomott szerkezetet: egy merev, $L$ hosszú rudat, alul $c$ merevségű rugalmas csuklóval, a tetején függőleges $P$ teherrel. Egyetlen szám írja le, a függőlegestől mért $x$ szög.</p>
+  <p class="dropcap">A lehető legegyszerűbb nyomott szerkezet: egy merev, $L$ hosszú rúd, alul $c$ merevségű rugalmas csuklóval, a tetején függőleges $P$ teherrel. Egyetlen szám írja le, a függőlegestől mért $x$ szög.</p>
   <figure class="fig">${ketnyom}<figcaption>Jobbra: a rugó egyenese és a teher szinuszgörbéje. Ahol metszik egymást, ott áll meg a rúd.</figcaption></figure>
   <p>Ha a rúd elmozdul, a rugó $c\,x$ nyomatékkal húzza vissza, a teher $PL\sin x$ nyomatékkal dönti tovább. Erős csillapításnál a szög sebessége a kettő különbségével arányos. Alkalmas időegységgel egyetlen paraméter marad:</p>
   <div class="formula">$$\dot x=\lambda\sin x-x,\qquad \lambda=\frac{PL}{c}=\frac{P}{P_{kr}}$$</div>
   <p>Az $x=0$ mindig egyensúly, a meredekség ott $\lambda-1.$ Ha $\lambda<1,$ a rugó az erősebb, és az egyenes állapot stabil. Ha $\lambda>1,$ a legkisebb kitérést is a teher nyeri meg. A kritikus teher tehát $P_{kr}=c/L.$</p>
-  <p class="takeaway"><b>Mennyire valódi?</b>A folytonos rúdnál a rugó szerepét a hajlítási merevség veszi át. Két végén csuklós rúdra Euler képlete: $P_{kr}=\pi^2EI/L^2.$ Más a szám, de az elágazás típusa ugyanez.</p>
+  <p class="takeaway"><b>Mennyire valódi?</b>A folytonos rúdnál a rugó szerepét a hajlítási merevség veszi át. Két végén csuklós rúdra Euler képlete $P_{kr}=\pi^2EI/L^2.$ Más a szám, az elágazás típusa ugyanez.</p>
   <span class="folio">33</span>
 </section>
 
 <section class="pg chap" data-name="3.4 · A villa">
   <p class="kicker">3.4, villabifurkáció</p>
   <h2>Az egyenes út kettéágazik</h2>
-  <p class="dropcap">A kritikus teher fölött az egyenes állapot nem szűnik meg, csak megállhatatlan lesz. Két oldalán egyszerre két új egyensúly születik: jobbra dőlt és balra dőlt. A rajz olyan, mint egy kétágú villa, és innen a neve is.</p>
+  <p class="dropcap">A kritikus teher fölött az egyenes állapot megmarad, csak megállhatatlan lesz. Két oldalán egyszerre két új egyensúly születik, egy jobbra és egy balra dőlt. A rajz kétágú villára hasonlít, innen a neve.</p>
   <figure class="fig">${villa}<figcaption>Jobbra a potenciáltáj: egy völgy, majd két völgy és köztük egy domb. A pont a dombról indul, és valamelyik völgybe gurul.</figcaption></figure>
   <table class="mtab">
     <tr><th>Teher, P / Pkr</th><th>1,01</th><th>1,05</th><th>1,10</th><th>1,50</th></tr>
     <tr><td>Dőlés</td><td class="n">14,0°</td><td class="n">30,8°</td><td class="n">42,9°</td><td class="n">85,7°</td></tr>
   </table>
-  <p>A villa oldalra indul, függőleges érintővel. Egy százalék többletteher már 14 fokos dőlést okoz! A folytonos rúd sem kegyesebb. A rugalmas elmélet szerint a két végén csuklós rúdnál 1,5 százalék többlet elég ahhoz, hogy a közepe a hossz 11 százalékával kitérjen.</p>
-  <p>A szerkezet szimmetrikus, a megoldás mégsem az. Az egyenlet nem tünteti ki sem a jobb, sem a bal oldalt, a rúdnak viszont választania kell. Ezt hívjuk <i>szimmetriasértésnek</i>. Az egyszerűsített alak: $\dot x=rx-x^3.$</p>
+  <p>A villa oldalra indul, függőleges érintővel. Egy százalék többletteher már 14 fokos dőlést okoz. A folytonos rúd sem kegyesebb. A rugalmas elmélet szerint a két végén csuklós rúdnál 1,5 százalék többlet elég ahhoz, hogy a közepe a hossz 11 százalékával kitérjen.</p>
+  <p>A szerkezet szimmetrikus, a megoldás nem az. Az egyenlet nem tünteti ki sem a jobb, sem a bal oldalt, a rúdnak viszont választania kell. Ez a <i>szimmetriasértés</i>. Az egyszerűsített alak $\dot x=rx-x^3.$</p>
   <span class="folio">34</span>
 </section>
 
 <section class="pg chap" data-name="3.4 · A veszélyes villa">
   <p class="kicker">3.4, szubkritikus villabifurkáció</p>
   <h2>A jóindulatú és az alattomos</h2>
-  <p class="dropcap">A mi rudunk jóindulatú: ha átlépi a határt, dől, de megáll. A nagy kitérés segít neki. Van, ahol éppen fordítva van: a nagyobb kitérés gyengít, és a szerkezet nem megáll, hanem elszalad.</p>
+  <p class="dropcap">A mi rudunk jóindulatú. Ha átlépi a határt, dől, de megáll, mert a nagy kitérés segít neki. Van, ahol fordítva van. Ott a nagyobb kitérés gyengít, és a szerkezet elszalad.</p>
   <div class="formula">$$\dot x=rx+x^3-x^5$$</div>
   <figure class="fig">${alatt}<figcaption>Az ágak visszafelé indulnak, csak messze kint fordulnak meg. A nyilak a teher fel- és visszavételét követik.</figcaption></figure>
-  <p>Az instabil ágak most a kritikus érték <i>alatt</i> vannak, és egyre szorosabbra zárják a biztonságos sávot. A −1/4 és a 0 között az egyenes állapot stabil ugyan, de egy nagyobb lökés átlendíti a küszöbön. A kritikus értéken pedig nem lassú dőlés jön, hanem ugrás.</p>
-  <p>Visszafelé sem ugyanazon az úton jövünk. Hiába csökkented a terhet a kritikus alá, a rendszer kint marad, és csak −1/4-nél ugrik vissza. Ez a <i>hiszterézis</i>: a mai állapot a múlttól is függ.</p>
-  <p class="takeaway"><b>Mérnökszemmel</b>A tengelyirányban nyomott vékony hengerhéj ilyen. Ezért tönkremegy jóval a számított kritikus teher alatt, és ezért kell a tervezésénél erősen csökkentett értékkel számolni.</p>
+  <p>Az instabil ágak most a kritikus érték <i>alatt</i> vannak, és egyre szorosabbra zárják a biztonságos sávot. A −1/4 és a 0 között az egyenes állapot stabil ugyan, de egy nagyobb lökés átlendíti a küszöbön. A kritikus értéken pedig a lassú dőlés helyett ugrás jön.</p>
+  <p>Visszafelé más az út. Hiába csökkented a terhet a kritikus alá, a rendszer kint marad, és csak −1/4-nél ugrik vissza. Ez a <i>hiszterézis</i>, vagyis a mai állapot a múlttól is függ.</p>
+  <p class="takeaway"><b>Mérnökszemmel</b>A tengelyirányban nyomott vékony hengerhéj ilyen. Jóval a számított kritikus teher alatt tönkremegy, ezért a tervezésénél erősen csökkentett értékkel kell számolni.</p>
   <span class="folio">35</span>
 </section>
 
 <section class="pg chap" data-name="3.5 · Mikor hanyagolható el a tehetetlenség?">
   <p class="kicker">3.5, dimenziótlanítás</p>
   <h2>Mit jelent az, hogy „elég nagy”?</h2>
-  <p class="dropcap">A rúdnál csendben elhagytuk a tehetetlenséget, mondván, hogy a csillapítás erős. De mihez képest erős? Egy newtonméter-másodperc se nem sok, se nem kevés. Csak azonos mértékegységű mennyiségeket lehet összemérni.</p>
-  <p>A teljes egyenlet: $\Theta\ddot x+b\dot x=PL\sin x-c\,x,$ ahol $\Theta$ a tehetetlenségi nyomaték. Osszuk el $c$-vel, és mérjük az időt $T=b/c$ egységben:</p>
+  <p class="dropcap">A rúdnál szó nélkül elhagytuk a tehetetlenséget, mondván, hogy a csillapítás erős. De mihez képest? Egy newtonméter-másodperc se nem sok, se nem kevés. Csak azonos mértékegységű mennyiségeket lehet összemérni.</p>
+  <p>A teljes egyenlet $\Theta\ddot x+b\dot x=PL\sin x-c\,x,$ ahol $\Theta$ a tehetetlenségi nyomaték. Osszuk el $c$-vel, és mérjük az időt $T=b/c$ egységben:</p>
   <div class="formula">$$\varepsilon\,x''+x'=\lambda\sin x-x,\qquad \varepsilon=\frac{\Theta c}{b^2},\quad \lambda=\frac{PL}{c}$$</div>
-  <p>Öt adatból kettő maradt. És megvan a válasz: a tehetetlenség akkor hanyagolható el, ha $\varepsilon\ll1,$ vagyis $b^2\gg\Theta c.$</p>
+  <p>Öt adatból kettő maradt, és megvan a válasz is. A tehetetlenség akkor hanyagolható el, ha $\varepsilon\ll1,$ vagyis $b^2\gg\Theta c.$</p>
   <figure class="fig">${gyors}<figcaption>Hat indítás, ε = 0,04, λ = 1,5. Mindegyik szinte függőlegesen rázuhan a vörös görbére, és azon csúszik tovább.</figcaption></figure>
-  <p>Marad egy zavaró kérdés. A teljes egyenletnek kezdeti sebesség is kell, az egyszerűsítettnek nem. Hová lett? A rajz megmutatja: a kezdeti sebességet a csillapítás egy pillanat alatt, nagyjából $\varepsilon$ idő alatt felemészti. Az egyszerűsített egyenlet csak ezután érvényes.</p>
-  <p class="takeaway"><b>A módszer haszna</b>Kevesebb paraméter, kevesebb kísérlet. Két szerkezet, amelynek azonos az ε és a λ értéke, ugyanúgy viselkedik, bármekkora is.</p>
+  <p>Egy dolog még zavaró. A teljes egyenletnek kezdeti sebesség is kell, az egyszerűsítettnek nem. Hová lett? A rajzon látszik: a csillapítás nagyjából $\varepsilon$ idő alatt felemészti. Az egyszerűsített egyenlet csak ezután érvényes.</p>
+  <p class="takeaway"><b>Mire jó ez?</b>Kevesebb paraméter, kevesebb kísérlet. Két szerkezet, amelynek azonos az ε és a λ értéke, ugyanúgy viselkedik, bármekkora is. A kismintakísérlet is ezen áll vagy bukik.</p>
   <span class="folio">36</span>
 </section>
 
 <section class="pg chap" data-name="3.6 · A valódi rúd sosem egyenes">
   <p class="kicker">3.6, tökéletlen bifurkáció</p>
   <h2>A valódi rúd sosem egyenes</h2>
-  <p class="dropcap">Tökéletesen egyenes rúd csak a papíron van. Legyen a rugó nyugalmi helyzete egy kicsit ferde, $x_0$ szögű. Ennyi elég, hogy a villa szétessen.</p>
+  <p class="dropcap">Tökéletesen egyenes rúd csak a papíron van. Legyen a rugó nyugalmi helyzete egy kicsit ferde, $x_0$ szögű. Ennyitől szétesik a villa.</p>
   <div class="formula">$$\dot x=\lambda\sin x-(x-x_0)$$</div>
   <figure class="fig">${ferde}<figcaption>Nincs többé éles határ. A ferde rúd az első perctől dől, és a kritikus teher közelében felgyorsul.</figcaption></figure>
   <table class="mtab">
@@ -184,45 +184,45 @@ KV.lapok('strogatz',String.raw`
     <tr><td>Pontos szög</td><td class="n">2,0°</td><td class="n">4,0°</td><td class="n">9,8°</td><td class="n">17,5°</td></tr>
     <tr><td>Közelítés</td><td class="n">2,0°</td><td class="n">4,0°</td><td class="n">10,0°</td><td class="n">20,0°</td></tr>
   </table>
-  <p>A közelítés kis szögre, $\sin x\approx x$ helyettesítéssel adódik: $x\approx x_0/(1-\lambda).$ A statikus ráismer: ez a másodrendű hatások nagyítótényezője, $1/(1-1/\alpha_{cr}),$ amelyet az EN 1993-1-1 5.2.2. szakasza is használ.</p>
-  <p class="takeaway"><b>A tanulság</b>A kritikus teher a valóságban nem esemény, hanem egy szám, amelyhez közeledve a hibák felnagyítódnak. Fél teherig még csak kétszeresre, kilenctizednél már majdnem kilencszeresre.</p>
+  <p>A közelítés kis szögre, $\sin x\approx x$ helyettesítéssel adódik: $x\approx x_0/(1-\lambda).$ Statikusnak ismerős. Ez a másodrendű hatások nagyítótényezője, $1/(1-1/\alpha_{cr}),$ amelyet az EN 1993-1-1 5.2.2. szakasza is használ.</p>
+  <p class="takeaway"><b>A kritikus teher a valóságban</b>Egy szám, amelyhez közeledve a hibák felnagyítódnak. Fél tehernél még csak kétszeresre, kilenctizednél már majdnem kilencszeresre. Mire odaérsz, ez a rúd már 34 fokban dől.</p>
   <span class="folio">37</span>
 </section>
 
 <section class="pg chap" data-name="3.6 · Az átpattanó ív">
   <p class="kicker">3.6, ugrás és hiszterézis</p>
   <h2>Az átpattanó ív</h2>
-  <p class="dropcap">Nyomd meg egy befőttesüveg domború fedelét! Enged egy kicsit, aztán egyszer csak átkattan. A legegyszerűbb ilyen szerkezet két lapos, egymásnak támaszkodó rúd.</p>
+  <p class="dropcap">Nyomd meg egy befőttesüveg domború fedelét. Enged egy kicsit, aztán átkattan. A legegyszerűbb ilyen szerkezet két lapos, egymásnak támaszkodó rúd.</p>
   <figure class="fig">${pattan}<figcaption>Az x a csúcs magassága az eredetihez mérve: +1 a terheletlen, −1 az átfordult állapot.</figcaption></figure>
-  <p>Ahogy a csúcs süllyed, a rudak rövidülnek, és egyre nagyobb erővel feszülnek ellene. Közben viszont egyre laposabban is állnak, így egyre kevesebbet ér az erejük. Lapos ívnél a kettő együtt:</p>
+  <p>Ahogy a csúcs süllyed, a rudak rövidülnek, és egyre nagyobb erővel feszülnek ellene. Közben egyre laposabban is állnak, így egyre kevesebbet ér az erejük. Lapos ívnél a kettő együtt:</p>
   <div class="formula">$$\dot x=x-x^3-p,\qquad p=\frac{P}{EA\,(h/a)^3}$$</div>
-  <p>Növeld a terhet! A felső ágon haladsz, amíg $p=0{,}385$-nél az egyensúly összeér az instabil ággal, és eltűnik. A csúcs átzuhan az alsó ágra. Ha most leveszed a terhet, nem jön vissza: felfelé kell húzni, ugyanekkora erővel.</p>
-  <p><b>Példa.</b> Acél, $A=1000\ \mathrm{mm^2},$ $a=2$ m, $h=10$ cm. Az átpattanás ereje 10,1 kN, a rudakban ekkor 175 MPa a nyomófeszültség. Az acél még rugalmas, a szerkezet mégis átpattant. A számítás akkor igaz, ha a rudak közben maguk nem hajlanak ki.</p>
+  <p>Ha növeled a terhet, a felső ágon haladsz, amíg $p=0{,}385$-nél az egyensúly összeér az instabil ággal, és eltűnik. A csúcs átzuhan az alsó ágra. Ha most leveszed a terhet, nem jön vissza. Felfelé kell húzni, ugyanekkora erővel.</p>
+  <p><b>Példa.</b> Acél, $A=1000\ \mathrm{mm^2},$ $a=2$ m, $h=10$ cm. Az átpattanás ereje 10,1 kN, a rudakban ekkor 175 MPa a nyomófeszültség. Az acél még rugalmas, a szerkezet mégis átpattant. Feszültségre megfelel, stabilitásra nem. A számítás akkor igaz, ha a rudak közben maguk nem hajlanak ki.</p>
   <span class="folio">38</span>
 </section>
 
 <section class="pg chap" data-name="3.6 · Két csavar térképe">
   <p class="kicker">3.6, a csúcskatasztrófa</p>
   <h2>Két csavar térképe</h2>
-  <p class="dropcap">Mi van, ha nemcsak a terhet, hanem az ív magasságát is változtatjuk? Két paraméter van, tehát térképet rajzolhatunk. Nem azt ábrázoljuk, hol áll a rendszer, hanem azt, <i>hány helyen</i> állhat meg.</p>
+  <p class="dropcap">Változtassuk a teher mellett az ív magasságát is. Két paraméter van, tehát térképet rajzolhatunk. Azt ábrázoljuk rajta, <i>hány helyen</i> állhat meg a rendszer.</p>
   <div class="formula">$$\dot x=h+rx-x^3$$</div>
   <figure class="fig">${csucs}<figcaption>A színezett sávban két stabil állapot van és köztük egy instabil. A két határvonal a csúcsban összesimul.</figcaption></figure>
   <p>A határ ott van, ahol két egyensúly éppen összeér, vagyis ahol $f$ és a deriváltja egyszerre nulla. A deriváltból $x^2=r/3,$ ezt visszahelyettesítve:</p>
   <div class="formula">$$h_c=\pm\frac{2r}3\sqrt{\frac r3}$$</div>
   <p>Kis $r$-nél, vagyis egészen lapos ívnél a teher folyamatosan nyomja át a csúcsot, nincs ugrás. Nagyobb $r$-nél a függőleges út keresztülvág a sávon, és a túlsó szélén jön a zuhanás. Az $r=1$ esetben $h_c=0{,}385,$ ez az előző lap értéke.</p>
-  <p class="takeaway"><b>Egy kép, minden eset</b>A villa, a tökéletlen villa és az átpattanás ugyanennek a térképnek különböző útvonalai.</p>
+  <p class="takeaway"><b>Ugyanaz a térkép</b>A villa, a tökéletlen villa és az átpattanás csak három különböző útvonal rajta.</p>
   <span class="folio">39</span>
 </section>
 
 <section class="pg chap" data-name="3.7 · Az erdő és a hernyók">
   <p class="kicker">3.7, rovarjárvány</p>
   <h2>Az erdő és a hernyók</h2>
-  <p class="dropcap">Kanada fenyveseiben van egy lepke, amelynek hernyója évekig alig látható, aztán egyszer csak letarolja az erdőt. Ludwig és munkatársai 1978-ban egyetlen egyenlettel magyarázták meg, miért ilyen hirtelen.</p>
+  <p class="dropcap">Kanada fenyveseiben él egy lepke, amelynek hernyója évekig alig látható, aztán egyszer csak letarolja az erdőt. Ludwig és munkatársai 1978-ban egyetlen egyenlettel magyarázták meg, miért ilyen hirtelen.</p>
   <figure class="fig">${hernyo}<figcaption>Egyenes: szaporodás fejenként. Görbe: a madarak pusztítása fejenként. A két szaggatott egyenes a két határhelyzet.</figcaption></figure>
-  <p>Két hatás küzd. A hernyók szaporodnak, amíg van lomb. A madarak kevés hernyóval nem törődnek, soknál rákapnak, de egy idő után jóllaknak. Dimenziótlan alakban:</p>
+  <p>A hernyók szaporodnak, amíg van lomb. A madarak kevés hernyóval nem törődnek, soknál rákapnak, de egy idő után jóllaknak. Dimenziótlan alakban:</p>
   <div class="formula">$$x'=rx\left(1-\frac xk\right)-\frac{x^2}{1+x^2}$$</div>
-  <p>Legyen $k=10.$ Ha $r=0{,}5,$ három egyensúly van: a madarak 0,68-nál kordában tartják a hernyókat, a 7,3 a kitörés szintje, köztük a 2 a küszöb. Ahogy az erdő nő, az $r$ lassan emelkedik. Amikor eléri a 0,56-ot, a menedék eltűnik, és a létszám 1,1-ről 7,7-re ugrik.</p>
-  <p>Visszafelé nem elég 0,56 alá menni. A kitörés csak $r=0{,}38$ alatt szűnik meg. Ez ugyanaz a hiszterézis, mint az ívnél, csak itt a teher szerepét az erdő kora játssza.</p>
+  <p>Legyen $k=10.$ Ha $r=0{,}5,$ három egyensúly van. A madarak 0,68-nál kordában tartják a hernyókat, a 7,3 a kitörés szintje, köztük a 2 a küszöb. Ahogy az erdő nő, az $r$ lassan emelkedik. Amikor eléri a 0,56-ot, a menedék eltűnik, és a létszám 1,1-ről 7,7-re ugrik.</p>
+  <p>Visszafelé nem elég 0,56 alá menni. A kitörés csak $r=0{,}38$ alatt szűnik meg. Ez az ív hiszterézise, csak itt a teher szerepét az erdő kora játssza.</p>
   <span class="folio">40</span>
 </section>
 
@@ -230,17 +230,17 @@ KV.lapok('strogatz',String.raw`
   <p class="kicker">3. fejezet, kidolgozott feladatok</p>
   <h2>Három feladat, végigszámolva</h2>
   <ol class="steps">
-    <li><b>Mennyire dől a rúd 10 százalék túlterhelésnél?</b> Az egyensúly feltétele $\lambda\sin x=x.$ Kis szögre $\sin x\approx x-x^3/6,$ ebből $x^2=6\,(1-1/\lambda).$ Ha $\lambda=1{,}1,$ akkor $x=0{,}739$ radián, azaz 42,3 fok. A pontos érték 42,9 fok. A közelítés tehát még itt is egy fokon belül jó.</li>
-    <li><b>Kvóta vagy hajószám?</b> Szabályozhatjuk a halászatot úgy is, hogy nem a kifogott mennyiség rögzített, hanem a ráfordítás: mindig az állomány $e$ szerese a fogás évente. Az egyenlet $\dot N=0{,}5N(1-N/1000)-eN,$ az egyensúly $N^*=1000\,(1-2e).$ Ez nem omlik össze, csak $e=0{,}5$-nél folyamatosan fogy nullára: átváltás, nem eltűnés. A legnagyobb tartós fogás $e=0{,}25$-nél ugyanúgy évi 125 hal. A nyereség azonos, a kockázat nem.</li>
+    <li><b>Mennyire dől a rúd 10 százalék túlterhelésnél?</b> Az egyensúly feltétele $\lambda\sin x=x.$ Kis szögre $\sin x\approx x-x^3/6,$ ebből $x^2=6\,(1-1/\lambda).$ Ha $\lambda=1{,}1,$ akkor $x=0{,}739$ radián, azaz 42,3 fok. A pontos érték 42,9 fok. A közelítés még itt is egy fokon belül jó.</li>
+    <li><b>Kvóta vagy hajószám?</b> A halászatot úgy is szabályozhatjuk, hogy a kifogott mennyiség helyett a ráfordítást rögzítjük. Ekkor mindig az állomány $e$ szerese a fogás évente. Az egyenlet $\dot N=0{,}5N(1-N/1000)-eN,$ az egyensúly $N^*=1000\,(1-2e).$ Ez nem omlik össze, csak $e=0{,}5$-nél folyamatosan nullára fogy. A legnagyobb tartós fogás $e=0{,}25$-nél ugyanúgy évi 125 hal. A nyereség azonos, a kockázat nem.</li>
     <li><b>Lelassulás a villánál.</b> Milyen gyorsan heveri ki a zavart az $\dot x=rx-x^3$ rendszer a villa két oldalán? Az origóban a meredekség $r,$ tehát $r<0$ esetén $\tau=1/|r|.$ A két új egyensúly $\pm\sqrt r,$ ott a meredekség $r-3r=-2r,$ az időállandó $1/(2r).$ A határon mindkettő végtelen. A lelassulás itt is előjel.</li>
   </ol>
-  <p class="takeaway"><b>Recept</b>Írd fel az $f=0$ és a $\partial f/\partial x=0$ feltételt együtt. A közös megoldás mindig egy bifurkációs pont jelöltje.</p>
+  <p class="takeaway"><b>Recept</b>Írd fel együtt az $f=0$ és a $\partial f/\partial x=0$ feltételt. A közös megoldás mindig egy bifurkációs pont jelöltje.</p>
   <span class="folio">41</span>
 </section>
 
 <section class="pg chap" data-name="Összefoglaló · 3. fejezet">
   <p class="kicker">3. fejezet, összefoglaló</p>
-  <h2>Amit ebből a fejezetből magaddal viszel</h2>
+  <h2>Ami ebből megmarad</h2>
   <table class="mtab">
     <tr><th>Típus</th><th>Alak</th><th>Mi történik?</th><th>Példa</th></tr>
     <tr><td>nyereg–csomó</td><td>$r-x^2$</td><td>két fixpont összeér, eltűnik</td><td>halászat, ív</td></tr>
@@ -256,7 +256,7 @@ KV.lapok('strogatz',String.raw`
   <div class="qs">
     <p class="qs-h">Gondold tovább</p>
     <ol>
-      <li>A kétfokos ferdeségű rudat a kritikus teher fölé terheled, majd átlököd a másik oldalra. Ott marad-e? Próbáld ki a kísérletben 1,05-ös és 1,3-es tehernél is!</li>
+      <li>A kétfokos ferdeségű rudat a kritikus teher fölé terheled, majd átlököd a másik oldalra. Ott marad-e? A kísérletben 1,05-ös és 1,3-es tehernél is megnézheted.</li>
       <li>Kétszeres magasságú ív, minden más azonos. Hányszorosára nő az átpattanás ereje, és a feszültség?</li>
       <li>Milyen bifurkáció van az $\dot x=r+\cos x$ egyenletben, és melyik $r$ értékeknél?</li>
     </ol>
@@ -266,16 +266,16 @@ KV.lapok('strogatz',String.raw`
 
 <section class="pg chap" data-name="Kísérlet · útmutató (3. fejezet)">
   <p class="kicker">kísérlet, útmutató</p>
-  <h2>Hogyan olvasd a kísérletet?</h2>
-  <p class="dropcap">Balra a szerkezet, jobbra a térképe. A teher csúszkáját te kezeled, a fénylő pont pedig megmutatja, hol tart a szerkezet az egyensúlyi ágakon. Folytonos vonal: stabil. Szaggatott: instabil. A halvány csík az eddigi útja.</p>
+  <h2>Mire figyelj a kísérletben?</h2>
+  <p class="dropcap">Balra a szerkezet, jobbra a térképe. A teher csúszkáját te kezeled, a fénylő pont mutatja, hol tart a szerkezet az egyensúlyi ágakon. A folytonos vonal stabil, a szaggatott instabil. A halvány csík az eddigi útja.</p>
   <ol class="steps">
-    <li><b>Tökéletes rúd.</b> Vidd a terhet 1,3 fölé! Merre dől? Kezdd újra: lehet, hogy most a másik oldalra.</li>
-    <li><b>Lökd meg!</b> 1 alatt visszaáll. Közvetlenül 1 alatt is, de feltűnően lassan. Ez a kritikus lelassulás.</li>
-    <li><b>Ferde rúd.</b> Már kis tehernél dől. Told 1,3-ra a terhet, lökd át a másik oldalra, aztán csökkentsd! Egyszer csak magától visszacsapódik.</li>
+    <li><b>Tökéletes rúd.</b> Vidd a terhet 1,3 fölé, és nézd meg, merre dől. Kezdd újra. Lehet, hogy most a másik oldalra.</li>
+    <li><b>Lökd meg.</b> 1 alatt visszaáll. Közvetlenül 1 alatt is, de feltűnően lassan. Ez a kritikus lelassulás.</li>
+    <li><b>Ferde rúd.</b> Már kis tehernél dől. Told 1,3-ra a terhet, lökd át a másik oldalra, aztán csökkentsd. Egyszer csak magától visszacsapódik.</li>
     <li><b>Átpattanó ív.</b> Kapcsold be az önműködő terhelést, és nézd, ahogy a pont hurkot rajzol. A hurok a hiszterézis.</li>
-    <li><b>Lapos ív.</b> Csökkentsd a magasságot nullára! A kék görbe S alakja kisimul, és vele az ugrás is eltűnik: átléptél a 39. lap csúcsán. Ami vékony hurok marad, az csak a mozgás késése.</li>
+    <li><b>Lapos ív.</b> Csökkentsd a magasságot nullára. A kék görbe S alakja kisimul, és az ugrás is eltűnik, mert átléptél a 39. lap csúcsán. A maradék vékony hurok csak a mozgás késése.</li>
   </ol>
-  <p class="takeaway"><b>Figyeld az időállandót</b>Minden ugrás előtt megnő. Ha csak ezt az egy számot látnád, akkor is megjósolhatnád a bajt.</p>
+  <p class="takeaway"><b>Figyeld az időállandót</b>Minden ugrás előtt megnő. Ha csak ezt az egy számot látnád, abból is gyanakodhatnál.</p>
   <span class="folio">43</span>
 </section>
 

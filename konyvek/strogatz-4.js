@@ -58,22 +58,22 @@ KV.lapok('strogatz',String.raw`
 <section class="pg chap" data-name="4. fejezet · Áramlások a körön">
   <p class="kicker">4. fejezet, áramlások a körön</p>
   <h2>A kör visszavezet</h2>
-  <p class="dropcap">Az egyenesen nem lehetett rezegni, mert a pont sosem fordul vissza. De mi van, ha nem is kell visszafordulnia? Hajlítsd össze az egyenest gyűrűvé, és a pont előre haladva is hazaér.</p>
-  <figure class="fig">${hajlit}<figcaption>Mindkét helyen végig jobbra, illetve körbe tart az út. A különbség a tér alakja.</figcaption></figure>
+  <p class="dropcap">Az egyenesen nem lehetett rezegni, mert a pont sosem fordul vissza. Hajlítsd össze az egyenest gyűrűvé, és nem is kell visszafordulnia. Előre haladva is hazaér.</p>
+  <figure class="fig">${hajlit}<figcaption>A pont mindkét rajzon végig előre halad. Csak a tér alakja más.</figcaption></figure>
   <p>Az állapot most egy szög, a szokásos jele $\theta.$ Szög írja le az óramutatót, a szívverés pillanatnyi szakaszát, a Hold fázisát és azt is, hol jár egy futó a körpályán.</p>
   <div class="formula">$$\dot\theta=f(\theta)$$</div>
-  <p>Ezzel az egyetlen változóval már van ritmus. A fejezet kérdése pedig az, amelyre két ritmus találkozásakor választ várunk: mikor igazodnak egymáshoz, és mikor csúsznak el örökre?</p>
+  <p>Ehhez a ritmushoz egyetlen változó elég. A fejezet két ritmus találkozásáról szól. Mikor igazodnak egymáshoz, és mikor csúsznak el örökre?</p>
   <span class="folio">45</span>
 </section>
 
 <section class="pg chap" data-name="4.1 · Mi fér el egy körön?">
   <p class="kicker">4.1, vektormező a körön</p>
   <h2>Mi fér el egy körön?</h2>
-  <p class="dropcap">Tegyél egy iránytűt sűrű olajba, és mérd a tű szögét északtól! Minél inkább keresztben áll, annál erősebben fordítja a mágneses tér. Erős csillapításnál, alkalmas időegységgel:</p>
+  <p class="dropcap">Tegyél egy iránytűt sűrű olajba, és mérd a tű szögét északtól. Minél inkább keresztben áll, annál erősebben fordítja a mágneses tér. Erős csillapításnál, alkalmas időegységgel:</p>
   <div class="formula">$$\dot\theta=-\sin\theta$$</div>
   <figure class="fig">${tu}<figcaption>Észak stabil, dél instabil. A kiterített rajz két szélén ugyanaz a pont áll.</figcaption></figure>
-  <p>A két dél a bal oldali rajzon egyetlen irány. Ezért jobb a kör: ott nem kell külön észben tartani, hogy a szélek össze vannak varrva.</p>
-  <p>Nem minden egyenlet rajzolható körre. A $\dot\theta=\theta$ például nem: a 0 és a 360 fok ugyanaz az irány, a képlet mégis két különböző sebességet adna rá. A szabály egyszerű. Egy teljes kör után $f$-nek ugyanazt kell mondania:</p>
+  <p>A két dél a kiterített rajzon ugyanaz az irány. Ezért jobb a kör, ott nem kell külön észben tartani, hogy a szélek össze vannak varrva.</p>
+  <p>Nem minden egyenlet rajzolható körre. A $\dot\theta=\theta$ például nem. A 0 és a 360 fok ugyanaz az irány, a képlet mégis két különböző sebességet adna rá. Egy teljes kör után $f$-nek ugyanazt kell mondania:</p>
   <div class="formula">$$f(\theta+2\pi)=f(\theta)$$</div>
   <p class="takeaway"><b>Fixpont vagy forgás</b>A körön két sors van. Ha van stabil fixpont, a pont megáll. Ha $f$ sehol sem nulla, örökké körbejár. A kettő egyszerre nem fordul elő.</p>
   <span class="folio">46</span>
@@ -82,10 +82,10 @@ KV.lapok('strogatz',String.raw`
 <section class="pg chap" data-name="4.2 · Egyenletes körbejárás">
   <p class="kicker">4.2, egyenletes oszcillátor</p>
   <h2>Mikor találkoznak a mutatók?</h2>
-  <p class="dropcap">A legegyszerűbb ritmus az állandó sebességű forgás, $\dot\theta=\omega.$ Egy kör ideje $T=2\pi/\omega.$ Az érdekesség ott kezdődik, ahol kettő van belőle.</p>
-  <p>Délben a kis- és a nagymutató fedi egymást. Mikor fedi legközelebb? Ne a két mutatót nézd, hanem a köztük lévő szöget! Ez is egyenletesen nő, a két szögsebesség különbségével, és akkor telik le, amikor egy teljes kört megtett:</p>
+  <p class="dropcap">A legegyszerűbb ritmus az állandó sebességű forgás, $\dot\theta=\omega.$ Egy kör ideje $T=2\pi/\omega.$ Egyből ennyi tudható. Kettőből már több.</p>
+  <p>Délben a kis- és a nagymutató fedi egymást. Mikor fedi legközelebb? A két mutató helyett a köztük lévő szöget kell nézni. Ez is egyenletesen nő, a két szögsebesség különbségével, és akkor találkoznak, amikor egy teljes kört megtett:</p>
   <div class="formula">$$\dot\varphi=\omega_1-\omega_2,\qquad \frac1{T_{tal}}=\frac1{T_1}-\frac1{T_2}$$</div>
-  <p>A két mutatóra $1/60-1/720=11/720,$ tehát 65,5 percenként találkoznak. A számolás bármely két ritmusra jó. Két gitárhúr, az egyik 440, a másik 442 rezgés másodpercenként: a kettő együtt másodpercenként kétszer erősödik fel. A hangoló ezt a lüktetést, a <i>lebegést</i> hallgatja, és addig húz a kulcson, amíg el nem tűnik.</p>
+  <p>A két mutatóra $1/60-1/720=11/720,$ tehát 65,5 percenként találkoznak. Ugyanígy számolható bármely két ritmus. Két gitárhúr, az egyik 440, a másik 442 rezgés másodpercenként. Együtt másodpercenként kétszer erősödnek fel. A hangoló ezt a lüktetést, a <i>lebegést</i> hallgatja, és addig húz a kulcson, amíg el nem tűnik.</p>
   <figure class="fig">${lebeg}<figcaption>Két rezgés összege, az ábrán 22 és 20 rezgés másodpercenként. Vörös: a hangerő burkolója.</figcaption></figure>
   <p class="takeaway"><b>A fogás</b>Két ritmus helyett egyetlen számot figyelünk, a <i>fáziskülönbséget</i>. A fejezet hátralévő része erre épül.</p>
   <span class="folio">47</span>
@@ -94,7 +94,7 @@ KV.lapok('strogatz',String.raw`
 <section class="pg chap" data-name="4.3 · Aki nem egyenletesen forog">
   <p class="kicker">4.3, egyenetlen oszcillátor</p>
   <h2>Aki nem egyenletesen forog</h2>
-  <p class="dropcap">Forgass meg egy kereket, amelyre féloldalt nehezéket kötöttek! Az egyik oldalon a súly segít, a másikon fékez. A kör ugyanaz, a tempó nem.</p>
+  <p class="dropcap">Köss egy kerék egyik oldalára nehezéket, és forgasd meg. Az egyik oldalon a súly segít, a másikon fékez. A kör ugyanaz, a tempó nem.</p>
   <div class="formula">$$\dot\theta=\omega-a\sin\theta$$</div>
   <figure class="fig">${egyen}<figcaption>Jobbra a pontok egyenlő időközönként készült pillanatfelvételek. Ahol sűrűn állnak, ott lassú.</figcaption></figure>
   <p>Az $\omega$ az átlagos hajtás, az $a$ az egyenetlenség. A legnehezebb pont 90 foknál van, ott a sebesség csak $\omega-a.$ Ha $a$ eléri az $\omega$-t, a görbe hozzáér a tengelyhez, és a forgás megáll. Ez nyereg–csomó bifurkáció, csak most a körön. A körülfordulás ideje:</p>
@@ -110,24 +110,24 @@ KV.lapok('strogatz',String.raw`
 <section class="pg chap" data-name="4.3 · A szellem a szűkületben">
   <p class="kicker">4.3, szűk keresztmetszet</p>
   <h2>A szellem a szűkületben</h2>
-  <p class="dropcap">Nézd meg, mivel tölti az idejét a pont, ha $a$ már majdnem akkora, mint $\omega.$ Nem lassan forog, hanem áll, áll, áll, aztán hirtelen körbefut.</p>
+  <p class="dropcap">Mivel tölti az idejét a pont, ha $a$ már majdnem akkora, mint $\omega?$ Főleg várakozással. Áll, áll, áll, aztán hirtelen körbefut.</p>
   <figure class="fig">${szuk}<figcaption>a/ω = 0,99. A kör egyhatodán, a 90 fok körüli 60 fokos szakaszon megy el az idő 84 százaléka.</figcaption></figure>
   <p>Fixpont nincs, a nyoma mégis érezhető. Ott lassul le a pont, ahol egy hajszállal nagyobb $a$ esetén megállna. A fixpont kísértetének is szokták hívni.</p>
   <p>Mennyi ideig tart az átjutás? A szűkületben minden görbe parabola: $\dot x=r+cx^2,$ ahol $r$ a legkisebb sebesség, $c$ a görbület. A két végtelen közötti út ideje:</p>
   <div class="formula">$$T\approx\int_{-\infty}^{\infty}\frac{dx}{r+cx^2}=\frac{\pi}{\sqrt{rc}}$$</div>
-  <p><b>Ellenőrizzük a halastavon!</b> A 31. lapon évi 130 halnál 44 évig tartott, amíg az állomány 700-ról 300-ra fogyott. Ott $r=5$ hal évente, $c=0{,}0005.$ A képlet a teljes átjutásra 63 évet ad, a 700 és 300 közötti részre 44-et. Egyezik.</p>
-  <p class="takeaway"><b>Négyzetgyökös törvény</b>Ha négyszer közelebb mész a határhoz, a várakozás kétszeresére nő, mindegy, halról, kerékről vagy áramkörről van szó.</p>
+  <p><b>Ellenőrzés a halastavon.</b> A 31. lapon évi 130 halnál 44 évig tartott, amíg az állomány 700-ról 300-ra fogyott. Ott $r=5$ hal évente, $c=0{,}0005.$ A képlet a teljes átjutásra 63 évet ad, a 700 és 300 közötti részre 44-et. Egyezik.</p>
+  <p class="takeaway"><b>Négyzetgyökös törvény</b>Ha négyszer közelebb mész a határhoz, a várakozás kétszeresére nő. Halra, kerékre és áramkörre egyformán igaz.</p>
   <span class="folio">49</span>
 </section>
 
 <section class="pg chap" data-name="4.4 és 4.6 · Az inga és a szupravezető">
   <p class="kicker">4.4 és 4.6, egy egyenlet, két szerkezet</p>
   <h2>Az inga és a szupravezető</h2>
-  <p class="dropcap">Szerelj egy ingát motor tengelyére, amely állandó $M$ nyomatékkal forgatja, és legyen erős a csillapítás. </p>
+  <p class="dropcap">Szerelj egy ingát motor tengelyére, amely állandó $M$ nyomatékkal forgatja, és legyen erős a csillapítás.</p>
   <div class="formula">$$\theta'=\gamma-\sin\theta,\qquad \gamma=\frac{M}{mgL}$$</div>
   <figure class="fig">${motor}<figcaption>Ha γ kisebb 1-nél, az inga megáll ferdén. Fölötte forog, eleinte akadozva, aztán egyre egyenletesebben.</figcaption></figure>
   <p>Az átlagos fordulat az előző lapok képletéből $\sqrt{\gamma^2-1}.$ Tíz százalékkal a határ fölött még csak 0,46, pedig a súly nélküli motor 1,1-gyel forogna.</p>
-  <p>És most cseréld ki a szavakat! Két szupravezető közé tegyél vékony szigetelőt. Az elektronpárok átjutnak rajta, és erős csillapításnál az átkelés ugyanezt az egyenletet követi. Ez a <i>Josephson-átmenet</i>:</p>
+  <p>Most cseréld ki a szavakat. Két szupravezető közé tegyél vékony szigetelőt. Az elektronpárok átjutnak rajta, és erős csillapításnál az átkelés ugyanezt az egyenletet követi. Ez a <i>Josephson-átmenet</i>:</p>
   <table class="mtab">
     <tr><th>Inga</th><th>Josephson-átmenet</th></tr>
     <tr><td>a motor nyomatéka</td><td>a rákapcsolt áram</td></tr>
@@ -141,13 +141,13 @@ KV.lapok('strogatz',String.raw`
 <section class="pg chap" data-name="4.5 · A bogár és a lámpa">
   <p class="kicker">4.5, szentjánosbogarak</p>
   <h2>A bogár és a lámpa</h2>
-  <p class="dropcap">Délkelet-Ázsiában vannak fák, amelyeken éjszaka több ezer szentjánosbogár villan fel egyszerre. Nincs karmester. Hogy megértsük, kezdjük egyetlen bogárral, akinek egy lámpa villog.</p>
+  <p class="dropcap">Délkelet-Ázsiában vannak fák, amelyeken éjszaka több ezer szentjánosbogár villan fel egyszerre. Karmester nincs. Kezdjük egyetlen bogárral, amelynek egy lámpa villog.</p>
   <p>A bogár saját üteme $\omega,$ a lámpáé $\Omega.$ Ha a lámpa előbb villan, a bogár siet, ha később, lassít, legfeljebb $A$ mértékben. A lámpa előnye, a $\varphi$ fáziskülönbség így változik:</p>
   <div class="formula">$$\dot\varphi=\Omega-\omega-A\sin\varphi$$</div>
   <figure class="fig">${bogar}<figcaption>Ugyanaz az egyenlet, mint az ingáé. A fixpont itt azt jelenti: beállt az ütem.</figcaption></figure>
-  <p>Ha $|\Omega-\omega|\lt A,$ van stabil fixpont, a bogár <i>befogja</i> a lámpa ütemét. Nem villan egyszerre vele, hanem mindig ugyanannyival marad le:</p>
+  <p>Ha $|\Omega-\omega|\lt A,$ van stabil fixpont, a bogár <i>befogja</i> a lámpa ütemét. Ettől még nem villan vele egyszerre. Mindig ugyanannyival marad le:</p>
   <div class="formula">$$\sin\varphi^*=\frac{\Omega-\omega}{A}$$</div>
-  <p><b>Példa.</b> Egy bogár 0,9 másodpercenként villan, és legfeljebb 10 százalékot tud igazítani a tempóján. Akkor a 0,82 és 1,00 másodperc közötti ütemeket fogja be. Ha a lámpa 0,85-ös, a bogár 36 fokkal, 0,085 másodperccel jár mögötte. A 0,80-as lámpát már nem éri el: 12 másodpercenként egy teljes villanással lemarad.</p>
+  <p><b>Példa.</b> Egy bogár 0,9 másodpercenként villan, és legfeljebb 10 százalékot tud igazítani a tempóján. Akkor a 0,82 és 1,00 másodperc közötti ütemeket fogja be. Ha a lámpa 0,85-ös, a bogár 36 fokkal, 0,085 másodperccel jár mögötte. A 0,80-as lámpát már nem éri el, 12 másodpercenként egy teljes villanással lemarad.</p>
   <span class="folio">51</span>
 </section>
 
@@ -157,10 +157,10 @@ KV.lapok('strogatz',String.raw`
   <p class="dropcap">A lámpa nem figyel a bogárra. Két futó viszont egymásra figyel. Az egyik 80, a másik 90 másodperc alatt fut le egy kört. Magukban 12 percenként lekörözné a gyorsabb a lassabbat.</p>
   <p>Ha beszélgetnének, a gyorsabb lassít, a lassabb rákapcsol. Mindkettő a kettejük közti szög szerint:</p>
   <div class="formula">$$\begin{aligned}\dot\theta_1&=\omega_1-K_1\sin(\theta_1-\theta_2)\\ \dot\theta_2&=\omega_2+K_2\sin(\theta_1-\theta_2)\end{aligned}$$</div>
-  <p>Vond ki egymásból a kettőt, és megint a jól ismert egyenlet áll előtted, csak az igazodás most összeadódik:</p>
+  <p>A kettőt egymásból kivonva megint az előző lap egyenlete jön ki, csak az igazodás most összeadódik:</p>
   <div class="formula">$$\dot\varphi=(\omega_1-\omega_2)-(K_1+K_2)\sin\varphi$$</div>
-  <figure class="fig">${futok}<figcaption>A gyorsabb előnye. Ha nem figyelnek eléggé, sokáig úgy tűnik, összeáll, aztán megint elszakadnak.</figcaption></figure>
-  <p>A közös futás feltétele tehát $K_1+K_2>\omega_1-\omega_2.$ Mindegy, melyikük enged többet, csak együtt legyen elég. Az eredő tempó viszont függ tőle. Ha egyformán engednek, a közös kör 84,7 másodperces lesz. Aki kevésbé enged, annak a tempójához kerülnek közelebb.</p>
+  <figure class="fig">${futok}<figcaption>A gyorsabb előnye. Ha nem figyelnek eléggé, egy ideig együtt haladnak, aztán megint elszakadnak.</figcaption></figure>
+  <p>A közös futás feltétele $K_1+K_2>\omega_1-\omega_2.$ Mindegy, melyikük enged többet, csak együtt legyen elég. A közös tempó viszont függ tőle. Ha egyformán engednek, a kör 84,7 másodperces lesz. Aki kevésbé enged, annak a tempójához kerülnek közelebb. Aki dolgozott már két alvállalkozóval, annak ez nem újdonság.</p>
   <span class="folio">52</span>
 </section>
 
@@ -168,24 +168,24 @@ KV.lapok('strogatz',String.raw`
   <p class="kicker">mérnöki kitérő, a Millennium híd</p>
   <h2>Egy szép történet, amely nem igaz</h2>
   <p class="dropcap">2000. június 10-én megnyílt Londonban a Millennium gyalogoshíd. Ahogy megtelt, oldalirányban lengeni kezdett, az emberek a korlátba kapaszkodtak. Két nap múlva lezárták, és csak 2002 februárjában nyílt meg újra.</p>
-  <p>A népszerű magyarázat ide kívánkozik: a gyalogosok, mint a szentjánosbogarak, összehangolták a lépésüket, és közösen meglökték a hidat. Sok könyv így tanítja. A mérések viszont nem ezt mutatják.</p>
+  <p>A népszerű magyarázat ide kívánkozik. A gyalogosok, mint a szentjánosbogarak, összehangolták a lépésüket, és közösen meglökték a hidat. Sok könyv így tanítja. A mérések mást mutatnak.</p>
   <figure class="fig">${hid}<figcaption>Elvi ábra. Minden gyalogos levesz egy keveset a híd csillapításából. Amikor elfogy, a kis lengés magától megnő.</figcaption></figure>
   <p>Aki oldalra mozgó hídon lépked, az egyensúlyáért küzd, és közben átlagosan energiát ad a hídnak, akkor is, ha a saját ütemében megy. Olyan, mintha mindenki $\bar c$ mennyiségű <i>negatív csillapítást</i> vinne magával:</p>
   <div class="formula">$$c_{ered}=c_{hid}-N\,\bar c\quad\Longrightarrow\quad N_{kr}=\frac{c_{hid}}{\bar c}$$</div>
-  <p>Londonban ez nagyjából 160 ember volt. A lépések összehangolódása, ha volt is, csak utána jött: következmény, nem ok. A megoldás ennek megfelelően nem a gyalogosokat szabályozta, hanem csillapítókat kapott a híd.</p>
-  <p class="takeaway"><b>A tanulság</b>Attól, hogy egy egyenlet szépen illik egy jelenségre, még nem az magyarázza. Belykh és társai, <i>Nature Communications</i>, 2021.</p>
+  <p>Londonban ez nagyjából 160 ember volt. A lépések összehangolódása, ha volt is, csak utána jött, tehát következmény. A javítás is ehhez igazodott: a gyalogosokat békén hagyták, és a híd kapott csillapítókat.</p>
+  <p class="takeaway"><b>Óvatosan a szép egyenletekkel</b>Attól, hogy egy egyenlet illik egy jelenségre, még nem az magyarázza. Belykh és társai, <i>Nature Communications</i>, 2021.</p>
   <span class="folio">53</span>
 </section>
 
 <section class="pg chap" data-name="Kitekintés · Egy egész rét">
   <p class="kicker">kitekintés, a könyv 4. fejezetén túl</p>
   <h2>Egy egész rét</h2>
-  <p class="dropcap">Mi történik, ha nem kettő, hanem sok bogár figyel mindenki másra? Kuramoto Josiki 1975-ben talált rá olyan modellt, amely papíron is megoldható.</p>
+  <p class="dropcap">Mi történik, ha sok bogár figyel mindenki másra? Kuramoto Josiki 1975-ben talált rá olyan modellt, amely papíron is megoldható.</p>
   <div class="formula">$$\dot\theta_i=\omega_i+\frac KN\sum_{j=1}^{N}\sin(\theta_j-\theta_i)$$</div>
-  <p>A rendet egyetlen szám méri. Tegyél minden bogarat a körre a fázisa szerint, és keresd meg a súlypontjukat! Ha szétszórva állnak, a súlypont a középpontban van, $r=0.$ Ha egy kupacban, a kör szélén, $r=1.$</p>
+  <p>A rendet egyetlen szám méri. Tegyél minden bogarat a körre a fázisa szerint, és keresd meg a súlypontjukat. Ha szétszórva állnak, a súlypont a középpontban van, $r=0.$ Ha egy kupacban, a kör szélén, $r=1.$</p>
   <figure class="fig">${sokan}<figcaption>Balra: a csatolás a küszöbhöz mérve. A nyíl a súlypont. Jobbra a rend, végtelen sok bogárra számolva.</figcaption></figure>
-  <p>Gyenge csatolásnál nem kicsi rend van, hanem semmilyen. Egy küszöbnél aztán megjelenik egy mag, amely együtt villog, és egyre többeket ránt magával. Az ábra eloszlására, a széles szélű Lorentz-görbére pontos képlet is van: $r=\sqrt{1-K_{kr}/K}.$</p>
-  <p class="takeaway"><b>Ismerős?</b>A 3. fejezet villája: alatta csak a nulla, fölötte megszületik az új állapot. Itt nem egy szerkezet hajlik ki, hanem egy tömeg.</p>
+  <p>Gyenge csatolásnál semmilyen rend nincs, kicsi sem. Egy küszöbnél aztán megjelenik egy mag, amely együtt villog, és egyre többeket ránt magával. Az ábra eloszlására, a széles szélű Lorentz-görbére pontos képlet is van: $r=\sqrt{1-K_{kr}/K}.$</p>
+  <p class="takeaway"><b>Ismerős?</b>Ez a 3. fejezet villája. A küszöb alatt csak a nulla van, fölötte megszületik az új állapot. Ugyanaz az elágazás, csak itt egy egész rét ágazik el.</p>
   <span class="folio">54</span>
 </section>
 
@@ -194,19 +194,19 @@ KV.lapok('strogatz',String.raw`
   <h2>Három feladat, végigszámolva</h2>
   <ol class="steps">
     <li><b>Mekkora motor kell?</b> Egy 0,5 méteres karon 2 kilogrammos súlyt kell lassan körbeforgatni. A legnagyobb súlynyomaték $mgL=2\cdot9{,}81\cdot0{,}5=9{,}81$ Nm. Ennél kisebb nyomatékkal a kar megáll. Ha 10 százalék tartalékot adunk, 10,8 Nm, a kar forog, de az átlagos fordulata csak $0{,}458/1{,}1=42$ százaléka annak, amit a motor súly nélkül adna. Kétszeres nyomatéknál ez már 87 százalék.</li>
-    <li><b>Kinek a tempója győz?</b> A két futónál összeálláskor $\sin\varphi^*=(\omega_1-\omega_2)/(K_1+K_2).$ Ezt az első egyenletbe írva a közös szögsebesség $\dfrac{K_2\omega_1+K_1\omega_2}{K_1+K_2}.$ Ha a gyorsabb nem enged, $K_1=0,$ akkor $\omega_1$ marad: a lassabbnak kell felzárkóznia. Ez a bogár és a lámpa esete.</li>
-    <li><b>Milyen közel kell menni?</b> Mérés szerint egy szűkületen 10 óra az átjutás, és a paraméter 0,04-re van a határtól. Mikor lesz 40 óra? A várakozás a távolság négyzetgyökével fordítottan arányos, tehát a négyszereséhez tizenhatod akkora távolság kell: 0,0025.</li>
+    <li><b>Kinek a tempója győz?</b> A két futónál összeálláskor $\sin\varphi^*=(\omega_1-\omega_2)/(K_1+K_2).$ Ezt az első egyenletbe írva a közös szögsebesség $\dfrac{K_2\omega_1+K_1\omega_2}{K_1+K_2}.$ Ha a gyorsabb nem enged, $K_1=0,$ akkor $\omega_1$ marad, és a lassabbnak kell felzárkóznia. Ez a bogár és a lámpa esete.</li>
+    <li><b>Milyen közel kell menni?</b> Mérés szerint egy szűkületen 10 óra az átjutás, és a paraméter 0,04-re van a határtól. Mikor lesz 40 óra? A várakozás a távolság négyzetgyökével fordítottan arányos, tehát a négyszereséhez tizenhatod akkora távolság kell, 0,0025.</li>
   </ol>
-  <p class="takeaway"><b>Mérésnél fordítva is jó</b>Két átjutási időből kiszámolható, hol van a határ, anélkül hogy átlépnéd. Ez a kritikus lelassulás párja a túloldalon.</p>
+  <p class="takeaway"><b>Mérésnél fordítva is jó</b>Két átjutási időből kiszámolható, hol van a határ, anélkül hogy átmennél a túloldalra. Ez a kritikus lelassulás párja, csak a határ másik feléről nézve.</p>
   <span class="folio">55</span>
 </section>
 
 <section class="pg chap" data-name="Összefoglaló · 4. fejezet">
   <p class="kicker">4. fejezet, összefoglaló</p>
-  <h2>Amit ebből a fejezetből magaddal viszel</h2>
+  <h2>Ami ebből megmarad</h2>
   <ul class="sumlist">
     <li><b>Kör.</b> Egyetlen szög is adhat ritmust, mert a pont előre haladva visszaér.</li>
-    <li><b>Egy egyenlet.</b> $\dot\theta=\omega-a\sin\theta$ írja le a féloldalas kereket, a motoros ingát, a Josephson-átmenetet és a bogarat.</li>
+    <li><b>Egy egyenlet.</b> A $\dot\theta=\omega-a\sin\theta$ írja le a féloldalas kereket, a motoros ingát, a Josephson-átmenetet és a bogarat.</li>
     <li><b>Szűkület.</b> Az eltűnt fixpont helyén a rendszer elidőz. Az idő $1/\sqrt{\text{távolság}}$ szerint nő.</li>
     <li><b>Befogás.</b> Két ritmus akkor áll össze, ha az igazodás nagyobb, mint a tempók különbsége. Marad egy állandó késés.</li>
     <li><b>Óvatosság.</b> A szinkron néha ok, néha következmény. A híd lengését nem ez indította el.</li>
@@ -214,9 +214,9 @@ KV.lapok('strogatz',String.raw`
   <div class="qs">
     <p class="qs-h">Gondold tovább</p>
     <ol>
-      <li>Hányszor fedi egymást a kis- és a nagymutató egy nap alatt? Miért nem huszonnégyszer?</li>
+      <li>Hányszor fedi egymást a kis- és a nagymutató egy nap alatt, és miért nem huszonnégyszer?</li>
       <li>A befogott bogár 36 fokkal késik. Mekkora lesz a késés, ha a lámpa üteme éppen a befogási tartomány szélén van?</li>
-      <li>Rajzold körre a $\dot\theta=\sin2\theta$ egyenletet! Hány fixpont van, és melyik stabil?</li>
+      <li>Rajzold körre a $\dot\theta=\sin2\theta$ egyenletet. Hány fixpont van, és melyik stabil?</li>
     </ol>
   </div>
   <span class="folio">56</span>
@@ -224,14 +224,14 @@ KV.lapok('strogatz',String.raw`
 
 <section class="pg chap" data-name="Kísérlet · útmutató (4. fejezet)">
   <p class="kicker">kísérlet, útmutató</p>
-  <h2>Hogyan olvasd a kísérletet?</h2>
-  <p class="dropcap">Balra egy éjszakai rét, jobbra ugyanazok a bogarak a körön, a fázisuk szerint. Aki a kör tetején jár, éppen felvillan. A nyíl a súlypont: minél hosszabb, annál nagyobb a rend. Alul a rend története látszik.</p>
+  <h2>Mire figyelj a kísérletben?</h2>
+  <p class="dropcap">Balra egy éjszakai rét, jobbra ugyanazok a bogarak a körön, a fázisuk szerint. Amelyik a kör tetején jár, éppen felvillan. A nyíl a súlypont, a hossza a rend. Alul a rend története látszik.</p>
   <ol class="steps">
-    <li><b>Bogár és lámpa.</b> Az 51. lap. A lámpa kék, a bogár arany. Növeld a tempókülönbséget! Amíg kisebb a csatolásnál, csak a késés nő. Fölötte a bogár elszakad, és újra meg újra lemarad.</li>
-    <li><b>Magányosak.</b> Csatolás nélkül mindenki a maga ütemében villog. A rend apró és ingadozó, de sosem nő meg.</li>
-    <li><b>Küszöb alatt, küszöb fölött.</b> Lépj át az egyikből a másikba, és várj néhány másodpercet! Előbb egy kis csoport áll össze, aztán a rét nagy része.</li>
-    <li><b>Szórás.</b> Növeld a tempók szórását! A küszöb vele arányosan feljebb kerül, és a rend széteshet.</li>
-    <li><b>Szétzavarás.</b> Mindenki véletlen fázisba kerül. A küszöb fölött a rend magától visszatér.</li>
+    <li><b>Bogár és lámpa.</b> Az 51. lap. A lámpa kék, a bogár arany. Növeld a tempókülönbséget. Amíg kisebb a csatolásnál, csak a késés nő. Fölötte a bogár elszakad, és újra meg újra lemarad.</li>
+    <li><b>Magányosak.</b> Csatolás nélkül mindegyik a maga ütemében villog. A rend apró és ingadozó, de sosem nő meg.</li>
+    <li><b>Küszöb alatt, küszöb fölött.</b> Lépj át az egyikből a másikba, és várj néhány másodpercet. Előbb egy kis csoport áll össze, aztán a rét nagy része.</li>
+    <li><b>Szórás.</b> Növeld a tempók szórását. A küszöb vele arányosan feljebb kerül, és a rend széteshet.</li>
+    <li><b>Szétzavarás.</b> Minden bogár véletlen fázisba kerül. A küszöb fölött a rend magától visszatér.</li>
   </ol>
   <p class="takeaway"><b>Mi tartozik a könyvhöz?</b>A „Bogár és lámpa” a fejezet egyenlete. A többi gomb a Kuramoto-modell, vagyis kitekintés. Az 53. lap hídja egyik sem.</p>
   <span class="folio">57</span>

@@ -1,5 +1,10 @@
 # Változások
 
+## v0.12.1 — A káosz rendje, 1–4. fejezet: egységes szövegstílus
+
+- Az 1–4. fejezet szövege az 5. fejezet tömörebb hangján újraírva. A képletek, a számok, az ábrák, a kísérletek és a lapszámok változatlanok.
+- Pontosítás a 30. lapon: évi 125 halnál még éppen van egyensúly, fölötte nincs. A 37. lapon új számolt érték: a kétfokos ferdeségű rúd a kritikus tehernél 34 fokban dől.
+
 ## v0.12.0 — A káosz rendje, 5. fejezet: Lineáris rendszerek
 
 - Új fejezet tizennégy lapon: fázissík, csomó és nyereg, sajátirányok két szoba hőfokán, a lengő épület csillapítása (EN 1998-1 szerinti lengésidővel), kritikus csillapítás, a seprű mint nyereg, a nyom–determináns térkép, a stabilitás szavai, két bolt árversenye, három kidolgozott feladat, összefoglaló, útmutató, kísérlet.

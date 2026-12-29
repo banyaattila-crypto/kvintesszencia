@@ -63,30 +63,30 @@ KV.lapok('strogatz',String.raw`
 <section class="pg chap" data-name="2. fejezet · Áramlások az egyenesen">
   <p class="kicker">2. fejezet, áramlások az egyenesen</p>
   <h2>Egy görbe, benne az egész jövő</h2>
-  <p class="dropcap">Képzelj el egy hosszú mozgójárdát, amely nem mindenhol egyformán halad. Van, ahol jobbra visz, van, ahol balra, és akad néhány pont, ahol áll. Ha tudod, hol milyen gyors, tudod azt is, hová jutsz, bárhol lépsz is rá.</p>
+  <p class="dropcap">Vegyünk egy hosszú mozgójárdát, amely nem mindenhol egyformán halad. Van, ahol jobbra visz, van, ahol balra, és néhány ponton áll. Ha tudod, hol milyen gyors, azt is tudod, hová jutsz, bárhol lépsz rá.</p>
   <figure class="fig">${jarda}<figcaption>A görbe a járda sebessége. A tengely fölött jobbra visz, alatta balra. A teli pontok gyűjtenek, az üres szétszór.</figcaption></figure>
-  <p>Az egyváltozós rendszer pontosan ilyen járda: az $x$ a helyed, az $f(x)$ a sebesség azon a helyen.</p>
+  <p>Az egyváltozós rendszer ilyen járda. Az $x$ a helyed, az $f(x)$ a sebesség azon a helyen.</p>
   <div class="formula">$$\dot x=f(x)$$</div>
-  <p>Ebben a fejezetben egyetlen számot követünk: vízszintet, halállományt, egy ajtó szögét. Megoldóképlet alig kell hozzá. Elég megnézni, hol metszi a görbe a tengelyt, és melyik oldalon fut.</p>
+  <p>Ebben a fejezetben egyetlen számot követünk. Lesz belőle vízszint, halállomány és egy ajtó szöge. Megoldóképlet alig kell. Azt nézzük, hol metszi a görbe a tengelyt, és melyik oldalon fut.</p>
   <span class="folio">15</span>
 </section>
 
 <section class="pg chap" data-name="2.1 · Olvasás a görbéről">
   <p class="kicker">2.1, geometria számolás helyett</p>
   <h2>Mikor telik meg a tartály?</h2>
-  <p class="dropcap">Egy tartályba egyenletesen folyik a víz, az alján pedig egy nyíláson távozik. Minél magasabb a vízszint, annál erősebben ömlik ki. Legyen a szint változása percenként</p>
+  <p class="dropcap">Egy tartályba egyenletesen folyik a víz, az alján pedig egy nyíláson távozik. Minél magasabb a vízszint, annál erősebben ömlik ki. A szint változása percenként</p>
   <div class="formula">$$\dot h=0{,}3-0{,}2\sqrt h$$</div>
   <figure class="fig">${tartaly}<figcaption>Balra a görbe, amelyről olvasunk. Jobbra, ami kijön belőle: üresen, félig telve vagy túltöltve indítva.</figcaption></figure>
-  <p>Az egyenlet megoldható, de az eredményből az idő jön ki a szint függvényében, és azt nehéz megfordítani. A bal oldali rajz viszont azonnal beszél. Alacsony szintnél a görbe pozitív: a víz emelkedik. Magasnál negatív: süllyed. A kettő között, $h=2{,}25$ méternél egyensúly van.</p>
-  <p>A görbe magassága az ütemet is elárulja. Az üres tartály kezdetben gyorsan telik, aztán egyre lassabban. Negyven perc múlva a végső szint 95 százalékánál jár.</p>
-  <p class="takeaway"><b>A módszer</b>Rajzold fel az $f$ görbét, jelöld meg a nulláit, és tegyél közéjük nyilakat az előjel szerint. Kész a teljes kép.</p>
+  <p>Az egyenlet megoldható, de az eredmény az időt adja meg a szint függvényében, és azt nehéz megfordítani. A bal oldali rajzról viszont rögtön látszik minden. Alacsony szintnél a görbe pozitív, a víz emelkedik. Magasnál negatív, a víz süllyed. Köztük, $h=2{,}25$ méternél van az egyensúly.</p>
+  <p>A görbe magassága az ütemet is megadja. Az üres tartály eleinte gyorsan telik, aztán egyre lassabban. Negyven perc múlva a végső szint 95 százalékánál jár, és a maradékra még sokáig várhatsz.</p>
+  <p class="takeaway"><b>A módszer</b>Rajzold fel az $f$ görbét, jelöld meg a nulláit, és tegyél közéjük nyilakat az előjel szerint. Ennyi.</p>
   <span class="folio">16</span>
 </section>
 
 <section class="pg chap" data-name="2.2 · Fixpontok és stabilitás">
   <p class="kicker">2.2, fixpontok és stabilitás</p>
   <h2>Ami megáll, és ami meg is marad</h2>
-  <p class="dropcap">Ahol a sebesség nulla, ott a rendszer nyugalomban marad. Ez a <i>fixpont</i>, jele $x^*,$ és $f(x^*)=0.$ A nyugalom azonban kétféle lehet: a golyó a tál alján is áll, és a gömb tetején is.</p>
+  <p class="dropcap">Ahol a sebesség nulla, ott a rendszer nyugalomban marad. Ez a <i>fixpont</i>, jele $x^*,$ és $f(x^*)=0.$ A nyugalomból viszont kétféle van. A golyó a tál alján is áll, meg a gömb tetején is.</p>
   <figure class="fig">${negyfele}<figcaption>A nyilak a fixpont két oldalán döntenek. Félig teli jel: az egyik oldalról vonz, a másikról taszít.</figcaption></figure>
   <table class="mtab">
     <tr><th>Tőle balra</th><th>Tőle jobbra</th><th>A fixpont</th></tr>
@@ -94,79 +94,79 @@ KV.lapok('strogatz',String.raw`
     <tr><td>f negatív</td><td>f pozitív</td><td><b>instabil:</b> a kis zavar megnő</td></tr>
     <tr><td>azonos előjel</td><td>azonos előjel</td><td><b>félig stabil:</b> az irány dönt</td></tr>
   </table>
-  <p>A tartálynál a 2,25 méteres szint stabil: ha belöttyintesz egy vödör vizet, a többlet lassan elfolyik. Ráadásul minden kezdőszintről ide jutunk, ezért <i>globálisan</i> is stabil. Ez nem mindig van így. A két oldalon lapuló veszélyt a kis zavar nem mutatja meg, csak a teljes görbe.</p>
+  <p>A tartálynál a 2,25 méteres szint stabil. Ha belöttyintesz egy vödör vizet, a többlet lassan elfolyik. Ráadásul minden kezdőszintről ide jutunk, tehát <i>globálisan</i> is stabil. Ez ritkább, mint gondolnád. Hogy kicsit távolabb mi vár, azt a kis zavar nem mutatja meg, csak a teljes görbe.</p>
   <span class="folio">17</span>
 </section>
 
 <section class="pg chap" data-name="2.3 · Növekedés a határig">
   <p class="kicker">2.3, népesség</p>
   <h2>Hány hal fér el a tóban?</h2>
-  <p class="dropcap">Telepíts 50 pontyot egy üres tóba! Ha évente 50 százalékos ütemben szaporodnának megállás nélkül, tíz év múlva több mint hétezer lenne belőlük. A tó azonban csak ezret tart el, és ahogy telik, egyre kevesebb az élelem.</p>
+  <p class="dropcap">Telepíts 50 pontyot egy üres tóba. Ha évente 50 százalékos ütemben szaporodnának megállás nélkül, tíz év múlva több mint hétezer lenne belőlük. A tó azonban csak ezret tart el, és ahogy telik, egyre kevesebb az élelem.</p>
   <div class="formula">$$\dot N=rN\left(1-\frac NK\right),\qquad r=0{,}5,\quad K=1000$$</div>
   <figure class="fig">${pont}<figcaption>A szaporulat fordított parabola. A csúcsa félúton van, ezért a létszám görbéje S alakú.</figcaption></figure>
-  <p>Két fixpont van. Az $N=0$ instabil: néhány hal már elindítja a növekedést. Az $N=K$ stabil, ide tart minden, ami nem nulláról indul. Az 50 pontyból 5,9 év alatt lesz 500, tíz év után 887.</p>
-  <p>A legnagyobb a szaporulat a félig telt tóban: évi 125 hal. A tele tóból alig jön új.</p>
-  <p class="takeaway"><b>Mennyire hihető?</b>Verhulst 1838-as modellje élesztőnél és baktériumnál jól bevált, a bonyolult életű rovaroknál nem. Úgy érdemes nézni, mint egy karikatúrát: a lényeget eltalálja, a részleteket nem ígéri.</p>
+  <p>Két fixpont van. Az $N=0$ instabil, néhány hal már elindítja a növekedést. Az $N=K$ stabil, ide tart minden, ami nem nulláról indul. Az 50 pontyból 5,9 év alatt lesz 500, tíz év után 887.</p>
+  <p>A szaporulat a félig telt tóban a legnagyobb, évi 125 hal. A tele tóból alig jön új.</p>
+  <p class="takeaway"><b>Mennyire hihető?</b>Verhulst 1838-as modellje élesztőnél és baktériumnál jól bevált, a bonyolult életű rovaroknál nem. Karikatúra: a lényeget eltalálja, a részletekért ne kérd számon.</p>
   <span class="folio">18</span>
 </section>
 
 <section class="pg chap" data-name="2.3 · A küszöb">
   <p class="kicker">2.3, küszöb a tóban</p>
   <h2>Amikor a kevés már semmi</h2>
-  <p class="dropcap">Sok állatnál a túl kis létszám is baj: nem találnak párt, nem tudnak rajban védekezni. Mérjük a létszámot a tó befogadóképességéhez, és legyen a küszöb 30 százalék!</p>
+  <p class="dropcap">Sok állatnál a túl kis létszám is baj. Nem találnak párt, nem tudnak rajban védekezni. A létszámot a tó befogadóképességéhez mérjük, a küszöb legyen 30 százalék.</p>
   <div class="formula">$$\dot x=x\,(1-x)\,(x-0{,}3)$$</div>
   <figure class="fig">${kuszob}<figcaption>Balra a görbe, jobbra hét indítás. A 0,28-ról és a 0,32-ről induló tó sokáig alig különbözik.</figcaption></figure>
-  <p>Most három fixpont van. A tele tó stabil, de az üres is az. Közöttük a küszöb instabil, és ez a pont osztja ketté a világot: ami alatta van, kihal, ami fölötte, megtelik.</p>
-  <p>Ezért veszélyes a „kicsit többet halászunk” gondolat. A tele tó kis zavart mindig kihever, egy nagyot viszont nem: ha egyszer a küszöb alá kerül, hiába hagyják békén. A stabil itt csak <i>lokálisan</i> stabil.</p>
-  <p class="takeaway"><b>A tanulság</b>A fixpontok nemcsak nyugvóhelyek, hanem határok is. Az instabil pont a vízválasztó.</p>
+  <p>Most három fixpont van. A tele tó stabil, de az üres is az. Köztük a küszöb instabil, és ez a pont dönt mindenről. Ami alatta van, kihal, ami fölötte, megtelik.</p>
+  <p>Ezért veszélyes a „kicsit többet halászunk”. A tele tó a kis zavart mindig kiheveri, egy nagyot viszont nem. Ha egyszer a küszöb alá kerül, hiába hagyják békén. A stabil itt csak <i>lokálisan</i> stabil.</p>
+  <p class="takeaway"><b>A vízválasztó</b>Az instabil fixpontot a gyakorlatban sosem látod, mert semmi nem áll meg rajta. Attól még ő a határ.</p>
   <span class="folio">19</span>
 </section>
 
 <section class="pg chap" data-name="2.4 · Milyen gyorsan nyugszik meg?">
   <p class="kicker">2.4, lineáris stabilitásvizsgálat</p>
   <h2>Milyen gyorsan nyugszik meg?</h2>
-  <p class="dropcap">A nyilak megmondják, visszatér-e a rendszer, de azt nem, hogy mennyi idő alatt. Ehhez a görbe meredeksége kell. Nagyíts rá a fixpontra: közelről minden sima görbe egyenes.</p>
+  <p class="dropcap">A nyilak megmondják, visszatér-e a rendszer. Azt nem, hogy mennyi idő alatt. Ehhez a görbe meredeksége kell. Közelről minden sima görbe egyenes, a fixpontnál is.</p>
   <p>Legyen $\eta$ a kis eltérés a fixponttól. A sebessége elsőrendben az eltérés és a meredekség szorzata:</p>
   <div class="formula">$$\dot\eta\approx f'(x^*)\,\eta\quad\Longrightarrow\quad \eta(t)\approx\eta_0\,e^{f'(x^*)\,t}$$</div>
-  <p>Negatív meredekségnél az eltérés elhal, pozitívnál nő. A $\tau=1/|f'(x^*)|$ az időállandó: ennyi idő alatt csökken az eltérés az $e$-ed részére, 37 százalékra. Három időállandó után 5 százalék marad.</p>
-  <p><b>Példa.</b> A tartálynál $f'(h)=-0{,}1/\sqrt h,$ a 2,25 méteres szinten ez $-1/15.$ Az időállandó tehát 15 perc. Ha 20 centit ráöntesz, negyedóra múlva 7,4 centi marad belőle a becslés szerint, 7,5 a pontos számítás szerint.</p>
+  <p>Negatív meredekségnél az eltérés elhal, pozitívnál nő. A $\tau=1/|f'(x^*)|$ az időállandó. Ennyi idő alatt csökken az eltérés az $e$-ed részére, 37 százalékra. Három időállandó után 5 százalék marad.</p>
+  <p><b>Példa.</b> A tartálynál $f'(h)=-0{,}1/\sqrt h,$ a 2,25 méteres szinten ez $-1/15.$ Az időállandó tehát 15 perc. Ha 20 centit ráöntesz, negyedóra múlva a becslés szerint 7,4 centi marad belőle, a pontos számítás szerint 7,5.</p>
   <figure class="fig">${lassu}<figcaption>Mindkettő a nullához tart. Ahol a meredekség nulla, ott nincs időállandó, és a megnyugvás vontatott.</figcaption></figure>
-  <p>Ha $f'(x^*)=0,$ a módszer hallgat. Ilyenkor a görbe alakja dönt, vagyis vissza a rajzhoz.</p>
+  <p>Ha $f'(x^*)=0,$ a módszer nem mond semmit. Ilyenkor a görbe alakja dönt, tehát vissza a rajzhoz.</p>
   <span class="folio">20</span>
 </section>
 
 <section class="pg chap" data-name="2.5 · Mikor biztos a jövő?">
   <p class="kicker">2.5, létezés és egyértelműség</p>
   <h2>Mikor biztos a jövő?</h2>
-  <p class="dropcap">Eddig hallgatólagosan elhittük, hogy minden pontból pontosan egy út vezet tovább. Ez többnyire igaz. De nem ingyen van.</p>
+  <p class="dropcap">Eddig szó nélkül elfogadtuk, hogy minden pontból pontosan egy út vezet tovább. Többnyire így is van. De ennek feltétele van.</p>
   <figure class="fig">${egyert}<figcaption>Balra három tartály, amely különböző időpontban ürült ki. Jobbra egy megoldás, amely t = 1-nél a végtelenbe szökik.</figcaption></figure>
-  <p><b>Elveszett múlt.</b> Zárd el a csapot, és hagyd leürülni a tartályt: $\dot h=-c\sqrt h.$ Ha este üresen találod, nem tudod megmondani, mikor folyt ki belőle az utolsó csepp. Az üres állapotba sok múlt fut be. Az idő irányát megfordítva ugyanez azt jelenti, hogy egy állapotból sok jövő indul. A baj oka: a gyökfüggvény a nullánál végtelenül meredek.</p>
+  <p><b>Elveszett múlt.</b> Zárd el a csapot, és hagyd leürülni a tartályt: $\dot h=-c\sqrt h.$ Ha este üresen találod, nem tudod megmondani, mikor folyt ki belőle az utolsó csepp. Az üres állapotba sok múlt fut be. Az idő irányát megfordítva ez azt jelenti, hogy egy állapotból sok jövő indul. A gyökfüggvény a nullánál végtelenül meredek, ez okozza a bajt.</p>
   <p><b>Véget érő jövő.</b> Az $\dot x=x^2$ egyenletnél a növekedés önmagát gyorsítja. Az $x_0=1$ pontból induló megoldás $x=1/(1-t),$ és $t=1$-nél már nincs hol folytatni.</p>
-  <p class="takeaway"><b>A biztosíték</b>Ha $f$ és a deriváltja is folytonos, minden pontból egyetlen megoldás indul. A tétel csak azt nem ígéri, hogy örökké tart.</p>
+  <p class="takeaway"><b>A biztosíték</b>Ha $f$ és a deriváltja is folytonos, minden pontból egyetlen megoldás indul. Azt a tétel nem ígéri, hogy örökké tart.</p>
   <span class="folio">21</span>
 </section>
 
 <section class="pg chap" data-name="2.6 · Miért nincs rezgés?">
   <p class="kicker">2.6, a rezgés lehetetlensége</p>
   <h2>A jó ajtó nem lendül vissza</h2>
-  <p class="dropcap">Egyetlen változóval nem lehet rezegni. Tegyük fel, hogy mégis: a pont jobbra halad át egy helyen, majd később balra ugyanott. De azon a helyen a járda sebessége egyetlen szám. Nem lehet egyszer pozitív, máskor negatív.</p>
-  <p>Ezért minden megoldás vagy végig nő, vagy végig csökken, vagy áll. A sorsa kétféle: fixponthoz tart, vagy minden határon túl szalad.</p>
+  <p class="dropcap">Egyetlen változóval nem lehet rezegni. Tegyük fel, hogy mégis. Akkor a pont jobbra halad át egy helyen, később balra ugyanott. Azon a helyen viszont a járda sebessége egyetlen szám, nem lehet egyszer pozitív, máskor negatív.</p>
+  <p>Ezért minden megoldás vagy végig nő, vagy végig csökken, vagy áll. Vagy fixponthoz tart, vagy minden határon túl szalad.</p>
   <figure class="fig">${ajto}<figcaption>Ugyanaz a rugó és fék, két különböző tömeg. A tehetetlenség hozza vissza a lengést.</figcaption></figure>
-  <p>De hiszen az inga leng! Igen, mert annak két változója van: hely és sebesség. Az automata ajtócsukóban az olaj fékje olyan erős, hogy a tehetetlenség alig számít. A mozgásegyenletből kiesik a gyorsulás, és egyváltozós rendszer marad:</p>
+  <p>Az inga persze leng. Annak két változója van, hely és sebesség. Az automata ajtócsukóban az olaj fékje olyan erős, hogy a tehetetlenség alig számít. A mozgásegyenletből kiesik a gyorsulás, és egyváltozós rendszer marad:</p>
   <div class="formula">$$m\ddot x+b\,\dot x=F(x)\quad\xrightarrow{\;m\ddot x\,\approx\,0\;}\quad \dot x=\frac{F(x)}b$$</div>
-  <p>Rugóerőnél, amikor $F=-kx,$ a határ pontosan megadható: túllendülés csak akkor van, ha $4mk>b^2.$</p>
+  <p>Rugóerőnél, amikor $F=-kx,$ a határ pontosan megadható. Túllendülés csak akkor van, ha $4mk>b^2.$</p>
   <span class="folio">22</span>
 </section>
 
 <section class="pg chap" data-name="2.7 · Völgyek és gátak">
   <p class="kicker">2.7, potenciál</p>
   <h2>Völgyek és gátak</h2>
-  <p class="dropcap">Ugyanaz az egyenlet tájként is lerajzolható. Keressünk olyan $V$ dombvonalat, amelynek a lejtése adja a sebességet! A pont ezen csúszik lefelé, mint egy kavics a nedves agyagon: lendülete nincs, csak iránya.</p>
+  <p class="dropcap">Ugyanaz az egyenlet tájként is lerajzolható. Olyan $V$ dombvonal kell, amelynek a lejtése adja a sebességet. A pont ezen csúszik lefelé, mint egy kavics a nedves agyagon. Lendülete nincs, csak iránya.</p>
   <div class="formula">$$f(x)=-\frac{dV}{dx}\quad\Longrightarrow\quad \frac{dV}{dt}=-f(x)^2\le 0$$</div>
   <figure class="fig">${taj}<figcaption>A küszöbös halastó tája. A völgyek a stabil, a dombtető az instabil fixpont.</figcaption></figure>
-  <p>A jobb oldali képlet a láncszabályból jön, és azt mondja, hogy a magasság sosem nő. A pont tehát mindig lefelé megy, és a völgy alján áll meg. A stabil fixpont völgy, az instabil dombtető.</p>
-  <p>A táj többet mutat, mint a nyilak: azt is, mennyire <i>biztonságos</i> egy állapot az ismétlődő, véletlen zavarokkal szemben. A telített tó völgyéből a gát 0,037 magas, az üres tóéból csak 0,0038. Körülbelül tízszeres a különbség: a tele tavat nehéz tönkretenni, az üreset jóval könnyebb újraéleszteni.</p>
-  <p class="takeaway"><b>Két kép, egy tartalom</b>A sebességgörbe nullái a táj vízszintes pontjai. Amelyik kényelmesebb, azt használd.</p>
+  <p>A jobb oldali képlet a láncszabályból jön, és azt mondja, hogy a magasság sosem nő. A pont mindig lefelé megy, és a völgy alján áll meg. A stabil fixpont völgy, az instabil dombtető.</p>
+  <p>A táj többet mutat, mint a nyilak. Az is látszik rajta, mennyire <i>biztonságos</i> egy állapot az ismétlődő, véletlen zavarokkal szemben. A telített tó völgyéből a gát 0,037 magas, az üres tóéból csak 0,0038. A különbség körülbelül tízszeres. A tele tavat nehéz tönkretenni, az üreset jóval könnyebb újraéleszteni.</p>
+  <p class="takeaway"><b>Melyiket használd?</b>Amelyik kényelmesebb. A sebességgörbe nullái a táj vízszintes pontjai, a tartalom ugyanaz.</p>
   <span class="folio">23</span>
 </section>
 
@@ -183,7 +183,7 @@ KV.lapok('strogatz',String.raw`
     <tr><td>0,25</td><td class="n">0,0055</td><td class="n">0,0000037</td></tr>
     <tr><td>0,125</td><td class="n">0,0025</td><td class="n">0,00000024</td></tr>
   </table>
-  <p>A táblázat az $\dot x=x(1-x)$ egyenletre készült, $x_0=0{,}1,$ $t=4.$ A lépésköz felezésével az Euler hibája nagyjából feleződik, a másiké tizenhatodára esik. A könyv ábráit is ez a módszer számolja.</p>
+  <p>A táblázat az $\dot x=x(1-x)$ egyenletre készült, $x_0=0{,}1,$ $t=4.$ Fele akkora lépésközzel az Euler hibája nagyjából feleződik, a másiké tizenhatodára esik. A könyv ábráit is ez a módszer számolja. Ha egy szoftver rezgést mutat, először a lépésközt nézd meg, és csak utána a szerkezetet.</p>
   <span class="folio">24</span>
 </section>
 
@@ -191,20 +191,20 @@ KV.lapok('strogatz',String.raw`
   <p class="kicker">2. fejezet, kidolgozott feladatok</p>
   <h2>Három feladat, végigszámolva</h2>
   <ol class="steps">
-    <li><b>Két görbe metszése.</b> Hol nyugszik meg az $\dot x=e^{-x}-x$ rendszer? Nem kell a különbséget ábrázolni. Rajzold fel külön az $e^{-x}$ és az $x$ görbéjét: az egyik végig csökken, a másik végig nő, tehát egyszer metszik egymást. A metszéspont $x^*\approx0{,}567.$ Tőle balra az $e^{-x}$ a nagyobb, a sebesség pozitív, jobbra negatív. Stabil. A meredekség −1,567, az időállandó 0,64.</li>
-    <li><b>A küszöb ellenőrzése.</b> A tó egyenlete kifejtve $f(x)=-x^3+1{,}3x^2-0{,}3x,$ a deriváltja $-3x^2+2{,}6x-0{,}3.$ A három fixpontban: $f'(0)=-0{,}3,$ $f'(0{,}3)=0{,}21$ és $f'(1)=-0{,}7.$ Tehát stabil, instabil, stabil. A tele tó több mint kétszer olyan gyorsan áll helyre, mint ahogy az üres tóból a néhány betévedt hal eltűnik.</li>
-    <li><b>Ha a meredekség nulla.</b> Milyen az $\dot x=x^2$ fixpontja az origóban? A derivált ott 0, a lineáris vizsgálat nem dönt. A görbe viszont mindkét oldalon pozitív: balról érkezünk, jobbra távozunk. Félig stabil. A természetben ez ritka, mert a legkisebb eltolás is megszünteti vagy kettéválasztja. Éppen erről szól a következő fejezet.</li>
+    <li><b>Két görbe metszése.</b> Hol nyugszik meg az $\dot x=e^{-x}-x$ rendszer? A különbséget felesleges ábrázolni. Rajzold fel külön az $e^{-x}$ és az $x$ görbéjét. Az egyik végig csökken, a másik végig nő, tehát egyszer metszik egymást. A metszéspont $x^*\approx0{,}567.$ Tőle balra az $e^{-x}$ a nagyobb, a sebesség pozitív, jobbra negatív. Stabil. A meredekség −1,567, az időállandó 0,64.</li>
+    <li><b>A küszöb ellenőrzése.</b> A tó egyenlete kifejtve $f(x)=-x^3+1{,}3x^2-0{,}3x,$ a deriváltja $-3x^2+2{,}6x-0{,}3.$ A három fixpontban $f'(0)=-0{,}3,$ $f'(0{,}3)=0{,}21$ és $f'(1)=-0{,}7.$ Tehát stabil, instabil, stabil. A tele tó több mint kétszer olyan gyorsan áll helyre, mint ahogy az üres tóból a néhány betévedt hal eltűnik.</li>
+    <li><b>Ha a meredekség nulla.</b> Milyen az $\dot x=x^2$ fixpontja az origóban? A derivált ott 0, a lineáris vizsgálat nem dönt. A görbe viszont mindkét oldalon pozitív, balról érkezünk, jobbra távozunk. Félig stabil. A természetben ez ritka, mert a legkisebb eltolás is megszünteti vagy kettéválasztja. Erről szól a következő fejezet.</li>
   </ol>
-  <p class="takeaway"><b>Sorrend</b>Előbb a rajz, aztán a derivált, végül a szám. Ha a kettő ellentmond, valamelyikben hiba van.</p>
+  <p class="takeaway"><b>Sorrend</b>Előbb a rajz, aztán a derivált, végül a szám. Ha a rajz és a derivált ellentmond, valamelyik hibás.</p>
   <span class="folio">25</span>
 </section>
 
 <section class="pg chap" data-name="Összefoglaló · 2. fejezet">
   <p class="kicker">2. fejezet, összefoglaló</p>
-  <h2>Amit ebből a fejezetből magaddal viszel</h2>
+  <h2>Ami ebből megmarad</h2>
   <ul class="sumlist">
     <li><b>Olvasás.</b> Ahol $f$ pozitív, az $x$ nő, ahol negatív, csökken, ahol nulla, ott fixpont van.</li>
-    <li><b>Stabilitás.</b> Csökkenő átmetszés: stabil. Növekvő: instabil. Az instabil pont vízválasztó.</li>
+    <li><b>Stabilitás.</b> Csökkenő átmetszés stabil, növekvő instabil. Az instabil pont vízválasztó.</li>
     <li><b>Időállandó.</b> $\tau=1/|f'(x^*)|.$ Három időállandó után az eltérés 5 százaléka marad.</li>
     <li><b>Nincs rezgés.</b> Az egyenesen a pont nem fordulhat vissza, mert egy helyen csak egy sebesség van.</li>
     <li><b>Táj.</b> A potenciálon a pont mindig lefelé csúszik. A völgy stabil, a dombtető instabil.</li>
@@ -214,7 +214,7 @@ KV.lapok('strogatz',String.raw`
     <ol>
       <li>A tartály csapját kétszer akkorára nyitod: $\dot h=0{,}6-0{,}2\sqrt h.$ Hányszorosára nő az egyensúlyi szint? Miért nem kétszeresére?</li>
       <li>A teli pontytóból évente 100 halat kifognak: $\dot N=0{,}5\,N(1-N/1000)-100.$ Hol lesznek a fixpontok, és mi történik évi 130 halnál?</li>
-      <li>Rajzolj olyan görbét, amelynek két szomszédos fixpontja is stabil! Miért nem sikerül, ha a görbe folytonos?</li>
+      <li>Rajzolj olyan görbét, amelynek két szomszédos fixpontja is stabil. Miért nem sikerül, ha a görbe folytonos?</li>
     </ol>
   </div>
   <span class="folio">26</span>
@@ -222,16 +222,16 @@ KV.lapok('strogatz',String.raw`
 
 <section class="pg chap" data-name="Kísérlet · útmutató (2. fejezet)">
   <p class="kicker">kísérlet, útmutató</p>
-  <h2>Hogyan olvasd a kísérletet?</h2>
-  <p class="dropcap">A következő lapon te írod az egyenletet, mégpedig rajzolva. Fogd meg a görbe valamelyik kerek fogantyúját, és húzd fel vagy le! A járda azonnal az új szabály szerint szállítja a fénypontokat, és alul a táj is átalakul.</p>
+  <h2>Mire figyelj a kísérletben?</h2>
+  <p class="dropcap">Itt te írod az egyenletet, rajzolva. Fogd meg a görbe valamelyik kerek fogantyúját, és húzd fel vagy le. A járda azonnal az új szabály szerint viszi a fénypontokat, és alul a táj is átalakul.</p>
   <ol class="steps">
-    <li><b>Egy völgy.</b> Bárhonnan indulnak, a pontok ugyanoda érnek. Húzd meredekebbre a görbét a fixpontnál: gyorsabban gyűlnek össze.</li>
-    <li><b>Két völgy.</b> A középső, üres jel a vízválasztó. Figyeld, melyik pont merre dől el tőle!</li>
-    <li><b>Halastó.</b> A gát és a két völgy mélysége nem egyforma, mint a 23. lapon.</li>
-    <li><b>Félig stabil.</b> Told meg az eltolás csúszkáját egy hajszálnyit! Az egyik irányban eltűnik a fixpont, a másikban kettő lesz belőle.</li>
-    <li><b>Nincs megállás.</b> A görbe végig pozitív, mindenki jobbra tart. Hol lassulnak le mégis?</li>
+    <li><b>Egy völgy.</b> Bárhonnan indulnak, a pontok ugyanoda érnek. Húzd meredekebbre a görbét a fixpontnál, és gyorsabban gyűlnek össze.</li>
+    <li><b>Két völgy.</b> A középső, üres jel a vízválasztó. Nézd meg, melyik pont merre dől el tőle.</li>
+    <li><b>Halastó.</b> A gát és a két völgy mélysége nem egyforma, ahogy a 23. lapon sem.</li>
+    <li><b>Félig stabil.</b> Told meg egy hajszálnyit az eltolás csúszkáját. Az egyik irányban eltűnik a fixpont, a másikban kettő lesz belőle.</li>
+    <li><b>Nincs megállás.</b> A görbe végig pozitív, minden pont jobbra tart. Hol lassulnak le mégis?</li>
   </ol>
-  <p class="takeaway"><b>Próbáld meg elrontani</b>Rajzolj olyan görbét, amelytől a fénypontok ide-oda járnak! Nem fog sikerülni, és a 22. lapból tudod, miért.</p>
+  <p class="takeaway"><b>Próbáld meg elrontani</b>Rajzolj olyan görbét, amelytől a fénypontok ide-oda járnak. Nem fog menni, és a 22. lapból tudod, miért.</p>
   <span class="folio">27</span>
 </section>
 
