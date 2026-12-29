@@ -1,5 +1,11 @@
 # Változások
 
+## v0.14.0 — A káosz rendje, 7. fejezet: Határciklusok
+
+- Új fejezet tizenhat lapon: a tapadva csúszás mint vezérpélda, a rángató szán hiszterézise, Bendixson-feltétel, Poincaré–Bendixson-tétel, a van der Pol-egyenlet, relaxációs rezgés, energiamérleg, két időskála, a Tacoma-híd, három kidolgozott feladat, összefoglaló, útmutató, kísérlet.
+- A Tacoma-híd a lapon nem a rezonancia, hanem az öngerjesztett lengés példája (Billah és Scanlan, 1991).
+- Új kísérlet: *A nyikorgó szalag* (`strogatz-g`). A tapadás külön állapot, állítható szalagsebesség, csillapítás és súrlódás.
+
 ## v0.13.0 — A káosz rendje, 6. fejezet: A fázissík
 
 - Új fejezet tizenhat lapon: nullvonalak, a pályák mint falak, linearizálás és korlátai (légellenállás), ponty és kárász, vonzási tartomány, energia-szintvonalak, a hirtelen rátett teher (8/27), az inga hengeren, átfordulások száma, index, három kidolgozott feladat, összefoglaló, útmutató, kísérlet.
