@@ -598,4 +598,148 @@
     loop();
   });
 
+  /* ---------- 4. kísérlet: Az ortogonalitás (vetítés) ---------- */
+  KV.reg('strang-d', function (root) {
+    var cv = root.querySelector('canvas');
+    var inputs = {}, vals = {};
+    Array.prototype.forEach.call(root.querySelectorAll('input[data-k]'), function (el) { inputs[el.dataset.k] = el; });
+    Array.prototype.forEach.call(root.querySelectorAll('[data-v]'), function (el) { vals[el.dataset.v] = el; });
+    var dotEl = root.querySelector('[data-dot]');
+    var pnEl = root.querySelector('[data-pn]');
+    var rnEl = root.querySelector('[data-rn]');
+    var chips = root.querySelectorAll('.chip[data-preset]');
+
+    var PRESETS = {
+      gen: { t: 20, x: 2, y: 2 },
+      perp: { t: 45, x: 1, y: -1 },
+      par: { t: 30, x: 2, y: 1 },
+      fortyfive: { t: 45, x: 2, y: 2 }
+    };
+    var S = { t: 20, x: 2, y: 2 };
+
+    function rad(d) { return d * Math.PI / 180; }
+    function vec() {
+      var u = [Math.cos(rad(S.t)), Math.sin(rad(S.t))];
+      var b = [S.x, S.y];
+      var dot = b[0] * u[0] + b[1] * u[1];
+      var p = [dot * u[0], dot * u[1]];
+      var r = [b[0] - p[0], b[1] - p[1]];
+      return { u: u, b: b, p: p, r: r, dot: dot };
+    }
+
+    function updateReadout() {
+      var v = vec();
+      dotEl.textContent = v.dot.toFixed(2);
+      pnEl.textContent = Math.hypot(v.p[0], v.p[1]).toFixed(2);
+      rnEl.textContent = Math.hypot(v.r[0], v.r[1]).toFixed(2);
+    }
+
+    function syncInputs() {
+      inputs.t.value = S.t; vals.t.textContent = S.t + '°';
+      inputs.x.value = S.x; vals.x.textContent = (+S.x).toFixed(2);
+      inputs.y.value = S.y; vals.y.textContent = (+S.y).toFixed(2);
+    }
+
+    function setPreset(name) {
+      var p = PRESETS[name];
+      S.t = p.t; S.x = p.x; S.y = p.y;
+      syncInputs(); updateReadout();
+      Array.prototype.forEach.call(chips, function (ch) { ch.classList.toggle('on', ch.dataset.preset === name); });
+    }
+
+    Array.prototype.forEach.call(chips, function (ch) {
+      ch.addEventListener('click', function () { setPreset(ch.dataset.preset); });
+    });
+    inputs.t.addEventListener('input', function () {
+      S.t = +inputs.t.value; vals.t.textContent = S.t + '°';
+      Array.prototype.forEach.call(chips, function (ch) { ch.classList.remove('on'); });
+      updateReadout();
+    });
+    inputs.x.addEventListener('input', function () {
+      S.x = +inputs.x.value; vals.x.textContent = (+inputs.x.value).toFixed(2);
+      updateReadout();
+    });
+    inputs.y.addEventListener('input', function () {
+      S.y = +inputs.y.value; vals.y.textContent = (+inputs.y.value).toFixed(2);
+      updateReadout();
+    });
+
+    function draw() {
+      var f = KV.fit(cv), ctx = f.ctx, w = f.w, h = f.h;
+      ctx.clearRect(0, 0, w, h);
+      if (!w || !h) return;
+      var v = vec();
+      var R = 3.4;
+      var cx = w / 2, cy = h / 2;
+      var s = Math.min((w - 40) / (2 * R), (h - 40) / (2 * R));
+      function P(x, y) { return [cx + x * s, cy - y * s]; }
+
+      /* rács */
+      ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(72,53,31,.18)';
+      for (var k = -3; k <= 3; k++) {
+        var g1 = P(k, -R), g2 = P(k, R), g3 = P(-R, k), g4 = P(R, k);
+        ctx.beginPath(); ctx.moveTo(g1[0], g1[1]); ctx.lineTo(g2[0], g2[1]); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(g3[0], g3[1]); ctx.lineTo(g4[0], g4[1]); ctx.stroke();
+      }
+      /* tengelyek */
+      ctx.strokeStyle = 'rgba(35,25,16,.55)'; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(P(-R, 0)[0], P(-R, 0)[1]); ctx.lineTo(P(R, 0)[0], P(R, 0)[1]); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(P(0, -R)[0], P(0, -R)[1]); ctx.lineTo(P(0, R)[0], P(0, R)[1]); ctx.stroke();
+
+      /* egyenes */
+      var u = v.u;
+      var e1 = P(-u[0] * R, -u[1] * R), e2 = P(u[0] * R, u[1] * R);
+      ctx.save(); ctx.setLineDash([7, 4]); ctx.strokeStyle = '#856022'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(e1[0], e1[1]); ctx.lineTo(e2[0], e2[1]); ctx.stroke();
+      ctx.restore();
+
+      var o = P(0, 0);
+      function arrow(x0, y0, x1, y1, color, lw) {
+        var ang = Math.atan2(y1 - y0, x1 - x0), len = Math.hypot(x1 - x0, y1 - y0);
+        if (len < 6) return;
+        ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = lw;
+        var hx = x1 - Math.cos(ang) * 9, hy = y1 - Math.sin(ang) * 9;
+        ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(hx, hy); ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(x1 - Math.cos(ang - 0.42) * 9, y1 - Math.sin(ang - 0.42) * 9);
+        ctx.lineTo(x1 - Math.cos(ang + 0.42) * 9, y1 - Math.sin(ang + 0.42) * 9);
+        ctx.closePath(); ctx.fill();
+      }
+
+      /* b vektor */
+      var bp = P(v.b[0], v.b[1]);
+      arrow(o[0], o[1], bp[0], bp[1], '#856022', 2.6);
+      /* p vetítés */
+      var pp = P(v.p[0], v.p[1]);
+      arrow(o[0], o[1], pp[0], pp[1], '#8c1d1d', 2.6);
+      /* r maradék */
+      var rp = P(v.r[0], v.r[1]);
+      ctx.save(); ctx.setLineDash([4, 3]);
+      arrow(bp[0], bp[1], pp[0], pp[1], '#48351f', 1.8);
+      ctx.restore();
+
+      ctx.beginPath(); ctx.fillStyle = C.ink; ctx.arc(o[0], o[1], 3, 0, Math.PI * 2); ctx.fill();
+
+      function lab(text, x, y, color, size, align) {
+        ctx.save();
+        ctx.font = '600 ' + (size || 12) + 'px "JetBrains Mono", monospace';
+        ctx.textAlign = align || 'left';
+        ctx.lineJoin = 'round'; ctx.lineWidth = 3.4;
+        ctx.strokeStyle = 'rgba(251,246,234,.92)';
+        ctx.strokeText(text, x, y);
+        ctx.fillStyle = color; ctx.fillText(text, x, y);
+        ctx.restore();
+      }
+      lab('b', bp[0] + 8, bp[1] - 8, '#856022', 13);
+      lab('p', pp[0] + 8, pp[1] + 14, '#8c1d1d', 13);
+      lab('r', (bp[0] + pp[0]) / 2 + 8, (bp[1] + pp[1]) / 2, '#48351f', 12);
+      lab('egyenes', e2[0] - 60, e2[1] + 18, '#856022', 11);
+    }
+
+    function loop() { draw(); requestAnimationFrame(loop); }
+    setPreset('gen');
+    loop();
+  });
+
 })();

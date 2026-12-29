@@ -1,5 +1,14 @@
 # Változások
 
+## v0.6.0 — 4. fejezet: Az ortogonalitás
+
+- Új fejezet tíz oldalon: fejezetnyitó, 4.1 skalárszorzat és merőlegesség, 4.2 vetítés egyenesre, 4.3 vetítés alterekre (projekciós mátrix), 4.4 legkisebb négyzetek, 4.5 Gram–Schmidt, 4.6 ortogonális mátrixok és a négy altér párai, összefoglaló, kísérlet-útmutató és kísérlet.
+- Mind a tíz lapon ábra: merőleges vektorok és vetítés, skalárszorzat geometriai jelentése, vetítés egyenesre és altérre, legkisebb négyzetek, Gram–Schmidt, ortogonális mátrix.
+- Új kísérlet: *Az ortogonalitás* (`strang-d`) — egy egyenesre vetítés: csúszkákkal az egyenes iránya (θ) és a b vektor állítható; négy kész példa: Általános, Merőleges, Párhuzamos, 45°. Mutatja a b·u skalárszorzatot, a vetítés hosszát és a maradék hosszát.
+- „A könyvről” oldal: a 4. fejezet is nyitható (10 oldal →), a kötet leírása az új fejezetre frissítve (Ortogonalitás téma).
+- A könyv 32 helyett 42 lapos (21 terjedelem), verzió v0.6.0.
+- 1440×900-on mind a 42 lap kifér (`over:false`), mobilon (390×844) nincs hiba.
+
 ## v0.5.1 — KaTeX minden matematikai kifejezéshez
 
 - A könyv minden oldalának matematikai kifejezései KaTeX-szel renderelődnek (inline és blokk), egységes, szép tipográfia.
