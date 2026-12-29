@@ -165,7 +165,7 @@
     var nowEl = document.getElementById('btNow');
 
     var pages = Array.prototype.slice.call(tpl.content.children);
-    pages.forEach(function (p) { mountDemos(p); });
+    pages.forEach(function (p) { mountDemos(p); renderMath(p); });
     var spreads = Math.ceil(pages.length / 2);
     var idx = 0, busy = false;
 
@@ -186,12 +186,29 @@
       return c;
     }
 
+    function renderMath(root) {
+      if (!root || !window.renderMathInElement) return;
+      try {
+        window.renderMathInElement(root, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false },
+            { left: '\\(', right: '\\)', display: false },
+            { left: '\\[', right: '\\]', display: true }
+          ],
+          throwOnError: false,
+          ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+        });
+      } catch (e) { /* noop */ }
+    }
     function render() {
       pgL.replaceChildren(pages[2 * idx] || document.createTextNode(''));
       pgR.replaceChildren(pages[2 * idx + 1] || document.createTextNode(''));
       if (count) count.textContent = (idx + 1) + ' / ' + spreads;
       if (nowEl) nowEl.textContent = (pages[2 * idx] && pages[2 * idx].dataset.name) || '';
       if (prevBtn) prevBtn.disabled = false;
+      renderMath(pgL);
+      renderMath(pgR);
     }
 
     function softSwap(newIdx, cb) {

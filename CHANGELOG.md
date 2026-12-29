@@ -1,5 +1,11 @@
 # Változások
 
+## v0.5.1 — KaTeX minden matematikai kifejezéshez
+
+- A könyv minden oldalának matematikai kifejezései KaTeX-szel renderelődnek (inline és blokk), egységes, szép tipográfia.
+- Az új oldalak (render) KaTeX renderelést kapnak lapozáskor is.
+- A kísérlet (strang-a/b/c) canvas-feliratai megmaradtak sima szövegként (vászon).
+
 ## v0.5.0 — 3. fejezet: A négy altér
 
 - Új fejezet tíz oldalon: fejezetnyitó, 3.1 altér (zárt a lineáris kombinációra, átmegy az origón), 3.2 az oszlopok tere (A·x = b megoldható ⇔ b ∈ C(A)), 3.3 a nulla tér (A·x = 0), 3.4 a rang (rang + dim N(A) = 2), 3.5 bázis és dimenzió, 3.6 a teljes megoldás (x = x_p + x_n), összefoglaló, kísérlet-útmutató és kísérlet.
