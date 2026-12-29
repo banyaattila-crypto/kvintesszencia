@@ -1,5 +1,14 @@
 # Változások
 
+## v0.5.0 — 3. fejezet: A négy altér
+
+- Új fejezet tíz oldalon: fejezetnyitó, 3.1 altér (zárt a lineáris kombinációra, átmegy az origón), 3.2 az oszlopok tere (A·x = b megoldható ⇔ b ∈ C(A)), 3.3 a nulla tér (A·x = 0), 3.4 a rang (rang + dim N(A) = 2), 3.5 bázis és dimenzió, 3.6 a teljes megoldás (x = x_p + x_n), összefoglaló, kísérlet-útmutató és kísérlet.
+- Mind a tíz lapon ábra: a háromféle altér, a képtérben levő és kívül eső b, a nulla tér, a rang három esete, a bázis és a függő vektorok, a megoldások egyenese.
+- Új kísérlet: *A négy altér* (`strang-c`) — két egymás melletti sík: a bemenet a nulla térrel és a sortérrel, a kimenet az oszlopok terével és a b vektorral. A csúszkákkal a mátrix és a b állítható; négy kész példa: Teljes rang, Összenyomott, Tükrözés, Nulla. Mutatja a rangot, a nulla tér dimenzióját, a determinánst és hogy van-e megoldás.
+- „A könyvről” oldal: a 3. fejezet is nyitható (10 oldal →), a kötet leírása az új fejezetre frissítve (Alterek téma).
+- A könyv 22 helyett 32 lapos (16 terjedelem), verzió v0.5.0.
+- 1440×900-on mind a 32 lap kifér (`over:false`), mobilon (390×844) nincs hiba.
+
 ## v0.4.2 — a könyv teljes oldalként nyílik meg
 
 - A főoldali borító kinyitása után nem jelenik meg egy második, lebegő könyv: a lapok kitöltik az egész ablakot (teljes oldalú olvasófelület).

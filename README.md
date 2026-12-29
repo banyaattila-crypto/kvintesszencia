@@ -4,13 +4,14 @@ Interaktív könyv-weboldal. Egyetlen könyv, egyetlen webcím: *A tér nyelve* 
 A dizájn a 3. minta (Papír & Sárkány) alapján készült.
 A minták: https://banyaattila-crypto.github.io/konyvek-mintak/
 
-## Mi van benne most (v0.4.2)
+## Mi van benne most (v0.5.0)
 
 - `index.html` — minden egy helyen: animált borító (sárkány, parázs, pecsét), kattintásra kinyílik, majd a lapozható könyv teljes oldalként jelenik meg: a két lap kitölti az egész ablakot, a fejléc, a lapozó sáv és a lábléc a lapok fölött lebeg.
 - *A tér nyelve* (Gilbert Strang):
   - címoldal + „A könyvről”,
   - 1. fejezet: *A mátrix mint mozgás* — hét oldal magyarázat (vektorok, a mátrix két oszlopa, determináns, előjel és nulla, öt alapmozgás, sorrend és szorzás, összefoglaló), kísérlet-útmutató és kísérlet.
   - 2. fejezet: *A sajátvektorok* — tíz oldal (fejezetnyitó, sajátvektor és sajátérték, számolás, három eset, hatványok és domináns irány, Fibonacci és aranymetszés, Markov-lánc, összefoglaló), kísérlet-útmutató és a *Hatványok* kísérlet.
+  - 3. fejezet: *A négy altér* — tíz oldal (fejezetnyitó, altér, oszlopok tere, nulla tér, rang, bázis és dimenzió, teljes megoldás, összefoglaló), kísérlet-útmutató és a *Négy altér* kísérlet.
   - Minden fejezetoldalon és a fejezetnyitón részletes ábra mutatja a fogalmat (vektorok, oszlopok, terület, tükrözés, sorrend, megmaradó irányok, lépések útja, spirál). Az ábrák rácson, tengelyeken és feliratokon állnak, a hátterük világos lap.
 - A lapok egy képernyőre méretezve, nagy betűvel. A szöveg és az ábrák feliratai sötétbarnák, jó kontraszttal olvashatók.
 - `book-01.html` már csak átirányít az `index.html`-re (régi link miatt).
@@ -35,4 +36,4 @@ python3 -m http.server 8080
 
 ## Verzió
 
-v0.4.2 — a borító kinyitása után a könyv teljes oldalként nyílik meg (nincs külön könyv-keret).
+v0.5.0 — 3. fejezet: A négy altér (altér, oszlopok tere, nulla tér, rang, bázis, teljes megoldás) ábrákkal, útmutatóval és új kísérlettel (strang-c).

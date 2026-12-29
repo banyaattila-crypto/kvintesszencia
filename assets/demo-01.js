@@ -365,4 +365,237 @@
     setPreset('stretch');
     loop();
   });
+
+  /* ---------- 3. kísérlet: A négy altér ---------- */
+  function analyzeM(A, b) {
+    var det = A.a * A.d - A.b * A.c;
+    var mx = Math.max(Math.abs(A.a), Math.abs(A.b), Math.abs(A.c), Math.abs(A.d));
+    var rank = mx < 0.02 ? 0 : (Math.abs(det) < 0.08 ? 1 : 2);
+    var col = (Math.abs(A.a) + Math.abs(A.c) > 0.02) ? [A.a, A.c] : [A.b, A.d];
+    var row = (Math.abs(A.a) + Math.abs(A.b) > 0.02) ? [A.a, A.b] : [A.c, A.d];
+    var solvable = false, xp = null;
+    if (rank === 2) {
+      solvable = true;
+      xp = [(A.d * b[0] - A.b * b[1]) / det, (-A.c * b[0] + A.a * b[1]) / det];
+    } else if (rank === 1) {
+      var u2 = col[0] * col[0] + col[1] * col[1];
+      solvable = Math.abs(col[0] * b[1] - col[1] * b[0]) / Math.sqrt(u2) < 0.045;
+      if (solvable) {
+        var t = (b[0] * col[0] + b[1] * col[1]) / u2;
+        var w0 = (A.a * col[0] + A.c * col[1]) / u2;
+        var w1 = (A.b * col[0] + A.d * col[1]) / u2;
+        var w2 = w0 * w0 + w1 * w1;
+        xp = [t * w0 / w2, t * w1 / w2];
+      }
+    } else {
+      solvable = Math.hypot(b[0], b[1]) < 1e-6;
+      xp = solvable ? [0, 0] : null;
+    }
+    return { det: det, rank: rank, col: col, row: row, solvable: solvable, xp: xp };
+  }
+
+  KV.reg('strang-c', function (root) {
+    var cv = root.querySelector('canvas');
+    var inputs = {}, vals = {};
+    Array.prototype.forEach.call(root.querySelectorAll('input[data-k]'), function (el) { inputs[el.dataset.k] = el; });
+    Array.prototype.forEach.call(root.querySelectorAll('[data-v]'), function (el) { vals[el.dataset.v] = el; });
+    var rankEl = root.querySelector('[data-rank]');
+    var nullEl = root.querySelector('[data-null]');
+    var detEl = root.querySelector('[data-det]');
+    var bEl = root.querySelector('[data-b]');
+    var chips = root.querySelectorAll('.chip[data-preset]');
+
+    var PRESETS = {
+      full: { a: 2, b: 1, c: 1, d: 2, p: 1, q: 1 },
+      pinch: { a: 2, b: 4, c: 1, d: 2, p: 1, q: 1 },
+      reflect: { a: 1, b: 0, c: 0, d: -1, p: 1, q: 1 },
+      zero: { a: 0, b: 0, c: 0, d: 0, p: 1, q: 1 }
+    };
+    var A = { a: 2, b: 1, c: 1, d: 2 }, bv = [1, 1];
+
+    function updateReadout() {
+      var r = analyzeM(A, bv);
+      rankEl.textContent = String(r.rank);
+      nullEl.textContent = String(2 - r.rank);
+      detEl.textContent = r.det.toFixed(2);
+      bEl.textContent = r.solvable ? 'van megoldás' : 'nincs megoldás';
+    }
+
+    function syncInputs() {
+      ['a', 'b', 'c', 'd'].forEach(function (k) { inputs[k].value = A[k]; vals[k].textContent = (+A[k]).toFixed(2); });
+      inputs.p.value = bv[0]; inputs.q.value = bv[1];
+      vals.p.textContent = (+bv[0]).toFixed(2); vals.q.textContent = (+bv[1]).toFixed(2);
+    }
+
+    function setPreset(name) {
+      var p = PRESETS[name];
+      ['a', 'b', 'c', 'd'].forEach(function (k) { A[k] = p[k]; });
+      bv = [p.p, p.q];
+      syncInputs(); updateReadout();
+      Array.prototype.forEach.call(chips, function (ch) { ch.classList.toggle('on', ch.dataset.preset === name); });
+    }
+
+    Array.prototype.forEach.call(chips, function (ch) {
+      ch.addEventListener('click', function () { setPreset(ch.dataset.preset); });
+    });
+    ['a', 'b', 'c', 'd'].forEach(function (k) {
+      inputs[k].addEventListener('input', function () {
+        A[k] = +inputs[k].value;
+        vals[k].textContent = (+inputs[k].value).toFixed(2);
+        Array.prototype.forEach.call(chips, function (ch) { ch.classList.remove('on'); });
+        updateReadout();
+      });
+    });
+    ['p', 'q'].forEach(function (k, i) {
+      inputs[k].addEventListener('input', function () {
+        bv[i] = +inputs[k].value;
+        vals[k].textContent = (+inputs[k].value).toFixed(2);
+        updateReadout();
+      });
+    });
+
+    function lab(ctx, text, x, y, color, size, align) {
+      ctx.save();
+      ctx.font = '600 ' + (size || 11) + 'px "JetBrains Mono", monospace';
+      ctx.textAlign = align || 'left';
+      ctx.lineJoin = 'round'; ctx.lineWidth = 3.4;
+      ctx.strokeStyle = 'rgba(251,246,234,.92)';
+      ctx.strokeText(text, x, y);
+      ctx.fillStyle = color; ctx.fillText(text, x, y);
+      ctx.restore();
+    }
+
+    function draw() {
+      var f = KV.fit(cv), ctx = f.ctx, w = f.w, h = f.h;
+      ctx.clearRect(0, 0, w, h);
+      if (!w || !h) return;
+      var res = analyzeM(A, bv);
+      var gap = Math.max(8, w * 0.014);
+      var pw = (w - gap) / 2, top = 24, ph = h - top - 6;
+      var R = 3.2;
+
+      function panel(i) {
+        var x0 = i === 0 ? 0 : pw + gap;
+        var cx = x0 + pw / 2, cy = top + ph / 2;
+        var s = Math.min((pw - 22) / (2 * R), (ph - 18) / (2 * R));
+        function unit(v) { var l = Math.hypot(v[0], v[1]) || 1; return [v[0] / l, v[1] / l]; }
+        /* redefine P with correct s/cx/cy */
+        function p(x, y) { return [cx + x * s, cy - y * s]; }
+        function extentP(u) { return p(u[0] * R * 0.95, u[1] * R * 0.95); }
+        function lineP(a, b, color, lw, dash) {
+          ctx.save();
+          ctx.strokeStyle = color; ctx.lineWidth = lw;
+          if (dash) ctx.setLineDash(dash);
+          ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
+          ctx.restore();
+        }
+        function lineLabelP(text, q, color) {
+          var lx = Math.max(x0 + 46, Math.min(x0 + pw - 46, q[0]));
+          var ly = Math.max(top + 20, Math.min(top + ph - 8, q[1] + (q[1] > cy ? -8 : 14)));
+          lab(ctx, text, lx, ly, color, 11, 'center');
+        }
+
+        ctx.save();
+        ctx.beginPath(); ctx.rect(x0, top, pw, ph); ctx.clip();
+        ctx.fillStyle = 'rgba(255,252,244,.45)';
+        ctx.fillRect(x0, top, pw, ph);
+
+        /* rács és tengelyek */
+        ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(72,53,31,.16)';
+        for (var kk = -3; kk <= 3; kk++) {
+          var g1 = p(kk, -R), g2 = p(kk, R), g3 = p(-R, kk), g4 = p(R, kk);
+          ctx.beginPath(); ctx.moveTo(g1[0], g1[1]); ctx.lineTo(g2[0], g2[1]); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(g3[0], g3[1]); ctx.lineTo(g4[0], g4[1]); ctx.stroke();
+        }
+        lineP(p(-R, 0), p(R, 0), 'rgba(35,25,16,.55)', 1.2);
+        lineP(p(0, -R), p(0, R), 'rgba(35,25,16,.55)', 1.2);
+
+        var o = p(0, 0);
+
+        if (i === 0) {
+          if (res.rank === 2) {
+            ctx.fillStyle = 'rgba(201,164,92,.16)';
+            ctx.fillRect(x0, top, pw, ph);
+            lab(ctx, 'sortér = sík', x0 + pw - 8, top + 16, '#856022', 11, 'right');
+          } else if (res.rank === 0) {
+            ctx.fillStyle = 'rgba(140,29,29,.10)';
+            ctx.fillRect(x0, top, pw, ph);
+            lab(ctx, 'nulla tér = sík', x0 + pw - 8, top + 16, '#8c1d1d', 11, 'right');
+          } else {
+            var ur = unit(res.row);
+            lineP(extentP([-ur[0], -ur[1]]), extentP(ur), '#856022', 2, [7, 4]);
+            var un = [-ur[1], ur[0]];
+            lineP(extentP([-un[0], -un[1]]), extentP(un), '#8c1d1d', 2, [7, 4]);
+            if (res.solvable && res.xp) {
+              var dl = R * 1.7;
+              lineP(p(res.xp[0] - un[0] * dl, res.xp[1] - un[1] * dl), p(res.xp[0] + un[0] * dl, res.xp[1] + un[1] * dl), 'rgba(35,25,16,.7)', 1.5, [3, 4]);
+            }
+            var er = extentP(ur), en = extentP(un);
+            lineLabelP('sortér', er, '#856022');
+            lineLabelP('nulla tér', en, '#8c1d1d');
+          }
+          if (res.solvable && res.xp) {
+            var xp = res.xp, xi = p(xp[0], xp[1]);
+            if (Math.hypot(xp[0], xp[1]) < R * 1.15) {
+              drawArrow(ctx, o[0], o[1], xi[0], xi[1], '#231910', 2);
+              ctx.beginPath(); ctx.fillStyle = '#231910'; ctx.arc(xi[0], xi[1], 3, 0, Math.PI * 2); ctx.fill();
+              lab(ctx, 'x_p', xi[0] + 8, xi[1] - 8, '#231910', 12);
+            }
+          }
+          ctx.beginPath(); ctx.fillStyle = C.ink; ctx.arc(o[0], o[1], 2.8, 0, Math.PI * 2); ctx.fill();
+        } else {
+          if (res.rank === 2) {
+            ctx.fillStyle = 'rgba(201,164,92,.16)';
+            ctx.fillRect(x0, top, pw, ph);
+            lab(ctx, 'oszlopok tere = sík', x0 + pw - 8, top + 16, '#856022', 11, 'right');
+          } else if (res.rank === 0) {
+            ctx.fillStyle = 'rgba(140,29,29,.10)';
+            ctx.fillRect(x0, top, pw, ph);
+            lab(ctx, 'bal-nulla tér = sík', x0 + pw - 8, top + 16, '#8c1d1d', 11, 'right');
+          } else {
+            var uc = unit(res.col);
+            lineP(extentP([-uc[0], -uc[1]]), extentP(uc), '#856022', 2, [7, 4]);
+            var uln = [-uc[1], uc[0]];
+            lineP(extentP([-uln[0], -uln[1]]), extentP(uln), '#8c1d1d', 2, [7, 4]);
+            var ec = extentP(uc), el = extentP(uln);
+            lineLabelP('oszlopok tere', ec, '#856022');
+            lineLabelP('bal-nulla tér', el, '#8c1d1d');
+          }
+          if (res.rank > 0) {
+            [[[A.a, A.c], '#48351f', 'a₁'], [[A.b, A.d], '#856022', 'a₂']].forEach(function (item) {
+              var v = item[0];
+              if (Math.hypot(v[0], v[1]) < 0.15) return;
+              var q = p(v[0], v[1]);
+              if (q[0] < x0 + 6 || q[0] > x0 + pw - 6 || q[1] < top + 6 || q[1] > top + ph - 6) return;
+              drawArrow(ctx, o[0], o[1], q[0], q[1], item[1], 2);
+              lab(ctx, item[2], q[0] + 7, q[1] + (q[1] > o[1] ? -5 : 13), item[1], 11);
+            });
+          }
+          var bp = p(bv[0], bv[1]);
+          drawArrow(ctx, o[0], o[1], bp[0], bp[1], '#8c1d1d', 2.6);
+          ctx.beginPath(); ctx.fillStyle = '#8c1d1d'; ctx.arc(bp[0], bp[1], 3, 0, Math.PI * 2); ctx.fill();
+          lab(ctx, 'b', bp[0] + 7, bp[1] - 7, '#8c1d1d', 12);
+          if (!res.solvable) {
+            lab(ctx, 'b nincs a képtérben', x0 + 8, top + 16, '#8c1d1d', 11);
+          }
+          ctx.beginPath(); ctx.fillStyle = C.ink; ctx.arc(o[0], o[1], 2.8, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.restore();
+
+        ctx.save();
+        ctx.strokeStyle = 'rgba(104,80,44,.32)'; ctx.lineWidth = 1;
+        ctx.strokeRect(x0 + .5, top + .5, pw - 1, ph - 1);
+        ctx.restore();
+        lab(ctx, i === 0 ? 'BEMENET · x sík' : 'KIMENET · b sík', x0 + 4, 15, '#74531f', 11);
+      }
+
+      panel(0);
+      panel(1);
+    }
+
+    function loop() { draw(); requestAnimationFrame(loop); }
+    setPreset('full');
+    loop();
+  });
+
 })();

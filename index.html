@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A tér nyelve — Kvintesszencia · Papír &amp; Sárkány</title>
-<meta name="description" content="A tér nyelve — Gilbert Strang: interaktív könyv. 1. fejezet: A mátrix mint mozgás; 2. fejezet: A sajátvektorok — részletes magyarázattal, ábrákkal és kísérletekkel.">
+<meta name="description" content="A tér nyelve — Gilbert Strang: interaktív könyv. 1. fejezet: A mátrix mint mozgás; 2. fejezet: A sajátvektorok; 3. fejezet: A négy altér — részletes magyarázattal, ábrákkal és kísérletekkel.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
@@ -93,13 +93,13 @@
 
   <div class="controls">
     <button class="btn" id="prev" type="button">← vissza</button>
-    <span class="pagecount" id="count">1 / 11</span>
+    <span class="pagecount" id="count">1 / 16</span>
     <button class="btn" id="next" type="button">következő lap →</button>
   </div>
 
   <footer class="site">
     <span>Kvintesszencia — Papír &amp; Sárkány</span>
-    <span class="ver">v0.4.2 · A tér nyelve</span>
+    <span class="ver">v0.5.0 · A tér nyelve</span>
   </footer>
 </main>
 
@@ -124,11 +124,12 @@
     <h2 class="h2">A könyvről</h2>
     <p class="btitle">A tér nyelve</p>
     <p class="borig">Gilbert Strang — Introduction to Linear Algebra, 6. kiadás</p>
-    <p class="bdesc dropcap">A lineáris algebra a világ leghasznosabb matematikája: mátrixok, vektorok, altterek, sajátértékek. Strang könyve azért különleges, mert nemcsak bizonyít, hanem meg is mutat: minden fogalomhoz rajz, példa és emberi magyarázat tartozik. Ebből a kötetből két csúcsot választottunk ki: az 1. fejezet a mozgást, a 2. a megmaradó irányokat mutatja be.</p>
-    <div class="topics"><span>Mátrixok</span><span>Sajátvektorok</span><span>Leképezések</span><span>Determináns</span></div>
+    <p class="bdesc dropcap">A lineáris algebra a világ leghasznosabb matematikája: mátrixok, vektorok, alterek, sajátértékek. Strang könyve azért különleges, mert nemcsak bizonyít, hanem meg is mutat: minden fogalomhoz rajz, példa és emberi magyarázat tartozik. Ebből a kötetből három csúcsot választottunk ki: az 1. fejezet a mozgást, a 2. a megmaradó irányokat, a 3. a mátrix rejtett tereit mutatja be.</p>
+    <div class="topics"><span>Mátrixok</span><span>Sajátvektorok</span><span>Alterek</span><span>Leképezések</span><span>Determináns</span></div>
     <ul class="mini-toc">
       <li><button type="button" data-goto="1"><span class="n">01</span><span>A mátrix mint mozgás</span><span class="dots"></span><span class="pgno">10 oldal →</span></button></li>
       <li><button type="button" data-goto="6"><span class="n">02</span><span>A sajátvektorok</span><span class="dots"></span><span class="pgno">10 oldal →</span></button></li>
+      <li><button type="button" data-goto="11"><span class="n">03</span><span>A négy altér</span><span class="dots"></span><span class="pgno">10 oldal →</span></button></li>
     </ul>
     <span class="folio">2</span>
   </section>
@@ -850,6 +851,328 @@
     <p class="demo-note">A vörös nyíl a k. lépés vektora, a pontok az előző lépések. A szaggatott vonalak a sajátvektorok; az arany a domináns.</p>
     <span class="folio">22</span>
   </section>
+
+  <!-- ===== 23. lap (bal): 3. fejezet nyitó ===== -->
+  <section class="pg chap" data-name="3. fejezet · A négy altér">
+    <p class="kicker">3. fejezet · altér, rang, megoldás</p>
+    <h2>A négy altér</h2>
+    <p class="dropcap">A mátrix nemcsak mozgat: meg is őrzi a szerkezetet. Két különleges halmaz tartozik hozzá. Az első azokat a vektorokat gyűjti, amelyeket nullába visz — ez a nulla tér. A második azokat, amelyeket előállít — ez az oszlopok tere. A kettő együtt mondja meg, mi történik az A·x = b egyenlettel.</p>
+    <figure class="fig">
+      <svg viewBox="0 0 480 150" role="img" aria-label="Balra a nulla tér egy egyenes: az A a rajta lévő vektorokat nullába viszi. Jobbra az oszlopok tere egy egyenes; a rajta lévő b-hez van megoldás">
+        <rect class="fpanel" x="14" y="26" width="214" height="116" rx="4"/>
+        <rect class="fpanel" x="252" y="26" width="214" height="116" rx="4"/>
+        <text class="flt" x="26" y="16">A NULLA TÉR: A·x = 0</text>
+        <text class="flt" x="264" y="16">AZ OSZLOPOK TERE: A·x = b</text>
+        <path class="fgl" d="M50 46V126M70 46V126M90 46V126M110 46V126M130 46V126M150 46V126M170 46V126M50 46H170M50 66H170M50 86H170M50 106H170M50 126H170"/>
+        <path class="fax faxa" d="M36 86H192M110 134V34"/>
+        <path d="M58 60L162 112" fill="none" stroke="#8c1d1d" stroke-width="2" stroke-dasharray="6 4"/>
+        <path class="fa1" d="M110 86L58 60"/>
+        <circle class="fdot" cx="110" cy="86" r="2.6"/>
+        <text class="flg" x="30" y="42">A·n = 0</text>
+        <text class="fl" x="116" y="124" text-anchor="middle">nulla tér N(A)</text>
+        <path class="fgl" d="M286 46V126M306 46V126M326 46V126M346 46V126M366 46V126M386 46V126M406 46V126M426 46V126M286 46H426M286 66H426M286 86H426M286 106H426M286 126H426"/>
+        <path class="fax faxa" d="M270 86H452M346 134V34"/>
+        <path d="M286 116L426 46" fill="none" stroke="#856022" stroke-width="2" stroke-dasharray="6 4"/>
+        <circle class="fdotg" cx="406" cy="56" r="3.4"/>
+        <circle class="fdot" cx="386" cy="96" r="3.4"/>
+        <text class="fl" x="412" y="54">b</text>
+        <text class="fl" x="392" y="106">b′</text>
+        <text class="flg" x="264" y="136">C(A): egy egyenes</text>
+      </svg>
+      <figcaption>A [2 4; 1 2] mátrixnál a nulla tér (vörös) egy egyenes a bemeneten, az oszlopok tere (arany) egy egyenes a kimeneten.</figcaption>
+    </figure>
+    <p>A négy altér Strang kedvenc képe: az oszlopok tere, a nulla tér, a sorok tere és a bal oldali nulla tér. Ezek együtt írják le a mátrix működését.</p>
+    <p>Ebben a fejezetben: mi az altér, mi az oszlopok tere és a nulla tér, hogyan méri a rang a méretet, mi a bázis és a dimenzió, és hogyan áll össze az összes megoldás. A végén megint kísérlet és útmutató segít.</p>
+    <span class="folio">23</span>
+  </section>
+
+  <!-- ===== 24. lap (jobb): 3.1 altér ===== -->
+  <section class="pg chap" data-name="3.1 · Mi az altér?">
+    <p class="kicker">3.1 · altér</p>
+    <h2>Mi az altér?</h2>
+    <p class="dropcap">Az altér a sík egy része, amely maga is térként viselkedik: zárt a vektorok összeadására és a számmal szorzásra. Ha két vektor benne van, a keverékük is benne van. Ezért minden altér tartalmazza az origót.</p>
+    <figure class="fig">
+      <svg viewBox="0 0 480 150" style="max-height:150px" role="img" aria-label="A síkban háromféle altér van: az origó, az origón átmenő egyenes és az egész sík">
+        <rect class="fpanel" x="10" y="26" width="148" height="116" rx="4"/>
+        <rect class="fpanel" x="166" y="26" width="148" height="116" rx="4"/>
+        <rect class="fpanel" x="322" y="26" width="148" height="116" rx="4"/>
+        <text class="flt" x="84" y="16" text-anchor="middle">CSAK AZ ORIGÓ</text>
+        <text class="flt" x="240" y="16" text-anchor="middle">EGY EGYENES</text>
+        <text class="flt" x="396" y="16" text-anchor="middle">AZ EGÉSZ SÍK</text>
+        <path class="fgl" d="M36 54H132M36 70H132M36 86H132M36 102H132M36 118H132M52 54V118M68 54V118M84 54V118M100 54V118M116 54V118"/>
+        <path class="fax faxa" d="M24 86H144M84 128V36"/>
+        <circle class="fdot" cx="84" cy="86" r="3.6"/>
+        <text class="fl" x="84" y="137" text-anchor="middle">0 dimenzió</text>
+        <path class="fgl" d="M176 54H304M176 70H304M176 86H304M176 102H304M176 118H304M192 54V118M208 54V118M224 54V118M240 54V118M256 54V118M272 54V118M288 54V118"/>
+        <path class="fax faxa" d="M180 86H300M240 128V36"/>
+        <path d="M176 118L304 54" fill="none" stroke="#856022" stroke-width="2" stroke-dasharray="6 4"/>
+        <text class="fl" x="240" y="137" text-anchor="middle">1 dimenzió</text>
+        <path class="fgl" d="M340 54H452M340 70H452M340 86H452M340 102H452M340 118H452M356 54V118M372 54V118M388 54V118M404 54V118M420 54V118M436 54V118"/>
+        <rect x="340" y="54" width="112" height="64" rx="2" fill="rgba(201,164,92,.26)" stroke="#856022" stroke-width="1.6"/>
+        <path class="fax faxa" d="M334 86H458M396 128V36"/>
+        <circle class="fdotg" cx="396" cy="86" r="3.2"/>
+        <text class="fl" x="396" y="137" text-anchor="middle">2 dimenzió</text>
+      </svg>
+      <figcaption>A síkban csak háromféle altér van: az origó (0 dimenzió), az origón átmenő egyenes (1) és az egész sík (2).</figcaption>
+    </figure>
+    <p>A <i>dimenzió</i> azt mondja meg, hány független irányt kell megadni az altérhez. A pontnak nulla, az egyenesnek egy, a síknak két iránya van.</p>
+    <p>Egy eltolt egyenes viszont nem altér: nem megy át az origón, és két pontjának összege kilóg belőle. A nulla vektor nélkül nincs értelme az altérnek.</p>
+    <p class="takeaway"><b>A tanulság</b>Az altér zárt a lineáris kombinációra, ezért mindig átmegy az origón.</p>
+    <span class="folio">24</span>
+  </section>
+
+  <!-- ===== 25. lap (bal): 3.2 oszlopok tere ===== -->
+  <section class="pg chap" data-name="3.2 · Az oszlopok tere">
+    <p class="kicker">3.2 · az oszlopok tere</p>
+    <h2>Amit a mátrix előállít</h2>
+    <p class="dropcap">A mátrix minden vektort az oszlopai keverékeként állít elő: A·x = x₁·a₁ + x₂·a₂. Az oszlopok összes lineáris kombinációját a mátrix <i>oszlopainak terének</i> vagy képterének hívjuk.</p>
+    <div class="formula">A·x = b megoldható ⇔ b ∈ C(A)</div>
+    <figure class="fig">
+      <svg viewBox="0 0 480 150" style="max-height:138px" role="img" aria-label="Balra b a képtérben: van megoldás. Jobbra b kívül: nincs megoldás.">
+        <rect class="fpanel" x="14" y="26" width="216" height="116" rx="4"/>
+        <rect class="fpanel" x="242" y="26" width="226" height="116" rx="4"/>
+        <text class="flt" x="26" y="16">VAN MEGOLDÁS: b ∈ C(A)</text>
+        <text class="flt" x="254" y="16">NINCS MEGOLDÁS: b NINCS A KÉPEN</text>
+        <path class="fgl" d="M36 46V126M56 46V126M76 46V126M96 46V126M116 46V126M136 46V126M156 46V126M176 46V126M196 46V126M36 46H196M36 66H196M36 86H196M36 106H196M36 126H196"/>
+        <path class="fax faxa" d="M26 86H214M116 134V36"/>
+        <path d="M36 126L196 46" fill="none" stroke="#856022" stroke-width="2" stroke-dasharray="6 4"/>
+        <path class="fa1" d="M116 86L156 66"/>
+        <circle class="fdotg" cx="156" cy="66" r="3.4"/>
+        <text class="fl" x="122" y="52">b = (2, 1)</text>
+        <text class="flg" x="40" y="122">C(A): egy egyenes</text>
+        <path class="fgl" d="M272 46V126M292 46V126M312 46V126M332 46V126M352 46V126M372 46V126M392 46V126M412 46V126M432 46V126M272 46H432M272 66H432M272 86H432M272 106H432M272 126H432"/>
+        <path class="fax faxa" d="M258 86H456M352 134V36"/>
+        <path d="M272 126L432 46" fill="none" stroke="#856022" stroke-width="2" stroke-dasharray="6 4"/>
+        <path class="fa1" d="M352 86L372 66"/>
+        <circle class="fdot" cx="372" cy="66" r="3.4"/>
+        <text class="fl" x="380" y="62">b = (1, 1)</text>
+        <text class="flg" x="276" y="122">C(A): egy egyenes</text>
+      </svg>
+      <figcaption>A [2 4; 1 2] mátrix képe az y = x/2 egyenes. A (2, 1) a képen van, van megoldás; az (1, 1) nincs rajta, nincs megoldás.</figcaption>
+    </figure>
+    <p>A példában a mátrix <span class="mat2"><span>2</span><span>4</span><span>1</span><span>2</span></span>: az oszlopok (2, 1) és (4, 2), a második éppen kétszerese az elsőnek. A képtér egyetlen egyenes: az egész sík egy egyenesbe nyomódik.</p>
+    <p>Ha a két oszlop független irány, a képtér az egész sík, és minden b-hez van megoldás. A determináns ezt méri: det ≠ 0 esetén a képtér sík, det = 0 esetén legfeljebb egyenes.</p>
+    <p class="takeaway"><b>A tanulság</b>Az A·x = b egyenletnek pontosan akkor van megoldása, ha b az oszlopok terében van.</p>
+    <span class="folio">25</span>
+  </section>
+
+  <!-- ===== 26. lap (jobb): 3.3 nulla tér ===== -->
+  <section class="pg chap" data-name="3.3 · A nulla tér">
+    <p class="kicker">3.3 · a nulla tér</p>
+    <h2>Amit a mátrix nullába visz</h2>
+    <p class="dropcap">A nulla tér azokból a vektorokból áll, amelyeket a mátrix nullába visz: A·x = 0. Itt is altérről van szó: ha A·x = 0 és A·y = 0, akkor A·(x + y) = 0 és A·(c·x) = 0 is.</p>
+    <div class="formula">N(A) = { x : A·x = 0 }</div>
+    <figure class="fig">
+      <svg viewBox="0 0 480 150" style="max-height:138px" role="img" aria-label="Balra a nulla tér egy egyenes: A·n = 0. Jobbra a sík képe egyetlen egyenes.">
+        <rect class="fpanel" x="14" y="26" width="214" height="116" rx="4"/>
+        <rect class="fpanel" x="242" y="26" width="226" height="116" rx="4"/>
+        <text class="flt" x="26" y="16">A NULLA TÉR: A·n = 0</text>
+        <text class="flt" x="254" y="16">A KÉPE EGY EGYENES</text>
+        <path class="fgl" d="M50 46V126M70 46V126M90 46V126M110 46V126M130 46V126M150 46V126M170 46V126M50 46H170M50 66H170M50 86H170M50 106H170M50 126H170"/>
+        <path class="fax faxa" d="M36 86H192M110 134V34"/>
+        <path d="M56 56L176 116" fill="none" stroke="#8c1d1d" stroke-width="2" stroke-dasharray="6 4"/>
+        <path class="fa1" d="M110 86L52 56"/>
+        <text class="flg" x="34" y="46">A·n = 0</text>
+        <text class="fl" x="116" y="124" text-anchor="middle">nulla tér N(A)</text>
+        <path class="fgl" d="M270 36V122M290 36V122M310 36V122M330 36V122M350 36V122M370 36V122M390 36V122M410 36V122M430 36V122M450 36V122M250 56H460M250 76H460M250 96H460M250 116H460"/>
+        <path class="fax faxa" d="M250 116H462M300 132V34"/>
+        <path d="M258 137L462 35" fill="none" stroke="#856022" stroke-width="2" stroke-dasharray="6 4"/>
+        <path class="fa1" d="M300 116L340 96"/>
+        <path class="fa2" d="M300 116L380 76"/>
+        <text class="flg" x="260" y="42">C(A): y = x/2</text>
+        <text class="fl" x="346" y="108">a₁</text>
+        <text class="fl" x="386" y="88">a₂</text>
+      </svg>
+      <figcaption>Balra: a (−2, 1) irányú vektorokat a mátrix nullába viszi. Jobbra: a sík képe egyetlen egyenes; az oszlopok (2, 1) és (4, 2) ugyanarra mutatnak.</figcaption>
+    </figure>
+    <p>A példában <span class="mat2"><span>2</span><span>4</span><span>1</span><span>2</span></span>: a 2x + 4y = 0 egyenletből x = −2y, tehát a nulla tér a (−2, 1) irányú egyenes. A rajta lévő vektorok mind nullába esnek.</p>
+    <p>Ha a determináns nem nulla, a mátrix semmit sem tüntet el: a nulla tér csak az origóból áll. A nulla tér mérete azt mutatja, mennyi információt veszít a mátrix.</p>
+    <p class="takeaway"><b>A tanulság</b>A nulla tér azokból a vektorokból áll, amelyeket a mátrix eltüntet: A·x = 0.</p>
+    <span class="folio">26</span>
+  </section>
+
+  <!-- ===== 27. lap (bal): 3.4 rang ===== -->
+  <section class="pg chap" data-name="3.4 · Mekkora a kép?">
+    <p class="kicker">3.4 · rang</p>
+    <h2>Mekkora a kép?</h2>
+    <p class="dropcap">A rang annak a mértéke, hány független irányt készít a mátrix: az oszlopok terének a dimenziója. A 2×2-es mátrix rangja háromféle lehet: 2, 1 vagy 0.</p>
+    <div class="formula">rang(A) + dim N(A) = 2</div>
+    <figure class="fig">
+      <svg viewBox="0 0 480 150" style="max-height:138px" role="img" aria-label="Rang 2: sík. Rang 1: egyenes. Rang 0: pont.">
+        <rect class="fpanel" x="10" y="26" width="148" height="116" rx="4"/>
+        <rect class="fpanel" x="166" y="26" width="148" height="116" rx="4"/>
+        <rect class="fpanel" x="322" y="26" width="148" height="116" rx="4"/>
+        <text class="flt" x="84" y="16" text-anchor="middle">RANG 2</text>
+        <text class="flt" x="240" y="16" text-anchor="middle">RANG 1</text>
+        <text class="flt" x="396" y="16" text-anchor="middle">RANG 0</text>
+        <path class="fgl" d="M26 46H142M26 62H142M26 78H142M26 94H142M26 110H142M26 126H142M42 46V126M58 46V126M74 46V126M90 46V126M106 46V126M122 46V126"/>
+        <path class="fax faxa" d="M26 96H142M84 130V38"/>
+        <path class="fimg" d="M84 96L116 80L132 48L100 64Z"/>
+        <path class="fa1" d="M84 96L116 80"/>
+        <path class="fa2" d="M84 96L100 64"/>
+        <text class="fl" x="84" y="137" text-anchor="middle">képtér: sík</text>
+        <path class="fgl" d="M182 46H298M182 62H298M182 78H298M182 94H298M182 110H298M182 126H298M198 46V126M214 46V126M230 46V126M246 46V126M262 46V126M278 46V126"/>
+        <path class="fax faxa" d="M182 96H298M240 130V38"/>
+        <path d="M184 124L296 68" fill="none" stroke="#856022" stroke-width="2" stroke-dasharray="6 4"/>
+        <path class="fa1" d="M240 96L272 80"/>
+        <path class="fa2" d="M240 96L296 68"/>
+        <text class="fl" x="240" y="137" text-anchor="middle">képtér: egyenes</text>
+        <path class="fgl" d="M338 46H454M338 62H454M338 78H454M338 94H454M338 110H454M338 126H454M354 46V126M370 46V126M386 46V126M402 46V126M418 46V126M434 46V126"/>
+        <path class="fax faxa" d="M338 86H454M396 130V38"/>
+        <circle class="fdot" cx="396" cy="86" r="4"/>
+        <text class="fl" x="396" y="137" text-anchor="middle">képtér: pont</text>
+      </svg>
+      <figcaption>A rang az oszlopok terének dimenziója: 2 (sík), 1 (egyenes) vagy 0 (csak az origó). A nulla tér mérete ezzel éppen 2-re egészül ki.</figcaption>
+    </figure>
+    <p><b>Rang 2:</b> det ≠ 0, az oszlopok függetlenek, a képtér az egész sík, a nulla tér csak az origó. <b>Rang 1:</b> det = 0, az oszlopok egy egyenesen, a nulla tér egy egyenes. <b>Rang 0:</b> a nullmátrix mindent az origóba visz.</p>
+    <p>A formula szerint a rang és a nulla tér mérete mindig 2-re egészül ki: ami irány a bemeneten elvész, az a nulla térben van; ami megmarad, az a képtér. A sorok tere ugyanannyi független irányt ad, mint az oszlopok tere.</p>
+    <p class="takeaway"><b>A tanulság</b>Rang = a képtér mérete; rang + a nulla tér mérete = 2.</p>
+    <span class="folio">27</span>
+  </section>
+
+  <!-- ===== 28. lap (jobb): 3.5 bázis és dimenzió ===== -->
+  <section class="pg chap" data-name="3.5 · Független irányok">
+    <p class="kicker">3.5 · bázis és dimenzió</p>
+    <h2>Független irányok</h2>
+    <p class="dropcap">Egy altér leírásához elég néhány vektor, amelyek kifeszítik, de egyik sem keveréke a többinek. Az ilyen független vektorok halmaza a <i>bázis</i>; a bázis elemszáma a <i>dimenzió</i>.</p>
+    <div class="formula">bázis = független + kifeszít &nbsp;·&nbsp; dimenzió = bázis elemszáma</div>
+    <figure class="fig">
+      <svg viewBox="0 0 480 150" style="max-height:138px" role="img" aria-label="Balra két független vektor kifeszítik a síkot. Jobbra a harmadik vektor nem új irány.">
+        <rect class="fpanel" x="14" y="26" width="216" height="116" rx="4"/>
+        <rect class="fpanel" x="242" y="26" width="226" height="116" rx="4"/>
+        <text class="flt" x="26" y="16">BÁZIS: KÉT FÜGGETLEN IRÁNY</text>
+        <text class="flt" x="254" y="16">NEM BÁZIS: v₃ = v₁ + v₂</text>
+        <path class="fgl" d="M30 46H206M30 62H206M30 78H206M30 94H206M30 110H206M30 126H206M46 46V126M62 46V126M78 46V126M94 46V126M110 46V126M126 46V126M142 46V126M158 46V126M174 46V126M190 46V126"/>
+        <path class="fax faxa" d="M30 92H212M116 132V38"/>
+        <path class="fimg" d="M116 92L148 76L164 44L132 60Z"/>
+        <path class="fa1" d="M116 92L148 76"/>
+        <path class="fa2" d="M116 92L132 60"/>
+        <text class="fl" x="152" y="90">v₁</text>
+        <text class="fl" x="122" y="56" text-anchor="end">v₂</text>
+        <text class="fl" x="122" y="137" text-anchor="middle">bázis: 2 dimenzió</text>
+        <path class="fgl" d="M258 46H456M258 62H456M258 78H456M258 94H456M258 110H456M258 126H456M274 46V126M290 46V126M306 46V126M322 46V126M338 46V126M354 46V126M370 46V126M386 46V126M402 46V126M418 46V126M434 46V126"/>
+        <path class="fax faxa" d="M258 100H456M286 132V36"/>
+        <path d="M326 80L346 60" fill="none" stroke="rgba(72,53,31,.6)" stroke-width="1.3" stroke-dasharray="3 3"/>
+        <path d="M306 80L346 60" fill="none" stroke="rgba(72,53,31,.6)" stroke-width="1.3" stroke-dasharray="3 3"/>
+        <path class="fa1" d="M286 100L326 80"/>
+        <path class="fa2" d="M286 100L306 80"/>
+        <path class="fak" d="M286 100L346 60"/>
+        <text class="fl" x="330" y="94">v₁</text>
+        <text class="fl" x="300" y="94" text-anchor="end">v₂</text>
+        <text class="fl" x="352" y="56">v₃</text>
+        <text class="fl" x="355" y="137" text-anchor="middle">csak 2 független irány</text>
+      </svg>
+      <figcaption>Balra: a (2, 1) és az (1, 2) független, együtt kifeszítik a síkot. Jobbra: az (1, 1), a (2, 1) és az összegük, a (3, 2) együtt nem bázis — a harmadik nem új irány.</figcaption>
+    </figure>
+    <p>A (2, 1) és az (1, 2) független: egyik sem számszorosa a másiknak, ketten kifeszítik a síkot. Az (1, 1), a (2, 1) és az összegük, a (3, 2) együtt nem bázis: a harmadik csak a két másik keveréke.</p>
+    <p>Egy egyenes bázisa egyetlen nem nulla vektor (dimenzió 1), a nulla tére az üres halmaz (dimenzió 0). A dimenzió nem függ a bázis választásától: a síknak mindig két iránya van.</p>
+    <p class="takeaway"><b>A tanulság</b>A dimenzió a független irányok száma; a bázis a legtakarékosabb kifeszítő halmaz.</p>
+    <span class="folio">28</span>
+  </section>
+
+  <!-- ===== 29. lap (bal): 3.6 teljes megoldás ===== -->
+  <section class="pg chap" data-name="3.6 · A teljes megoldás">
+    <p class="kicker">3.6 · a teljes megoldás</p>
+    <h2>Egy pont és a nulla tér</h2>
+    <p class="dropcap">Az A·x = b megoldásai általában nem egyetlen pontot alkotnak, hanem egy egész eltolt alteret: x = x_p + x_n, ahol x_p egy megoldás (partikuláris megoldás), x_n pedig a nulla tér bármely vektora.</p>
+    <div class="formula">x = x_p + x_n &nbsp;·&nbsp; ahol A·x_p = b és A·x_n = 0</div>
+    <figure class="fig">
+      <svg viewBox="0 0 480 150" style="max-height:138px" role="img" aria-label="Balra a megoldások egy egyenesen: x_p + N(A). Jobbra bármely megoldás képe ugyanaz a b.">
+        <rect class="fpanel" x="14" y="26" width="216" height="116" rx="4"/>
+        <rect class="fpanel" x="242" y="26" width="226" height="116" rx="4"/>
+        <text class="flt" x="26" y="16">A MEGOLDÁSOK: x_p + N(A)</text>
+        <text class="flt" x="254" y="16">A KÉP: MIND UGYANAZ A b</text>
+        <path class="fgl" d="M30 46V126M52 46V126M74 46V126M96 46V126M118 46V126M140 46V126M162 46V126M184 46V126M30 46H184M30 68H184M30 90H184M30 112H184"/>
+        <path class="fax faxa" d="M30 118H196M96 132V38"/>
+        <path d="M56 56L176 116" fill="none" stroke="#8c1d1d" stroke-width="2" stroke-dasharray="6 4"/>
+        <path d="M30 63L186 141" fill="none" stroke="rgba(35,25,16,.75)" stroke-width="2" stroke-dasharray="7 4"/>
+        <path class="fa2" d="M96 118L96 96"/>
+        <path class="fa1" d="M96 118L52 96"/>
+        <circle class="fdot" cx="52" cy="74" r="3.2"/>
+        <text class="fl" x="102" y="106">x_p</text>
+        <text class="fl" x="50" y="114" text-anchor="end">n</text>
+        <text class="fl" x="44" y="68">x_p + n</text>
+        <text class="flg" x="130" y="128">N(A)</text>
+        <text class="flg" x="32" y="56">x_p + N(A)</text>
+        <path class="fgl" d="M266 40V120M286 40V120M306 40V120M326 40V120M346 40V120M366 40V120M386 40V120M406 40V120M426 40V120M446 40V120M266 40H446M266 60H446M266 80H446M266 100H446M266 120H446"/>
+        <path class="fax faxa" d="M256 100H456M346 134V36"/>
+        <path d="M266 140L446 50" fill="none" stroke="#856022" stroke-width="2" stroke-dasharray="6 4"/>
+        <path class="fa1" d="M346 100L426 60"/>
+        <circle class="fdotg" cx="426" cy="60" r="3.4"/>
+        <text class="fl" x="430" y="50" text-anchor="end">b = (4, 2)</text>
+        <text class="flg" x="270" y="130">C(A)</text>
+      </svg>
+      <figcaption>Balra: a megoldások az x_p = (0, 1) ponton átmenő, a nulla térrel párhuzamos egyenesen vannak. Jobbra: bármelyik megoldás képe ugyanaz a b = (4, 2).</figcaption>
+    </figure>
+    <p>Példa: A = <span class="mat2"><span>2</span><span>4</span><span>1</span><span>2</span></span> és b = (4, 2). Az x_p = (0, 1) egy megoldás; a nulla tér n = (−2, 1) iránya. A megoldások: (0, 1) + t·(−2, 1): t = 0-nál (0, 1), t = −1-nél (2, 0).</p>
+    <p>Miért mind ugyanaz? Mert A·(x_p + x_n) = A·x_p + A·x_n = b + 0 = b. A megoldások halmaza tehát az x_p ponton átmenő, a nulla térrel párhuzamos egyenes.</p>
+    <p class="takeaway"><b>A tanulság</b>Minden megoldás = egy partikuláris megoldás + a nulla tér egy vektora.</p>
+    <span class="folio">29</span>
+  </section>
+
+  <!-- ===== 30. lap (jobb): összefoglaló 3 ===== -->
+  <section class="pg chap" data-name="Összefoglaló · 3. fejezet">
+    <p class="kicker">3. fejezet · összefoglaló</p>
+    <h2>Amit ebből a fejezetből magaddal viszel</h2>
+    <ul class="sumlist">
+      <li><b>Altér</b>Zárt a lineáris kombinációra, ezért átmegy az origón. A síkban: pont, egyenes, sík.</li>
+      <li><b>Oszlopok tere</b>Az oszlopok összes keveréke. A·x = b akkor megoldható, ha b benne van.</li>
+      <li><b>Nulla tér</b>Az A·x = 0 megoldásai. A determináns nulla volta nem nulla vektort ad ide.</li>
+      <li><b>Rang</b>Az oszlopok terének dimenziója. rang + dim N(A) = 2.</li>
+      <li><b>Bázis és dimenzió</b>Független kifeszítő vektorok; elemszámuk a dimenzió.</li>
+      <li><b>Teljes megoldás</b>x = x_p + x_n; a megoldások a nulla térrel eltolt egyenes.</li>
+    </ul>
+    <div class="qs">
+      <p class="qs-h">Gondold tovább</p>
+      <ol>
+        <li>A [2 4; 1 2] mátrixnál mi a nulla tér és mi a rang? Miért?</li>
+        <li>Miért nem altér az y = x + 1 egyenes?</li>
+        <li>Az x = (0, 1) + t·(−2, 1) megoldása a [2 4; 1 2]·x = (4, 2) egyenletnek. Mi lesz t = 1-nél a vektor, és miért ugyanaz a képe?</li>
+      </ol>
+    </div>
+    <span class="folio">30</span>
+  </section>
+
+  <!-- ===== 31. lap (bal): kísérlet útmutató 3 ===== -->
+  <section class="pg chap" data-name="Kísérlet · útmutató (3. fejezet)">
+    <p class="kicker">kísérlet · útmutató</p>
+    <h2>Hogyan olvasd a kísérletet</h2>
+    <p class="dropcap">A következő lapon két egymás melletti sík látható. A bal a bemenet: itt a nulla tér (vörös szaggatott) és a sortér (arany) mutatja, mely vektorok esnek egy irányba. A jobb a kimenet: itt az oszlopok tere látszik, és a b nyíl. A csúszkákkal a mátrix és a b vektora állítható.</p>
+    <ol class="steps">
+      <li><b>Teljes rang</b>a = 2, b = 1, c = 1, d = 2, b = (1, 1). Mindkét sík tele van: rang 2, a nulla tér csak az origó. Mozgasd a b csúszkáit: mindig van megoldás.</li>
+      <li><b>Összenyomott</b>a = 2, b = 4, c = 1, d = 2. Az oszlopok egy egyenesbe esnek: a kép egyenes. A nulla tér a (−2, 1) irányú vörös egyenes. A b = (1, 1) nincs az arany egyenesen: nincs megoldás. Állítsd b-t (2, 1)-re: megjelenik a megoldások egyenese.</li>
+      <li><b>Tükrözés</b>a = 1, b = 0, c = 0, d = −1. Rang 2, det = −1. A két tér újra az egész sík.</li>
+      <li><b>Nulla</b>a = b = c = d = 0. Rang 0: minden az origóba esik; a nulla tér az egész sík. Csak a b = (0, 0) van a képtérben.</li>
+    </ol>
+    <p class="takeaway"><b>Jegyezd meg</b>A rang azt mutatja, hány irány marad a kimeneten; a nulla tér azt, hány irány veszik el.</p>
+    <span class="folio">31</span>
+  </section>
+
+  <!-- ===== 32. lap (jobb): kísérlet ===== -->
+  <section class="pg demo-page" data-name="Kísérlet · A négy altér">
+    <div class="demo-head"><h3>A négy altér</h3><span>húzd a csúszkákat</span></div>
+    <div class="demo" data-demo="strang-c">
+      <div class="dcv"><canvas aria-label="A mátrix négy tere: bemenet a nulla térrel és a sortérrel, kimenet az oszlopok terével és a b vektorral"></canvas></div>
+      <div class="demo-ctl">
+        <div class="chips" role="group" aria-label="Kész példák">
+          <button class="chip on" type="button" data-preset="full">Teljes rang</button>
+          <button class="chip" type="button" data-preset="pinch">Összenyomott</button>
+          <button class="chip" type="button" data-preset="reflect">Tükrözés</button>
+          <button class="chip" type="button" data-preset="zero">Nulla</button>
+        </div>
+        <div class="rowc"><label for="sc-a">a</label><input id="sc-a" type="range" data-k="a" min="-4" max="4" step="0.05" value="2"><span class="val" data-v="a">2.00</span></div>
+        <div class="rowc"><label for="sc-b">b</label><input id="sc-b" type="range" data-k="b" min="-4" max="4" step="0.05" value="1"><span class="val" data-v="b">1.00</span></div>
+        <div class="rowc"><label for="sc-c">c</label><input id="sc-c" type="range" data-k="c" min="-4" max="4" step="0.05" value="1"><span class="val" data-v="c">1.00</span></div>
+        <div class="rowc"><label for="sc-d">d</label><input id="sc-d" type="range" data-k="d" min="-4" max="4" step="0.05" value="2"><span class="val" data-v="d">2.00</span></div>
+        <div class="rowc"><label for="sc-p">b₁</label><input id="sc-p" type="range" data-k="p" min="-2" max="2" step="0.05" value="1"><span class="val" data-v="p">1.00</span></div>
+        <div class="rowc"><label for="sc-q">b₂</label><input id="sc-q" type="range" data-k="q" min="-2" max="2" step="0.05" value="1"><span class="val" data-v="q">1.00</span></div>
+        <div class="readout"><span>rang: <b data-rank>2</b></span><span>nulltér: <b data-null>0</b></span><span>det: <b data-det>3.00</b></span><span>A·x = b: <b data-b>van megoldás</b></span></div>
+      </div>
+    </div>
+    <p class="demo-note">Balra a bemenet: vörös szaggatott a nulla tér, arany a sortér. Jobbra a kimenet: arany az oszlopok tere, a vörös nyíl a b vektor.</p>
+    <span class="folio">32</span>
+  </section>
+
 </template>
 
 <script src="assets/kv.js"></script>
