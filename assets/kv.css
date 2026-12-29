@@ -259,10 +259,26 @@ footer.site a:hover{color:var(--seal)}
 .chap p{font-size:clamp(15px,1.25vw,19px);line-height:1.52;color:#3a2c1c;margin-bottom:.55em}
 .chap p i{color:var(--ink)}
 .chap .formula{font-family:var(--serif);text-align:center;font-size:clamp(17px,1.6vw,23px);font-style:italic;color:var(--ink);
-  border-top:1px solid rgba(169,129,58,.5);border-bottom:1px solid rgba(169,129,58,.5);padding:8px 6px;margin:8px 0 10px;flex:none}
+  border-top:1px solid rgba(169,129,58,.5);border-bottom:1px solid rgba(169,129,58,.5);padding:8px 6px;margin:6px 0 8px;flex:none}
 .chap .formula b{font-style:normal;font-family:var(--caps);font-weight:500}
 .chap .takeaway{font-size:clamp(15px,1.2vw,17.5px);line-height:1.42;color:var(--mut);border-left:2px solid var(--gold);padding:2px 0 2px 12px;margin-top:6px}
 .chap .takeaway b{font-family:var(--caps);font-weight:500;letter-spacing:.14em;font-size:.84em;color:var(--gold);text-transform:uppercase;display:block;margin-bottom:2px}
+
+/* ábrák a fejezetoldalakon */
+.fig{margin:6px 0 7px;flex:none}
+.fig svg{display:block;width:100%;height:auto;max-height:180px;margin:0 auto}
+.fig figcaption{font-family:var(--mono);font-size:clamp(9px,.78vw,10.5px);letter-spacing:.04em;color:var(--mut);text-align:center;margin-top:4px;line-height:1.4}
+.fig .fg{stroke:rgba(107,83,52,.22);stroke-width:.6;fill:none}
+.fig .fax{stroke:rgba(107,83,52,.5);stroke-width:1;fill:none}
+.fig .fimg{fill:rgba(169,129,58,.22);stroke:#a9813a;stroke-width:1.4}
+.fig .ford{fill:none;stroke:#2b2015;stroke-width:1.3;stroke-dasharray:3 2.5;opacity:.7}
+.fig .fa1{fill:none;stroke:#8c1d1d;stroke-width:1.8;stroke-linecap:round;marker-end:url(#arrS)}
+.fig .fa2{fill:none;stroke:#a9813a;stroke-width:1.8;stroke-linecap:round;marker-end:url(#arrG)}
+.fig .fak{fill:none;stroke:#2b2015;stroke-width:1.4;stroke-linecap:round;stroke-dasharray:3 2.5;marker-end:url(#arrK)}
+.fig .fl{font-family:var(--mono);font-size:9.5px;fill:var(--mut)}
+.fig .flt{font-family:var(--mono);font-size:8.5px;fill:var(--gold);letter-spacing:.14em}
+.fig .fdot{fill:#8c1d1d}
+.pg.tp blockquote cite{display:block;margin-top:8px;font-family:var(--mono);font-size:clamp(9px,.78vw,10.5px);letter-spacing:.14em;text-transform:uppercase;font-style:normal;color:var(--mut)}
 
 /* szövegblokkok a fejezetoldalakon */
 .mat2{display:inline-grid;grid-template-columns:auto auto;column-gap:.45em;padding:0 .32em;border-left:1.5px solid currentColor;border-right:1.5px solid currentColor;

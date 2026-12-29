@@ -72,6 +72,11 @@
 
 <div class="frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 <header class="site" data-label="a tér nyelve · interaktív kötet"></header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <marker id="arrS" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 1.2L7 4L0 6.8" fill="none" stroke="#8c1d1d" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  <marker id="arrG" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 1.2L7 4L0 6.8" fill="none" stroke="#a9813a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  <marker id="arrK" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 1.2L7 4L0 6.8" fill="none" stroke="#2b2015" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs></svg>
 
 <main class="book-main">
   <div class="stage">
@@ -90,7 +95,7 @@
 
   <footer class="site">
     <span>Kvintesszencia — Papír &amp; Sárkány</span>
-    <span class="ver">v0.3.0 · A tér nyelve</span>
+    <span class="ver">v0.3.1 · A tér nyelve</span>
   </footer>
 </main>
 
@@ -106,7 +111,7 @@
     <h2>A tér nyelve</h2>
     <p class="tp-sub">Gilbert Strang · Introduction to Linear Algebra</p>
     <svg class="tp-orn" viewBox="0 0 70 10" fill="none" aria-hidden="true"><path d="M0 5h24M46 5h24" stroke="currentColor"/><path d="M35 1l3.5 4L35 9l-3.5-4z" fill="currentColor"/></svg>
-    <blockquote>„A linearitás nem egyszerűsítés — ez a világ egyik legfontosabb szimmetriája.”</blockquote>
+    <blockquote>„A linearitás nem egyszerűsítés — ez a világ egyik legfontosabb szimmetriája.”<cite>a kötet vezérmondata</cite></blockquote>
     <span class="folio">1</span>
   </section>
 
@@ -118,7 +123,7 @@
     <p class="bdesc dropcap">A lineáris algebra a világ leghasznosabb matematikája: mátrixok, vektorok, altterek, sajátértékek. Strang könyve azért különleges, mert nemcsak bizonyít, hanem meg is mutat: minden fogalomhoz rajz, példa és emberi magyarázat tartozik. Ebből a kötetből két csúcsot választottunk ki — egyelőre az elsőt.</p>
     <div class="topics"><span>Mátrixok</span><span>Sajátirányok</span><span>Leképezések</span><span>Determináns</span></div>
     <ul class="mini-toc">
-      <li><button type="button" data-goto="1"><span class="n">01</span><span>A mátrix mint mozgás</span><span class="dots"></span><span class="pgno">7 oldal →</span></button></li>
+      <li><button type="button" data-goto="1"><span class="n">01</span><span>A mátrix mint mozgás</span><span class="dots"></span><span class="pgno">10 oldal →</span></button></li>
       <li class="soon"><span class="n">02</span><span>A sajátirányok <em>hamarosan</em></span></li>
     </ul>
     <span class="folio">2</span>
@@ -129,6 +134,34 @@
     <p class="kicker">1. fejezet · lineáris leképezések</p>
     <h2>A mátrix mint mozgás</h2>
     <p class="dropcap">Vedd kezedbe a síkot, és mondd ki az utasítást: „a vízszintes irányt nyújtsd a kétszeresére, a függőlegest hagyd békén”. Ez az egyetlen mondat minden, amit egy 2×2-es mátrix jelent. A mátrix nem számok halmaza, hanem gép: beadod neki a sík egy pontját, és más helyre teszi.</p>
+    <figure class="fig">
+      <svg viewBox="0 0 480 150" role="img" aria-label="Az egységnégyzet képe a 2 1, 0 1 mátrixszal: paralelogramma, területe 2">
+        <text class="flt" x="28" y="16">EREDETI</text>
+        <g class="fg">
+          <path d="M28 120V42M54 120V42M80 120V42M106 120V42M132 120V42"/>
+          <path d="M28 120H132M28 94H132M28 68H132M28 42H132"/>
+        </g>
+        <path d="M28 120H132M28 42V120" class="fax"/>
+        <rect x="28" y="94" width="26" height="26" class="fimg"/>
+        <path d="M28 120h26" class="fa1"/>
+        <path d="M28 120v-26" class="fa2"/>
+        <text class="fl" x="58" y="134">e₁</text>
+        <text class="fl" x="12" y="98">e₂</text>
+        <text class="flt" x="250" y="16">A KÉPE · DET = 2</text>
+        <g class="fg">
+          <path d="M250 120H398M250 94H398M250 68H398"/>
+          <path d="M276 120V42M302 120V42M328 120V42M354 120V42M380 120V42"/>
+        </g>
+        <path d="M250 120H398M250 42V120" class="fax"/>
+        <rect x="250" y="94" width="26" height="26" class="ford"/>
+        <path d="M250 120L302 120L328 94L276 94Z" class="fimg"/>
+        <path d="M250 120h52" class="fa1"/>
+        <path d="M250 120l26-26" class="fa2"/>
+        <text class="fl" x="288" y="136">(2, 0)</text>
+        <text class="fl" x="256" y="86">(1, 1)</text>
+      </svg>
+      <figcaption>A mátrix az egységnégyzetet paralelogrammává mozdítja. A két oszlop mondja meg, hova kerül a két egységvektor.</figcaption>
+    </figure>
     <p>Strang könyvének alaptétele, hogy a mátrixszal végzett szorzás nem „számolás”, hanem <i>mozgás</i>. Ha ezt a képet magadévá teszed, a lineáris algebra többé nem képletek gyűjteménye lesz, hanem a tér tanulmányozása.</p>
     <p>Ebben a fejezetben lépésről lépésre építjük fel a képet: előbb a vektorok, aztán a mátrix oszlopai, majd a determináns és a nevezetes esetek, végül az, mi történik, ha két mozgást egymás után hajtunk végre. A fejezet végén a kísérlet és egy útmutató segít, hogy mindezt kézzel is kipróbáld.</p>
     <span class="folio">3</span>
@@ -138,11 +171,38 @@
   <section class="pg chap" data-name="1.1 · Mi az a vektor?">
     <p class="kicker">1.1 · vektorok</p>
     <h2>Mi az a vektor?</h2>
-    <p class="dropcap">A vektor két szám, semmi több. A (3, 2) vektor azt jelenti: „menj 3 egységet jobbra, és 2 egységet felfelé”. Ha az origóból, a (0, 0) pontból indulsz, ide is érkezel: a (3, 2) pontba. A nyíl, amit megszoktál, csak a kényelem: a két szám már mindent elmond.</p>
-    <p>Ezért használható a vektor sokféle dologra. Leírhatsz vele helyet (hol vagy), elmozdulást (mennyit mozdultál), sebességet (merre és milyen gyorsan), sőt erőt is. A fizikus és a mérnök ezért szereti: a világban minden irány és méret két vagy három számmal megfogható.</p>
+    <p class="dropcap">A vektor két szám, semmi több. A (3, 2) vektor azt jelenti: „menj 3 egységet jobbra, és 2 egységet felfelé”. Az origóból éppen a (3, 2) pontba érkezel; a nyíl csak a kényelem, a két szám már mindent elmond.</p>
+    <figure class="fig">
+      <svg viewBox="0 0 480 136" role="img" aria-label="Egy vektor: (3, 2). Összeadás: (2, 1) + (1, 3) = (3, 4)">
+        <text class="flt" x="30" y="12">EGY VEKTOR: (3, 2)</text>
+        <g class="fg">
+          <path d="M30 118V22M54 118V22M78 118V22M102 118V22M126 118V22M150 118V22"/>
+          <path d="M30 118H150M30 94H150M30 70H150M30 46H150M30 22H150"/>
+        </g>
+        <path d="M30 118H150M30 22V118" class="fax"/>
+        <path d="M30 118L102 70" class="fa1"/>
+        <circle class="fdot" cx="102" cy="70" r="2.6"/>
+        <text class="fl" x="108" y="64">(3, 2)</text>
+        <text class="flt" x="270" y="12">ÖSSZEADÁS: (2, 1) + (1, 3) = (3, 4)</text>
+        <g class="fg">
+          <path d="M270 118V22M294 118V22M318 118V22M342 118V22M366 118V22M390 118V22"/>
+          <path d="M270 118H390M270 94H390M270 70H390M270 46H390M270 22H390"/>
+        </g>
+        <path d="M270 118H390M270 22V118" class="fax"/>
+        <path d="M270 118L318 94" class="fa1"/>
+        <path d="M318 94L342 22" class="fa2"/>
+        <path d="M270 118L342 22" class="fak"/>
+        <circle class="fdot" cx="342" cy="22" r="2.6"/>
+        <text class="fl" x="282" y="114">(2, 1)</text>
+        <text class="fl" x="348" y="66">(1, 3)</text>
+        <text class="fl" x="318" y="38" text-anchor="end">(3, 4)</text>
+      </svg>
+      <figcaption>Balra: egyetlen vektor. Jobbra: a (2, 1) lépés, majd az (1, 3) lépés egymás után — a végpont a (3, 4).</figcaption>
+    </figure>
+    <p>Leírhatsz vele helyet, elmozdulást, sebességet vagy erőt: a világban minden irány és méret két-három számmal megfogható.</p>
     <div class="formula">a + b = (a₁ + b₁, &nbsp;a₂ + b₂)</div>
-    <p>A vektorok összeadása nem önkényes szabály, hanem egymás után fűzött lépések. Képzeld el, hogy először a (2, 1) lépést teszed meg, majd utána az (1, 3) lépést. Vízszintesen 2 + 1 = 3-ig, függőlegesen 1 + 3 = 4-ig jutsz: a végpont a (3, 4). Pontosan annyi, mintha a két nyilat egymás végére raknád.</p>
-    <p>A számmal szorzás is egyszerű. <i>2·(2, 1) = (4, 2)</i>: ugyanaz az irány, kétszer akkora lépés. <i>−1·(2, 1) = (−2, −1)</i>: ugyanaz a lépés, csak visszafelé. Ha egy vektort többször veszünk, és mással is összeadunk, <i>lineáris kombinációt</i> kapunk — erről lesz szó a következő lapon.</p>
+    <p>Az összeadás egymás után fűzött lépések. Előbb a (2, 1), majd az (1, 3): vízszintesen 2 + 1 = 3-ig, függőlegesen 1 + 3 = 4-ig jutsz, a végpont a (3, 4) — pontosan annyi, mintha a két nyilat egymás végére raknád.</p>
+    <p>A számmal szorzás is egyszerű: <i>2·(2, 1) = (4, 2)</i> ugyanaz az irány, kétszer akkora lépés; <i>−1·(2, 1) = (−2, −1)</i> ugyanaz visszafelé. Az ilyen keverékeket hívjuk <i>lineáris kombinációnak</i> — a következő lapon már használni fogjuk.</p>
     <span class="folio">4</span>
   </section>
 
@@ -150,35 +210,109 @@
   <section class="pg chap" data-name="1.2 · A mátrix két oszlopa">
     <p class="kicker">1.2 · a mátrix</p>
     <h2>A mátrix két oszlopa</h2>
-    <p class="dropcap">Most jön a lényeg. A mátrix négy száma nem négy valami, hanem két megérkezési pont. Az első oszlop megmondja, hova kerül az (1, 0) vektor, a második, hova a (0, 1). A többi pont sorsa ebből már következik.</p>
-    <p>Vedd az <span class="mat2"><span>2</span><span>1</span><span>0</span><span>1</span></span> mátrixot. Az első oszlop (2, 0): a jobbra mutató egységvektor megnyúlik a kétszeresére. A második oszlop (1, 1): a felfelé mutató egységvektor ferdén jobbra dől. Ez a mozgás tehát: vízszintes nyújtás, és közben a függőleges irány megdől.</p>
+    <p class="dropcap">A mátrix négy száma nem négy valami, hanem két megérkezési pont. Az első oszlop megmondja, hova kerül az (1, 0) = e₁, a második, hova a (0, 1) = e₂.</p>
+    <p>Vedd a <span class="mat2"><span>2</span><span>1</span><span>0</span><span>1</span></span> mátrixot! Az első oszlop (2, 0): a jobbra mutató e₁ kétszeresére nyúlik. A második (1, 1): az e₂ ferdén jobbra dől.</p>
     <div class="formula">A·x = x₁·<b>első oszlop</b> + x₂·<b>második oszlop</b></div>
-    <p>Hogyan lesz meg bármely pont képe? A képlet fent áll: a pont vízszintes koordinátája megmondja, hányszor vedd az első oszlopot, a függőleges a másodikat. Ellenőrizzük az (1, 1) ponton: 1·(2, 0) + 1·(1, 1) = (3, 1). A sorokkal számolva ugyanez jön ki: 2·1 + 1·1 = 3, és 0·1 + 1·1 = 1.</p>
-    <p>Miért hívjuk <i>lineárisnak</i>? Mert a leképezés az összeadást és a számmal szorzást megőrzi. Ennek három látható következménye van: az origó a helyén marad; az egyenesből egyenes lesz; a párhuzamosok párhuzamosak maradnak. Ezért elég a két egységvektor sorsát tudni — a többi pont automatikusan követi őket.</p>
+    <figure class="fig">
+      <svg viewBox="0 0 480 140" role="img" aria-label="Az e1 és e2 egységvektor képe a 2 1, 0 1 mátrixszal">
+        <text class="flt" x="34" y="14">EREDETI</text>
+        <g class="fg">
+          <path d="M34 116V38M60 116V38M86 116V38M112 116V38M138 116V38"/>
+          <path d="M34 116H138M34 90H138M34 64H138M34 38H138"/>
+        </g>
+        <path d="M34 116H138M34 38V116" class="fax"/>
+        <rect x="34" y="90" width="26" height="26" class="fimg"/>
+        <path d="M34 116h26" class="fa1"/>
+        <path d="M34 116v-26" class="fa2"/>
+        <text class="fl" x="64" y="128">e₁</text>
+        <text class="fl" x="18" y="94">e₂</text>
+        <text class="flt" x="268" y="14">A KÉPE</text>
+        <g class="fg">
+          <path d="M268 116V38M294 116V38M320 116V38M346 116V38M372 116V38M398 116V38"/>
+          <path d="M268 116H398M268 90H398M268 64H398M268 38H398"/>
+        </g>
+        <path d="M268 116H398M268 38V116" class="fax"/>
+        <path d="M268 116H294V90H268Z" class="ford"/>
+        <path d="M268 116L320 116L346 90L294 90Z" class="fimg"/>
+        <path d="M268 116h52" class="fa1"/>
+        <path d="M268 116l26-26" class="fa2"/>
+        <path d="M320 116l26-26M294 90h52" class="fak"/>
+        <text class="fl" x="324" y="130">(2, 0)</text>
+        <text class="fl" x="288" y="80">(1, 1)</text>
+        <text class="fl" x="352" y="86">(3, 1)</text>
+      </svg>
+      <figcaption>e₁ → (2, 0), e₂ → (1, 1), ezért az (1, 1) pont → (3, 1).</figcaption>
+    </figure>
+    <p>Minden pont képe a fenti képletből jön: a vízszintes koordináta az első oszlop szorzója, a függőleges a másodiké. Az (1, 1) ponté: 1·(2, 0) + 1·(1, 1) = (3, 1).</p>
+    <p>A leképezés <i>lineáris</i>: megőrzi az összeadást és a számmal szorzást. Ezért marad az origó a helyén, lesz egyenesből egyenes, és maradnak párhuzamosak a párhuzamosok.</p>
     <span class="folio">5</span>
   </section>
 
   <!-- ===== 6. lap (jobb): 1.3 determináns ===== -->
   <section class="pg chap" data-name="1.3 · A determináns: terület">
     <p class="kicker">1.3 · determináns</p>
-    <h2>A determináns: mekkora lesz a terület?</h2>
-    <p class="dropcap">Nézd az egységnégyzetet: sarkai (0, 0), (1, 0), (1, 1), (0, 1), területe 1. A mátrix ezt a négyzetet elmozdítja, és a képéből paralelogramma lesz. A determináns egyetlen szám, amely megmondja, hányszorosa a kép területe az eredetinek.</p>
+    <h2>A determináns: a terület szorzója</h2>
+    <p class="dropcap">Az egységnégyzet sarkai (0, 0), (1, 0), (1, 1), (0, 1), területe 1. A mátrix elmozdítja; a képe paralelogramma lesz. A determináns megmondja, hányszorosa a kép területe az eredetinek.</p>
     <div class="formula">det A = a·d − b·c</div>
-    <p>Miért éppen ez a képlet? Ha a mátrix tiszta nyújtás (b = c = 0), akkor a négyzet oldalai a-szorosára és d-szeresére nőnek, a terület pedig a·d-szeresére. A b·c tag ebből levonódik: a két „ferde” szám egymás ellen dolgozik, a nyírás rálóg a másik oldalra, és éppen ennyivel csökkenti a területet. Ha csak az egyikük nem nulla, a szorzat nulla, és a nyírás nem változtat a területen.</p>
-    <p>Próbáld ki a <span class="mat2"><span>2</span><span>1</span><span>0</span><span>1</span></span> mátrixon: det = 2·1 − 1·0 = 2. A rács négyzetei kétszer akkorák lesznek: a paralelogramma alapja 2, magassága 1, területe 2. Ez egyezik azzal, amit a kísérletben látni fogsz.</p>
-    <p class="takeaway"><b>A tanulság</b>A determináns a terület-nagyobbítás mértéke. Az abszolút értéke a nagyság, az előjele a tájolás.</p>
+    <figure class="fig">
+      <svg viewBox="0 0 480 140" role="img" aria-label="Az egységnégyzet területe 1, a képé 2">
+        <text class="flt" x="36" y="14">TERÜLET = 1</text>
+        <g class="fg">
+          <path d="M36 116V38M62 116V38M88 116V38M114 116V38"/>
+          <path d="M36 116H114M36 90H114M36 64H114M36 38H114"/>
+        </g>
+        <path d="M36 116H114M36 38V116" class="fax"/>
+        <rect x="36" y="90" width="26" height="26" class="fimg"/>
+        <text class="fl" x="46" y="132">1</text>
+        <text class="fl" x="24" y="108">1</text>
+        <text class="flt" x="268" y="14">A KÉPE: TERÜLET = 2</text>
+        <g class="fg">
+          <path d="M268 116V38M294 116V38M320 116V38M346 116V38M372 116V38M398 116V38"/>
+          <path d="M268 116H398M268 90H398M268 64H398M268 38H398"/>
+        </g>
+        <path d="M268 116H398M268 38V116" class="fax"/>
+        <path d="M268 116L320 116L346 90L294 90Z" class="fimg"/>
+        <path d="M268 116H294V90H268Z" class="ford"/>
+        <path d="M280 90V116" class="ford"/>
+        <text class="fl" x="286" y="108">1</text>
+        <text class="fl" x="294" y="132">alap = 2</text>
+      </svg>
+      <figcaption>A determináns a terület szorzója: itt det = 2, a kép területe 2·1 = 2.</figcaption>
+    </figure>
+    <p>Miért ez a képlet? A paralelogramma oldalvektorai (a, c) és (b, d); területe a·d − b·c. Ha b = 0 vagy c = 0, a nyírás nem változtat (det = a·d); ha mindkettő ferde, a b·c tag levonódik.</p>
+    <p>Ellenőrzés: det = 2·1 − 1·0 = 2; a kép területe 2·1 = 2.</p>
+    <p class="takeaway"><b>A tanulság</b>A determináns a terület szorzója: értéke a nagyság, előjele a tájolás.</p>
     <span class="folio">6</span>
   </section>
 
   <!-- ===== 7. lap (bal): 1.4 előjel és nulla ===== -->
   <section class="pg chap" data-name="1.4 · Előjel, összelapulás, visszaút">
     <p class="kicker">1.4 · az előjel és a nulla</p>
-    <h2>Előjel, összelapulás, visszaút</h2>
-    <p class="dropcap">A determináns előjele tájékoztat. Ha pozitív, a négyzet körbejárásának iránya marad. Ha negatív, a mozgás <i>tükröz</i>: a sík átfordul, mint egy kinyitott könyv lapja. A terület nagysága ilyenkor is |det|.</p>
-    <p>Ha a determináns nulla, valami nagy dolog történik: a sík egy egyenesre vagy egyetlen pontra lapul össze. A mozgás nem visszafordítható, mert információ vész el. A vetítés az x-tengelyre megőrzi a vízszintes koordinátát, de a függőlegest kidobja: a (3, 5) és a (3, −2) pont ugyanoda kerül. Utólag senki sem tudja megmondani, melyik volt az eredeti.</p>
-    <p>Ezért a visszaút, az inverz mátrix csak akkor létezik, ha det A ≠ 0. A 2×2-es esetben a képlet egyszerű: a főátló elemei helyet cserélnek, a két ferde előjelet vált, és az egészet elosztjuk a determinánssal:</p>
+    <h2>Előjel, nulla, visszaút</h2>
+    <p class="dropcap">A determináns előjele tájékoztat. Ha pozitív, a körbejárás iránya marad. Ha negatív, a mozgás <i>tükröz</i>: a sík átfordul, mint egy kinyitott könyv lapja. A terület nagysága ilyenkor is |det|.</p>
+    <p>Nulla determinánsnál a sík egyenesre vagy pontra lapul: információ vész el. A vetítés az x-tengelyre a (3, 5) és a (3, −2) pontot is a (3, 0)-ba viszi.</p>
+    <figure class="fig">
+      <svg viewBox="0 0 480 140" role="img" aria-label="Tükrözés negatív determinánssal és vetítés nulla determinánssal">
+        <text class="flt" x="30" y="14">TÜKRÖZÉS · DET = −1</text>
+        <path d="M22 74H160" class="fax"/>
+        <rect x="50" y="48" width="26" height="26" class="ford"/>
+        <rect x="50" y="74" width="26" height="26" class="fimg"/>
+        <path d="M92 44V104" class="fa1"/>
+        <text class="fl" x="104" y="60">x-tengely</text>
+        <text class="flt" x="256" y="14">VETÍTÉS · DET = 0</text>
+        <path d="M246 74H448" class="fax"/>
+        <path d="M302 22V68" class="fa1"/>
+        <path d="M302 100V80" class="fa1"/>
+        <circle class="fdot" cx="302" cy="74" r="3"/>
+        <text class="fl" x="310" y="30">(1, 2)</text>
+        <text class="fl" x="310" y="74">(1, 0)</text>
+        <text class="fl" x="310" y="104">(1, −1)</text>
+      </svg>
+      <figcaption>Balra: negatív determináns — a sík tükröz. Jobbra: nulla determináns — a (1, 2) és a (1, −1) pont is a (1, 0)-ba esik.</figcaption>
+    </figure>
+    <p>Ezért inverz mátrix csak <i>det A ≠ 0</i> esetén van. A 2×2-es képlet: a főátló elemei helyet cserélnek, a két ferde előjelet vált, és az egészet elosztjuk a determinánssal:</p>
     <div class="formula">A⁻¹ = (1 / det A) · <span class="mat2"><span>d</span><span>−b</span><span>−c</span><span>a</span></span></div>
-    <p>Az 1/det éppen a terület-változás fordítottja: amit a mátrix kétszeresére növelt, azt az inverz a felére kicsinyíti. Vagyis az inverz az a mozgás, amely visszateszi a pontokat az eredeti helyükre.</p>
+    <p>Az 1/det éppen a terület-változás fordítottja: az inverz visszateszi a pontokat az eredeti helyükre.</p>
     <span class="folio">7</span>
   </section>
 
@@ -186,7 +320,7 @@
   <section class="pg chap" data-name="1.5 · Öt alapmozgás">
     <p class="kicker">1.5 · öt alapmozgás</p>
     <h2>Öt alapmozgás</h2>
-    <p class="dropcap">A kísérlet öt gombja éppen ezt az öt mozgást mutatja. A táblázat második oszlopa a mátrix, a harmadik a determináns, a negyedik pedig az, amit szemmel látni fogsz.</p>
+    <p class="dropcap">A kísérlet öt gombja ugyanezt az öt mozgást mutatja. A táblázat: mátrix, determináns, látvány.</p>
     <table class="mtab">
       <thead><tr><th>mozgás</th><th>mátrix</th><th>det</th><th>mit látni</th></tr></thead>
       <tbody>
@@ -197,7 +331,34 @@
         <tr><td>Vetítés</td><td><span class="mat2"><span>1</span><span>0</span><span>0</span><span>0</span></span></td><td class="n">0</td><td>minden egy vonalra lapul</td></tr>
       </tbody>
     </table>
-    <p>Olvasd a táblázatot fordítva is! Ha tudod, hogy a determináns a terület szorzója, akkor a nyírásnál (det = 1) már előre sejted, hogy a ferdeség ellenére a terület nem változik. A vetítésnél (det = 0) pedig azt sejted, hogy a rács összeesik. A kísérletben mindezt ki tudod próbálni.</p>
+    <figure class="fig">
+      <svg viewBox="0 0 480 84" role="img" aria-label="A négyzet képe az öt mozgásnál">
+        <g class="fax">
+          <path d="M18 58H78M114 58H174M210 58H270M306 58H366M402 58H462"/>
+        </g>
+        <text class="flt" x="48" y="10" text-anchor="middle">NYÚJTÁS</text>
+        <text class="fl" x="48" y="21" text-anchor="middle" style="fill:#a9813a">det = 2</text>
+        <rect x="33" y="43" width="30" height="15" class="fimg"/>
+        <text class="flt" x="144" y="10" text-anchor="middle">FORGATÁS</text>
+        <text class="fl" x="144" y="21" text-anchor="middle" style="fill:#a9813a">det = 1</text>
+        <rect x="136.5" y="43" width="15" height="15" class="ford"/>
+        <path d="M136.5 58L151.5 43" class="ford"/>
+        <path d="M151.5 58L136.5 43" class="fa2"/>
+        <text class="flt" x="240" y="10" text-anchor="middle">NYÍRÁS</text>
+        <text class="fl" x="240" y="21" text-anchor="middle" style="fill:#a9813a">det = 1</text>
+        <path d="M225 58L240 58L255 43L240 43Z" class="fimg"/>
+        <text class="flt" x="336" y="10" text-anchor="middle">TÜKRÖZÉS</text>
+        <text class="fl" x="336" y="21" text-anchor="middle" style="fill:#a9813a">det = −1</text>
+        <rect x="328.5" y="43" width="15" height="15" class="ford"/>
+        <rect x="328.5" y="58" width="15" height="15" class="fimg"/>
+        <text class="flt" x="432" y="10" text-anchor="middle">VETÍTÉS</text>
+        <text class="fl" x="432" y="21" text-anchor="middle" style="fill:#a9813a">det = 0</text>
+        <rect x="424.5" y="43" width="15" height="15" class="ford"/>
+        <path d="M424 58H440" fill="none" stroke="#a9813a" stroke-width="3.5" stroke-linecap="round"/>
+      </svg>
+      <figcaption>A négyzet képe az öt mozgásnál. A terület csak a determinánssal változik.</figcaption>
+    </figure>
+    <p>Olvasd a táblázatot fordítva is! A nyírásnál (det = 1) a ferdeség ellenére sem változik a terület; a vetítésnél (det = 0) a rács összeesik.</p>
     <p class="takeaway"><b>A tanulság</b>A determinánst nem kell fejből hinni: a négy számból kiszámolod, és megmondja, mi történik a területtel.</p>
     <span class="folio">8</span>
   </section>
@@ -207,9 +368,40 @@
     <p class="kicker">1.6 · egymás után</p>
     <h2>Két mozgás egymás után</h2>
     <p class="dropcap">A valódi világban a mozgások egymás után jönnek: először elfordítod a térképet, aztán kinagyítod. Két mátrix szorzata ezt jelenti: <i>AB</i> = először B, aztán A. A sorrend pedig nem mindegy.</p>
-    <p>Legyen B a nyírás <span class="mat2"><span>1</span><span>1</span><span>0</span><span>1</span></span>, A pedig a tükrözés az x-tengelyre <span class="mat2"><span>1</span><span>0</span><span>0</span><span>−1</span></span>. Nézzük a (0, 1) pontot! Előbb B, aztán A: (0, 1) → (1, 1) → (1, −1). Fordított sorrendben, előbb A, aztán B: (0, 1) → (0, −1) → (−1, −1). Ugyanabból a pontból máshova jutunk: a szorzás nem cserélhető fel.</p>
-    <p>Ez nem hiba, hanem a mindennapok ténye: a zokni felvétele és a cipő felvétele sem cserélhető fel. A mátrixszorzás így számol: az új mátrix elemei sor-oszlop szorzatok, azaz A egy sora szorozva B egy oszlopával.</p>
-    <p>Hol találkozol ezzel? A számítógépes grafika minden elforgatása, nagyítása és mozgatása ilyen mátrix. A robotkar mozgása mátrixok szorzata. A fizikában a feszültség és az alakváltozás, a közgazdaságtanban a ráfordítás és a hozam kapcsolata — ugyanez a négy szám.</p>
+    <p>Legyen B a nyírás <span class="mat2"><span>1</span><span>1</span><span>0</span><span>1</span></span>, A pedig a tükrözés az x-tengelyre <span class="mat2"><span>1</span><span>0</span><span>0</span><span>−1</span></span>. Nézzük a (0, 1) pontot! Előbb B, aztán A: (0, 1) → (1, 1) → (1, −1). Fordított sorrendben, előbb A, aztán B: (0, 1) → (0, −1) → (−1, −1).</p>
+    <figure class="fig">
+      <svg viewBox="0 0 480 140" role="img" aria-label="A (0, 1) pont képe két sorrendben: (1, -1) és (-1, -1)">
+        <text class="flt" x="28" y="14">ELŐBB B, AZTÁN A</text>
+        <g class="fg">
+          <path d="M30 46H118M30 68H118M30 90H118M30 112H118M30 134H118"/>
+          <path d="M30 46V134M52 46V134M74 46V134M96 46V134M118 46V134"/>
+        </g>
+        <path d="M30 90H118M74 46V134" class="fax"/>
+        <path d="M74 68H96" class="fa1"/>
+        <path d="M96 68V112" class="fa2"/>
+        <circle class="fdot" cx="74" cy="68" r="2.6"/>
+        <circle class="fdot" cx="96" cy="112" r="2.6"/>
+        <text class="fl" x="68" y="62" text-anchor="end">(0, 1)</text>
+        <text class="fl" x="100" y="62">(1, 1)</text>
+        <text class="fl" x="100" y="124">(1, −1)</text>
+        <text class="flt" x="262" y="14">ELŐBB A, AZTÁN B</text>
+        <g class="fg">
+          <path d="M260 46H348M260 68H348M260 90H348M260 112H348M260 134H348"/>
+          <path d="M260 46V134M282 46V134M304 46V134M326 46V134M348 46V134"/>
+        </g>
+        <path d="M260 90H348M304 46V134" class="fax"/>
+        <path d="M304 68V112" class="fa1"/>
+        <path d="M304 112H282" class="fa2"/>
+        <circle class="fdot" cx="304" cy="68" r="2.6"/>
+        <circle class="fdot" cx="282" cy="112" r="2.6"/>
+        <text class="fl" x="298" y="62" text-anchor="end">(0, 1)</text>
+        <text class="fl" x="298" y="124" text-anchor="end">(0, −1)</text>
+        <text class="fl" x="276" y="104" text-anchor="end">(−1, −1)</text>
+      </svg>
+      <figcaption>A (0, 1) pontból (1, −1) vagy (−1, −1) lesz: a sorrend nem cserélhető fel.</figcaption>
+    </figure>
+    <p>Ez nem hiba, hanem a mindennapok ténye: a zokni és a cipő felvétele sem cserélhető fel. A mátrixszorzás: az új elemek sor-oszlop szorzatok, azaz A egy sora szorozva B egy oszlopával.</p>
+    <p>Hol találkozol ezzel? A számítógépes grafika minden elforgatása, nagyítása és mozgatása ilyen mátrix; a robotkar mozgása is. A fizikában a feszültség és az alakváltozás, a közgazdaságtanban a ráfordítás és a hozam kapcsolata — ugyanez a négy szám.</p>
     <span class="folio">9</span>
   </section>
 
@@ -241,7 +433,7 @@
     <h2>Hogyan olvasd a kísérletet</h2>
     <p class="dropcap">A következő lapon a mátrix működés közben látható. A barnás rács a sík képe, az arany négyzet az egységnégyzet képe, a szaggatott vonalak a sajátirányok. Mozgasd a csúszkákat, és figyeld, melyik szám vált el.</p>
     <ol class="steps">
-      <li><b>Nyújtás</b>a = 1,8, d = 0,7. A rács vízszintesen nyúlik, a det 1,26. Állítsd d-t 1,8-ra: minden irányban kétszeres a nyújtás, det ≈ 3,2.</li>
+      <li><b>Nyújtás</b>a = 1,8, d = 0,7. A rács vízszintesen nyúlik, a det 1,26. Állítsd d-t 1,8-ra: minden irányban majdnem kétszeres (1,8-szoros) a nyújtás, det = 3,24 ≈ 3,2.</li>
       <li><b>Forgatás</b>a = 0,87, b = −0,5, c = 0,5, d = 0,87. A négyzet elfordul, a det csaknem 1 (0,76 + 0,25).</li>
       <li><b>Nyírás</b>a = 1, d = 1, c = 0, b = 0,9. A négyzet ferdén dől, de a det még mindig 1 — a terület marad.</li>
       <li><b>Tükrözés</b>d = −1. A det negatív lesz, a rács fejjel fordul.</li>

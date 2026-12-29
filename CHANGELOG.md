@@ -1,5 +1,11 @@
 # Változások
 
+## v0.3.1 — ábrák és szövegjavítás
+
+- Ábrák az 1. fejezet lapjain: a fejezetnyitón, az 1.1–1.6 oldalakon és az 1.5 táblázat alatt is (vektorok, a mátrix oszlopai, determináns, tükrözés és vetítés, öt alapmozgás, sorrend).
+- Szövegjavítások: pontosabb determináns-magyarázat; e₁ és e₂ bevezetése az 1.2-ben; a lineáris kombináció utalása; „majdnem kétszeres” az útmutatóban; az idézet „a kötet vezérmondata” jelölése; „10 oldal” a fejezetnél.
+- A 2×2-es determináns képlet magyarázata egyszerűbb lett, rövidebb szöveggel; 1440×900-on minden lap kifér.
+
 ## v0.3.0 — egy webcím, nagyobb lapok
 
 - Egyetlen oldal lett: a borító és a könyv összekerült az `index.html`-be. A könyvtár és a többi kötet kártyája kikerült; a `book-01.html` csak átirányít.
