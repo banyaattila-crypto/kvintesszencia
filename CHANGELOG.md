@@ -1,5 +1,13 @@
 # Változások
 
+## v0.4.2 — a könyv teljes oldalként nyílik meg
+
+- A főoldali borító kinyitása után nem jelenik meg egy második, lebegő könyv: a lapok kitöltik az egész ablakot (teljes oldalú olvasófelület).
+- A fejléc, a lapozó sáv és a lábléc a lapok fölött lebeg; a lapozó sáv az alsó szél közepén ül, és a borító eltűnésekor úszik be.
+- A lapfordítás, a lapok belső görgetése és a kísérletek vásznai a teljes oldalon is működnek; a kísérletek nagyobb vásznat kaptak.
+- Mobilon (≤820 px) a lapok továbbra is egymás alatt, görgetve olvashatók.
+- 1440×900-on mind a 22 lap kifér (`over:false`), mobilon (390×844) nincs hiba.
+
 ## v0.4.1 — olvashatóbb szöveg, gazdagabb ábrák, pontosabb magyar szöveg
 
 - Sötétebb szöveg- és jelzőszínek: a törzsszöveg, a feliratok, az ábrák címkéi és a kísérletek feliratai jobban elválnak a papírtól; a kis betűk és az ábracímkék nagyobbak lettek.

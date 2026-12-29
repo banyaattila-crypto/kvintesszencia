@@ -202,23 +202,22 @@ footer.site a:hover{color:var(--seal)}
 .book-card.soon:hover .bc-go{color:var(--mut)}
 .book-card.soon:hover .bc-go b{transform:none}
 
-/* ============ KÖNYVOLDAL ============ */
-.book-body{display:flex;flex-direction:column;min-height:100vh}
-.book-main{position:relative;z-index:5;width:100%;flex:1 1 auto;display:flex;flex-direction:column;padding:76px clamp(12px,2vw,28px) 0}
+/* ============ KÖNYVOLDAL (teljes oldalú olvasófelület) ============ */
+.book-body{display:flex;flex-direction:column;min-height:100vh;height:100vh;height:100dvh;overflow:hidden}
+.book-main{position:relative;z-index:5;width:100%;height:100%;flex:1 1 auto;display:flex;flex-direction:column;padding:0;overflow:hidden}
 .hnow{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);max-width:44vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
   font-family:var(--mono);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--mut);pointer-events:none}
-.stage{width:100%;flex:1 1 auto;min-height:0;display:flex;justify-content:center;align-items:center;perspective:2400px}
-.book3d{position:relative;width:min(1560px,96vw,calc((100vh - 176px) * 1.6));aspect-ratio:1.6;transform-style:preserve-3d;transform:rotateX(3deg);user-select:none}
-.book3d::before{content:"";position:absolute;left:2%;right:2%;bottom:-22px;height:34px;background:radial-gradient(ellipse at center, rgba(60,35,10,.42), transparent 68%);filter:blur(8px);z-index:0}
-.book3d::after{content:"";position:absolute;left:50%;top:1%;bottom:1%;width:44px;transform:translateX(-50%);
-  background:linear-gradient(90deg,transparent,rgba(50,30,8,.32) 48%,rgba(50,30,8,.32) 52%,transparent);pointer-events:none;z-index:6}
-.page{position:absolute;top:0;height:100%;width:50%;background:var(--paper);overflow:hidden;z-index:2;border:1px solid #d8c7a2}
-.page.left{left:0;border-radius:8px 0 0 8px;background:linear-gradient(90deg,#e6d8bb 0%,#f6eedb 16%,#f3ead6 100%);
-  box-shadow:inset -30px 0 40px -28px rgba(60,40,10,.45), 2px 4px 10px rgba(50,30,10,.25)}
-.page.right{left:50%;border-radius:0 8px 8px 0;background:linear-gradient(270deg,#e6d8bb 0%,#f6eedb 16%,#f3ead6 100%);
-  box-shadow:inset 30px 0 40px -28px rgba(60,40,10,.45), -2px 4px 10px rgba(50,30,10,.25)}
+.stage{width:100%;flex:1 1 auto;min-height:0;display:flex;justify-content:center;align-items:center;perspective:2600px}
+.book3d{position:relative;width:100%;height:100%;transform-style:preserve-3d;user-select:none}
+.book3d::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:54px;transform:translateX(-50%);
+  background:linear-gradient(90deg,transparent,rgba(50,30,8,.24) 46%,rgba(50,30,8,.34) 50%,rgba(50,30,8,.24) 54%,transparent);pointer-events:none;z-index:6}
+.page{position:absolute;top:0;height:100%;width:50%;background:var(--paper);overflow:hidden;z-index:2}
+.page.left{left:0;background:linear-gradient(90deg,#eee2c9 0%,#f5ecd8 9%,#f3ead6 100%);
+  box-shadow:inset -40px 0 50px -34px rgba(60,40,10,.45)}
+.page.right{left:50%;background:linear-gradient(270deg,#eee2c9 0%,#f5ecd8 9%,#f3ead6 100%);
+  box-shadow:inset 40px 0 50px -34px rgba(60,40,10,.45)}
 .layer{position:absolute;inset:0;overflow:hidden}
-.pg{position:absolute;inset:0;padding:clamp(18px,2vw,36px) clamp(20px,2.3vw,46px) 32px;display:flex;flex-direction:column;text-align:left;overflow-y:auto;
+.pg{position:absolute;inset:0;padding:clamp(68px,8.6vh,94px) clamp(28px,3.4vw,60px) 64px;display:flex;flex-direction:column;text-align:left;overflow-y:auto;
   scrollbar-width:thin;scrollbar-color:rgba(169,129,58,.5) transparent}
 .pg::-webkit-scrollbar{width:5px}
 .pg::-webkit-scrollbar-thumb{background:rgba(169,129,58,.45);border-radius:3px}
@@ -312,7 +311,7 @@ footer.site a:hover{color:var(--seal)}
 .chap .qs li::before{content:counter(q) ".";position:absolute;left:0;top:0;font-family:var(--mono);font-size:10px;color:var(--seal)}
 
 /* demó oldal (jobb) */
-.pg.demo-page{padding:clamp(12px,1.5vw,20px) clamp(12px,1.6vw,22px) 34px;overflow:hidden}
+.pg.demo-page{padding:clamp(70px,8.6vh,92px) clamp(28px,3.4vw,60px) 62px;overflow:hidden}
 .dcv{background:linear-gradient(160deg,rgba(255,252,244,.85),rgba(240,229,206,.6))}
 .demo-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex:none;margin-bottom:8px}
 .demo-head h3{font-family:var(--caps);font-weight:500;font-size:clamp(12px,1.05vw,15px);letter-spacing:.2em;text-transform:uppercase;color:#33261a}
@@ -346,18 +345,22 @@ input[type=range]:focus-visible{outline:1px dotted var(--seal);outline-offset:3p
 .readout b{color:#7d1717;font-weight:600}
 .demo-note{font-size:clamp(13px,1.05vw,15px);font-style:italic;line-height:1.35;color:#3a2a18;flex:none}
 
-/* lapozó gombok */
-.controls{display:flex;align-items:center;justify-content:center;gap:16px;margin:10px auto 6px;width:min(1400px,96vw)}
-.book-main footer.site{padding:4px clamp(14px,2vw,28px) 20px;font-size:9px}
+/* lapozó gombok (a teljes oldal alján, lebegő sávban) */
+.controls{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);z-index:45;display:flex;align-items:center;justify-content:center;gap:14px;
+  margin:0;width:auto;padding:5px 14px;background:rgba(246,238,219,.92);border:1px solid rgba(107,83,52,.32);border-radius:2px;
+  box-shadow:0 4px 14px -6px rgba(60,35,10,.35);opacity:0;transition:opacity .45s ease 1.1s}
+.book-body.book-open .controls{opacity:1}
+.book-main footer.site{position:fixed;left:0;right:0;bottom:0;z-index:44;padding:15px clamp(44px,3.4vw,58px) 16px;font-size:9px;pointer-events:none;opacity:0;transition:opacity .45s ease 1.1s}
+.book-body.book-open .book-main footer.site{opacity:1}
 .btn{all:unset;cursor:pointer;font-family:var(--mono);font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;padding:11px 20px;
   border:1px solid rgba(107,83,52,.5);color:var(--ink);transition:.3s;border-radius:2px;background:rgba(255,250,238,.35)}
 .btn:hover,.btn:focus-visible{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .btn[disabled]{opacity:.35;cursor:default;pointer-events:none}
 .pagecount{font-family:var(--mono);font-size:10px;letter-spacing:.3em;color:var(--mut);min-width:5em;text-align:center}
 .flipper{position:absolute;top:0;left:50%;width:50%;height:100%;transform-origin:left center;transform-style:preserve-3d;z-index:8;display:none;pointer-events:none}
-.flipper>div{position:absolute;inset:0;backface-visibility:hidden;overflow:hidden;background:var(--paper);border:1px solid #d8c7a2}
-.flipper .ff{border-radius:0 8px 8px 0;box-shadow:inset 30px 0 40px -28px rgba(60,40,10,.4)}
-.flipper .fb{transform:rotateY(180deg);border-radius:8px 0 0 8px;box-shadow:inset -30px 0 40px -28px rgba(60,40,10,.4)}
+.flipper>div{position:absolute;inset:0;backface-visibility:hidden;overflow:hidden;background:var(--paper)}
+.flipper .ff{box-shadow:inset 40px 0 50px -34px rgba(60,40,10,.4)}
+.flipper .fb{transform:rotateY(180deg);box-shadow:inset -40px 0 50px -34px rgba(60,40,10,.4)}
 .flipper .layer{overflow:hidden}
 .flipper .pg{overflow:hidden}
 .book3d.flipping .flipper{display:block;animation:flip .95s cubic-bezier(.35,.05,.25,1) forwards}
@@ -405,10 +408,11 @@ input[type=range]:focus-visible{outline:1px dotted var(--seal);outline-offset:3p
   .mf .mf-a{font-size:7.5px}
   .bc-go{width:100%;justify-content:flex-end}
   .bc-desc{display:none}
-  .book-main{padding:84px 12px 6px;display:block}
+  .book-body{height:auto;min-height:100vh;overflow:visible}
+  .book-main{padding:84px 12px 6px;display:block;height:auto;overflow:visible}
   .book-top{display:none}
   .stage{display:block;perspective:none}
-  .book3d{width:100%;max-width:none;aspect-ratio:auto;transform:none;display:flex;flex-direction:column}
+  .book3d{width:100%;height:auto;max-width:none;aspect-ratio:auto;transform:none;display:flex;flex-direction:column}
   .book3d::before,.book3d::after,.flipper{display:none}
   .page{position:static;width:100%;height:auto;overflow:visible;border-radius:0}
   .page.left{border-radius:8px 8px 0 0;border-bottom:0;background:linear-gradient(180deg,#efe4cb,#f6eedb 22%);box-shadow:0 1px 8px rgba(50,30,10,.15)}
@@ -421,10 +425,9 @@ input[type=range]:focus-visible{outline:1px dotted var(--seal);outline-offset:3p
   .dcv-stack .dcv{flex:none;height:180px}
   .demo{flex:none}
   .pg.tp{padding:34px 18px 38px}
-  .controls{margin-top:16px}
-  .controls{width:100%}
+  .controls{position:static;left:auto;bottom:auto;transform:none;width:100%;margin:16px auto 0;padding:0;background:none;border:0;box-shadow:none;opacity:1}
   .btn{padding:10px 14px;font-size:9.5px;letter-spacing:.22em}
-  .book-main footer.site{padding:14px 6px 16px}
+  .book-main footer.site{position:static;padding:14px 6px 16px;opacity:1}
   .shelf-title{margin-top:0}
 }
 @media(prefers-reduced-motion:reduce){

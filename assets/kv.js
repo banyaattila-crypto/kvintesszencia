@@ -136,6 +136,7 @@
     function openBook() {
       if (opened) return; opened = true;
       cover.classList.add('opening');
+      document.body.classList.add('book-open');
       setTimeout(function () { cover.classList.add('done'); }, 1250);
       setTimeout(function () { cover.style.display = 'none'; cancelAnimationFrame(raf); }, 2150);
     }

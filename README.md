@@ -4,9 +4,9 @@ Interaktív könyv-weboldal. Egyetlen könyv, egyetlen webcím: *A tér nyelve* 
 A dizájn a 3. minta (Papír & Sárkány) alapján készült.
 A minták: https://banyaattila-crypto.github.io/konyvek-mintak/
 
-## Mi van benne most (v0.4.1)
+## Mi van benne most (v0.4.2)
 
-- `index.html` — minden egy helyen: animált borító (sárkány, parázs, pecsét), kattintásra kinyílik, majd jön a lapozható könyv.
+- `index.html` — minden egy helyen: animált borító (sárkány, parázs, pecsét), kattintásra kinyílik, majd a lapozható könyv teljes oldalként jelenik meg: a két lap kitölti az egész ablakot, a fejléc, a lapozó sáv és a lábléc a lapok fölött lebeg.
 - *A tér nyelve* (Gilbert Strang):
   - címoldal + „A könyvről”,
   - 1. fejezet: *A mátrix mint mozgás* — hét oldal magyarázat (vektorok, a mátrix két oszlopa, determináns, előjel és nulla, öt alapmozgás, sorrend és szorzás, összefoglaló), kísérlet-útmutató és kísérlet.
@@ -35,4 +35,4 @@ python3 -m http.server 8080
 
 ## Verzió
 
-v0.4.1 — olvashatóbb színvilág, gazdagabb ábrák, pontosabb magyar szöveg és szakkifejezések (sajátvektor).
+v0.4.2 — a borító kinyitása után a könyv teljes oldalként nyílik meg (nincs külön könyv-keret).
