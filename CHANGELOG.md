@@ -1,5 +1,11 @@
 # Változások
 
+## v0.10.0 — A káosz rendje, 3. fejezet: Bifurkációk
+
+- Új fejezet tizenhat lapon: a halászat határa, kritikus lelassulás, lézer és járvány, a nyomott rúd és a villa, a szubkritikus eset, dimenziótlanítás, a tökéletlen rúd, az átpattanó ív, a csúcskatasztrófa térképe, a hernyójárvány, három kidolgozott feladat, összefoglaló, útmutató, kísérlet.
+- A rúd modellje merev rúd rugalmas csuklóval, ezért a kritikus teher fölött is érvényes.
+- Új kísérlet: *Terheld meg!* (`strogatz-c`). Rúd, ferde rúd és átpattanó ív élő bifurkációs diagrammal, lökéssel és önműködő terheléssel.
+
 ## v0.9.0 — A káosz rendje, 2. fejezet: Áramlások az egyenesen
 
 - Új fejezet tizennégy lapon: olvasás a sebességgörbéről, fixpontok és stabilitás, növekedés a határig, küszöbös halastó, időállandó, létezés és egyértelműség, a rezgés lehetetlensége, potenciál, számítógépes megoldás, három kidolgozott feladat, összefoglaló, útmutató, kísérlet.
