@@ -1,5 +1,11 @@
 # Változások
 
+## v0.9.0 — A káosz rendje, 2. fejezet: Áramlások az egyenesen
+
+- Új fejezet tizennégy lapon: olvasás a sebességgörbéről, fixpontok és stabilitás, növekedés a határig, küszöbös halastó, időállandó, létezés és egyértelműség, a rezgés lehetetlensége, potenciál, számítógépes megoldás, három kidolgozott feladat, összefoglaló, útmutató, kísérlet.
+- Új kísérlet: *Formáld az áramlást!* (`strogatz-b`). Húzható sebességgörbe, áramló fénypontok, alatta a potenciál tája.
+- Egy kötet lapjai fejezetenként külön fájlban is lehetnek; a számolt ábrák segédei közös fájlba kerültek (`assets/abra.js`).
+
 ## v0.8.1 — A tér nyelve: hibajavítás és példák
 
 - Tartalmi javítás: a determináns magyarázata (6. lap), a Markov-mátrix feltétele (19. lap), az üres bázis (28. lap), a sorok és oszlopok felcserélt jelölése (39. lap).

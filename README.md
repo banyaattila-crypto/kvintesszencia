@@ -8,7 +8,7 @@ Interaktív könyvsorozat: hét matematikai és fizikai alapkönyv magyar nyelv�
 | II. A tér nyelve | Strang: Linear Algebra | összeadódó körök | 4 fejezet, 42 lap |
 | III. Üzenet a zajban | MacKay: Information Theory | utak A és B között | címlap és témák |
 | IV. A hajló tér | do Carmo: Differential Geometry | hajló felület | címlap és témák |
-| V. A káosz rendje | Strogatz: Nonlinear Dynamics | Lorenz-attraktor | 1 fejezet, 14 lap |
+| V. A káosz rendje | Strogatz: Nonlinear Dynamics | Lorenz-attraktor | 2 fejezet, 28 lap |
 | VI. A szimmetria arca | Carter: Visual Group Theory | forgó gyűrűk | címlap és témák |
 | VII. A kristály belseje | Kittel: Solid State Physics | elektronpálya | címlap és témák |
 
@@ -23,14 +23,15 @@ assets/kv.js         könyvnyitás, lapozó, útvonalak, kísérletek alapja
 assets/fo.css        főoldal (sötét)
 assets/kv.css        borító és olvasó (papír)
 assets/demo-01.js    a Strang-kötet kísérletei
-assets/demo-strogatz.js  a Strogatz-kötet kísérletei
+assets/abra.js       közös segédek a számolt ábrákhoz
+assets/demo-strogatz*.js  a Strogatz-kötet kísérletei, fejezetenként
 konyvek/strang.js    a Strang-kötet lapjai
-konyvek/strogatz.js  a Strogatz-kötet lapjai, az ábrákat betöltéskor számolja
+konyvek/strogatz*.js a Strogatz-kötet lapjai fejezetenként, az ábrákat betöltéskor számolja
 ```
 
 ## Új kötet lapjai
 
-1. `konyvek/<id>.js`: `KV.lapok("<id>", String.raw`…`)`, benne `<section class="pg chap" data-name="…">` lapok. Képlet: `$…$` vagy `$$…$$`.
+1. `konyvek/<id>.js`: `KV.lapok("<id>", String.raw`…`, fejezetszám)`, benne `<section class="pg chap" data-name="…">` lapok. Képlet: `$…$` vagy `$$…$$`.
 2. `assets/konyvek.js`: a kötethez `kesz: [["Fejezetcím", kezdő terjedelem], …]` és `lapszam`. Ha a `tema` is ott van, a hátralévő fejezetek „készülő” listaként látszanak.
 3. `assets/kv.js`: a `SZKRIPT` táblába a betöltendő fájlok.
 4. Kísérlet: `KV.reg("nev", gyoker => …)`, a lapon `data-demo="nev"`. Rajzolás előtt `KV.fit(canvas)`, a fényudvar magától rákerül.

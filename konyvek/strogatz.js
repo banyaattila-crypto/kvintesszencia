@@ -1,14 +1,7 @@
 'use strict';
 /* V. kötet: A káosz rendje. Az ábrák görbéi nem rajzolt vonalak: betöltéskor számolja őket a lap a saját egyenletükből. */
 {
-/* negyedrendű Runge–Kutta-lépés, n lépés, minden k-adik pontot tart meg */
-const megold=(f,s,dt,n,k=1)=>{const o=[s.slice()];let t=0;for(let i=1;i<=n;i++){const a=f(s,t),b=f(s.map((v,j)=>v+a[j]*dt/2),t+dt/2),c=f(s.map((v,j)=>v+b[j]*dt/2),t+dt/2),d=f(s.map((v,j)=>v+c[j]*dt),t+dt);s=s.map((v,j)=>v+dt/6*(a[j]+2*b[j]+2*c[j]+d[j]));t+=dt;if(i%k===0)o.push(s)}return o};
-const FOK=Math.PI/180,T0=2*Math.PI,inga=s=>[s[1],-Math.sin(s[0])],rugo=s=>[s[1],-s[0]];
-const ut=(p,X,Y)=>'M'+p.map(q=>`${X(q).toFixed(1)} ${Y(q).toFixed(1)}`).join('L');
-/* idősor: az i-edik változó az idő függvényében, a doboz bal szélétől */
-const idosor=(p,i,x0,w,y0,m)=>'M'+p.map((s,j)=>`${(x0+w*j/(p.length-1)).toFixed(1)} ${(y0-m*s[i]).toFixed(1)}`).join('L');
-const V='stroke:#8c1d1d',A='stroke:#a87420',K='stroke:#3a2c1c',vonal=(d,szin,w=1.7,e='')=>`<path d="${d}" style="fill:none;${szin};stroke-width:${w};stroke-linejoin:round;stroke-linecap:round;${e}"/>`;
-const doboz=(x,w,y=26,h=116)=>`<rect class="fpanel" x="${x}" y="${y}" width="${w}" height="${h}" rx="4"/>`;
+const{megold,ut,idosor,V,A,K,vonal,doboz,FOK}=ABRA,inga=s=>[s[1],-Math.sin(s[0])],rugo=s=>[s[1],-s[0]];
 
 /* 3. lap: három sors */
 const sors=(()=>{
@@ -259,5 +252,5 @@ KV.lapok('strogatz',String.raw`
   <p class="demo-note">Arany: valódi inga. Kék: kis szögű közelítés. Vörös: a határ a lengés és az átfordulás között.</p>
   <span class="folio">14</span>
 </section>
-`);
+`,1);
 }
