@@ -1,5 +1,11 @@
 # Változások
 
+## v0.13.0 — A káosz rendje, 6. fejezet: A fázissík
+
+- Új fejezet tizenhat lapon: nullvonalak, a pályák mint falak, linearizálás és korlátai (légellenállás), ponty és kárász, vonzási tartomány, energia-szintvonalak, a hirtelen rátett teher (8/27), az inga hengeren, átfordulások száma, index, három kidolgozott feladat, összefoglaló, útmutató, kísérlet.
+- Vezérpélda: a 38. lap átpattanó íve tehetetlenséggel.
+- Új kísérlet: *Lökd meg az ívet* (`strogatz-f`). Fokozatosan finomodó vonzási tartományok, állítható teher és csillapítás, küszöbsebesség.
+
 ## v0.12.1 — A káosz rendje, 1–4. fejezet: egységes szövegstílus
 
 - Az 1–4. fejezet szövege az 5. fejezet tömörebb hangján újraírva. A képletek, a számok, az ábrák, a kísérletek és a lapszámok változatlanok.
