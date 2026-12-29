@@ -1,7 +1,7 @@
 'use strict';
 /* Kvintesszencia: főoldal (porfelhő), könyvnyitás, lapozható olvasó. */
 {const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],REDUCED=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const VERZIO='0.7.0',ROM=['I','II','III','IV','V','VI','VII'],p2=n=>String(n).padStart(2,'0');
+const VERZIO='0.8.0',ROM=['I','II','III','IV','V','VI','VII'],p2=n=>String(n).padStart(2,'0');
 const KV=window.KV={VERZIO,colors:{ink:'#f6f1e7',mut:'#b9c3dc',gold:'#ffc24a',gold2:'#ffc24a',seal:'#ff6a50',paper:'#0a0c12'},isMobile:()=>matchMedia('(max-width:820px)').matches};
 const PECSET=(c='#8c1d1d',cls='')=>`<svg class="pecset ${cls}" viewBox="0 0 50 50" aria-hidden="true"><path d="M25 3c4 0 6 2 9 2s8-1 9 3-2 5-2 8 3 5 3 9-3 5-3 9 1 7-3 9-5-1-9 1-5 4-9 4-5-3-9-4-5 2-9-1-2-5-2-9-3-5-3-9 3-5 3-9-1-5 2-8 5 1 9-2 5-3 8-3z" fill="${c}"/><path d="M12 13c5-5 13-7 21-5" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.6" stroke-linecap="round"/><circle cx="25" cy="25" r="15.5" fill="none" stroke="#f3dcb4" stroke-opacity=".75"/><text x="25" y="31" text-anchor="middle" font-family="Cinzel,serif" font-size="17" font-weight="600" fill="#f7e8cf">Q</text></svg>`;
 const DISZ='<svg class="disz" viewBox="0 0 220 12" fill="none" aria-hidden="true"><path d="M0 6h92M128 6h92" stroke="currentColor"/><path d="M110 1l6 5-6 5-6-5z" fill="currentColor"/><path d="M97 6h4M119 6h4" stroke="currentColor" stroke-width="2"/></svg>';
@@ -23,10 +23,10 @@ const demok=r=>$$('[data-demo]',r).forEach(e=>{const f=reg[e.dataset.demo];if(f&
 /* ── lapok betöltése kötetenként ── */
 const lapok={};KV.lapok=(id,html)=>{lapok[id]=html};
 const tolt=u=>new Promise((ok,no)=>{if($(`script[src="${u}"]`))return ok();const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=()=>no(Error(u));document.head.append(s)});
-const SZKRIPT={strang:['konyvek/strang.js','assets/demo-01.js']};
+const SZKRIPT={strang:['konyvek/strang.js','assets/demo-01.js'],strogatz:['konyvek/strogatz.js','assets/demo-strogatz.js']};
 const nyitolap=(k,i)=>`<section class="pg tp" data-name="Címlap">${SARKANY.svg('viz')}${PECSET(k.gerinc,'nagy')}<p class="tp-n">${ROM[i]}. kötet · ${k.targy}</p><h2>${k.cim}</h2><p class="tp-sub">${k.szerzo}<br><i>${k.eredeti}</i> nyomán</p>${DISZ}<blockquote>„${k.mondat}”<cite>a kötet vezérmondata</cite></blockquote><span class="folio">1</span></section>
 <section class="pg info-page" data-name="A könyvről"><h2 class="btitle">A könyvről</h2><p class="borig">${k.szerzo}: ${k.eredeti} (${k.forras})</p><p class="bdesc dropcap">${k.leiras||k.lead}</p><div class="kulcs">${tex(k.eq,true)}</div><div class="topics">${k.cimkek.map(c=>`<span>${c}</span>`).join('')}</div>
-${k.kesz?`<ul class="mini-toc">${k.kesz.map((c,n)=>`<li><button type="button" data-goto="${c[1]}"><span class="n">${n+1}</span><span>${c[0]}</span><span class="dots"></span><span class="pgno">${c[1]*2+1}. lap</span></button></li>`).join('')}</ul>`:`<p class="terv">Készülő kötet. A forráskönyv témái:</p><ol class="tema">${k.tema.map(c=>`<li>${c}</li>`).join('')}</ol>`}<span class="folio">2</span></section>`;
+${k.kesz?`<ul class="mini-toc">${k.kesz.map((c,n)=>`<li><button type="button" data-goto="${c[1]}"><span class="n">${n+1}</span><span>${c[0]}</span><span class="dots"></span><span class="pgno">${c[1]*2+1}. lap</span></button></li>`).join('')}</ul>${k.tema?`<p class="terv">Készülő fejezetek:</p><ol class="tema" start="${k.kesz.length+1}">${k.tema.slice(k.kesz.length).map(c=>`<li>${c}</li>`).join('')}</ol>`:''}`:`<p class="terv">Készülő kötet. A forráskönyv témái:</p><ol class="tema">${k.tema.map(c=>`<li>${c}</li>`).join('')}</ol>`}<span class="folio">2</span></section>`;
 
 /* ── olvasó ── */
 const O={idx:0,lap:[],busy:false,k:null};const olv=$('#olvaso'),book=$('#book'),L=$('#pgLeft'),Rr=$('#pgRight'),ff=$('#ff'),fb=$('#fb');
@@ -68,7 +68,7 @@ function zar(gorget=true){torol();const i=O.i;O.k=null;O.nyilik=false;O.vege=nul
 $$('[data-haza]').forEach(b=>b.onclick=()=>{location.hash=O.i!==undefined?`kotet-${KONYVEK[O.i].id}`:'kezdet'});
 
 /* ── főoldal ── */
-$('#kotetek').innerHTML=KONYVEK.map((k,i)=>`<section class="jel g" id="kotet-${k.id}" data-shape="${k.alak}"><p class="szam">${ROM[i]}. kötet · ${k.targy}</p><h2 class="nagycim">${k.cim}</h2><p class="nyoman">${k.szerzo}: <i>${k.eredeti}</i></p><div class="glyph">${tex(k.eq)}</div><p class="lead">${k.lead}</p><div class="sor"><button class="nyito" type="button" data-nyit="${i}">Kinyitom</button><span class="allapot">${k.kesz?`${k.kesz.length} fejezet, 42 lap`:'Készül: címlap és témák'}</span></div><p class="cap">${k.felirat}</p></section>`).join('');
+$('#kotetek').innerHTML=KONYVEK.map((k,i)=>`<section class="jel g" id="kotet-${k.id}" data-shape="${k.alak}"><p class="szam">${ROM[i]}. kötet · ${k.targy}</p><h2 class="nagycim">${k.cim}</h2><p class="nyoman">${k.szerzo}: <i>${k.eredeti}</i></p><div class="glyph">${tex(k.eq)}</div><p class="lead">${k.lead}</p><div class="sor"><button class="nyito" type="button" data-nyit="${i}">Kinyitom</button><span class="allapot">${k.kesz?`${k.kesz.length} fejezet, ${k.lapszam} lap`:'Készül: címlap és témák'}</span></div><p class="cap">${k.felirat}</p></section>`).join('');
 $('#nums').innerHTML=KONYVEK.map((k,i)=>`<a href="#kotet-${k.id}" title="${k.cim}" aria-label="${ROM[i]}. kötet: ${k.cim}">${ROM[i]}</a>`).join('');
 $('#kezdet .sarkanyhely')?.remove();
 document.addEventListener('click',e=>{const b=e.target.closest('[data-nyit]');if(!b)return;const i=+b.dataset.nyit;history.pushState(null,'','#'+KONYVEK[i].id);nyit(i)});

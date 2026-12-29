@@ -1,5 +1,12 @@
 # Változások
 
+## v0.8.0 — A káosz rendje, 1. fejezet: Áttekintés
+
+- Új fejezet tizenkét lapon Strogatz nyomán: a dinamika sorsai, története, az állapot, a fázistér, az inga teljes fázisképe, a kis szögű közelítés ára, a szuperpozíció bukása, az idő mint harmadik változó, a dinamika térképe, összefoglaló, útmutató és kísérlet.
+- Az ábrák görbéit a lap betöltéskor számolja az egyenletekből (negyedrendű Runge–Kutta).
+- Új kísérlet: *Az inga két arca* (`strogatz-a`). A valódi és a kis szögű inga közös fázissíkon, sodródó fénypontokkal; a képre kattintva is indítható.
+- A lapszám kötetenként adat (`lapszam`), a félkész kötet a hátralévő fejezeteit is felsorolja.
+
 ## v0.7.0 — Végleges arculat: porfelhő és papír
 
 - Új főoldal fekete térben: 110 000 részecskés WebGL2 porfelhő, amely hét alakot vesz fel. Nyitókép a Lorenz-attraktor.
