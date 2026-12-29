@@ -98,13 +98,13 @@ KV.lapok('strogatz',String.raw`
   <table class="mtab">
     <tr><th>Mikor</th><th>Ki</th><th>Mi változott</th></tr>
     <tr><td>1666</td><td>Newton</td><td>A mozgás differenciálegyenlet, a bolygópálya a megoldása.</td></tr>
-    <tr><td>1890-es évek</td><td>Poincaré</td><td>Nem a pontos helyet kérdezi, hanem a pálya alakját. Megpillantja a káoszt.</td></tr>
+    <tr><td>1890-es évek</td><td>Poincaré</td><td>Számolás helyett geometria: a pálya alakja beszél. Elsőként botlik káoszba.</td></tr>
     <tr><td>1920–1960</td><td>van der Pol, Kolmogorov, Arnold, Moser</td><td>Nemlineáris rezgések a rádióban és a radarban; mélyebb mechanika.</td></tr>
     <tr><td>1963</td><td>Lorenz</td><td>Három egyenlet a légkörről, és egy pálya, amely sosem zárul be.</td></tr>
     <tr><td>1970-es évek</td><td>Ruelle, Takens, May, Feigenbaum</td><td>Örvénylés, állatpopulációk, és közös törvény a káoszhoz vezető úton.</td></tr>
     <tr><td>1970-es évek</td><td>Mandelbrot, Winfree</td><td>A fraktálok nyelve; a szív és a napi ritmus geometriája.</td></tr>
   </table>
-  <div class="takeaway"><b>A fordulat</b>Poincaré nem azt kérdezte, hol lesz a bolygó ezer év múlva, hanem azt, hogy együtt <span style="white-space:nowrap">marad-e</span> a Naprendszer. A „hol” helyett a „milyen” lett a jó kérdés.</div>
+  <div class="takeaway"><b>A fordulat</b>Newton menetrendet írt az égnek. Poincaré térképet rajzolt hozzá: nem az érkezés percét olvasod le róla, hanem azt, hová vezethet egyáltalán út.</div>
   <span class="folio">4</span>
 </section>
 
@@ -127,8 +127,8 @@ KV.lapok('strogatz',String.raw`
   <p class="dropcap">Az állapot két szám, két szám pedig egy pont a síkon. Amíg a test mozog, a pont vándorol, és nyomot hagy. Ez a nyom a <i>pálya</i>, a sík, amelyen fut, a <i>fázissík</i>. Több változónál fázistérnek hívjuk.</p>
   <figure class="fig">${palya}<figcaption>Csillapított rugó. Balra két görbe az időben, jobbra ugyanez egyetlen spirál. A vörös pontok ugyanahhoz a pillanathoz tartoznak.</figcaption></figure>
   <p>A fázissík nem az a tér, amelyben a test mozog. A vízszintes tengely a hely, a függőleges a sebesség. A spirál azt meséli el, hogy a lengés egyre kisebb, és a pont az origóba, a nyugalomba tart.</p>
-  <p>Minden pont lehet kezdőállapot, ezért a síkot teljesen kitöltik a pályák. Két pálya nem metszheti egymást: a metszéspontból két különböző jövő indulna, pedig az állapot csak egyet enged meg.</p>
-  <p class="takeaway"><b>Megfordítjuk az irányt</b>Nem a megoldásból rajzolunk képet, hanem az egyenletből, megoldás nélkül. A kép mondja meg, mit tud a rendszer.</p>
+  <p>Bökj rá a sík bármely pontjára: ott is átfut egy pálya, és csak egy. Ha kettő keresztezné egymást, a kereszteződésben a test nem tudná, merre menjen tovább. Az egyenlet viszont mindenhol egyetlen irányt ad.</p>
+  <p class="takeaway"><b>Megfordítjuk az irányt</b>Az egyenlet minden pontba egy kis nyilat tesz. Ha elég nyilat látsz, a pályát szemmel is végig tudod követni, képletre nincs szükség.</p>
   <span class="folio">6</span>
 </section>
 
@@ -163,7 +163,7 @@ KV.lapok('strogatz',String.raw`
 <section class="pg chap" data-name="1.2 · Ahol az összeadás elromlik">
   <p class="kicker">1.2, a nemlinearitás</p>
   <h2>Ahol az összeadás elromlik</h2>
-  <p class="dropcap">Egy rendszer <i>lineáris</i>, ha a jobb oldalon a változók csak első hatványon, számmal szorozva állnak. Ha szorzat, hatvány vagy szinusz is feltűnik, például $x_1x_2,$ $x_1^3$ vagy $\sin x_1,$ akkor nemlineáris.</p>
+  <p class="dropcap">Egy rendszer <i>lineáris</i>, ha a jobb oldalon a változók csak első hatványon, számmal szorozva állnak. Amint két változó összeszorzódik, vagy valamelyik négyzetre emelve, gyök alatt vagy szinuszban áll, például $x_2^2$ vagy $\sin x_1,$ a rendszer nemlineáris.</p>
   <p>A lineáris rendszer darabokra szedhető. Megoldod a részeket, összeadod, és kész: ez a <i>szuperpozíció</i>. Erre épül a hídon a terhek összegzése és a hang felbontása tiszta hangokra.</p>
   <figure class="fig">${osszeg}<figcaption>Arany: indítás 120 fokról. Vörös szaggatott: a 40 és a 80 fokos indítás összege. Két kis szögű lengésidőnyi mozgás.</figcaption></figure>
   <p>A rugónál a két görbe fedi egymást. Az ingánál eleinte még hasonlítanak, aztán a legnagyobb eltérés eléri a 181 fokot: az összeg már az ellenkező oldalra teszi az ingát.</p>
@@ -186,7 +186,7 @@ KV.lapok('strogatz',String.raw`
 <section class="pg chap" data-name="1.3 · A dinamika térképe">
   <p class="kicker">1.3, a dinamika térképe</p>
   <h2>A dinamika térképe</h2>
-  <p class="dropcap">Két kérdés elég, hogy bármely rendszert elhelyezz a térképen. Hány szám írja le az állapotát? És lineáris-e?</p>
+  <p class="dropcap">Strogatz egyetlen táblára rendezi az egész tárgyat. Lefelé az számít, hány szám az állapot, oldalra az, hogy a részek összeadhatók-e. Íme a felosztás, rövidítve.</p>
   <table class="mtab terkep">
     <tr><th>Változók</th><th>Lineáris</th><th>Nemlineáris</th></tr>
     <tr><td>n = 1</td><td>növekedés, bomlás, kondenzátor kisülése</td><td>telítődő populáció, átbillenés</td></tr>

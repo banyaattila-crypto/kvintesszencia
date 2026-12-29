@@ -35,6 +35,10 @@ konyvek/strogatz.js  a Strogatz-kötet lapjai, az ábrákat betöltéskor számo
 3. `assets/kv.js`: a `SZKRIPT` táblába a betöltendő fájlok.
 4. Kísérlet: `KV.reg("nev", gyoker => …)`, a lapon `data-demo="nev"`. Rajzolás előtt `KV.fit(canvas)`, a fényudvar magától rákerül.
 
+## Forráshasználat
+
+A könyvekből nem veszünk át szöveget: sem szó szerint, sem mondatonként fordítva. A gondolatmenetet saját szavakkal, saját példákkal és saját ábrákkal mondjuk el. A szerzőt és a művet a kötet feltünteti.
+
 ## Futtatás
 
 Elég megnyitni az `index.html` fájlt. A KaTeX és a betűtípusok CDN-ről jönnek.
