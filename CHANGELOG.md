@@ -1,5 +1,11 @@
 # Változások
 
+## v0.11.0 — A káosz rendje, 4. fejezet: Áramlások a körön
+
+- Új fejezet tizennégy lapon: vektormező a körön, egyenletes és egyenetlen forgás, a szűk keresztmetszet négyzetgyökös törvénye, a motoros inga és a Josephson-átmenet, a bogár és a lámpa, két futó, a Millennium híd, kitekintés a Kuramoto-modellre, három kidolgozott feladat, összefoglaló, útmutató, kísérlet.
+- A híd nem a szinkronizáció példája: a lap Belykh és társai (Nature Communications, 2021) nyomán a negatív csillapítással magyarázza.
+- Új kísérlet: *Az összehangolódó rét* (`strogatz-d`). Százötven villogó bogár állítható csatolással, és külön a bogár és a lámpa.
+
 ## v0.10.0 — A káosz rendje, 3. fejezet: Bifurkációk
 
 - Új fejezet tizenhat lapon: a halászat határa, kritikus lelassulás, lézer és járvány, a nyomott rúd és a villa, a szubkritikus eset, dimenziótlanítás, a tökéletlen rúd, az átpattanó ív, a csúcskatasztrófa térképe, a hernyójárvány, három kidolgozott feladat, összefoglaló, útmutató, kísérlet.

@@ -28,7 +28,7 @@ const KONYVEK=[
  eq:TEX`\dot x=\sigma(y-x),\quad \dot y=rx-y-xz,\quad \dot z=xy-bz`,felirat:'A Lorenz-attraktor: 65 536 kiszámolt pont egyetlen pályán',
  lead:'Három rövid egyenlet, és a jövő kiszámíthatatlanná válik. A képletek mégis elárulják, hol van nyugalom, hol születik ritmus, és hol kezdődik a káosz.',
  mondat:'Ami nem jósolható meg, annak is lehet alakja.',cimkek:['Fixpontok','Bifurkációk','Fázissík','Határciklusok','Fraktálok'],
- tema:['Áttekintés','Áramlások az egyenesen','Bifurkációk','Áramlások a körön','Lineáris rendszerek','A fázissík','Határciklusok','Bifurkációk két dimenzióban','A Lorenz-egyenletek','Egydimenziós leképezések','Fraktálok','Különös attraktorok'],kesz:[['Áttekintés',1],['Áramlások az egyenesen',7],['Bifurkációk',14]],lapszam:44},
+ tema:['Áttekintés','Áramlások az egyenesen','Bifurkációk','Áramlások a körön','Lineáris rendszerek','A fázissík','Határciklusok','Bifurkációk két dimenzióban','A Lorenz-egyenletek','Egydimenziós leképezések','Fraktálok','Különös attraktorok'],kesz:[['Áttekintés',1],['Áramlások az egyenesen',7],['Bifurkációk',14],['Áramlások a körön',22]],lapszam:58},
 {id:'carter',alak:6,cim:'A szimmetria arca',targy:'Csoportelmélet',szerzo:'Nathan Carter',eredeti:'Visual Group Theory',forras:'Mathematical Association of America',gerinc:'#6d5410',
  eq:TEX`|G|=[G:H]\cdot|H|`,felirat:'Forgó gyűrűk: elforgatva is önmaguk maradnak',
  lead:'Egy kocka, egy kristály és egy bűvös kocka ugyanazt a kérdést teszi fel: hányféleképpen lehet elmozdítani úgy, hogy ne változzon? A válasz mindig egy csoport.',
