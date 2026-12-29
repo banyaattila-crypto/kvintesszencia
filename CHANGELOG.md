@@ -1,5 +1,13 @@
 # Változások
 
+## v0.4.0 — 2. fejezet: A sajátirányok
+
+- Új fejezet tíz oldalon: fejezetnyitó, 2.1 sajátirány és sajátérték, 2.2 számolás (det(A − λI) = 0, nyom és determináns), 2.3 valós / kétszeres / komplex eset, 2.4 hatványok és a domináns sajátirány, 2.5 Fibonacci és az aranymetszés, 2.6 Markov-lánc és az egyensúly, összefoglaló, kísérlet-útmutató és kísérlet.
+- Mind a tíz lapon ábra: a megmaradó irányok, nyúlás és fix irány, a determináns parabola, a három eset, a lépések útja, Fibonacci-négyzetek spirállal, a városi lakosok aránya a 2/3 felé.
+- Új kísérlet: *A hatványok* (`strang-b`) — a mátrix és a lépésszám (k) csúszkájával; példák: Nyújtás, Fibonacci, Markov, Forgatás. Mutatja a lépések útját és a sajátirányokat.
+- „A könyvről” oldal: a 2. fejezet is nyitható (10 oldal →), a kötet leírása az új fejezetre frissítve.
+- A könyv 12 helyett 22 lapos (11 terjedelem), verzió v0.4.0.
+
 ## v0.3.1 — ábrák és szövegjavítás
 
 - Ábrák az 1. fejezet lapjain: a fejezetnyitón, az 1.1–1.6 oldalakon és az 1.5 táblázat alatt is (vektorok, a mátrix oszlopai, determináns, tükrözés és vetítés, öt alapmozgás, sorrend).

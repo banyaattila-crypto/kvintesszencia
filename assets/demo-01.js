@@ -176,4 +176,178 @@
     }
     loop();
   });
+
+  /* ---------- 2. kísérlet: A hatványok (sajátirányok) ---------- */
+  function drawArrow(ctx, x0, y0, x1, y1, color, lw) {
+    var ang = Math.atan2(y1 - y0, x1 - x0), len = Math.hypot(x1 - x0, y1 - y0);
+    if (len < 6) return;
+    ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = lw;
+    var hx = x1 - Math.cos(ang) * 9, hy = y1 - Math.sin(ang) * 9;
+    ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(hx, hy); ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(x1, y1);
+    ctx.lineTo(x1 - Math.cos(ang - 0.42) * 9, y1 - Math.sin(ang - 0.42) * 9);
+    ctx.lineTo(x1 - Math.cos(ang + 0.42) * 9, y1 - Math.sin(ang + 0.42) * 9);
+    ctx.closePath(); ctx.fill();
+  }
+  var SUBS = '₀₁₂₃₄₅₆₇₈₉';
+  function subNum(n) {
+    return String(Math.max(0, Math.round(n))).replace(/\d/g, function (d) { return SUBS[+d]; });
+  }
+
+  KV.reg('strang-b', function (root) {
+    var cv = root.querySelector('canvas');
+    var inputs = {}, vals = {};
+    Array.prototype.forEach.call(root.querySelectorAll('input[data-k]'), function (el) { inputs[el.dataset.k] = el; });
+    Array.prototype.forEach.call(root.querySelectorAll('[data-v]'), function (el) { vals[el.dataset.v] = el; });
+    var eigEl = root.querySelector('[data-eig]');
+    var vkEl = root.querySelector('[data-vk]');
+    var chips = root.querySelectorAll('.chip[data-preset]');
+
+    var PRESETS = {
+      stretch: { a: 2, b: 1, c: 1, d: 2 },
+      fib: { a: 1, b: 1, c: 1, d: 0 },
+      markov: { a: 0.9, b: 0.2, c: 0.1, d: 0.8 },
+      rotate: { a: 0, b: -1, c: 1, d: 0 }
+    };
+    var A = { a: 2, b: 1, c: 1, d: 2 };
+    var kStep = 4;
+    var v0 = [1, 0];
+
+    function applyM(m, v) { return [m.a * v[0] + m.b * v[1], m.c * v[0] + m.d * v[1]]; }
+    function fmt(x) {
+      var ax = Math.abs(x);
+      if (ax >= 1000) return x.toFixed(0);
+      if (ax >= 100) return x.toFixed(1);
+      return x.toFixed(2);
+    }
+
+    function updateReadout() {
+      var e = eigen(A.a, A.b, A.c, A.d);
+      if (!e.real) eigEl.textContent = 'nincs valós sajátirány';
+      else if (Math.abs(e.l1 - e.l2) < 1e-3) eigEl.textContent = 'λ = ' + e.l1.toFixed(2) + ' (kétszeres)';
+      else eigEl.textContent = 'λ₁ = ' + e.l1.toFixed(2) + ', λ₂ = ' + e.l2.toFixed(2);
+      var v = v0.slice();
+      for (var i = 0; i < kStep; i++) v = applyM(A, v);
+      vkEl.textContent = '(' + fmt(v[0]) + ', ' + fmt(v[1]) + ')';
+    }
+
+    function syncInputs() {
+      ['a', 'b', 'c', 'd'].forEach(function (k) {
+        inputs[k].value = A[k];
+        vals[k].textContent = (+A[k]).toFixed(2);
+      });
+      inputs.k.value = kStep;
+      vals.k.textContent = String(kStep);
+    }
+
+    function setPreset(name) {
+      var p = PRESETS[name];
+      ['a', 'b', 'c', 'd'].forEach(function (k) { A[k] = p[k]; });
+      syncInputs();
+      updateReadout();
+      Array.prototype.forEach.call(chips, function (ch) { ch.classList.toggle('on', ch.dataset.preset === name); });
+    }
+
+    Array.prototype.forEach.call(chips, function (ch) {
+      ch.addEventListener('click', function () { setPreset(ch.dataset.preset); });
+    });
+    ['a', 'b', 'c', 'd'].forEach(function (k) {
+      inputs[k].addEventListener('input', function () {
+        A[k] = +inputs[k].value;
+        vals[k].textContent = (+inputs[k].value).toFixed(2);
+        Array.prototype.forEach.call(chips, function (ch) { ch.classList.remove('on'); });
+        updateReadout();
+      });
+    });
+    inputs.k.addEventListener('input', function () {
+      kStep = +inputs.k.value;
+      vals.k.textContent = String(kStep);
+      updateReadout();
+    });
+
+    function draw() {
+      var f = KV.fit(cv), ctx = f.ctx, w = f.w, h = f.h;
+      ctx.clearRect(0, 0, w, h);
+      if (!w || !h) return;
+
+      var pts = [v0];
+      for (var i = 0; i < kStep; i++) pts.push(applyM(A, pts[pts.length - 1]));
+      var m = 1.2;
+      pts.forEach(function (p) { m = Math.max(m, Math.abs(p[0]), Math.abs(p[1])); });
+      var s = Math.min(w, h) * 0.40 / m;
+      var ox = w / 2, oy = h / 2;
+      function P(x, y) { return [ox + x * s, oy - y * s]; }
+
+      /* rács */
+      var g = 1;
+      [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000].some(function (cand) { g = cand; return cand * s >= 24; });
+      var xr = (w / 2) / s, yr = (h / 2) / s;
+      ctx.lineWidth = 1;
+      ctx.strokeStyle = 'rgba(107,83,52,.16)';
+      for (var gx = Math.ceil(-xr / g) * g; gx <= xr; gx += g) {
+        var pa = P(gx, -yr), pb = P(gx, yr);
+        ctx.beginPath(); ctx.moveTo(pa[0], pa[1]); ctx.lineTo(pb[0], pb[1]); ctx.stroke();
+      }
+      for (var gy = Math.ceil(-yr / g) * g; gy <= yr; gy += g) {
+        var pc = P(-xr, gy), pd = P(xr, gy);
+        ctx.beginPath(); ctx.moveTo(pc[0], pc[1]); ctx.lineTo(pd[0], pd[1]); ctx.stroke();
+      }
+      /* tengelyek */
+      ctx.strokeStyle = 'rgba(43,32,21,.40)';
+      var ax0 = P(-xr, 0), ax1 = P(xr, 0), ay0 = P(0, -yr), ay1 = P(0, yr);
+      ctx.beginPath(); ctx.moveTo(ax0[0], ax0[1]); ctx.lineTo(ax1[0], ax1[1]); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(ay0[0], ay0[1]); ctx.lineTo(ay1[0], ay1[1]); ctx.stroke();
+
+      /* sajátirányok */
+      var e = eigen(A.a, A.b, A.c, A.d);
+      if (e.real) {
+        var same = Math.abs(e.l1 - e.l2) < 1e-3;
+        var domIdx = Math.abs(e.l2) > Math.abs(e.l1) ? 1 : 0;
+        var tmax = Math.max(w, h) / s;
+        [0, 1].forEach(function (idx) {
+          if (idx === 1 && same) return;
+          var v = idx === 0 ? e.v1 : e.v2;
+          var l = Math.hypot(v[0], v[1]);
+          if (l < 1e-6) return;
+          var ux = v[0] / l, uy = v[1] / l;
+          var q1 = P(-ux * tmax, -uy * tmax), q2 = P(ux * tmax, uy * tmax);
+          var dom = idx === domIdx;
+          ctx.save();
+          ctx.setLineDash(dom ? [6, 4] : [2.5, 4]);
+          ctx.lineWidth = dom ? 1.5 : 1.1;
+          ctx.strokeStyle = dom ? C.gold : 'rgba(107,83,52,.55)';
+          ctx.beginPath(); ctx.moveTo(q1[0], q1[1]); ctx.lineTo(q2[0], q2[1]); ctx.stroke();
+          ctx.restore();
+        });
+      }
+
+      /* lépések útja */
+      ctx.strokeStyle = 'rgba(140,29,29,.30)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      pts.forEach(function (p, i) { var q = P(p[0], p[1]); if (i === 0) ctx.moveTo(q[0], q[1]); else ctx.lineTo(q[0], q[1]); });
+      ctx.stroke();
+      ctx.fillStyle = C.seal;
+      for (var j = 0; j < pts.length - 1; j++) {
+        var q = P(pts[j][0], pts[j][1]);
+        ctx.beginPath(); ctx.arc(q[0], q[1], 2.4, 0, Math.PI * 2); ctx.fill();
+      }
+      var o = P(0, 0), last = P(pts[pts.length - 1][0], pts[pts.length - 1][1]);
+      drawArrow(ctx, o[0], o[1], last[0], last[1], C.seal, 2.2);
+      ctx.beginPath(); ctx.fillStyle = C.ink; ctx.arc(o[0], o[1], 2.6, 0, Math.PI * 2); ctx.fill();
+
+      /* címkék */
+      ctx.font = '10px "JetBrains Mono", monospace';
+      ctx.fillStyle = C.mut;
+      var p0 = P(pts[0][0], pts[0][1]);
+      ctx.fillText('v₀', p0[0] + 6, p0[1] + 14);
+      ctx.fillStyle = C.seal;
+      ctx.fillText('v' + subNum(kStep), last[0] + 7, last[1] - 6);
+    }
+
+    function loop() { draw(); requestAnimationFrame(loop); }
+    setPreset('stretch');
+    loop();
+  });
 })();
