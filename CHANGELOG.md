@@ -1,5 +1,13 @@
 # Változások
 
+## v0.8.1 — A tér nyelve: hibajavítás és példák
+
+- Tartalmi javítás: a determináns magyarázata (6. lap), a Markov-mátrix feltétele (19. lap), az üres bázis (28. lap), a sorok és oszlopok felcserélt jelölése (39. lap).
+- A 33–39. lap ábrái újrarajzolva: a vetületek eddig nem voltak merőlegesek.
+- Nyers képlet a 38. lapon javítva.
+- A 4. fejezet hat elméleti lapja számpéldát kapott.
+- Strang tankönyvének 5. kiadásával összevetve; a szöveghez közel álló részek átfogalmazva (9., 13., 14., 20. lap).
+
 ## v0.8.0 — A káosz rendje, 1. fejezet: Áttekintés
 
 - Új fejezet tizenkét lapon Strogatz nyomán: a dinamika sorsai, története, az állapot, a fázistér, az inga teljes fázisképe, a kis szögű közelítés ára, a szuperpozíció bukása, az idő mint harmadik változó, a dinamika térképe, összefoglaló, útmutató és kísérlet.
