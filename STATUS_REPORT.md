@@ -1,6 +1,6 @@
 # Állapotjelentés: v0.24.0
 
-**Dátum:** 2026-12-30 · **Élő (main):** v0.23.0 (előkészületben: v0.24.0 a `schroeder-3` ágon) · https://banyaattila-crypto.github.io/kvintesszencia/
+**Dátum:** 2026-12-30 · **Élő (main):** v0.24.0 · https://banyaattila-crypto.github.io/kvintesszencia/
 
 Arculat, felépítés, szabályok, munkamenet: [PROJEKT.md](PROJEKT.md). Tesztek: [teszt/README.md](teszt/README.md).
 
@@ -65,8 +65,8 @@ Az 1–4. fejezet szövege a v0.12.1-ben kapta meg az 5. fejezet óta használt 
 
 ## Következő lépések
 
-1. A Schroeder 3. fejezet jóváhagyása és élesítése.
-2. A Schroeder 1. fejezet mély, tanító átdolgozása, majd a korábbi kötetek (Strang, Strogatz) átdolgozása.
+1. A Schroeder 1. fejezet (*Energia a hőfizikában*) mély, tanító átdolgozása (és a 2–3. fejezet lapszámozásának hozzáigazítása).
+2. A korábbi kötetek (Strang 1–4., Strogatz 1–12.) mély, tanító átdolgozása.
 
 ## Munkarend
 
