@@ -2,7 +2,7 @@
 
 ## v0.20.0 — A tér nyelve új szöveggel
 
-- A Strang-kötet szövege a Strogatz-kötet hangján, új mérnöki példákkal. A lapok sorrendje, az ábrák és a kísérletek működése nem változott. A 39. lap még a régi szöveggel áll.
+- A Strang-kötet szövege a Strogatz-kötet hangján, új mérnöki példákkal. A lapok sorrendje, az ábrák és a kísérletek működése nem változott. A 39. lap szövegét az `agy` CLI írta át, külön ágon.
 - Forrásmegjelölés: 5. kiadás, 2016. A 6. kiadásból csak a megoldáskötet volt meg.
 - Javítva: a 3. kísérlet útmutatója szerint a tükrözésnél a nulltér is az egész sík lett volna; a 4. kísérlet „Ellenőrzés” pontja értelmetlen volt, az útmutató nem a valódi gombokat követte; hibás névelők.
 - Egységes szóhasználat: nulltér, oszloptér.

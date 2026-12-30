@@ -789,7 +789,7 @@ KV.lapok("strang", String.raw`
     <span class="folio">24</span>
   </section>
 
-  <!-- ===== 25. lap (bal): 3.2 oszlopok tere ===== -->
+  <!-- ===== 25. lap (bal): 3.2 oszloptér ===== -->
   <section class="pg chap" data-name="3.2 · Az oszloptér">
     <p class="kicker">3.2, az oszloptér</p>
     <h2>Amit a mátrix előállít</h2>
@@ -824,7 +824,7 @@ KV.lapok("strang", String.raw`
     <span class="folio">25</span>
   </section>
 
-  <!-- ===== 26. lap (jobb): 3.3 nulla tér ===== -->
+  <!-- ===== 26. lap (jobb): 3.3 nulltér ===== -->
   <section class="pg chap" data-name="3.3 · A nulltér">
     <p class="kicker">3.3, a nulltér</p>
     <h2>Amit a mátrix eltüntet</h2>
@@ -1020,7 +1020,7 @@ KV.lapok("strang", String.raw`
   <section class="pg demo-page" data-name="Kísérlet · A négy altér">
     <div class="demo-head"><h3>A négy altér</h3><span>húzd a csúszkákat</span></div>
     <div class="demo" data-demo="strang-c">
-      <div class="dcv"><canvas aria-label="A mátrix négy tere: bemenet a nulla térrel és a sortérrel, kimenet az oszlopok terével és a b vektorral"></canvas></div>
+      <div class="dcv"><canvas aria-label="A mátrix négy tere: bemenet a nulltérrel és a sortérrel, kimenet az oszloptérrel és a b vektorral"></canvas></div>
       <div class="demo-ctl">
         <div class="chips" role="group" aria-label="Kész példák">
           <button class="chip on" type="button" data-preset="full">Teljes rang</button>
@@ -1118,7 +1118,7 @@ KV.lapok("strang", String.raw`
     <p class="dropcap">Négy mérésed van, és egyenest keresel hozzájuk. Négy egyenlet, két ismeretlen, pontos megoldás nincs. A $b$ nem esik bele az oszloptérbe. Vetítsd rá.</p>
     <div class="formula">$$A^{T}A\,\hat x=A^{T}b$$</div>
     <figure class="fig">
-      <svg viewBox="0 0 480 150" role="img" aria-label="Balra négy mérés és a rájuk illesztett egyenes, jobbra ugyanez mint vetítés az oszlopok terére">
+      <svg viewBox="0 0 480 150" role="img" aria-label="Balra négy mérés és a rájuk illesztett egyenes, jobbra ugyanez mint vetítés az oszloptérre">
         <rect class="fpanel" x="14" y="26" width="219" height="116" rx="4"/><rect class="fpanel" x="247" y="26" width="219" height="116" rx="4"/><text class="flt" x="26" y="16">NÉGY MÉRÉS, EGY EGYENES</text><text class="flt" x="259" y="16">UGYANEZ VETÍTÉSKÉNT</text><path class="fax faxa" d="M44 130H222"/><path class="fax faxa" d="M58 138V34"/><path d="M48.4 104.0L211.6 36.0" style="fill:none;stroke:#8c1d1d;stroke-width:2"/><path d="M58 110L58 100.0" style="fill:none;stroke:#3a2c1c;stroke-width:1.4;stroke-dasharray:2 2"/><circle class="fdotg" cx="58" cy="110" r="3.6"/><path d="M106 70L106 80.0" style="fill:none;stroke:#3a2c1c;stroke-width:1.4;stroke-dasharray:2 2"/><circle class="fdotg" cx="106" cy="70" r="3.6"/><path d="M154 50L154 60.0" style="fill:none;stroke:#3a2c1c;stroke-width:1.4;stroke-dasharray:2 2"/><circle class="fdotg" cx="154" cy="50" r="3.6"/><path d="M202 50L202 40.0" style="fill:none;stroke:#3a2c1c;stroke-width:1.4;stroke-dasharray:2 2"/><circle class="fdotg" cx="202" cy="50" r="3.6"/><text class="fl" x="139.6" y="96.0">y = 1,5 + t</text><path class="fimg" d="M270 130L314 82H438L394 130Z" style="opacity:.55"/><path class="fa2" d="M314 118L376 40"/><path class="fa1" d="M314 118L376 102"/><path d="M376 44V99" style="fill:none;stroke:#3a2c1c;stroke-width:1.5;stroke-dasharray:4 3"/><path d="M376 92L367 94.4V104" style="fill:none;stroke:#3a2c1c;stroke-width:1.1"/><text class="fl" x="382" y="42">b</text><text class="fl" x="382" y="108">p = Ax̂</text><text class="fl" x="382" y="72">e</text><text class="fl" x="282" y="127">C(A)</text>
       </svg>
       <figcaption>Balra a szaggatott szakaszok a hibák. Jobbra ugyanez a feladat: a $b$-hez legközelebbi elérhető pont a $p.$</figcaption>

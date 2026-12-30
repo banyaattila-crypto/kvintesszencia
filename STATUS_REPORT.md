@@ -1,6 +1,6 @@
 # Állapotjelentés: v0.20.0
 
-**Dátum:** 2026-12-30 · **Élő (main):** v0.19.0, a v0.20.0 jóváhagyásra vár · https://banyaattila-crypto.github.io/kvintesszencia/
+**Dátum:** 2026-12-30 · **Élő (main):** v0.20.0 · https://banyaattila-crypto.github.io/kvintesszencia/
 
 Arculat, felépítés, szabályok, munkamenet: [PROJEKT.md](PROJEKT.md). Tesztek: [teszt/README.md](teszt/README.md).
 
@@ -35,7 +35,7 @@ A hét kötetből kettőnek vannak kész fejezetei, összesen 224 lappal és 16 
 | 11. Fraktálok | 153–166 | partvonal | Dobozolj! | v0.18.0 |
 | 12. Különös attraktorok | 167–182 | rázott lemez két mágnes között | A rázott lemez | v0.19.0 |
 
-A Strang-kötet szövege a v0.20.0-ban kapta meg ugyanezt a stílust, a 39. lap kivételével.
+A Strang-kötet szövege a v0.20.0-ban kapta meg ugyanezt a stílust.
 
 Az 1–4. fejezet szövege a v0.12.1-ben kapta meg az 5. fejezet óta használt stílust.
 
@@ -62,8 +62,7 @@ Az 1–4. fejezet szövege a v0.12.1-ben kapta meg az 5. fejezet óta használt 
 
 ## Következő lépések
 
-1. A Strang-kötet 39. lapjának átírása (az `agy` CLI próbafeladata).
-2. A nyitott döntés lezárása, majd a következő kötet kiválasztása.
+1. A nyitott döntés lezárása, majd a következő kötet kiválasztása.
 
 ## Munkarend
 

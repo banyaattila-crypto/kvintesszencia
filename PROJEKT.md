@@ -123,7 +123,7 @@ Az 1. fejezet 12 lapos, a többi 14 vagy 16.
 - Nincs töltelék, reklámhang, emoji, reflexszerű hármas felsorolás. Gondolatjel a mondatban csak akkor, ha tényleg kell.
 - Magyar szakszó, ahol van. A ritkábbat az első előforduláskor megmagyarázzuk.
 - Az állítás legyen olyan erős, amennyit a számítás vagy a forrás elbír. Amit nem tudunk, azt kimondjuk.
-- Ez a stílus mindkét kész kötetben megvan, a Strang-kötet 39. lapja kivételével.
+- Ez a stílus mindkét kész kötetben megvan.
 
 ## 9. Forráshasználat
 
