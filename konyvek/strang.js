@@ -1159,17 +1159,17 @@ KV.lapok("strang", String.raw`
   <section class="pg chap" data-name="4.6 · Ortogonális mátrixok">
     <p class="kicker">4.6 $\cdot $ ortogonális mátrixok</p>
     <h2>Forgatás és tükrözés</h2>
-    <p class="dropcap">Egy Q mátrix ortogonális, ha oszlopai ortonormáltak: QᵀQ = I. Ez azt jelenti, hogy Q megőrzi a hosszakat és a szögeket: forgatás vagy tükrözés.</p>
+    <p class="dropcap">Forgass el egy vektort, vagy tükrözd: a hossza és a szögek nem változnak. A síkban ezt teszi az <i>ortogonális</i> Q mátrix. Négyzetes, oszlopai egységnyi hosszúak és merőlegesek.</p>
     <div class="formula">Q$^T$Q $=$ I &nbsp;·&nbsp; Q$^{-1}$ $=$ Q$^T$ &nbsp;·&nbsp; |Q·x| $=$ |x|</div>
     <figure class="fig">
       <svg viewBox="0 0 480 150" role="img" aria-label="Az (5, 10) vektor elforgatva (-5, 10), a hossza nem változik">
         <rect class="fpanel" x="14" y="8" width="452" height="134" rx="4"/><path class="fax faxa" d="M96.0 128.0H393.6"/><path class="fax faxa" d="M240.0 137.6V12.8"/><path d="M164.2 52.2A107.3 107.3 0 0 1 315.8 52.2" style="fill:none;stroke:#5f492a;stroke-width:1.1;stroke-dasharray:4 3"/><path class="fa2" d="M240.0 128.0L288.0 32.0"/><path class="fa1" d="M240.0 128.0L192.0 32.0"/><text class="fl" x="298.0" y="36.0" text-anchor="start">x = (5, 10)</text><text class="fl" x="182.0" y="36.0" text-anchor="end">Qx = (−5, 10)</text><text class="fl" x="325.8" y="60.2" text-anchor="start">azonos hossz: √125</text>
       </svg>
-      <figcaption>A példa forgatása. A két nyíl hegye ugyanazon a körön van.</figcaption>
+      <figcaption>Az arany nyíl elfordul a vörösbe. A két hegy ugyanazon a körön fekszik.</figcaption>
     </figure>
-    <p><b>Példa.</b> A $Q=\frac15\begin{pmatrix}3&-4\\4&3\end{pmatrix}$ forgatás az (5, 10) vektort a (−5, 10)-be viszi. A hossz előtte és utána is √125.</p>
-    <p>A négy altér ortogonális párokban áll: az oszlopok tere merőleges a bal oldali nulla térre, a sorok tere merőleges a nulla térre. Ha a mátrixnak m sora és n oszlopa van, a rangja pedig r, akkor a párok éppen kitöltik a teret: $r+(n-r)=n$ és <span style="white-space:nowrap">$r+(m-r)=m.$</span></p>
-    <p class="takeaway"><b>A tanulság</b>QᵀQ = I: az ortogonális mátrix inverze a transzponáltja; a négy altér merőleges párokban áll.</p>
+    <p>A $Q=\frac15\begin{pmatrix}3&-4\\4&3\end{pmatrix}$ forgatás például az (5, 10) vektort a (−5, 10)-be viszi, a hossza marad √125. Visszafelé elég felcserélni a sorait és oszlopait: a transzponált maga az inverz.</p>
+    <p>A merőlegesség minden m soros, n oszlopos, r rangú mátrixban ott van. A négy altér két merőleges pár: a bemeneten a sorok tere és a nulla tér, a kimeneten az oszlopok tere és a bal oldali nulla tér, a transzponálté. A párok kitöltik a terüket: <span style="white-space:nowrap">$r+(n-r)=n$</span> és <span style="white-space:nowrap">$r+(m-r)=m.$</span></p>
+    <p class="takeaway"><b>Ezért szeretik</b>Négyzetes mátrixnál a QᵀQ = I ingyen adja az inverzet, és szorzáskor a hiba sem nő meg. Általános mátrixnál a négy altér két merőleges párra bontja a teret.</p>
     <span class="folio">39</span>
   </section>
 
