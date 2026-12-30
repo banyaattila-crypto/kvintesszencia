@@ -1,5 +1,9 @@
 # Változások
 
+## v0.17.1 — Lapméretezés közvetlen linknél
+
+- Javítva: közvetlen linkkel megnyitott lapon a szöveg alja néha rácsúszott a lapszámra, mert a méretezés a betűk letöltése előtt futott le. A lap most a betűk megérkezése után újra beáll.
+
 ## Dokumentáció (2026-12-30, a weboldal nem változott)
 
 - Új: `PROJEKT.md`, a projekt kézikönyve: döntések, arculat, felépítés, fejezetrecept, szövegstílus, munkamenet.

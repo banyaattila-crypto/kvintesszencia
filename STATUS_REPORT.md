@@ -1,6 +1,6 @@
-# Állapotjelentés: v0.17.0
+# Állapotjelentés: v0.17.1
 
-**Dátum:** 2026-12-30 · **Élő (main):** v0.17.0 · https://banyaattila-crypto.github.io/kvintesszencia/
+**Dátum:** 2026-12-30 · **Élő (main):** v0.17.0, a v0.17.1 jóváhagyásra vár · https://banyaattila-crypto.github.io/kvintesszencia/
 
 Arculat, felépítés, szabályok, munkamenet: [PROJEKT.md](PROJEKT.md). Tesztek: [teszt/README.md](teszt/README.md).
 
@@ -42,10 +42,6 @@ Az 1–4. fejezet szövege a v0.12.1-ben kapta meg az 5. fejezet óta használt 
 - Mind a 14 kísérlet elindul, rajzol, a gombjai és csúszkái nem okoznak hibát.
 - A szövegben szereplő számított értékeket külön program is kiszámolta. A kísérletek kijelzett értékeit a képletekkel összevetettük.
 - Élesítés után minden verzióból néhány lapot Chrome-ban, az élő oldalon is megnéztünk.
-
-## Ismert hiba
-
-- Közvetlen linkkel megnyitott lapon a méretezés néha a betűk letöltése előtt fut le. Ilyenkor a szöveg alja néhány képponttal rácsúszhat a lapszámra. Eddig két lapon láttuk (Strang 31. és 39.), 1536×695-ös ablakban. Lapozáskor nem fordult elő.
 
 ## Nem ellenőrizve
 
