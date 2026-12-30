@@ -2,7 +2,7 @@
 
 Interaktív könyvsorozat: hét matematikai és fizikai alapkönyv magyar nyelvű, lapozható feldolgozása. Statikus oldal, build lépés nélkül.
 
-Arculat, felépítés, szabályok, munkamenet: [PROJEKT.md](PROJEKT.md). Pillanatnyi állás: [STATUS_REPORT.md](STATUS_REPORT.md).
+Arculat, felépítés, szabályok, munkamenet: [PROJEKT.md](PROJEKT.md). Pillanatnyi állás: [STATUS_REPORT.md](STATUS_REPORT.md). Kódoló ágensnek: [AGENTS.md](AGENTS.md).
 
 | Kötet | Forrás | Alak | Állapot |
 |---|---|---|---|

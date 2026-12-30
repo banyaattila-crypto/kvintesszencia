@@ -6,11 +6,11 @@ A weboldal működéséhez ezek nem kellenek. Fejlesztéskor futtasd őket, a re
 
 ```
 pip install -r teszt/requirements.txt
-python3 -m playwright install chromium
+python3 -m playwright install --with-deps chromium
 npm install --prefix teszt
 ```
 
-A lapokat a tesztek a repó fájljaiból szolgálják ki, a KaTeX és a betűk a `teszt/node_modules` mappából jönnek. Webszerver és hálózat nem kell hozzájuk.
+A lapokat a tesztek a repó fájljaiból szolgálják ki, a KaTeX és a betűk a `teszt/node_modules` mappából jönnek. Webszerver és hálózat nem kell hozzájuk. A `--with-deps` a böngésző rendszercsomagjait is telepíti, ehhez rendszergazdai jog kell. Friss Ubuntun vagy Debianon a Python-csomagokhoz készíts virtuális környezetet: `python3 -m venv .venv && . .venv/bin/activate`.
 
 ## Böngészős tesztek
 

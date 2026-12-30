@@ -2,3 +2,5 @@ node_modules/
 .DS_Store
 teszt/kepek/
 __pycache__/
+.venv/
+package-lock.json

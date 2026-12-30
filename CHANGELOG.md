@@ -1,5 +1,9 @@
 # Változások
 
+## Átadás (2026-12-30, a weboldal nem változott)
+
+- Új: `AGENTS.md`, rövid útmutató kódoló ágenseknek: mit olvassanak el, mit nem szabad, milyen tesztet futtassanak.
+
 ## v0.18.0 — A káosz rendje, 11. fejezet: Fraktálok
 
 - Új fejezet tizennégy lapon: a part hossza, Richardson adatai, megszámlálható és megszámlálhatatlan, Cantor-halmaz, hasonlósági dimenzió, dobozszámlálás, mérnöki kitérő a mért adatból számolt dimenzió csapdáiról és a törésfelületről, korrelációs dimenzió, a tó a káosz küszöbén, három kidolgozott feladat, összefoglaló, útmutató, kísérlet.
