@@ -10,8 +10,8 @@ MERETEK = ((1440, 860), (1536, 695), (1920, 1080))
 FIGYELMEZTET = .70   # ennél jobban kicsinyülő lapot érdemes rövidíteni
 # A lap alja és a szöveg közti valódi távolságot mérjük. A scrollHeight kicsinyített lapon 3-5 képponttal
 # többet mutathat akkor is, ha semmi sem lóg ki, ezért arra nem építünk.
-MERES = r"""[...document.querySelectorAll('#pgLeft>.pg,#pgRight>.pg')].map(p=>{const f=p.querySelector('.folio'),hatar=f?f.getBoundingClientRect().top:p.getBoundingClientRect().bottom;let alja=0;for(const e of p.children)if(e!==f)alja=Math.max(alja,e.getBoundingClientRect().bottom);return{nev:p.dataset.name||'üres',folio:f?.innerText||'',nagyitas:+(p.style.zoom||1),hely:Math.round(hatar-alja),katex:p.querySelectorAll('.katex-error,.katex [style*="#cc0000"]').length,nyers:/\$/.test(p.innerText)}})"""
-# A KaTeX az elrontott képletet .katex-error osztállyal, az ismeretlen parancsot csak #cc0000 színnel jelöli.
+MERES = r"""[...document.querySelectorAll('#pgLeft>.pg,#pgRight>.pg')].map(p=>{const f=p.querySelector('.folio'),hatar=f?f.getBoundingClientRect().top:p.getBoundingClientRect().bottom;let alja=0;for(const e of p.children)if(e!==f)alja=Math.max(alja,e.getBoundingClientRect().bottom);return{nev:p.dataset.name||'üres',folio:f?.innerText||'',nagyitas:+(p.style.zoom||1),hely:Math.round(hatar-alja),katex:[...p.querySelectorAll('.katex-error,.katex-html *')].filter(e=>e.className==='katex-error'||e.style.color==='rgb(204, 0, 0)').length,nyers:/\$/.test(p.innerText)}})"""
+# A KaTeX az elrontott képletet .katex-error osztállyal, az ismeretlen parancsot csak a színével (#cc0000) jelöli.
 # mobilon a saját dobozában görgethető képlet nem hiba, csak jelezzük
 MOBIL = r"""(()=>{const t=[...document.querySelectorAll('.pg p,.pg li,.pg .formula')].filter(e=>e.offsetParent&&e.scrollWidth>e.clientWidth+2),g=e=>['auto','scroll'].includes(getComputedStyle(e).overflowX),n=e=>e.closest('.pg').dataset.name;return{szeles:document.querySelector('#olvaso').scrollWidth,kilog:t.filter(e=>!g(e)).map(n),gorgetheto:t.filter(g).map(n)}})()"""
 
