@@ -1,17 +1,17 @@
-# Állapotjelentés: v0.25.0
+# Állapotjelentés: v0.26.0
 
-**Dátum:** 2026-12-30 · **Élő (main):** v0.25.0 · https://banyaattila-crypto.github.io/kvintesszencia/
+**Dátum:** 2026-12-30 · **Élő (main):** v0.25.0 (előkészületben: v0.26.0 a `strang-1-mely` ágon) · https://banyaattila-crypto.github.io/kvintesszencia/
 
 Arculat, felépítés, szabályok, munkamenet: [PROJEKT.md](PROJEKT.md). Tesztek: [teszt/README.md](teszt/README.md).
 
 ## Összkép
 
-A hét kötetből háromnak vannak kész fejezetei, összesen 326 lappal és 19 interaktív kísérlettel. A Strogatz-kötet mind a 12 fejezete kész. A másik négy kötetnek címlapja és témalistája van.
+A hét kötetből háromnak vannak kész fejezetei, összesen 344 lappal és 19 interaktív kísérlettel. A Strogatz-kötet mind a 12 fejezete kész. A másik négy kötetnek címlapja és témalistája van.
 
 | Kötet | Kész | Hátravan |
 |---|---|---|
 | I. A rend ára (Schroeder) | 3 fejezet, 102 lap, 3 kísérlet (1–3. fej. mély tanító) | további 5 fejezet |
-| II. A tér nyelve (Strang) | 4 fejezet, 42 lap, 4 kísérlet | mély tanító átdolgozás, további fejezetek |
+| II. A tér nyelve (Strang) | 4 fejezet, 60 lap, 4 kísérlet (1. fej. mély tanító) | 2–4. fejezet mély tanító átdolgozása, további fejezetek |
 | III. Üzenet a zajban (MacKay) | címlap, témák | minden fejezet |
 | IV. A hajló tér (do Carmo) | címlap, témák | minden fejezet |
 | V. A káosz rendje (Strogatz) | 12 fejezet, 182 lap, 12 kísérlet | mély tanító átdolgozás |
@@ -65,7 +65,8 @@ Az 1–4. fejezet szövege a v0.12.1-ben kapta meg az 5. fejezet óta használt 
 
 ## Következő lépések
 
-1. A korábbi kötetek (II. A tér nyelve – Strang 1–4., majd V. A káosz rendje – Strogatz 1–12.) mély, tanító átdolgozása, illetve a Schroeder 4. fejezet megírása.
+1. A Strang 1. fejezet mély átdolgozásának (`v0.26.0`) jóváhagyása és élesítése.
+2. A Strang 2–4. fejezet, majd a Strogatz-kötet mély, tanító átdolgozása (és a Schroeder 4. fejezet).
 
 ## Munkarend
 

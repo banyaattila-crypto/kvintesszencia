@@ -7,7 +7,7 @@ Arculat, felépítés, szabályok, munkamenet: [PROJEKT.md](PROJEKT.md). Pillana
 | Kötet | Forrás | Alak | Állapot |
 |---|---|---|---|
 | I. A rend ára | Schroeder: Thermal Physics | szétterjedő por | 3 fejezet, 102 lap |
-| II. A tér nyelve | Strang: Linear Algebra | összeadódó körök | 4 fejezet, 42 lap |
+| II. A tér nyelve | Strang: Linear Algebra | összeadódó körök | 4 fejezet, 60 lap |
 | III. Üzenet a zajban | MacKay: Information Theory | utak A és B között | címlap és témák |
 | IV. A hajló tér | do Carmo: Differential Geometry | hajló felület | címlap és témák |
 | V. A káosz rendje | Strogatz: Nonlinear Dynamics | Lorenz-attraktor | 12 fejezet, 182 lap, kész |
@@ -29,7 +29,7 @@ assets/demo-schroeder-*.js  a Schroeder-kötet kísérletei, fejezetenként
 assets/abra.js            közös segédek a számolt ábrákhoz
 assets/demo-strogatz*.js  a Strogatz-kötet kísérletei, fejezetenként
 konyvek/schroeder*.js     a Schroeder-kötet lapjai fejezetenként
-konyvek/strang.js         a Strang-kötet lapjai
+konyvek/strang*.js        a Strang-kötet lapjai fejezetenként
 konyvek/strogatz*.js a Strogatz-kötet lapjai fejezetenként, az ábrákat betöltéskor számolja
 teszt/               lapellenőrzés, kísérletek próbája, független számítások (a weboldalhoz nem kell)
 ```
