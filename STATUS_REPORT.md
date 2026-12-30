@@ -1,16 +1,16 @@
-# Állapotjelentés: v0.21.0
+# Állapotjelentés: v0.22.0
 
-**Dátum:** 2026-12-30 · **Élő (main):** v0.21.0 · https://banyaattila-crypto.github.io/kvintesszencia/
+**Dátum:** 2026-12-30 · **Élő (main):** v0.21.0 (előkészületben: v0.22.0 a `schroeder-2` ágon) · https://banyaattila-crypto.github.io/kvintesszencia/
 
 Arculat, felépítés, szabályok, munkamenet: [PROJEKT.md](PROJEKT.md). Tesztek: [teszt/README.md](teszt/README.md).
 
 ## Összkép
 
-A hét kötetből háromnak vannak kész fejezetei, összesen 240 lappal és 17 interaktív kísérlettel. A Strogatz-kötet mind a 12 fejezete kész. A másik négy kötetnek címlapja és témalistája van.
+A hét kötetből háromnak vannak kész fejezetei, összesen 256 lappal és 18 interaktív kísérlettel. A Strogatz-kötet mind a 12 fejezete kész. A másik négy kötetnek címlapja és témalistája van.
 
 | Kötet | Kész | Hátravan |
 |---|---|---|
-| I. A rend ára (Schroeder) | 1 fejezet, 16 lap, 1 kísérlet | 7 fejezet |
+| I. A rend ára (Schroeder) | 2 fejezet, 32 lap, 2 kísérlet | 6 fejezet |
 | II. A tér nyelve (Strang) | 4 fejezet, 42 lap, 4 kísérlet | további fejezetek |
 | III. Üzenet a zajban (MacKay) | címlap, témák | minden fejezet |
 | IV. A hajló tér (do Carmo) | címlap, témák | minden fejezet |
@@ -43,7 +43,7 @@ Az 1–4. fejezet szövege a v0.12.1-ben kapta meg az 5. fejezet óta használt 
 
 - A Strogatz-kötet lapjai 1440×860, 1536×695 és 1920×1080 ablakban kiférnek. Kis ablakban a sűrűbb lapok arányosan kicsinyülnek.
 - Mobilnézetben (390×844, szimulált) a lap nem csúszik oldalra. Hat lapon egy-egy széles képlet a saját dobozában görgethető (6.3, 7.1, 7.6, 9.1, 9.2, 10.7). Hibás képlet nincs.
-- Mind a 17 kísérlet elindul, rajzol, a gombjai és csúszkái nem okoznak hibát.
+- Mind a 18 kísérlet elindul, rajzol, a gombjai és csúszkái nem okoznak hibát.
 - A szövegben szereplő számított értékeket külön program is kiszámolta. A kísérletek kijelzett értékeit a képletekkel összevetettük.
 - Élesítés után minden verzióból néhány lapot Chrome-ban, az élő oldalon is megnéztünk.
 
@@ -55,7 +55,8 @@ Az 1–4. fejezet szövege a v0.12.1-ben kapta meg az 5. fejezet óta használt 
 - A 11. fejezetben Richardson partadatai Mandelbrot 1967-es cikkéből és a Yale oktatóanyagából, a törésfelület és az 1998-as fraktáláttekintés állításai a cikkek kivonatából valók; a teljes cikkeket nem láttuk. A korrelációs dimenziók (2,05 és 0,500) és a 0,538 a forráskönyvből származnak, a saját számítás 2,02-t, 0,496-ot és 0,52-t ad.
 - A 12. fejezetben Moon és Holmes kísérletének leírása („órákon át”), a „legalább húszféle anyag” és a kémiai káosz 1977-es első közlése a forráskönyvből való. A Belouszov–Zsabotyinszkij-mérések eredményét a szerzők kivonatával is egyeztettük, a teljes cikkeket nem láttuk.
 - A 10. fejezet Feigenbaum-mérései a forráskönyv táblázatából valók, nem az eredeti cikkekből.
-- A Schroeder 1. fejezetben a víz fajhő- és látenshő-értékei ($2{,}1$, $4{,}18\;\text{kJ/(kg}\cdot\text{K)}$, $334$ és $2257\;\text{kJ/kg}$) kerekített standard adatok; az acél hőtágulási tényezője, a fal hővezetési tényezői és a levegő diffúziós állandója példaadatként szerepelnek.
+- A Schroeder 1. fejezetben a víz és diffúzió adatai a forráskönyvvel (1.6–1.7) egyeztetve; az olvadás- és forráshő kerekítése 0,1–0,3%-ban tér el (334/2257 vs. 333/2260 kJ/kg). Az acél hőtágulása és a fal hővezetési tényezői példaadatként szerepelnek.
+- A Schroeder 2. fejezetben Maxwell démona 1867-es évszáma a forráskönyvből (76. oldal) való, külön történeti forrásból nincs ellenőrizve.
 
 ## Nyitott döntések
 

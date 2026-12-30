@@ -1,5 +1,11 @@
 # Változások
 
+## v0.22.0 — A rend ára, 2. fejezet: A második főtétel
+
+- Új fejezet tizenhat lapon (17–32. lap): a két összetett fémkocka vezérpéldája, kétállapotú rendszerek (érmék, paramágnes), Einstein-féle szilárdtest, kölcsönható rendszerek és a statisztikus mechanika alaptétele, Stirling képlete és a multiplicitási csúcs élessége, az ideális gáz multiplicitása, az entrópia ($S=k\ln\Omega$), Sackur–Tetrode-egyenlet és szabad tágulás, keveredési entrópia és Gibbs-paradoxon, reverzibilis és irreverzibilis folyamatok, mérnöki kitérő a gépek entrópiatermeléséről (fojtószelep, légelválasztás), három kidolgozott feladat, összefoglaló, útmutató és kísérlet.
+- Új kísérlet: *A két kocka* (`schroeder-b`). Két érintkező Einstein-szilárdtest valódi véletlen energiaadag-cserével, mellette logaritmusban számolt multiplicitás- és entrópiagörbe.
+- Új: `teszt/szamok/schroeder-2.py`, a 2. fejezet minden számított értékének független ellenőrzése.
+
 ## v0.21.0 — A rend ára, 1. fejezet: Energia a hőfizikában
 
 - Új fejezet tizennégy lapon (3–16. lap): a forró kerékpárpumpa mint vezérpélda, termikus egyensúly és Kelvin-skála, az ideális gáz és a molekulasebesség, szabadsági fokok és ekvipartíció, az első főtétel három útja, izotermikus és adiabatikus összenyomás, hőkapacitás és entalpia, látens hő és a víz melegítési görbéje, mérnöki kitérő a hővezetésről és fal-hőszigetelésről, a szállítás három arca (diffúzió), három kidolgozott feladat, összefoglaló, útmutató és kísérlet.

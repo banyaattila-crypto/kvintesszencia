@@ -30,4 +30,4 @@ A `szamok/fejezet-NN` a Strogatz-kötet adott fejezetének számait állítja el
 
 A Strang-kötet példáit a `szamok/strang.py` számolja újra. Ez össze is veti őket a várt értékkel, és eltérésnél hibával leáll.
 
-A Schroeder-kötet 1. fejezetének számait a `szamok/schroeder-1.py` számolja ki.
+A Schroeder-kötet 1–2. fejezetének számait a `szamok/schroeder-1.py` és a `szamok/schroeder-2.py` számolja ki.
