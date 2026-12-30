@@ -1,6 +1,6 @@
 # Állapotjelentés: v0.22.0
 
-**Dátum:** 2026-12-30 · **Élő (main):** v0.21.0 (előkészületben: v0.22.0 a `schroeder-2` ágon) · https://banyaattila-crypto.github.io/kvintesszencia/
+**Dátum:** 2026-12-30 · **Élő (main):** v0.22.0 · https://banyaattila-crypto.github.io/kvintesszencia/
 
 Arculat, felépítés, szabályok, munkamenet: [PROJEKT.md](PROJEKT.md). Tesztek: [teszt/README.md](teszt/README.md).
 
