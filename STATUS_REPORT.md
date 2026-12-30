@@ -1,6 +1,6 @@
-# Állapotjelentés: v0.19.0
+# Állapotjelentés: v0.20.0
 
-**Dátum:** 2026-12-30 · **Élő (main):** v0.19.0 · https://banyaattila-crypto.github.io/kvintesszencia/
+**Dátum:** 2026-12-30 · **Élő (main):** v0.19.0, a v0.20.0 jóváhagyásra vár · https://banyaattila-crypto.github.io/kvintesszencia/
 
 Arculat, felépítés, szabályok, munkamenet: [PROJEKT.md](PROJEKT.md). Tesztek: [teszt/README.md](teszt/README.md).
 
@@ -11,7 +11,7 @@ A hét kötetből kettőnek vannak kész fejezetei, összesen 224 lappal és 16 
 | Kötet | Kész | Hátravan |
 |---|---|---|
 | I. A rend ára (Schroeder) | címlap, témák | minden fejezet |
-| II. A tér nyelve (Strang) | 4 fejezet, 42 lap, 4 kísérlet | további fejezetek, az új szövegstílus |
+| II. A tér nyelve (Strang) | 4 fejezet, 42 lap, 4 kísérlet | további fejezetek |
 | III. Üzenet a zajban (MacKay) | címlap, témák | minden fejezet |
 | IV. A hajló tér (do Carmo) | címlap, témák | minden fejezet |
 | V. A káosz rendje (Strogatz) | 12 fejezet, 182 lap, 12 kísérlet | kész |
@@ -35,6 +35,8 @@ A hét kötetből kettőnek vannak kész fejezetei, összesen 224 lappal és 16 
 | 11. Fraktálok | 153–166 | partvonal | Dobozolj! | v0.18.0 |
 | 12. Különös attraktorok | 167–182 | rázott lemez két mágnes között | A rázott lemez | v0.19.0 |
 
+A Strang-kötet szövege a v0.20.0-ban kapta meg ugyanezt a stílust, a 39. lap kivételével.
+
 Az 1–4. fejezet szövege a v0.12.1-ben kapta meg az 5. fejezet óta használt stílust.
 
 ## Ellenőrizve
@@ -56,13 +58,12 @@ Az 1–4. fejezet szövege a v0.12.1-ben kapta meg az 5. fejezet óta használt 
 
 ## Nyitott döntések
 
-1. **Strang kiadása.** Az oldalon „6. kiadás” áll, a feldolgozáshoz kapott tankönyv az 5. kiadás. Melyik szerepeljen?
-2. **A Strang-kötet stílusa.** Még a régi szövegstílusban van. Átírjuk az újra?
-3. **Eurocode, 110. lap.** Az EN 1991-1-4 E.7 táblázatából hiányzik a négyzetes szelvény a_G értéke. A lap most a táblázathoz irányít.
+1. **Eurocode, 110. lap.** Az EN 1991-1-4 E.7 táblázatából hiányzik a négyzetes szelvény a_G értéke. A lap most a táblázathoz irányít.
 
 ## Következő lépések
 
-1. A nyitott döntések lezárása, majd a következő kötet kiválasztása.
+1. A Strang-kötet 39. lapjának átírása (az `agy` CLI próbafeladata).
+2. A nyitott döntés lezárása, majd a következő kötet kiválasztása.
 
 ## Munkarend
 

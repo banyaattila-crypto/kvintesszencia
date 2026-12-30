@@ -27,7 +27,7 @@ Ezeken csak a tulajdonos kérésére változtatunk.
 | | Cím | Forrás | Alak a főoldalon | Képlet | Gerincszín |
 |---|---|---|---|---|---|
 | I. | A rend ára | Schroeder: An Introduction to Thermal Physics (Addison Wesley Longman, 2000) | szétterjedő por | S = k ln Ω | `#a8501c` |
-| II. | A tér nyelve | Strang: Introduction to Linear Algebra | összeadódó körök | Av = λv | `#8c1d1d` |
+| II. | A tér nyelve | Strang: Introduction to Linear Algebra (5. kiadás, Wellesley–Cambridge, 2016) | összeadódó körök | Av = λv | `#8c1d1d` |
 | III. | Üzenet a zajban | MacKay: Information Theory, Inference, and Learning Algorithms (Cambridge, 2003) | utak az adótól a vevőig | H(X) = Σ p log₂(1/p) | `#1f4a4d` |
 | IV. | A hajló tér | do Carmo: Differential Geometry of Curves and Surfaces (Dover, 2016) | hajló felület | ∫K dA = 2πχ | `#27406f` |
 | V. | A káosz rendje | Strogatz: Nonlinear Dynamics and Chaos (2. kiadás) | Lorenz-attraktor | a Lorenz-egyenletek | `#4a2160` |
@@ -106,7 +106,7 @@ Az 1. fejezet 12 lapos, a többi 14 vagy 16.
 
 ## 7. Számok, ábrák, kísérletek
 
-- Minden számot, amely a szövegben eredményként szerepel, külön program is kiszámol (`teszt/szamok/`). A Strang-kötethez ilyen még nem készült.
+- Minden számot, amely a szövegben eredményként szerepel, külön program is kiszámol (`teszt/szamok/`).
 - Az ábrák betöltéskor, a képletből számolódnak. Kézzel rajzolt „kb. ilyen” görbe nincs. Egy kivétel van: a 177. lap vonzási képe előre kiszámolt bittérkép, mert betöltéskor túl sokáig tartana. A programja: `teszt/szamok/fejezet-12.py --kep`.
 - A példaadat legyen példaként megjelölve. Történeti vagy szabványadat csak forrásból kerülhet be; ami nincs ellenőrizve, az a STATUS_REPORT „Nem ellenőrizve” listájára kerül.
 - Szabványnál szerepeljen a szám és a szakasz vagy a táblázat.
@@ -123,7 +123,7 @@ Az 1. fejezet 12 lapos, a többi 14 vagy 16.
 - Nincs töltelék, reklámhang, emoji, reflexszerű hármas felsorolás. Gondolatjel a mondatban csak akkor, ha tényleg kell.
 - Magyar szakszó, ahol van. A ritkábbat az első előforduláskor megmagyarázzuk.
 - Az állítás legyen olyan erős, amennyit a számítás vagy a forrás elbír. Amit nem tudunk, azt kimondjuk.
-- Ez a stílus a Strogatz-kötet minden fejezetében megvan. A Strang-kötet még a korábbi változat.
+- Ez a stílus mindkét kész kötetben megvan, a Strang-kötet 39. lapja kivételével.
 
 ## 9. Forráshasználat
 

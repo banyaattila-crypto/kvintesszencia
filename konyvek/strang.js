@@ -1,16 +1,10 @@
 /* A tér nyelve: 1–4. fejezet, 3–42. lap. A címlapot és „A könyvről” oldalt az assets/konyvek.js adatai adják. */
 KV.lapok("strang", String.raw`
-  
-  
-
-  
-  
-
   <!-- ===== 3. lap (bal): 1. fejezet nyitó ===== -->
   <section class="pg chap" data-name="1. fejezet · A mátrix mint mozgás">
-    <p class="kicker">1. fejezet $\cdot $ lineáris leképezések</p>
+    <p class="kicker">1. fejezet, lineáris leképezések</p>
     <h2>A mátrix mint mozgás</h2>
-    <p class="dropcap">Vedd kezedbe a síkot, és mondd ki az utasítást: „a vízszintes irányt nyújtsd a kétszeresére, a függőlegest hagyd békén”. Ez a rövid utasítás mindent elmond, amit egy $2\times 2$-es mátrix jelent. A mátrix nem csupán számok halmaza, hanem gép: beadod neki a sík egy pontját, és más helyre teszi.</p>
+    <p class="dropcap">Vedd kezedbe a síkot, és mondd meg, mi történjen két nyíllal: a vízszintes egységgel és a függőlegessel. Ennyi elég. A többi pont helye ebből már következik, és amit megadtál, az egy $2\times2$-es mátrix.</p>
     <figure class="fig">
       <svg viewBox="0 0 480 150" style="max-height:150px" role="img" aria-label="Az egységnégyzet képe a 2 1, 0 1 mátrixszal: paralelogramma, területe 2">
         <rect class="fpanel" x="14" y="26" width="204" height="116" rx="4"/>
@@ -38,18 +32,18 @@ KV.lapok("strang", String.raw`
         <text class="ft" x="314" y="136">1</text>
         <text class="ft" x="386" y="136">3</text>
       </svg>
-      <figcaption>A mátrix az egységnégyzetet paralelogrammává mozdítja. A két oszlop mondja meg, hova kerül a két egységvektor.</figcaption>
+      <figcaption>Az egységnégyzetből paralelogramma lesz. A mátrix két oszlopa a két egységvektor új helye.</figcaption>
     </figure>
-    <p>Strang könyvének egyik fő gondolata, hogy a mátrixszal végzett szorzás nem „számolás”, hanem <i>mozgás</i>. Ha ezt a képet magadévá teszed, a lineáris algebra többé nem képletek gyűjteménye lesz, hanem a tér tanulmányozása.</p>
-    <p>Ebben a fejezetben lépésről lépésre építjük fel a képet: előbb a vektorok, aztán a mátrix oszlopai, majd a determináns és a nevezetes esetek, végül az, mi történik, ha két mozgást egymás után hajtunk végre. A fejezet végén a kísérlet és egy útmutató segít, hogy mindezt kézzel is kipróbáld.</p>
+    <p>Strang könyvének első nagy fogása, hogy a mátrixot nem táblázatnak nézi. Gépnek nézi: bemegy egy pont, és máshol jön ki. A szorzás szabálya ettől nem megtanulandó lesz, hanem magától értetődő.</p>
+    <p>A fejezet végére négy számról ránézésre meg tudod mondani, hogy nyújt, forgat, tükröz vagy összelapít. Előbb a vektorok jönnek, aztán a két oszlop, a terület szorzója, végül az, mi történik, ha két mozgás követi egymást.</p>
     <span class="folio">3</span>
   </section>
 
   <!-- ===== 4. lap (jobb): 1.1 vektorok ===== -->
   <section class="pg chap" data-name="1.1 · Mi az a vektor?">
-    <p class="kicker">1.1 $\cdot $ vektorok</p>
+    <p class="kicker">1.1, vektorok</p>
     <h2>Mi az a vektor?</h2>
-    <p class="dropcap">A vektor két szám, semmi több. A (3, 2) vektor azt jelenti: „menj 3 egységet jobbra, és 2 egységet felfelé”. Az origóból éppen a (3, 2) pontba érkezel; a nyíl csak a kényelem, a két szám már mindent elmond.</p>
+    <p class="dropcap">Két szám. A (3, 2) azt mondja: menj hármat jobbra, kettőt fölfelé. A nyíl csak szemlélteti, ami a két számban már benne van.</p>
     <figure class="fig">
       <svg viewBox="0 0 480 150" style="max-height:142px" role="img" aria-label="Egy vektor: (3, 2). Összeadás: (2, 1) + (1, 3) = (3, 4)">
         <rect class="fpanel" x="14" y="26" width="204" height="116" rx="4"/>
@@ -78,22 +72,22 @@ KV.lapok("strang", String.raw`
         <text class="fl" x="346" y="76" text-anchor="end">(1, 3)</text>
         <text class="fl" x="361" y="34">(3, 4)</text>
       </svg>
-      <figcaption>Balra: egyetlen vektor. Jobbra: a (2, 1) lépés, majd az (1, 3) lépés egymás után — a végpont a (3, 4).</figcaption>
+      <figcaption>Balra egyetlen vektor. Jobbra két lépés egymás után: a (2, 1), majd az (1, 3) a (3, 4)-be visz.</figcaption>
     </figure>
-    <p>Leírhatsz vele helyet, elmozdulást, sebességet vagy erőt: a világban minden irány és méret két-három számmal megfogható.</p>
-    <div class="formula">a + b $=$ $(a_1 +$ $b_1,$ &nbsp;a₂ + $b_2)$</div>
-    <p>Az összeadás egymás után fűzött lépések. Előbb a (2, 1), majd az (1, 3): vízszintesen 2 + 1 $=$ 3-ig, függőlegesen 1 + 3 $=$ 4-ig jutsz, a végpont a (3, 4) — pontosan annyi, mintha a két nyilat egymás végére raknád.</p>
-    <p>A számmal szorzás is egyszerű: <i>$2\cdot (2, 1)$ $= (4, 2)$</i> ugyanaz az irány, kétszer akkora lépés; <i>$-1\cdot (2, 1)$ $=$ $(-2,$ $-1)$</i> ugyanaz visszafelé. Az ilyen keverékeket hívjuk <i>lineáris kombinációnak</i> — a következő lapon már használni fogjuk.</p>
+    <p>Hely, elmozdulás, sebesség, erő: ami irányból és nagyságból áll, az így leírható. Két művelet van hozzá, és mindkettőt ismered. Az összeadás egymás után fűzött lépés, ahogy két erő eredőjét is szerkeszted:</p>
+    <div class="formula">$$(2,\,1)+(1,\,3)=(3,\,4)$$</div>
+    <p>A számmal szorzás ugyanazt az irányt tartja, csak a hossz változik. $2\cdot(2,1)=(4,2),$ kétszer akkora lépés. $-1\cdot(2,1)=(-2,-1),$ ugyanakkora, visszafelé.</p>
+    <p>Ha a kettőt keverjük, vagyis számokkal szorzott vektorokat adunk össze, azt <i>lineáris kombinációnak</i> hívjuk. Az egész lineáris algebra ebből az egy műveletből épül föl.</p>
     <span class="folio">4</span>
   </section>
 
   <!-- ===== 5. lap (bal): 1.2 a mátrix oszlopai ===== -->
   <section class="pg chap" data-name="1.2 · A mátrix két oszlopa">
-    <p class="kicker">1.2 $\cdot $ a mátrix</p>
+    <p class="kicker">1.2, a mátrix</p>
     <h2>A mátrix két oszlopa</h2>
-    <p class="dropcap">A mátrix négy száma nem négy valami, hanem két megérkezési pont. Az első oszlop megmondja, hova kerül az (1, 0) $=$ $e_1,$ a második, hova a (0, 1) $=$ $e_2.$</p>
-    <p>Vedd a <span class="mat2"><span>2</span><span>1</span><span>0</span><span>1</span></span> mátrixot! Az első oszlop (2, 0): a jobbra mutató $e_1$ kétszeresére nyúlik. A második (1, 1): az $e_2$ ferdén jobbra dől.</p>
-    <div class="formula">$A\cdot x$ $=$ $x_1\cdot $<b>első oszlop</b> + $x_2\cdot $<b>második oszlop</b></div>
+    <p class="dropcap">A négy szám valójában két megérkezési pont. Az első oszlop megmondja, hová kerül az $e_1=(1,0),$ a második, hová az $e_2=(0,1).$</p>
+    <p>Nézd meg ezt: $\left(\begin{smallmatrix}2&1\\0&1\end{smallmatrix}\right)$. Az első oszlop (2, 0), a vízszintes egység tehát kétszeresére nyúlik. A második (1, 1), a függőleges jobbra dől.</p>
+    <div class="formula">$$A\,x=x_1\,(\text{első oszlop})+x_2\,(\text{második oszlop})$$</div>
     <figure class="fig">
       <svg viewBox="0 0 480 150" role="img" aria-label="Az e1 és e2 egységvektor képe a 2 1, 0 1 mátrixszal">
         <rect class="fpanel" x="14" y="26" width="200" height="116" rx="4"/>
@@ -120,19 +114,19 @@ KV.lapok("strang", String.raw`
         <text class="fl" x="286" y="90" text-anchor="middle">(1, 1)</text>
         <text class="fl" x="362" y="90">(3, 1)</text>
       </svg>
-      <figcaption>$e_1$ $\to  (2, 0),$ $e_2$ $\to  (1, 1),$ ezért az (1, 1) pont $\to  (3, 1).$</figcaption>
+      <figcaption>Az $e_1$ a (2, 0)-ba, az $e_2$ az (1, 1)-be kerül. Az (1, 1) pont képe a kettő összege, a (3, 1).</figcaption>
     </figure>
-    <p>Minden pont képe a fenti képletből jön: az $x_1$ az első oszlop szorzója, az $x_2$ a másodiké. Az (1, 1) ponté: $1\cdot (2, 0) +$ $1\cdot (1, 1)$ $= (3, 1).$</p>
-    <p>A leképezés <i>lineáris</i>: megőrzi az összeadást és a számmal szorzást. Ezért marad az origó a helyén, lesz egyenesből egyenes, és maradnak párhuzamosak a párhuzamosok.</p>
+    <p>Ezért elég két pontot megadni. Az $(x_1,x_2)$ pont $x_1$ lépés az egyik, $x_2$ lépés a másik irányban, és ez a mozgás után is így marad, csak a két irány lett más.</p>
+    <p>Az ilyen leképezés <i>lineáris</i>. Az origó a helyén marad, egyenesből egyenes lesz, a párhuzamosok párhuzamosak maradnak. Eltolni viszont nem tud, ahhoz az origónak is el kellene mozdulnia.</p>
     <span class="folio">5</span>
   </section>
 
   <!-- ===== 6. lap (jobb): 1.3 determináns ===== -->
   <section class="pg chap" data-name="1.3 · A determináns: terület">
-    <p class="kicker">1.3 $\cdot $ determináns</p>
+    <p class="kicker">1.3, determináns</p>
     <h2>A determináns: a terület szorzója</h2>
-    <p class="dropcap">Az egységnégyzet sarkai (0, 0), (1, 0), (1, 1), (0, 1), területe 1. A mátrix elmozdítja; a képe paralelogramma lesz. A determináns megmondja, hányszorosa a kép területe az eredetinek.</p>
-    <div class="formula">det A $=$ $a\cdot d$ $-$ $b\cdot c$</div>
+    <p class="dropcap">Az egységnégyzet területe 1. A mátrix paralelogrammát csinál belőle. A determináns megmondja, mekkorát.</p>
+    <div class="formula">$$\det\begin{pmatrix}a&b\\c&d\end{pmatrix}=ad-bc$$</div>
     <figure class="fig">
       <svg viewBox="0 0 480 150" role="img" aria-label="Az egységnégyzet területe 1, a képé 2">
         <rect class="fpanel" x="14" y="26" width="204" height="116" rx="4"/>
@@ -154,20 +148,20 @@ KV.lapok("strang", String.raw`
         <text class="fl" x="304" y="106" text-anchor="end">h = 1</text>
         <text class="fl" x="310" y="137" text-anchor="middle">alap = 2</text>
       </svg>
-      <figcaption>A determináns a terület szorzója: itt det $= 2,$ a kép területe $2\cdot 1$ $= 2.$</figcaption>
+      <figcaption>Alap 2, magasság 1, terület 2. A képletből is ennyi jön ki: 2·1 − 1·0.</figcaption>
     </figure>
-    <p>Miért ez a képlet? A paralelogramma oldalvektorai (a, c) és (b, d); területe $a\cdot d$ $-$ $b\cdot c.$ Ha az oldalak a tengelyek irányában maradnak, vagyis $b=c=0,$ a kép téglalap, és a területe $a\cdot d.$ Az általános képletben a $b\cdot c$ tag a ferdeség és az elfordulás hatását veszi számba.</p>
-    <p>Ellenőrzés: det $=$ $2\cdot 1$ $-$ $1\cdot 0$ $= 2;$ a kép területe $2\cdot 1$ $= 2.$</p>
-    <p class="takeaway"><b>A tanulság</b>A determináns a terület szorzója: értéke a nagyság, előjele a tájolás.</p>
+    <p>Honnan a képlet? Ha $b=c=0,$ a kép $a\times d$-s téglalap, a területe $ad.$ A $bc$ tag azt vonja le, amennyivel a két oszlop egymás felé dől. Ha teljesen egymásra dőlnek, $ad=bc,$ és a terület nulla.</p>
+    <p>A szorzó nemcsak a négyzetre érvényes. Minden alakzat fölbontható apró négyzetekre, és mindegyik ugyanannyiszorosára változik. Egy folt, egy kör, egy ország térképe is.</p>
+    <p class="takeaway"><b>Mire jó?</b>Egyetlen számból tudod, hogy a leképezés mennyit nagyít, átfordít-e, és visszacsinálható-e. A következő lap a két utóbbiról szól.</p>
     <span class="folio">6</span>
   </section>
 
   <!-- ===== 7. lap (bal): 1.4 előjel és nulla ===== -->
   <section class="pg chap" data-name="1.4 · Előjel, összelapulás, visszaút">
-    <p class="kicker">1.4 $\cdot $ az előjel és a nulla</p>
+    <p class="kicker">1.4, az előjel és a nulla</p>
     <h2>Előjel, nulla, visszaút</h2>
-    <p class="dropcap">A determináns előjele tájékoztat. Ha pozitív, a körbejárás iránya marad. Ha negatív, a mozgás <i>tükröz</i>: a sík átfordul, mint egy kinyitott könyv lapja. A terület nagysága ilyenkor is |det|.</p>
-    <p>Nulla determinánsnál a sík egyenesre vagy pontra lapul: információ vész el. A vetítés az x-tengelyre az (1, 2) és az (1, $-1)$ pontot is az (1, 0)-ba viszi.</p>
+    <p class="dropcap">Ha a determináns negatív, a sík átfordul, mint a könyv lapja, amikor lapozol. A bal kéz képe jobb kéz lesz. A terület ilyenkor is a szám nagysága szerint változik.</p>
+    <p>Ha nulla, a sík egyenessé vagy ponttá lapul. A vízszintes tengelyre vetítve az (1, 2) és az (1, −1) ugyanoda, az (1, 0)-ba esik. A képből már nem derül ki, melyik volt az eredeti.</p>
     <figure class="fig">
       <svg viewBox="0 0 480 150" style="max-height:150px" role="img" aria-label="Tükrözés negatív determinánssal és vetítés nulla determinánssal">
         <rect class="fpanel" x="14" y="26" width="212" height="116" rx="4"/>
@@ -191,26 +185,26 @@ KV.lapok("strang", String.raw`
         <text class="fl" x="320" y="104">(1, 0)</text>
         <text class="fl" x="320" y="132">(1, −1)</text>
       </svg>
-      <figcaption>Balra: negatív determináns — a sík tükröz. Jobbra: nulla determináns — a (1, 2) és a (1, $-1)$ pont is a (1, 0)-ba esik.</figcaption>
+      <figcaption>Balra negatív determináns: a négyzet átfordul. Jobbra nulla: két különböző pontnak ugyanaz a képe.</figcaption>
     </figure>
-    <p>Ezért inverz mátrix csak <i>det A $\ne  0$</i> esetén van. A $2\times 2$-es képlet: a főátló elemei helyet cserélnek, a két ferde előjelet vált, és az egészet elosztjuk a determinánssal:</p>
-    <div class="formula">$A^{-1}$ $= (1 /$ det A) $\cdot $ <span class="mat2"><span>d</span><span>$-b$</span><span>$-c$</span><span>a</span></span></div>
-    <p>Az 1/det éppen a terület-változás reciproka: az inverz visszateszi a pontokat az eredeti helyükre.</p>
+    <p>Ezért van visszaút, vagyis <i>inverz mátrix</i>, pontosan akkor, ha a determináns nem nulla:</p>
+    <div class="formula">$$A^{-1}=\frac1{ad-bc}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}$$</div>
+    <p>Van egy kényelmetlen köztes eset: a két oszlop majdnem egy irányba mutat. A visszaút még létezik, de óriási számokkal, és a legkisebb mérési hibát is fölnagyítja. Ha egy program majdnem szinguláris mátrixra panaszkodik, erről beszél.</p>
     <span class="folio">7</span>
   </section>
 
   <!-- ===== 8. lap (jobb): 1.5 öt alapmozgás ===== -->
   <section class="pg chap" data-name="1.5 · Öt alapmozgás">
-    <p class="kicker">1.5 $\cdot $ öt alapmozgás</p>
+    <p class="kicker">1.5, öt alapmozgás</p>
     <h2>Öt alapmozgás</h2>
-    <p class="dropcap">A kísérlet öt gombja ugyanezt az öt mozgást mutatja.</p>
+    <p class="dropcap">Ezt az ötöt érdemes fölismerni. A kísérletben is ezek a gombok várnak, kicsit más számokkal.</p>
     <table class="mtab">
-      <thead><tr><th>mozgás</th><th>mátrix</th><th>det</th><th>mit látni</th></tr></thead>
+      <thead><tr><th>Mozgás</th><th>Mátrix</th><th>Det</th><th>Mit látsz?</th></tr></thead>
       <tbody>
-        <tr><td>Nyújtás</td><td><span class="mat2"><span>2</span><span>0</span><span>0</span><span>1</span></span></td><td class="n">2</td><td>terület $\times 2$</td></tr>
+        <tr><td>Nyújtás</td><td><span class="mat2"><span>2</span><span>0</span><span>0</span><span>1</span></span></td><td class="n">2</td><td>kétszeres terület</td></tr>
         <tr><td>Forgatás</td><td><span class="mat2"><span>0</span><span>$-1$</span><span>1</span><span>0</span></span></td><td class="n">1</td><td>minden elfordul</td></tr>
-        <tr><td>Nyírás</td><td><span class="mat2"><span>1</span><span>1</span><span>0</span><span>1</span></span></td><td class="n">1</td><td>ferdén dől, terület marad</td></tr>
-        <tr><td>Tükrözés</td><td><span class="mat2"><span>1</span><span>0</span><span>0</span><span>$-1$</span></span></td><td class="n">$-1$</td><td>a kép függőlegesen tükröződik</td></tr>
+        <tr><td>Nyírás</td><td><span class="mat2"><span>1</span><span>1</span><span>0</span><span>1</span></span></td><td class="n">1</td><td>megdől, a terület marad</td></tr>
+        <tr><td>Tükrözés</td><td><span class="mat2"><span>1</span><span>0</span><span>0</span><span>$-1$</span></span></td><td class="n">$-1$</td><td>a kép átfordul</td></tr>
         <tr><td>Vetítés</td><td><span class="mat2"><span>1</span><span>0</span><span>0</span><span>0</span></span></td><td class="n">0</td><td>minden egy vonalra lapul</td></tr>
       </tbody>
     </table>
@@ -247,19 +241,19 @@ KV.lapok("strang", String.raw`
         <text class="fl" x="335" y="117" text-anchor="middle">det = −1</text>
         <text class="fl" x="429" y="117" text-anchor="middle">det = 0</text>
       </svg>
-      <figcaption>A $2\times 1$-es téglalap képe az öt mozgásnál. A terület csak a det-tel változik.</figcaption>
+      <figcaption>A szaggatott a kiinduló téglalap, a színes a képe. A terület pontosan annyiszorosára változik, amennyi a determináns.</figcaption>
     </figure>
-    <p>A nyírás területe marad, a vetítésé nulla.</p>
-    <p class="takeaway"><b>A tanulság</b>A determinánst nem kell fejből hinni: a négy számból kiszámolod, és megmondja, mi történik a területtel.</p>
+    <p>A nyírás megtévesztő: ferde lesz minden, a terület mégis marad. Told el oldalra egy csomag papír lapjait. A pakli megdől, papír nem lett se több, se kevesebb.</p>
+    <p class="takeaway"><b>Olvasd oszloponként</b>A táblázat mátrixainál ne a négy számot nézd, hanem a két oszlopot: hová kerül a vízszintes, hová a függőleges egység.</p>
     <span class="folio">8</span>
   </section>
 
   <!-- ===== 9. lap (bal): 1.6 egymás után ===== -->
   <section class="pg chap" data-name="1.6 · Két mozgás egymás után">
-    <p class="kicker">1.6 $\cdot $ egymás után</p>
+    <p class="kicker">1.6, egymás után</p>
     <h2>Két mozgás egymás után</h2>
-    <p class="dropcap">A valódi világban a mozgások egymás után jönnek: először elfordítod a térképet, aztán kinagyítod. Két mátrix szorzata ezt jelenti: <i>AB</i> $=$ először B, aztán A. A sorrend pedig nem mindegy.</p>
-    <p>Legyen B a nyírás <span class="mat2"><span>1</span><span>1</span><span>0</span><span>1</span></span>, A pedig a tükrözés az x-tengelyre <span class="mat2"><span>1</span><span>0</span><span>0</span><span>$-1$</span></span>. Nézzük a (0, 1) pontot! Előbb B, aztán A: (0, 1) $\to  (1, 1)$ $\to  (1,$ $-1).$ Fordított sorrendben, előbb A, aztán B: (0, 1) $\to  (0,$ $-1)$ $\to $ $(-1,$ $-1).$</p>
+    <p class="dropcap">Elfordítod a térképet, aztán kinagyítod. Két mozgás egymás után megint mozgás, tehát megint egyetlen mátrix. Ez a mátrixszorzás, és jobbról balra olvasd: az $AB$ előbb $B$-t hajtja végre, aztán $A$-t.</p>
+    <p>Legyen $B$ a nyírás, $\left(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\right)$, és $A$ a tükrözés a vízszintes tengelyre, $\left(\begin{smallmatrix}1&0\\0&-1\end{smallmatrix}\right)$. Kövesd a (0, 1) pontot. Előbb $B,$ aztán $A$: (0, 1), (1, 1), végül (1, −1). Fordítva: (0, 1), (0, −1), végül (−1, −1).</p>
     <figure class="fig">
       <svg viewBox="0 0 480 150" style="max-height:142px" role="img" aria-label="A (0, 1) pont képe két sorrendben: (1, -1) és (-1, -1)">
         <rect class="fpanel" x="14" y="26" width="212" height="116" rx="4"/>
@@ -291,30 +285,31 @@ KV.lapok("strang", String.raw`
         <text class="flg" x="313" y="99">A</text>
         <text class="flg" x="293" y="113" text-anchor="middle">B</text>
       </svg>
-      <figcaption>A (0, 1) pontból (1, $-1)$ vagy $(-1,$ $-1)$ lesz: a sorrend nem cserélhető fel.</figcaption>
+      <figcaption>Ugyanaz a két lépés két sorrendben. Máshová érkeznek.</figcaption>
     </figure>
-    <p>Próbáld ki a szobában! Lépj hármat előre, aztán fordulj jobbra. Most fordulj előbb, és úgy lépj hármat: máshová érkezel. A mátrixszorzás: az új elemek sor-oszlop szorzatok, azaz A egy sora szorozva B egy oszlopával.</p>
-    <p>Hol találkozol ezzel? A számítógépes grafika minden elforgatása, méretezése és tükrözése ilyen mátrix; a robotkar mozgása is. A fizikában a feszültség és az alakváltozás, a közgazdaságtanban a Leontief-féle ráfordítás–hozam modell — ugyanez a négy szám.</p>
+    <div class="formula">$$AB=\begin{pmatrix}1&1\\0&-1\end{pmatrix}\qquad BA=\begin{pmatrix}1&-1\\0&-1\end{pmatrix}$$</div>
+    <p>Próbáld ki a szobában. Lépj hármat előre, és fordulj jobbra. Aztán kezdd elölről, de előbb fordulj. Két különböző helyen állsz.</p>
+    <p>A szorzás szabálya ebből adódik: az $AB$ oszlopai a $B$ oszlopainak képei. Nem véletlenszerű recept, hanem az egyetlen, amelyik jól követi a két lépést. Így számol a robotkar minden csuklója és a tartószerkezeti program is, amikor a rúd saját tengelyéből a közösbe fordít.</p>
     <span class="folio">9</span>
   </section>
 
   <!-- ===== 10. lap (jobb): összefoglaló ===== -->
   <section class="pg chap" data-name="Összefoglaló · 1. fejezet">
-    <p class="kicker">1. fejezet $\cdot $ összefoglaló</p>
-    <h2>Amit ebből a fejezetből magaddal viszel</h2>
+    <p class="kicker">1. fejezet, összefoglaló</p>
+    <h2>Ami ebből megmarad</h2>
     <ul class="sumlist">
-      <li><b>Vektor</b>Két szám: mennyit jobbra, mennyit felfelé. Összeadni annyi, mint a lépéseket egymás után fűzni.</li>
-      <li><b>Mátrix</b>Négy szám, azaz két oszlop. Az oszlopok megmondják, hova kerül $e_1$ és $e_2;$ minden más pont e két oszlop keveréke.</li>
-      <li><b>Lineáris</b>Az origó marad, az egyenesből egyenes lesz, a párhuzamosok párhuzamosak maradnak.</li>
-      <li><b>Determináns</b>det A $=$ ad $-$ bc, a terület szorzója. Negatív: tükrözés. Nulla: a sík összelapul, nincs inverz.</li>
-      <li><b>Sorrend</b>AB azt jelenti: előbb B, aztán A. A sorrend nem cserélhető fel.</li>
+      <li><b>Vektor.</b> Két szám: mennyit jobbra, mennyit fölfelé. Összeadni annyi, mint lépéseket fűzni egymás után.</li>
+      <li><b>Mátrix.</b> Két oszlop, vagyis a két egységvektor új helye. Minden más pont ezekből keverhető ki.</li>
+      <li><b>Lineáris.</b> Az origó marad, az egyenes egyenes marad, a párhuzamos párhuzamos.</li>
+      <li><b>Determináns.</b> $ad-bc,$ a terület szorzója. Negatív: átfordít. Nulla: összelapít, és nincs visszaút.</li>
+      <li><b>Sorrend.</b> Az $AB$ előbb $B,$ aztán $A.$ A kettő általában nem cserélhető föl.</li>
     </ul>
     <div class="qs">
       <p class="qs-h">Gondold tovább</p>
       <ol>
-        <li>A forgatás mátrixa a fenti 90 fokos eset. Hova kerül az (1, 0) vektor? Miért 1 a determinánsa?</li>
-        <li>Egy mátrix determinánsa 3. Hányszorosára változik egy 5 $cm^2$-es alakzat területe? Mi van, ha −3?</li>
-        <li>A fénykép is vetítés: a háromdimenziós világot egy síkra lapítja. Mi vész el ilyenkor?</li>
+        <li>Hová viszi a 90 fokos forgatás az (1, 0) vektort? Miért 1 a determinánsa?</li>
+        <li>Egy mátrix determinánsa 3. Mekkora lesz egy 5 cm²-es folt képe? És ha a determináns −3?</li>
+        <li>A fénykép is vetítés. Mi vész el közben, és miért nem lehet egyetlen képből visszaszámolni?</li>
       </ol>
     </div>
     <span class="folio">10</span>
@@ -322,17 +317,17 @@ KV.lapok("strang", String.raw`
 
   <!-- ===== 11. lap (bal): kísérlet útmutató ===== -->
   <section class="pg chap" data-name="Kísérlet · útmutató">
-    <p class="kicker">kísérlet $\cdot $ útmutató</p>
-    <h2>Hogyan olvasd a kísérletet</h2>
-    <p class="dropcap">A következő lapon a mátrix működés közben látható. A kékes rács a sík képe, az arany négyzet az egységnégyzet képe, a szaggatott vonalak a sajátvektorok. Mozgasd a csúszkákat, és figyeld, hogyan változik a determináns!</p>
+    <p class="kicker">kísérlet, útmutató</p>
+    <h2>Mire figyelj a kísérletben?</h2>
+    <p class="dropcap">A kék rács az egész sík képe, az arany négyzet az egységnégyzeté. A szaggatott vonalak olyan irányok, amelyek nem fordulnak el. Róluk szól majd a 2. fejezet.</p>
     <ol class="steps">
-      <li><b>Nyújtás</b>a $=$ 1,8, d $=$ 0,7. A rács vízszintesen nyúlik, a det 1,26. Állítsd d-t 1,8-ra: minden irányban majdnem kétszeres (1,8-szoros) a nyújtás, det $=$ 3,24 $\approx $ 3,2.</li>
-      <li><b>Forgatás</b>a $=$ 0,87, b $=$ $-0,5,$ c $=$ 0,5, d $=$ 0,87. A négyzet elfordul, a det csaknem 1 (0,76 + 0,25).</li>
-      <li><b>Nyírás</b>a $= 1,$ d $= 1,$ c $= 0,$ b $=$ 0,9. A négyzet ferdén dől, de a det még mindig 1 — a terület marad.</li>
-      <li><b>Tükrözés</b>d $=$ $-1.$ A det negatív lesz, a rács tükröződik.</li>
-      <li><b>Vetítés</b>d $= 0.$ A det nulla, a sík egy vonalra lapul; a második sajátérték is nulla lesz, az $e_2$ iránya összenyomódik.</li>
+      <li><b>Nyújtás.</b> A determináns 1,26, mert vízszintesen 1,8-szoros, függőlegesen 0,7-szeres a méret. Told a $d$-t is 1,8-ra: 3,24 lesz.</li>
+      <li><b>Forgatás.</b> A négyzet elfordul, a determináns 1,01. Azért nem pontosan 1, mert a 0,87 kerekített koszinusz.</li>
+      <li><b>Nyírás.</b> Told ide-oda a $b$-t. A négyzet dől, a determináns nem mozdul.</li>
+      <li><b>Tükrözés.</b> Vidd a $d$-t lassan 1-ről −1-re. Félúton, nullánál az egész sík egy vonalba csukódik, és a túloldalon fordítva nyílik ki.</li>
+      <li><b>Vetítés.</b> A rács vonallá lapul. Innen nincs visszaút, a determináns nulla.</li>
     </ol>
-    <p class="takeaway"><b>Jegyezd meg</b>A gombok ugyanazt az öt esetet adják, mint a táblázat. A det értéke mindig megmondja előre, mi történik a területtel.</p>
+    <p class="takeaway"><b>Próbáld előre</b>Állíts be négy számot, tippeld meg a determinánst, és csak utána nézz a kijelzőre.</p>
     <span class="folio">11</span>
   </section>
 
@@ -356,15 +351,15 @@ KV.lapok("strang", String.raw`
         <div class="readout"><span>det A $=$ <b data-det>1,26</b></span><span>sajátértékek: <b data-eig>—</b></span></div>
       </div>
     </div>
-    <p class="demo-note">A kékes rács a sík képe, az arany négyzet az egységnégyzet képe (területe a determináns), a szaggatott vonalak a sajátvektorok.</p>
+    <p class="demo-note">A kék rács a sík képe, az arany négyzet az egységnégyzeté, a szaggatott vonalak a sajátirányok.</p>
     <span class="folio">12</span>
   </section>
 
   <!-- ===== 13. lap (bal): 2. fejezet nyitó ===== -->
   <section class="pg chap" data-name="2. fejezet · A sajátvektorok">
-    <p class="kicker">2. fejezet $\cdot $ irányok, amelyek megmaradnak</p>
+    <p class="kicker">2. fejezet, sajátvektorok</p>
     <h2>A sajátvektorok</h2>
-    <p class="dropcap">Rajzolj nyilakat egy gumilapra, és húzd meg a lapot átlósan. Szinte mindegyik nyíl más felé fog mutatni. Kettő viszont kitart: az átló irányú csak megnyúlik, a rá merőleges meg sem változik. Az ilyen kitartó irány a <i>sajátvektor</i>, a nyúlás mértéke pedig a <i>sajátérték</i>.</p>
+    <p class="dropcap">Rajzolj nyilakat egy gumilapra, és húzd meg a lapot átlósan. Szinte mindegyik nyíl elfordul. Kettő nem: az átló irányú csak megnyúlik, a rá merőlegessel pedig semmi sem történik.</p>
     <figure class="fig">
       <svg viewBox="0 0 480 150" role="img" aria-label="A 2 1, 1 2 mátrix: a legtöbb vektor elfordul, két irány megmarad">
         <rect class="fpanel" x="14" y="26" width="200" height="116" rx="4"/>
@@ -398,19 +393,19 @@ KV.lapok("strang", String.raw`
         <text class="fl" x="358" y="81">= 3·(1, 1)</text>
         <text class="fl" x="328" y="136">(1, −1)</text>
       </svg>
-      <figcaption>Balra: az egységnégyzet képe; az oldalai elfordulnak. Jobbra: az (1, 1) háromszorosára nyúlik, az (1, $-1)$ változatlan — ez a két sajátvektor.</figcaption>
+      <figcaption>Balra az egységnégyzet képe, minden oldala elfordult. Jobbra az (1, 1) háromszorosára nyúlt, az (1, −1) a helyén maradt.</figcaption>
     </figure>
-    <p>A sajátvektorokból érthető meg igazán, mi történik, ha a mátrixot sokszor egymás után alkalmazzuk.</p>
-    <p>Ebben a fejezetben: mi a sajátvektor és a sajátérték, hogyan számoljuk ki őket, mi történik a mátrix hatványaival $(A^k),$ miből lesz az aranymetszés, és miért nyugszik meg egy ismételt lépéssor. A végén megint kísérlet és útmutató segít.</p>
+    <p>Az ilyen kitartó irány a <i>sajátvektor</i>, a nyúlás mértéke a <i>sajátérték</i>. Ha ezt a kettőt ismered, a mátrix már nem kever össze semmit. Ezekben az irányokban egyszerű szorzás.</p>
+    <p>Akkor derül ki, mennyit ér ez, amikor ugyanazt a mozgást sokszor ismétled. Egy kihajló rúd alakja, egy épület lengésképe, egy népesség eloszlása mind sajátvektor. A fejezetben kiszámoljuk, hatványozunk vele, és előkerül belőle az aranymetszés is.</p>
     <span class="folio">13</span>
   </section>
 
   <!-- ===== 14. lap (jobb): 2.1 sajátvektor és sajátérték ===== -->
   <section class="pg chap" data-name="2.1 · Sajátvektor és sajátérték">
-    <p class="kicker">2.1 $\cdot $ sajátvektor és sajátérték</p>
+    <p class="kicker">2.1, sajátvektor és sajátérték</p>
     <h2>A megmaradó irány</h2>
-    <p class="dropcap">A <span class="mat2"><span>2</span><span>1</span><span>1</span><span>2</span></span> mátrixnál A(1, 1) $= (3, 3):$ az (1, 1) ugyanabba az irányba mutat, csak háromszor olyan hosszú. Az (1, $-1)$ pedig: A(1, $-1)$ $= (1,$ $-1),$ változatlanul.</p>
-    <div class="formula">$A\cdot v$ $=$ $\lambda \cdot v$</div>
+    <p class="dropcap">A $\left(\begin{smallmatrix}2&1\\1&2\end{smallmatrix}\right)$ mátrix az (1, 1)-et a (3, 3)-ba viszi. Ugyanaz az irány, háromszoros hossz. Az (1, −1)-et önmagába.</p>
+    <div class="formula">$$A\,v=\lambda\,v,\qquad v\ne0$$</div>
     <figure class="fig">
       <svg viewBox="0 0 480 150" style="max-height:134px" role="img" aria-label="Az (1,1) vektor háromszorosára nyúlik, az (1,-1) változatlan">
         <rect class="fpanel" x="14" y="26" width="216" height="116" rx="4"/>
@@ -439,22 +434,21 @@ KV.lapok("strang", String.raw`
         <text class="fl" x="340" y="96">Av = v</text>
         <text class="fl" x="340" y="112">(1, −1)</text>
       </svg>
-      <figcaption>A [2 1; 1 2] mátrix két sajátvektora: az (1, 1) háromszorosára nyúlik, az (1, $-1)$ változatlan.</figcaption>
+      <figcaption>Balra a háromszoros nyúlás, jobbra a változatlan irány. A szaggatott vonal mindkét képen a sajátirány.</figcaption>
     </figure>
-    <p>A <i>v</i> vektort sajátvektornak, a <i>$\lambda $</i> számot sajátértéknek hívjuk: a sajátvektor nem fordul el, a sajátérték a nyúlás mértéke. Pozitív $\lambda $ esetén az irány marad, negatív $\lambda $ esetén megfordul, nulla $\lambda $ esetén a vektor nullává zsugorodik.</p>
-    <p>Próbáld ki egy harmadik iránnyal: az (1, 0)-ból (2, 1) lesz. Ez nem az eredeti számszorosa, tehát az (1, 0) nem sajátvektor.</p>
-    <p class="takeaway"><b>A tanulság</b>A sajátvektor olyan irány, amelyet a mátrix nem fordít el, csak nyújt vagy zsugorít.</p>
+    <p>Balra mátrix, jobbra egyetlen szám. A képlet azt keresi, hol helyettesíthető az egyik a másikkal. A $\lambda$ előjele is beszél: negatívnál a vektor megfordul, nullánál eltűnik.</p>
+    <p>A legtöbb irány nem ilyen. Az (1, 0)-ból (2, 1) lesz, és ez nem az (1, 0) számszorosa.</p>
+    <p class="takeaway"><b>Egész egyenes, nem egy nyíl</b>Ha $v$ sajátvektor, a kétszerese és az ellentettje is az. Ezért mindegy, milyen hosszúnak írod, és ezért mond egy lengéskép csak arányokat, nagyságot nem.</p>
     <span class="folio">14</span>
   </section>
 
   <!-- ===== 15. lap (bal): 2.2 számolás ===== -->
   <section class="pg chap" data-name="2.2 · A sajátérték kiszámítása">
-    <p class="kicker">2.2 $\cdot $ számolás</p>
+    <p class="kicker">2.2, számolás</p>
     <h2>Honnan jön a sajátérték?</h2>
-    <p class="dropcap">Az $A\cdot v$ $=$ $\lambda \cdot v$ egyenletet átrendezzük: (A $-$ $\lambda I)\cdot v$ $= 0,$ ahol I az egységmátrix. Ennek akkor van nem nulla v megoldása, ha a determináns nulla: det(A $-$ $\lambda I)$ $= 0.$</p>
-    <div class="formula">det(A $-$ $\lambda I)$ $=$ $\lambda ^2$ $-$ (a + $d)\cdot \lambda  +$ (ad $-$ bc) $= 0$</div>
-    <p>A két gyök összege a <i>nyom</i> (a + d), szorzata a <i>determináns</i>. Ez kiváló ellenőrzés: ha a gyökök nem adják ki ezeket, hibáztál.</p>
-    <p>Példa: A $=$ <span class="mat2"><span>3</span><span>1</span><span>2</span><span>4</span></span>. A nyom 7, a determináns 10, tehát $\lambda ^2$ $-$ $7\lambda  +$ 10 $= 0.$ A gyökök: $\lambda $ $= 2$ és $\lambda $ $= 5.$</p>
+    <p class="dropcap">Írd át az egyenletet: $(A-\lambda I)\,v=0,$ ahol $I$ az egységmátrix. Olyan nem nulla $v$ kell, amelyet az $A-\lambda I$ eltüntet. Ilyen csak akkor van, ha ez a mátrix összelapít, vagyis nulla a determinánsa.</p>
+    <div class="formula">$$\det(A-\lambda I)=\lambda^2-(a+d)\,\lambda+(ad-bc)=0$$</div>
+    <p>Vegyük a $\left(\begin{smallmatrix}3&1\\2&4\end{smallmatrix}\right)$ mátrixot. Az átló összege 7, a determináns 10, tehát $\lambda^2-7\lambda+10=0.$ A két gyök 2 és 5.</p>
     <figure class="fig">
       <svg viewBox="0 0 480 150" role="img" aria-label="Az f(lambda) = lambda négyzet mínusz 7 lambda plusz 10 parabola nullahelyei: 2 és 5">
         <rect class="fpanel" x="14" y="26" width="452" height="116" rx="4"/>
@@ -475,17 +469,18 @@ KV.lapok("strang", String.raw`
         <text class="flg" x="70" y="36" text-anchor="end">f(λ)</text>
         <text class="flg" x="450" y="88" text-anchor="end">λ</text>
       </svg>
-      <figcaption>A sajátérték ott van, ahol a det(A $-$ $\lambda I)$ nulla: a [3 1; 2 4] mátrixnál $\lambda $ $= 2$ és $\lambda $ $= 5.$</figcaption>
+      <figcaption>Ahol a görbe metszi a tengelyt, ott lapít össze az $A-\lambda I.$</figcaption>
     </figure>
-    <p>Ellenőrzés: $\lambda $ $=$ 5-nél A $-$ 5I $=$ <span class="mat2"><span>$-2$</span><span>1</span><span>2</span><span>$-1$</span></span>, és a (1, 2) vektort nullába viszi. A sajátvektor tehát (1, 2); a $\lambda $ $=$ 2-höz az (1, $-1)$ tartozik.</p>
+    <p>A vektor ezután egy sor. $\lambda=5$-nél az első sor $-2v_1+v_2=0,$ ebből $v=(1,2).$ $\lambda=2$-nél $v_1+v_2=0,$ ebből $v=(1,-1).$</p>
+    <p class="takeaway"><b>Ellenőrizd két összeadással</b>A sajátértékek összege az átló összege, a <i>nyom</i>. A szorzatuk a determináns. Itt $2+5=7$ és $2\cdot5=10.$ Ha nem egyezik, elszámoltad.</p>
     <span class="folio">15</span>
   </section>
 
   <!-- ===== 16. lap (jobb): 2.3 három eset ===== -->
   <section class="pg chap" data-name="2.3 · Valós, kétszeres, komplex">
-    <p class="kicker">2.3 $\cdot $ három eset</p>
+    <p class="kicker">2.3, három eset</p>
     <h2>Valós, kétszeres, komplex</h2>
-    <p class="dropcap">A det(A $-$ $\lambda I)$ $= 0$ egyenlet másodfokú, ezért két gyöke van. Lehet két külön valós szám, egy kétszeres szám, vagy két komplex szám. Mindháromra jut egy mozgás a kísérletből.</p>
+    <p class="dropcap">Másodfokú egyenletnek két gyöke van, és háromféleképpen állhatnak. Mindhárom más mozgást jelent.</p>
     <figure class="fig">
       <svg viewBox="0 0 480 150" style="max-height:150px" role="img" aria-label="Három eset: két valós sajátérték, kétszeres gyök, komplex gyök">
         <rect class="fpanel" x="10" y="26" width="148" height="116" rx="4"/>
@@ -515,23 +510,23 @@ KV.lapok("strang", String.raw`
         <text class="fl" x="406" y="56">λ = ±i</text>
         <text class="ft" x="432" y="80">90°</text>
       </svg>
-      <figcaption>Balra: két valós gyök (3 és 1), két megmaradó irány. Középen: a nyírásnál $\lambda $ $= 1$ kétszeres, egy irány marad. Jobbra: a $90^\circ $-os forgatásnak nincs valós sajátvektora.</figcaption>
+      <figcaption>Balra két megmaradó irány. Középen csak egy. Jobbra egy sem, mert minden vektor elfordul.</figcaption>
     </figure>
-    <p><b>Két valós.</b> A <span class="mat2"><span>2</span><span>1</span><span>1</span><span>2</span></span> mátrixnál $\lambda $ $= 3$ és $\lambda $ $= 1:$ két külön sajátvektor, az (1, 1) és az (1, $-1).$</p>
-    <p><b>Kétszeres.</b> A nyírásnál <span class="mat2"><span>1</span><span>1</span><span>0</span><span>1</span></span> $\lambda $ $= 1$ kétszer. Csak egy irány marad, a vízszintes; a sík elcsúszik.</p>
-    <p><b>Komplex.</b> A $90^\circ $-os forgatásnál <span class="mat2"><span>0</span><span>$-1$</span><span>1</span><span>0</span></span> $\lambda $ $=$ $\pm i.$ Valójában nincs valós sajátvektor: minden vektor elfordul.</p>
-    <p>Ha a mátrix szimmetrikus (b $=$ c), a sajátértékek mindig valósak; ha a két sajátérték különböző, a sajátvektorok egymásra merőlegesek. Hogy mit jelent ez a három eset egy lengő szerkezetnél, azt <a href="#strogatz-31">A káosz rendje 62. lapjától</a> találod.</p>
+    <p><b>Két valós.</b> A $\left(\begin{smallmatrix}2&1\\1&2\end{smallmatrix}\right)$ gyökei 3 és 1. Két független irány van, bármely vektor fölbontható rájuk.</p>
+    <p><b>Kétszeres.</b> A nyírásnál, $\left(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\right)$, mindkét gyök 1, irány viszont csak egy akad, a vízszintes. A fölbontás itt nem megy.</p>
+    <p><b>Komplex.</b> A 90 fokos forgatásnál, $\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)$, a gyökök $\pm i.$ Valós sajátvektor nincs. A komplex sajátérték forgásra utal.</p>
+    <p>A szimmetrikus mátrix kivétel: a sajátértékei mindig valósak, és a különbözőkhöz tartozó irányok merőlegesek egymásra. A merevségi mátrix ilyen. Hogy a három esetből milyen lengés lesz, azt <a href="#strogatz-31">A káosz rendje 62. lapjától</a> találod.</p>
     <span class="folio">16</span>
   </section>
 
   <!-- ===== 17. lap (bal): 2.4 hatványok ===== -->
   <section class="pg chap" data-name="2.4 · Hatványok és a domináns irány">
-    <p class="kicker">2.4 $\cdot $ hatványok</p>
+    <p class="kicker">2.4, hatványok</p>
     <h2>Sok lépés után</h2>
-    <p class="dropcap">Sok lépés után a vektor egyetlen irányba áll be: a legnagyobb abszolút értékű sajátértékhez tartozó sajátvektor irányába. Ez a domináns sajátvektor.</p>
-    <div class="formula">$A^k\cdot v$ $\approx $ $c_1\cdot \lambda _1^k\cdot v_1$ &nbsp;&nbsp;ha&nbsp;&nbsp; |λ₁| &gt; |λ₂|</div>
-    <p>Miért? Ha van két független valós sajátvektor, minden vektor a keverékük: v $=$ $c_1v_1 +$ $c_2v_2.$ Ekkor $A^kv$ $=$ $c_1\lambda _1^kv_1 +$ $c_2\lambda _2^kv_2;$ ha |λ₁| &gt; |λ₂|, az első tag elnyomja a másodikat.</p>
-    <p>Példa: <span class="mat2"><span>2</span><span>1</span><span>1</span><span>2</span></span>, $\lambda _1$ $= 3,$ $\lambda _2$ $= 1.$ A $v_0$ $= (1, 0)$ $=$ $\tfrac12 (1, 1) +$ $\tfrac12 (1,$ $-1);$ egy lépés után (2, 1), kettő után (5, 4), három után (14, 13).</p>
+    <p class="dropcap">Alkalmazd ugyanazt a mátrixot újra és újra. Ha az egyik sajátérték nagyobb a másiknál, a vektor egy idő után ugyanarra mutat, szinte bárhonnan indítod.</p>
+    <div class="formula">$$A^k v=c_1\lambda_1^k\,v_1+c_2\lambda_2^k\,v_2$$</div>
+    <p>A képlet megmondja, miért. Bontsd föl a kezdő vektort a két sajátirányra. Az egyik rész lépésenként $\lambda_1$-szeresére nő, a másik $\lambda_2$-szeresére. Ha $|\lambda_1|$ a nagyobb, a másik rész lemarad.</p>
+    <p>A $\left(\begin{smallmatrix}2&1\\1&2\end{smallmatrix}\right)$ mátrixnál 3 és 1 a két szorzó. Az (1, 0)-ból (2, 1), (5, 4), (14, 13) lesz. A két szám aránya már a harmadik lépésben 1,08, a nyolcadikban 1,0003.</p>
     <figure class="fig">
       <svg viewBox="0 0 480 150" style="max-height:138px" role="img" aria-label="A v0 = 1,0 vektor lépései: 2,1; 5,4; 14,13; az irány az 1,1 felé tart">
         <rect class="fpanel" x="14" y="26" width="200" height="116" rx="4"/>
@@ -561,20 +556,18 @@ KV.lapok("strang", String.raw`
         <text class="fl" x="248" y="104">v₃ = A·v₂ = (14, 13)</text>
         <text class="flg" x="238" y="126">Aᵏ·v ≈ c₁·3ᵏ·(1, 1)</text>
       </svg>
-      <figcaption>A $v_0$ lépései; az arany szaggatott vonal a (1, 1) sajátvektor iránya.</figcaption>
+      <figcaption>A lépések útja. Az arany szaggatott a domináns irány, az (1, 1).</figcaption>
     </figure>
-    <p>Az arány dönt: |λ| &lt; 1 esetén a tag elhalványul, |λ| &gt; 1 esetén nő.</p>
-    <p class="takeaway"><b>A tanulság</b>Sok lépés után csak a legnagyobb abszolút értékű sajátérték tagja marad.</p>
+    <p class="takeaway"><b>Így keresi a gép is</b>A legnagyobb sajátértéket ismételt szorzással szokás megkapni. Annál gyorsabb, minél nagyobb a két legnagyobb aránya. Ha csaknem egyformák, lassan áll be.</p>
     <span class="folio">17</span>
   </section>
 
   <!-- ===== 18. lap (jobb): 2.5 Fibonacci és az aranymetszés ===== -->
   <section class="pg chap" data-name="2.5 · Fibonacci és az aranymetszés">
-    <p class="kicker">2.5 $\cdot $ aranymetszés</p>
+    <p class="kicker">2.5, aranymetszés</p>
     <h2>Fibonacci és az aranymetszés</h2>
-    <p class="dropcap">A Fibonacci-sor: 1, 1, 2, 3, 5, 8, 13, 21, … Minden tag a két előző összege. A sor a <span class="mat2"><span>1</span><span>1</span><span>1</span><span>0</span></span> mátrix hatványaiból származik.</p>
-    <p>A mátrix az (1, 0) vektort a sorba viszi: A(1, 0) $= (1, 1),$ $A^2(1, 0)$ $= (2, 1),$ $A^3(1, 0)$ $= (3, 2),$ $A^4(1, 0)$ $= (5, 3).$ Általában $A^k(1, 0)$ $=$ $(F_{k+1},$ $F_k).$</p>
-    <p>A sajátértékek a $\lambda ^2$ $-$ $\lambda $ $- 1$ $= 0$ gyökei: $\lambda _1$ $= (1 +$ $\sqrt5)/2$ $\approx $ 1,618 és $\lambda _2$ $= (1$ $-$ $\sqrt5)/2$ $\approx $ $-0,618.$ Az első a görög $\phi ,$ az aranymetszés.</p>
+    <p class="dropcap">Kezdd két egyessel, és mindig add össze az utolsó kettőt: 1, 1, 2, 3, 5, 8, 13, 21. Tedd a két utolsó tagot egy vektorba, és a szabályból mátrix lesz.</p>
+    <div class="formula">$$\begin{pmatrix}F_{k+1}\\F_k\end{pmatrix}=\begin{pmatrix}1&1\\1&0\end{pmatrix}\begin{pmatrix}F_k\\F_{k-1}\end{pmatrix}$$</div>
     <figure class="fig">
       <svg viewBox="0 0 480 150" role="img" aria-label="Fibonacci-négyzetek 1, 1, 2, 3, 5 és a belőlük növő spirál">
         <rect class="fpanel" x="14" y="26" width="202" height="116" rx="4"/>
@@ -608,20 +601,21 @@ KV.lapok("strang", String.raw`
         <text class="ft" x="252" y="132" text-anchor="middle">1,60</text>
         <text class="ft" x="448" y="132" text-anchor="middle">1,63</text>
       </svg>
-      <figcaption>Fibonacci-négyzetek (1, 1, 2, 3, 5) és a belőlük növő spirál; a szomszédos tagok aránya φ-hez tart.</figcaption>
+      <figcaption>Balra Fibonacci-oldalú négyzetek. Jobbra a szomszédos tagok aránya, egyszer fölötte, egyszer alatta.</figcaption>
     </figure>
-    <p>Mivel |λ₂| &lt; 1, a második tag elhalványul, és a szomszédos tagok aránya φ-hez tart: 13/8 $=$ 1,625; 21/13 $\approx $ 1,615; 34/21 $\approx $ 1,619.</p>
-    <p class="takeaway"><b>A tanulság</b>Az aranymetszés a [1 1; 1 0] mátrix domináns sajátértéke: $\phi $ $\approx $ 1,618.</p>
+    <p>A sajátértékek a $\lambda^2-\lambda-1=0$ gyökei: $\lambda_1=\frac{1+\sqrt5}2\approx1{,}618$ és $\lambda_2\approx-0{,}618.$ Az első az aranymetszés, a $\varphi.$</p>
+    <p>A második nagysága 1-nél kisebb, ezért a hatása elfogy, és a szomszédos tagok aránya $\varphi$-hez tart. Mivel negatív, lépésenként előjelet vált. Innen van, hogy a 13/8 fölötte van, a 21/13 alatta, a 34/21 megint fölötte.</p>
+    <p class="takeaway"><b>Más kezdet, ugyanaz az arány</b>Indulj bármelyik két pozitív számról ugyanezzel a szabállyal. Az arány akkor is 1,618 lesz. Nem a sorozaté, hanem a mátrixé.</p>
     <span class="folio">18</span>
   </section>
 
   <!-- ===== 19. lap (bal): 2.6 Markov-lánc ===== -->
   <section class="pg chap" data-name="2.6 · Markov-lánc: az egyensúly">
-    <p class="kicker">2.6 $\cdot $ Markov-lánc</p>
+    <p class="kicker">2.6, Markov-lánc</p>
     <h2>Az egyensúly felé</h2>
-    <p class="dropcap">Minden évben a városiak 10%-a a faluba költözik, a falusiak 20%-a a városba. A mátrix oszlopai ezt mondják ki: az első a városból indul, a második a faluból; az oszlopok összege 1.</p>
-    <div class="formula">M $=$ <span class="mat2"><span>0,9</span><span>0,2</span><span>0,1</span><span>0,8</span></span></div>
-    <p>Az ilyen mátrixot Markov-mátrixnak hívjuk. Van egy különleges sajátértéke: $\lambda _1$ $= 1;$ a hozzá tartozó sajátvektor adja az egyensúlyt. $M\cdot v$ $=$ v $\to $ $0,1\cdot x$ $=$ $0,2\cdot y$ $\to $ x $=$ 2y; x + y $= 1$ miatt <b>(2/3, 1/3)</b>.</p>
+    <p class="dropcap">Évente a városiak 10%-a falura költözik, a falusiak 20%-a városba. Hol áll meg?</p>
+    <div class="formula">$$M=\begin{pmatrix}0{,}9&0{,}2\\0{,}1&0{,}8\end{pmatrix}$$</div>
+    <p>Az első oszlop a városiaké, a második a falusiaké. Mindkettő összege 1, mert senki sem tűnik el. Az ilyen <i>Markov-mátrixnak</i> az egyik sajátértéke mindig 1. A hozzá tartozó eloszlás az, amelyik már nem változik.</p>
     <figure class="fig">
       <svg viewBox="0 0 480 150" style="max-height:140px" role="img" aria-label="A városban élők aránya a 2/3-hoz tart">
         <rect class="fpanel" x="14" y="26" width="452" height="116" rx="4"/>
@@ -656,30 +650,31 @@ KV.lapok("strang", String.raw`
         <text class="ft" x="364" y="108">különbség ×0,7</text>
         <text class="ft" x="364" y="122">minden évben</text>
       </svg>
-      <figcaption>A városban élők aránya a 2/3-hoz tart; a különbség évente 0,7-szeres.</figcaption>
+      <figcaption>Ha mindenki városban indul: 100%, 90%, 83% és így tovább, a kétharmad felé.</figcaption>
     </figure>
-    <p>Kezdetben mindenki a városban él: $v_0$ $= (1, 0).$ Egy év után (0,9; 0,1), tíz után (0,68; 0,32). A második sajátérték 0,7, ezért a különbség gyorsan elhalványul.</p>
-    <p class="takeaway"><b>A tanulság</b>Ha a Markov-mátrix minden eleme pozitív, bármilyen kezdetből az egyensúlyhoz jutunk: a $\lambda =1$ tagja megmarad, a többi elhal.</p>
+    <p>Egyensúlyban évente ugyanannyian mennek, mint jönnek: $0{,}1\,x=0{,}2\,y,$ vagyis kétszer annyi a városi. Az arány 2/3 és 1/3.</p>
+    <p>A sebességet a másik sajátérték adja, a 0,7. Az eltérés évente ennyiszeresére csökken, kevesebb mint két év alatt feleződik. Tíz év után 68 és 32 százalék.</p>
+    <p class="takeaway"><b>Ahonnan indulsz, elfelejtődik</b>Ha minden szám pozitív a mátrixban, a végeredmény nem függ a kezdettől. Mindenki faluról indulva is kétharmad lesz a városi.</p>
     <span class="folio">19</span>
   </section>
 
   <!-- ===== 20. lap (jobb): összefoglaló ===== -->
   <section class="pg chap" data-name="Összefoglaló · 2. fejezet">
-    <p class="kicker">2. fejezet $\cdot $ összefoglaló</p>
-    <h2>Amit ebből a fejezetből magaddal viszel</h2>
+    <p class="kicker">2. fejezet, összefoglaló</p>
+    <h2>Ami ebből megmarad</h2>
     <ul class="sumlist">
-      <li><b>Sajátvektor</b>Av $=$ $\lambda v.$ Olyan nem nulla vektor, amelynek a képe önmaga számszorosa.</li>
-      <li><b>Sajátérték</b>A nyúlás mértéke. A det(A $-$ $\lambda I)$ $= 0$ adja; a gyökök összege a nyom (a + d), szorzata a determináns.</li>
-      <li><b>Három eset</b>Két valós, kétszeres vagy komplex. A tiszta forgatásnak nincs valós sajátvektora.</li>
-      <li><b>Hatvány</b>$A^kv$ a domináns sajátvektor felé fordul, mert |λ₁| &gt; |λ₂|. Az aranymetszés a [1 1; 1 0] mátrix sajátértéke.</li>
-      <li><b>Markov</b>Az oszlopok összege 1; a $\lambda $ $=$ 1-hez tartozó sajátvektor az egyensúly, a többi tag elhalványul.</li>
+      <li><b>Sajátvektor.</b> $Av=\lambda v.$ Az az irány, amelyet a mátrix nem fordít el.</li>
+      <li><b>Sajátérték.</b> A nyúlás mértéke. A $\det(A-\lambda I)=0$ adja. Az összegük a nyom, a szorzatuk a determináns.</li>
+      <li><b>Három eset.</b> Két irány, egy irány, vagy egy sem. A forgatásnak nincs valós sajátvektora.</li>
+      <li><b>Hatvány.</b> Sok lépés után a legnagyobb nagyságú sajátérték iránya marad meg.</li>
+      <li><b>Markov.</b> Az 1-hez tartozó sajátvektor az egyensúly. A másik sajátérték a sebesség.</li>
     </ul>
     <div class="qs">
       <p class="qs-h">Gondold tovább</p>
       <ol>
-        <li>A [2 1; 1 2] mátrixnál miért a (1, 1) a domináns irány? Mi a második sajátvektor?</li>
-        <li>Miért nincs a $90^\circ $-os forgatásnak valós sajátvektora? Mi a determinánsa és a nyoma?</li>
-        <li>A [0,8 0,2; 0,2 0,8] mátrixnál mi az egyensúly? Miért 1 a sajátérték?</li>
+        <li>A $\left(\begin{smallmatrix}2&1\\1&2\end{smallmatrix}\right)$ mátrixot az (1, −1) vektorral indítod. Hová tart? Miért nem az (1, 1) felé?</li>
+        <li>Mennyi a 90 fokos forgatás nyoma és determinánsa? Miért nem lehet két valós szám, amelynek ennyi az összege és a szorzata?</li>
+        <li>Mi az egyensúlya a $\left(\begin{smallmatrix}0{,}8&0{,}2\\0{,}2&0{,}8\end{smallmatrix}\right)$ mátrixnak? Számolás nélkül is kitalálható.</li>
       </ol>
     </div>
     <span class="folio">20</span>
@@ -687,16 +682,17 @@ KV.lapok("strang", String.raw`
 
   <!-- ===== 21. lap (bal): kísérlet útmutató ===== -->
   <section class="pg chap" data-name="Kísérlet · útmutató (2. fejezet)">
-    <p class="kicker">kísérlet $\cdot $ útmutató</p>
-    <h2>Hogyan olvasd a kísérletet</h2>
-    <p class="dropcap">A következő lapon ugyanazt a mátrixot alkalmazzuk újra és újra. A vörös nyíl a <i>k</i>. lépés vektora, a kis pontok az előző lépések, az arany szaggatott vonal a domináns sajátvektor. A csúszkákkal a mátrixot és a lépések számát állítod.</p>
+    <p class="kicker">kísérlet, útmutató</p>
+    <h2>Mire figyelj a kísérletben?</h2>
+    <p class="dropcap">Itt ugyanazt a mátrixot alkalmazzuk egymás után. A vörös nyíl a $k$-adik lépés, a pontok az előzők, az arany szaggatott a domináns irány.</p>
     <ol class="steps">
-      <li><b>Nyújtás</b>a $= 2,$ b $= 1,$ c $= 1,$ d $= 2.$ Állítsd k-t 0-ról 6-ra! A (1, 0) vektor a (1, 1) felé fordul: ez a domináns sajátvektor $(\lambda _1$ $= 3).$ A második tag $(\lambda _2$ $= 1)$ elhalványul.</li>
-      <li><b>Fibonacci</b>a $= 1,$ b $= 1,$ c $= 1,$ d $= 0.$ k $= 8:$ a vektor (34, 21). A két szám aránya az aranymetszéshez tart.</li>
-      <li><b>Markov</b>a $=$ 0,9, b $=$ 0,2, c $=$ 0,1, d $=$ 0,8. k $=$ 10: a (2/3, 1/3) egyensúly közelében járunk; $\lambda _1$ $= 1.$</li>
-      <li><b>Forgatás</b>a $= 0,$ b $=$ $-1,$ c $= 1,$ d $= 0.$ A vektor körbe jár, nem áll be: nincs valós sajátvektor.</li>
+      <li><b>Nyújtás.</b> Vidd a $k$-t nulláról fölfelé. A nyíl néhány lépés alatt ráfordul az aranyvonalra, és onnan csak nő.</li>
+      <li><b>Fibonacci.</b> $k=8$-nál a vektor (34, 21). A hányadosuk 1,619.</li>
+      <li><b>Markov.</b> Tíz lépés után (0,68; 0,32). A nyíl alig változik, elérte az egyensúlyt.</li>
+      <li><b>Forgatás.</b> A nyíl körbejár, és négy lépés után visszaér. Nincs irány, amelyre ráállhatna.</li>
     </ol>
-    <p class="takeaway"><b>Jegyezd meg</b>A gombok a fejezet négy fő esetét adják. A k csúszka mutatja meg, mi történik sok lépés után.</p>
+    <p>Aztán rontsd el. A Nyújtásnál a $b$-t és a $c$-t vidd egyszerre nullához közel. A két sajátérték összeér, és a nyíl egyre lassabban talál irányt.</p>
+    <p class="takeaway"><b>Mi dönti el a sebességet?</b>A két sajátérték aránya. Ha a kisebbik fele a nagyobbiknak, minden lépés felezi a hibát.</p>
     <span class="folio">21</span>
   </section>
 
@@ -720,28 +716,28 @@ KV.lapok("strang", String.raw`
         <div class="readout"><span>sajátértékek: <b data-eig>—</b></span><span>v<sub>k</sub> $=$ <b data-vk>—</b></span></div>
       </div>
     </div>
-    <p class="demo-note">A vörös nyíl a k. lépés vektora, a pontok az előző lépések. A szaggatott vonalak a sajátvektorok; az arany a domináns.</p>
+    <p class="demo-note">Vörös nyíl: a k-adik lépés. Pontok: az előző lépések. Arany szaggatott: a domináns irány.</p>
     <span class="folio">22</span>
   </section>
 
   <!-- ===== 23. lap (bal): 3. fejezet nyitó ===== -->
   <section class="pg chap" data-name="3. fejezet · A négy altér">
-    <p class="kicker">3. fejezet $\cdot $ altér, rang, megoldás</p>
+    <p class="kicker">3. fejezet, altér, rang, megoldás</p>
     <h2>A négy altér</h2>
-    <p class="dropcap">A mátrix nemcsak mozgat: meg is őrzi a szerkezetet. Két különleges halmaz tartozik hozzá. Az első azokat a vektorokat gyűjti, amelyeket nullába visz — ez a nulla tér. A második azokat, amelyeket előállít — ez az oszlopok tere. A kettő együtt mondja meg, mi történik az $A\cdot x$ $=$ b egyenlettel.</p>
+    <p class="dropcap">Egy mátrixról két dolgot érdemes tudni. Mit tüntet el, és mit tud egyáltalán előállítani? Az első a <i>nulltér</i>, a második az <i>oszloptér</i>. A kettő együtt megmondja, mire számíthatsz egy egyenletrendszernél.</p>
     <figure class="fig">
-      <svg viewBox="0 0 480 150" role="img" aria-label="Balra a nulla tér egy egyenes: az A a rajta lévő vektorokat nullába viszi. Jobbra az oszlopok tere egy egyenes; a rajta lévő b-hez van megoldás">
+      <svg viewBox="0 0 480 150" role="img" aria-label="Balra a nulltér egy egyenes: az A a rajta lévő vektorokat nullába viszi. Jobbra az oszloptér egy egyenes; a rajta lévő b-hez van megoldás">
         <rect class="fpanel" x="14" y="26" width="214" height="116" rx="4"/>
         <rect class="fpanel" x="252" y="26" width="214" height="116" rx="4"/>
-        <text class="flt" x="26" y="16">A NULLA TÉR: A·x = 0</text>
-        <text class="flt" x="264" y="16">AZ OSZLOPOK TERE: A·x = b</text>
+        <text class="flt" x="26" y="16">A NULLTÉR: A·x = 0</text>
+        <text class="flt" x="264" y="16">AZ OSZLOPTÉR: A·x = b</text>
         <path class="fgl" d="M50 46V126M70 46V126M90 46V126M110 46V126M130 46V126M150 46V126M170 46V126M50 46H170M50 66H170M50 86H170M50 106H170M50 126H170"/>
         <path class="fax faxa" d="M36 86H192M110 134V34"/>
         <path d="M58 60L162 112" fill="none" stroke="#8c1d1d" stroke-width="2" stroke-dasharray="6 4"/>
         <path class="fa1" d="M110 86L58 60"/>
         <circle class="fdot" cx="110" cy="86" r="2.6"/>
         <text class="flg" x="30" y="42">A·n = 0</text>
-        <text class="fl" x="116" y="124" text-anchor="middle">nulla tér N(A)</text>
+        <text class="fl" x="116" y="124" text-anchor="middle">nulltér N(A)</text>
         <path class="fgl" d="M286 46V126M306 46V126M326 46V126M346 46V126M366 46V126M386 46V126M406 46V126M426 46V126M286 46H426M286 66H426M286 86H426M286 106H426M286 126H426"/>
         <path class="fax faxa" d="M270 86H452M346 134V34"/>
         <path d="M286 116L426 46" fill="none" stroke="#856022" stroke-width="2" stroke-dasharray="6 4"/>
@@ -751,18 +747,18 @@ KV.lapok("strang", String.raw`
         <text class="fl" x="392" y="106">b′</text>
         <text class="flg" x="264" y="136">C(A): egy egyenes</text>
       </svg>
-      <figcaption>A [2 4; 1 2] mátrixnál a nulla tér (vörös) egy egyenes a bemeneten, az oszlopok tere (arany) egy egyenes a kimeneten.</figcaption>
+      <figcaption>A $\left(\begin{smallmatrix}2&4\\1&2\end{smallmatrix}\right)$ mátrix. Balra vörössel, amit nullába visz. Jobbra arannyal, amit elő tud állítani: a $b$ rajta van, a $b'$ nincs.</figcaption>
     </figure>
-    <p>A négy altér Strang kedvenc képe: az oszlopok tere, a nulla tér, a sorok tere és a bal oldali nulla tér. Ezek együtt írják le a mátrix működését.</p>
-    <p>Ebben a fejezetben: mi az altér, mi az oszlopok tere és a nulla tér, hogyan méri a rang a méretet, mi a bázis és a dimenzió, és hogyan áll össze az összes megoldás. A végén megint kísérlet és útmutató segít.</p>
+    <p>Strang kedvenc képe négy térből áll. A bemeneten a sortér és a nulltér, a kimeneten az oszloptér és a bal oldali nulltér. Mindegyik altér, és a méretük szorosan összefügg.</p>
+    <p>Egy szerkezetnél ez kézzelfogható. Ha a merevségi mátrixnak van nulltere, akkor létezik olyan elmozdulás, amelyhez nem kell erő: a szerkezet labilis, vagy nincs rendesen megtámasztva. A program ilyenkor írja ki, hogy szinguláris a mátrix.</p>
     <span class="folio">23</span>
   </section>
 
   <!-- ===== 24. lap (jobb): 3.1 altér ===== -->
   <section class="pg chap" data-name="3.1 · Mi az altér?">
-    <p class="kicker">3.1 $\cdot $ altér</p>
+    <p class="kicker">3.1, altér</p>
     <h2>Mi az altér?</h2>
-    <p class="dropcap">Az altér a sík egy része, amely maga is térként viselkedik: zárt a vektorok összeadására és a számmal szorzásra. Ha két vektor benne van, a keverékük is benne van. Ezért minden altér tartalmazza az origót.</p>
+    <p class="dropcap">Az altér a térnek olyan része, amelyből összeadással és számmal szorzással nem tudsz kilépni. Két eleme közül bárhogyan keversz, az eredmény benne marad.</p>
     <figure class="fig">
       <svg viewBox="0 0 480 150" style="max-height:150px" role="img" aria-label="A síkban háromféle altér van: az origó, az origón átmenő egyenes és az egész sík">
         <rect class="fpanel" x="10" y="26" width="148" height="116" rx="4"/>
@@ -785,22 +781,22 @@ KV.lapok("strang", String.raw`
         <circle class="fdotg" cx="396" cy="86" r="3.2"/>
         <text class="fl" x="396" y="137" text-anchor="middle">2 dimenzió</text>
       </svg>
-      <figcaption>A síkban csak háromféle altér van: az origó (0 dimenzió), az origón átmenő egyenes (1) és az egész sík (2).</figcaption>
+      <figcaption>A síkban csak ez a három van: az origó, az origón átmenő egyenesek, és maga a sík.</figcaption>
     </figure>
-    <p>A <i>dimenzió</i> azt mondja meg, hány független irányt kell megadni az altérhez. A pontnak nulla, az egyenesnek egy, a síknak két iránya van.</p>
-    <p>Egy eltolt egyenes viszont nem altér: nem megy át az origón, és két pontjának összege kilóg belőle. A nulla vektor nélkül nincs értelme az altérnek.</p>
-    <p class="takeaway"><b>A tanulság</b>Az altér zárt a lineáris kombinációra, ezért mindig átmegy az origón.</p>
+    <p>Az origó mindig benne van, hiszen nullával is szorozhatsz. Ezért az $y=x+1$ egyenes nem altér. Két pontjának összege már nem esik rá: a (0, 1) és az (1, 2) összege (1, 3), pedig az 1 fölött a 2 jönne.</p>
+    <p>A <i>dimenzió</i> azt számolja, hány független irányban mozoghatsz benne. A pontban nulla, az egyenesen egy, a síkon kettő.</p>
+    <p class="takeaway"><b>Miért éppen ez a szabály?</b>Mert a mátrix is csak ezt a két műveletet tiszteli. Amit egy lineáris feladat előállít vagy eltüntet, az mindig altér lesz, sosem egy görbe vagy egy véletlen folt.</p>
     <span class="folio">24</span>
   </section>
 
   <!-- ===== 25. lap (bal): 3.2 oszlopok tere ===== -->
-  <section class="pg chap" data-name="3.2 · Az oszlopok tere">
-    <p class="kicker">3.2 $\cdot $ az oszlopok tere</p>
+  <section class="pg chap" data-name="3.2 · Az oszloptér">
+    <p class="kicker">3.2, az oszloptér</p>
     <h2>Amit a mátrix előállít</h2>
-    <p class="dropcap">A mátrix minden vektort az oszlopai keverékeként állít elő: $A\cdot x$ $=$ $x_1\cdot a_1 +$ $x_2\cdot a_2.$ Az oszlopok összes lineáris kombinációját a mátrix <i>oszlopainak terének</i> vagy képterének hívjuk.</p>
-    <div class="formula">$A\cdot x$ $=$ b megoldható $\Leftrightarrow $ b $\in $ C(A)</div>
+    <p class="dropcap">Az $Ax$ mindig az oszlopok keveréke. Amit az oszlopokból ki lehet keverni, az az <i>oszloptér</i>, jele $C(A).$ Ami azon kívül esik, azt a mátrix semmilyen bemenettel nem tudja előállítani.</p>
+    <div class="formula">$$Ax=b\ \text{ megoldható}\quad\Longleftrightarrow\quad b\in C(A)$$</div>
     <figure class="fig">
-      <svg viewBox="0 0 480 150" style="max-height:138px" role="img" aria-label="Balra b a képtérben: van megoldás. Jobbra b kívül: nincs megoldás.">
+      <svg viewBox="0 0 480 150" style="max-height:138px" role="img" aria-label="Balra b a oszloptérben: van megoldás. Jobbra b kívül: nincs megoldás.">
         <rect class="fpanel" x="14" y="26" width="216" height="116" rx="4"/>
         <rect class="fpanel" x="242" y="26" width="226" height="116" rx="4"/>
         <text class="flt" x="26" y="16">VAN MEGOLDÁS: b ∈ C(A)</text>
@@ -820,32 +816,32 @@ KV.lapok("strang", String.raw`
         <text class="fl" x="380" y="62">b = (1, 1)</text>
         <text class="flg" x="276" y="122">C(A): egy egyenes</text>
       </svg>
-      <figcaption>A [2 4; 1 2] mátrix képe az y $=$ x/2 egyenes. A (2, 1) a képen van, van megoldás; az (1, 1) nincs rajta, nincs megoldás.</figcaption>
+      <figcaption>A mátrix ugyanaz, csak a $b$ más. A (2, 1) az egyenesen van, az (1, 1) nincs.</figcaption>
     </figure>
-    <p>A példában a mátrix <span class="mat2"><span>2</span><span>4</span><span>1</span><span>2</span></span>: az oszlopok (2, 1) és (4, 2), a második éppen kétszerese az elsőnek. A képtér egyetlen egyenes: az egész sík egy egyenesbe nyomódik.</p>
-    <p>Ha a két oszlop független irány, a képtér az egész sík, és minden b-hez van megoldás. A determináns ezt méri: det $\ne  0$ esetén a képtér sík, det $= 0$ esetén legfeljebb egyenes.</p>
-    <p class="takeaway"><b>A tanulság</b>Az $A\cdot x$ $=$ b egyenletnek pontosan akkor van megoldása, ha b az oszlopok terében van.</p>
+    <p>A példa mátrixa $\left(\begin{smallmatrix}2&4\\1&2\end{smallmatrix}\right)$. A második oszlop kétszerese az elsőnek, tehát hiába van kettő, csak egy irány jön ki belőlük. Az egész sík egy egyenesre lapul.</p>
+    <p>Ha a két oszlop különböző irányba mutat, a teljes sík előáll, és minden $b$-hez van megoldás. Hogy melyik eset áll fenn, azt a determináns jelzi: nem nullánál sík, nullánál legfeljebb egyenes.</p>
+    <p class="takeaway"><b>Fordítsd meg a kérdést</b>Ne azt nézd, hogyan oldd meg az egyenletet, hanem azt, hogy $b$ elérhető-e. Ha nem, a 4. fejezet megkeresi a hozzá legközelebbi elérhető pontot.</p>
     <span class="folio">25</span>
   </section>
 
   <!-- ===== 26. lap (jobb): 3.3 nulla tér ===== -->
-  <section class="pg chap" data-name="3.3 · A nulla tér">
-    <p class="kicker">3.3 $\cdot $ a nulla tér</p>
-    <h2>Amit a mátrix nullába visz</h2>
-    <p class="dropcap">A nulla tér azokból a vektorokból áll, amelyeket a mátrix nullába visz: $A\cdot x$ $= 0.$ Itt is altérről van szó: ha $A\cdot x$ $= 0$ és $A\cdot y$ $= 0,$ akkor $A\cdot (x +$ y) $= 0$ és $A\cdot (c\cdot x)$ $= 0$ is.</p>
-    <div class="formula">N(A) $= \{ x : A \cdot x = 0 \}$</div>
+  <section class="pg chap" data-name="3.3 · A nulltér">
+    <p class="kicker">3.3, a nulltér</p>
+    <h2>Amit a mátrix eltüntet</h2>
+    <p class="dropcap">A <i>nulltér</i> azokból a vektorokból áll, amelyekből nulla lesz. Ez is altér: ha két bemenet eltűnik, az összegük is.</p>
+    <div class="formula">$$N(A)=\{\,x:\;Ax=0\,\}$$</div>
     <figure class="fig">
-      <svg viewBox="0 0 480 150" style="max-height:138px" role="img" aria-label="Balra a nulla tér egy egyenes: A·n = 0. Jobbra a sík képe egyetlen egyenes.">
+      <svg viewBox="0 0 480 150" style="max-height:138px" role="img" aria-label="Balra a nulltér egy egyenes: A·n = 0. Jobbra a sík képe egyetlen egyenes.">
         <rect class="fpanel" x="14" y="26" width="214" height="116" rx="4"/>
         <rect class="fpanel" x="242" y="26" width="226" height="116" rx="4"/>
-        <text class="flt" x="26" y="16">A NULLA TÉR: A·n = 0</text>
+        <text class="flt" x="26" y="16">A NULLTÉR: A·n = 0</text>
         <text class="flt" x="254" y="16">A KÉPE EGY EGYENES</text>
         <path class="fgl" d="M50 46V126M70 46V126M90 46V126M110 46V126M130 46V126M150 46V126M170 46V126M50 46H170M50 66H170M50 86H170M50 106H170M50 126H170"/>
         <path class="fax faxa" d="M36 86H192M110 134V34"/>
         <path d="M56 56L176 116" fill="none" stroke="#8c1d1d" stroke-width="2" stroke-dasharray="6 4"/>
         <path class="fa1" d="M110 86L52 56"/>
         <text class="flg" x="34" y="46">A·n = 0</text>
-        <text class="fl" x="116" y="124" text-anchor="middle">nulla tér N(A)</text>
+        <text class="fl" x="116" y="124" text-anchor="middle">nulltér N(A)</text>
         <path class="fgl" d="M270 36V122M290 36V122M310 36V122M330 36V122M350 36V122M370 36V122M390 36V122M410 36V122M430 36V122M450 36V122M250 56H460M250 76H460M250 96H460M250 116H460"/>
         <path class="fax faxa" d="M250 116H462M300 132V34"/>
         <path d="M258 137L462 35" fill="none" stroke="#856022" stroke-width="2" stroke-dasharray="6 4"/>
@@ -855,20 +851,20 @@ KV.lapok("strang", String.raw`
         <text class="fl" x="346" y="108">a₁</text>
         <text class="fl" x="386" y="88">a₂</text>
       </svg>
-      <figcaption>Balra: a $(-2, 1)$ irányú vektorokat a mátrix nullába viszi. Jobbra: a sík képe egyetlen egyenes; az oszlopok (2, 1) és (4, 2) ugyanarra mutatnak.</figcaption>
+      <figcaption>Balra a nulltér, a (−2, 1) irányú egyenes. Jobbra a két oszlop, amelyek ugyanarra mutatnak.</figcaption>
     </figure>
-    <p>A példában <span class="mat2"><span>2</span><span>4</span><span>1</span><span>2</span></span>: a 2x + 4y $= 0$ egyenletből x $=$ $-2y,$ tehát a nulla tér a $(-2, 1)$ irányú egyenes. A rajta lévő vektorok mind nullába esnek.</p>
-    <p>Ha a determináns nem nulla, a mátrix semmit sem tüntet el: a nulla tér csak az origóból áll. A nulla tér mérete azt mutatja, mennyi információt veszít a mátrix.</p>
-    <p class="takeaway"><b>A tanulság</b>A nulla tér azokból a vektorokból áll, amelyeket a mátrix eltüntet: $A\cdot x$ $= 0.$</p>
+    <p>A $\left(\begin{smallmatrix}2&4\\1&2\end{smallmatrix}\right)$ mátrixnál a feltétel $2x+4y=0,$ vagyis $x=-2y.$ A (−2, 1) és minden számszorosa eltűnik. A második sor ugyanezt mondja, nem ad új feltételt.</p>
+    <p>Ha a determináns nem nulla, csak az origó tűnik el. Ilyenkor a képből visszaszámolható, mi volt a bemenet. A nulltér mérete azt mutatja, mennyi információ veszett el közben.</p>
+    <p class="takeaway"><b>Amit a műszer nem lát</b>Egy mérőrendszer nulltere az, amit nem vesz észre. Ha a két ismeretlenedet két olyan érzékelő figyeli, amelyik ugyanazt méri, lesz olyan mozgás, amelyről egyik sem szól.</p>
     <span class="folio">26</span>
   </section>
 
   <!-- ===== 27. lap (bal): 3.4 rang ===== -->
   <section class="pg chap" data-name="3.4 · Mekkora a kép?">
-    <p class="kicker">3.4 $\cdot $ rang</p>
+    <p class="kicker">3.4, rang</p>
     <h2>Mekkora a kép?</h2>
-    <p class="dropcap">A rang annak a mértéke, hány független irányt készít a mátrix: az oszlopok terének a dimenziója. A $2\times 2$-es mátrix rangja háromféle lehet: 2, 1 vagy 0.</p>
-    <div class="formula">rang(A) + dim N(A) $= 2$</div>
+    <p class="dropcap">Az oszlopokat meg lehet számolni, de nem biztos, hogy mindegyik ad valami újat. A <i>rang</i> azt számolja, hány független irány van köztük. Ez az oszloptér dimenziója.</p>
+    <div class="formula">$$\operatorname{rang}(A)+\dim N(A)=2$$</div>
     <figure class="fig">
       <svg viewBox="0 0 480 150" style="max-height:138px" role="img" aria-label="Rang 2: sík. Rang 1: egyenes. Rang 0: pont.">
         <rect class="fpanel" x="10" y="26" width="148" height="116" rx="4"/>
@@ -882,32 +878,31 @@ KV.lapok("strang", String.raw`
         <path class="fimg" d="M84 96L116 80L132 48L100 64Z"/>
         <path class="fa1" d="M84 96L116 80"/>
         <path class="fa2" d="M84 96L100 64"/>
-        <text class="fl" x="84" y="137" text-anchor="middle">képtér: sík</text>
+        <text class="fl" x="84" y="137" text-anchor="middle">oszloptér: sík</text>
         <path class="fgl" d="M182 46H298M182 62H298M182 78H298M182 94H298M182 110H298M182 126H298M198 46V126M214 46V126M230 46V126M246 46V126M262 46V126M278 46V126"/>
         <path class="fax faxa" d="M182 96H298M240 130V38"/>
         <path d="M184 124L296 68" fill="none" stroke="#856022" stroke-width="2" stroke-dasharray="6 4"/>
         <path class="fa1" d="M240 96L272 80"/>
         <path class="fa2" d="M240 96L296 68"/>
-        <text class="fl" x="240" y="137" text-anchor="middle">képtér: egyenes</text>
+        <text class="fl" x="240" y="137" text-anchor="middle">oszloptér: egyenes</text>
         <path class="fgl" d="M338 46H454M338 62H454M338 78H454M338 94H454M338 110H454M338 126H454M354 46V126M370 46V126M386 46V126M402 46V126M418 46V126M434 46V126"/>
         <path class="fax faxa" d="M338 86H454M396 130V38"/>
         <circle class="fdot" cx="396" cy="86" r="4"/>
-        <text class="fl" x="396" y="137" text-anchor="middle">képtér: pont</text>
+        <text class="fl" x="396" y="137" text-anchor="middle">oszloptér: pont</text>
       </svg>
-      <figcaption>A rang az oszlopok terének dimenziója: 2 (sík), 1 (egyenes) vagy 0 (csak az origó). A nulla tér mérete ezzel éppen 2-re egészül ki.</figcaption>
+      <figcaption>Kettes rang: sík. Egyes: egyenes. Nullás: csak az origó, és ilyen egyetlen mátrix van, a csupa nulla.</figcaption>
     </figure>
-    <p><b>Rang 2:</b> det $\ne  0,$ az oszlopok függetlenek, a képtér az egész sík, a nulla tér csak az origó. <b>Rang 1:</b> det $= 0,$ az oszlopok egy egyenesen, a nulla tér egy egyenes. <b>Rang 0:</b> a nullmátrix mindent az origóba visz.</p>
-    <p>A formula szerint a rang és a nulla tér mérete mindig 2-re egészül ki: ami irány a bemeneten elvész, az a nulla térben van; ami megmarad, az a képtér. A sorok tere ugyanannyi független irányt ad, mint az oszlopok tere.</p>
-    <p class="takeaway"><b>A tanulság</b>Rang $=$ a képtér mérete; rang + a nulla tér mérete $= 2.$</p>
+    <p>A képlet mérleg. Két irány jön be. Amelyik nem jelenik meg a kimeneten, az a nulltérben van. Semmi nem vész el nyomtalanul, és semmi nem lesz a semmiből. Nagyobb mátrixnál a 2 helyére az oszlopok száma kerül.</p>
+    <p>Van benne egy meglepetés. Ha a sorok közül válogatod ki a függetleneket, ugyanennyit kapsz. Két egyenlet, amelyik ugyanazt mondja, és két oszlop, amelyik ugyanarra mutat, egyazon hiány két oldala.</p>
+    <p class="takeaway"><b>A mérésnél vigyázz</b>Kerekített számoknál a rang ritkán látszik tisztán. Két majdnem párhuzamos oszlop papíron kettes rang, a gyakorlatban inkább egyes.</p>
     <span class="folio">27</span>
   </section>
 
   <!-- ===== 28. lap (jobb): 3.5 bázis és dimenzió ===== -->
   <section class="pg chap" data-name="3.5 · Független irányok">
-    <p class="kicker">3.5 $\cdot $ bázis és dimenzió</p>
+    <p class="kicker">3.5, bázis és dimenzió</p>
     <h2>Független irányok</h2>
-    <p class="dropcap">Egy altér leírásához elég néhány vektor, amelyek kifeszítik, de egyik sem keveréke a többinek. Az ilyen független vektorok halmaza a <i>bázis</i>; a bázis elemszáma a <i>dimenzió</i>.</p>
-    <div class="formula">bázis $=$ független + kifeszít &nbsp;·&nbsp; dimenzió $=$ bázis elemszáma</div>
+    <p class="dropcap">Hány nyíl kell ahhoz, hogy egy alteret leírj? Annyi, amennyivel mindenhová eljutsz, de egy se fölöslegesen. Az ilyen készlet a <i>bázis</i>.</p>
     <figure class="fig">
       <svg viewBox="0 0 480 150" style="max-height:138px" role="img" aria-label="Balra két független vektor kifeszítik a síkot. Jobbra a harmadik vektor nem új irány.">
         <rect class="fpanel" x="14" y="26" width="216" height="116" rx="4"/>
@@ -934,20 +929,20 @@ KV.lapok("strang", String.raw`
         <text class="fl" x="352" y="56">v₃</text>
         <text class="fl" x="355" y="137" text-anchor="middle">csak 2 független irány</text>
       </svg>
-      <figcaption>Balra: a (2, 1) és az (1, 2) független, együtt kifeszítik a síkot. Jobbra: az (1, 1), a (2, 1) és az összegük, a (3, 2) együtt nem bázis — a harmadik nem új irány.</figcaption>
+      <figcaption>Balra két független irány. Jobbra a harmadik nyíl az első kettő összege, új helyre nem visz.</figcaption>
     </figure>
-    <p>A (2, 1) és az (1, 2) független: egyik sem számszorosa a másiknak, ketten kifeszítik a síkot. Az (1, 1), a (2, 1) és az összegük, a (3, 2) együtt nem bázis: a harmadik csak a két másik keveréke.</p>
-    <p>Egy egyenes bázisa egyetlen nem nulla vektor (dimenzió 1), a csak az origóból álló altér bázisa pedig az üres halmaz (dimenzió 0). A dimenzió nem függ a bázis választásától: a síknak mindig két iránya van.</p>
-    <p class="takeaway"><b>A tanulság</b>A dimenzió a független irányok száma; a bázis a legtakarékosabb kifeszítő halmaz.</p>
+    <p>A (2, 1) és az (1, 2) bázis a síkban. Egyik sem számszorosa a másiknak, és ketten mindent kikevernek. Az (1, 1), a (2, 1) és a (3, 2) együtt nem az, mert a harmadik az első kettő összege.</p>
+    <p>Bázisból végtelen sok van, a darabszámuk viszont mindig egyforma. Ez a szám a <i>dimenzió</i>. Az egyenesé egy, a síké kettő, az origóé nulla, a bázisa pedig üres.</p>
+    <p class="takeaway"><b>Válassz jól</b>Egy rossz bázisban minden számolás kusza, egy jóban majdnem magától megy. A 2. fejezet sajátvektorai is ezért hasznosak: ott a mátrix egyszerű szorzássá válik.</p>
     <span class="folio">28</span>
   </section>
 
   <!-- ===== 29. lap (bal): 3.6 teljes megoldás ===== -->
   <section class="pg chap" data-name="3.6 · A teljes megoldás">
-    <p class="kicker">3.6 $\cdot $ a teljes megoldás</p>
-    <h2>Egy pont és a nulla tér</h2>
-    <p class="dropcap">Az $A\cdot x$ $=$ b megoldásai általában nem egyetlen pontot alkotnak, hanem egy egész eltolt alteret: x $=$ $x_p +$ $x_n,$ ahol $x_p$ egy megoldás (partikuláris megoldás), $x_n$ pedig a nulla tér bármely vektora.</p>
-    <div class="formula">x $=$ $x_p +$ $x_n$ &nbsp;·&nbsp; ahol $A\cdot x_p$ $=$ b és $A\cdot x_n$ $= 0$</div>
+    <p class="kicker">3.6, a teljes megoldás</p>
+    <h2>Egy pont és a nulltér</h2>
+    <p class="dropcap">Ha egy lineáris egyenletnek több megoldása van, akkor végtelen sok, és mind egyetlen képletbe fér. Kell hozzá egy tetszőleges megoldás, $x_p,$ és a teljes nulltér.</p>
+    <div class="formula">$$x=x_p+x_n,\qquad Ax_p=b,\quad Ax_n=0$$</div>
     <figure class="fig">
       <svg viewBox="0 0 480 150" style="max-height:138px" role="img" aria-label="Balra a megoldások egy egyenesen: x_p + N(A). Jobbra bármely megoldás képe ugyanaz a b.">
         <rect class="fpanel" x="14" y="26" width="216" height="116" rx="4"/>
@@ -974,32 +969,32 @@ KV.lapok("strang", String.raw`
         <text class="fl" x="430" y="50" text-anchor="end">b = (4, 2)</text>
         <text class="flg" x="270" y="130">C(A)</text>
       </svg>
-      <figcaption>Balra: a megoldások az $x_p$ $= (0, 1)$ ponton átmenő, a nulla térrel párhuzamos egyenesen vannak. Jobbra: bármelyik megoldás képe ugyanaz a b $= (4, 2).$</figcaption>
+      <figcaption>Balra a megoldások egyenese: a nulltér, eltolva az $x_p$ pontba. Jobbra mindegyiknek ugyanaz a képe, a (4, 2).</figcaption>
     </figure>
-    <p>Példa: A $=$ <span class="mat2"><span>2</span><span>4</span><span>1</span><span>2</span></span> és b $= (4, 2).$ Az $x_p$ $= (0, 1)$ egy megoldás; a nulla tér n $=$ $(-2, 1)$ iránya. A megoldások: (0, 1) + $t\cdot (-2, 1):$ t $=$ 0-nál (0, 1), t $=$ −1-nél (2, 0).</p>
-    <p>Miért mind ugyanaz? Mert $A\cdot (x_p +$ $x_n)$ $=$ $A\cdot x_p +$ $A\cdot x_n$ $=$ b + 0 $=$ b. A megoldások halmaza tehát az $x_p$ ponton átmenő, a nulla térrel párhuzamos egyenes.</p>
-    <p class="takeaway"><b>A tanulság</b>Minden megoldás $=$ egy partikuláris megoldás + a nulla tér egy vektora.</p>
+    <p>Legyen a mátrix $\left(\begin{smallmatrix}2&4\\1&2\end{smallmatrix}\right)$ és $b=(4,2).$ Egy megoldás a (0, 1), a nulltér iránya a (−2, 1). A többi megoldás $(0,1)+t\,(-2,1).$ Ha $t=-1,$ ez a (2, 0). Behelyettesítve is jó: $2\cdot2=4$ és $1\cdot2=2.$</p>
+    <p>Azért jó mind, mert $A(x_p+x_n)=b+0.$ És más nincs: két megoldás különbségét a mátrix nullába viszi, tehát a nulltérben van.</p>
+    <p class="takeaway"><b>Ismerős lesz</b>A differenciálegyenleteknél ugyanez a szerkezet: egy partikuláris megoldás, plusz a homogén egyenlet összes megoldása. Ott is lineáris a feladat, ezért ott is ez a válasz.</p>
     <span class="folio">29</span>
   </section>
 
   <!-- ===== 30. lap (jobb): összefoglaló 3 ===== -->
   <section class="pg chap" data-name="Összefoglaló · 3. fejezet">
-    <p class="kicker">3. fejezet $\cdot $ összefoglaló</p>
-    <h2>Amit ebből a fejezetből magaddal viszel</h2>
+    <p class="kicker">3. fejezet, összefoglaló</p>
+    <h2>Ami ebből megmarad</h2>
     <ul class="sumlist">
-      <li><b>Altér</b>Zárt a lineáris kombinációra, ezért átmegy az origón. A síkban: pont, egyenes, sík.</li>
-      <li><b>Oszlopok tere</b>Az oszlopok összes keveréke. $A\cdot x$ $=$ b akkor megoldható, ha b benne van.</li>
-      <li><b>Nulla tér</b>Az $A\cdot x$ $= 0$ megoldásai. A determináns nulla volta nem nulla vektort ad ide.</li>
-      <li><b>Rang</b>Az oszlopok terének dimenziója. rang + dim N(A) $= 2.$</li>
-      <li><b>Bázis és dimenzió</b>Független kifeszítő vektorok; elemszámuk a dimenzió.</li>
-      <li><b>Teljes megoldás</b>x $=$ $x_p +$ $x_n;$ a megoldások a nulla térrel eltolt egyenes.</li>
+      <li><b>Altér.</b> Összeadással és szorzással nem lehet kilépni belőle. Az origó mindig benne van.</li>
+      <li><b>Oszloptér.</b> Amit a mátrix elő tud állítani. Az $Ax=b$ akkor oldható meg, ha a $b$ benne van.</li>
+      <li><b>Nulltér.</b> Amit a mátrix eltüntet. Ha csak az origó, a megoldás egyértelmű.</li>
+      <li><b>Rang.</b> A független oszlopok száma. A rang és a nulltér dimenziója együtt az oszlopok száma.</li>
+      <li><b>Bázis.</b> A legkevesebb irány, amely mindent leír. A darabszáma a dimenzió.</li>
+      <li><b>Teljes megoldás.</b> Egy megoldás, plusz a nulltér.</li>
     </ul>
     <div class="qs">
       <p class="qs-h">Gondold tovább</p>
       <ol>
-        <li>A [2 4; 1 2] mátrixnál mi a nulla tér és mi a rang? Miért?</li>
-        <li>Miért nem altér az y $=$ x + 1 egyenes?</li>
-        <li>Az x $= (0, 1) +$ $t\cdot (-2, 1)$ megoldása a [2 4; 1 $2]\cdot x$ $= (4, 2)$ egyenletnek. Mi lesz t $=$ 1-nél a vektor, és miért ugyanaz a képe?</li>
+        <li>A $\left(\begin{smallmatrix}2&4\\1&2\end{smallmatrix}\right)$ mátrixban írd át az egyik számot úgy, hogy a rang kettő legyen. Mi lett a nulltérrel?</li>
+        <li>Két különböző, origón átmenő egyenes közös része is altér. Melyik?</li>
+        <li>A 29. lap egyenletében mi a megoldás $t=1$-nél? Ellenőrizd, hogy ennek is (4, 2) a képe.</li>
       </ol>
     </div>
     <span class="folio">30</span>
@@ -1007,16 +1002,17 @@ KV.lapok("strang", String.raw`
 
   <!-- ===== 31. lap (bal): kísérlet útmutató 3 ===== -->
   <section class="pg chap" data-name="Kísérlet · útmutató (3. fejezet)">
-    <p class="kicker">kísérlet $\cdot $ útmutató</p>
-    <h2>Hogyan olvasd a kísérletet</h2>
-    <p class="dropcap">A következő lapon két egymás melletti sík látható. A bal a bemenet: itt a nulla tér (vörös szaggatott) és a sortér (arany) mutatja, mely vektorok esnek egy irányba. A jobb a kimenet: itt az oszlopok tere látszik, és a b nyíl. A csúszkákkal a mátrix és a b vektora állítható.</p>
+    <p class="kicker">kísérlet, útmutató</p>
+    <h2>Mire figyelj a kísérletben?</h2>
+    <p class="dropcap">Két sík van egymás mellett. A bal oldali a bemenet: vörös szaggatott a nulltér, arany a sortér. A jobb oldali a kimenet: arany az oszloptér, vörös nyíl a $b$ vektor. A két alsó csúszka a $b$-t mozgatja.</p>
     <ol class="steps">
-      <li><b>Teljes rang</b>a $= 2,$ b $= 1,$ c $= 1,$ d $= 2,$ b $= (1, 1).$ Mindkét sík tele van: rang 2, a nulla tér csak az origó. Mozgasd a b csúszkáit: mindig van megoldás.</li>
-      <li><b>Összenyomott</b>a $= 2,$ b $= 4,$ c $= 1,$ d $= 2.$ Az oszlopok egy egyenesbe esnek: a kép egyenes. A nulla tér a $(-2, 1)$ irányú vörös egyenes. A b $= (1, 1)$ nincs az arany egyenesen: nincs megoldás. Állítsd b-t (2, 1)-re: megjelenik a megoldások egyenese.</li>
-      <li><b>Tükrözés</b>a $= 1,$ b $= 0,$ c $= 0,$ d $=$ $-1.$ Rang 2, det $=$ $-1.$ A két tér újra az egész sík.</li>
-      <li><b>Nulla</b>a $=$ b $=$ c $=$ d $= 0.$ Rang 0: minden az origóba esik; a nulla tér az egész sík. Csak a b $= (0, 0)$ van a képtérben.</li>
+      <li><b>Teljes rang.</b> Vidd a $b$ nyilat bárhová. Mindig van megoldás, a nulltér csak az origó.</li>
+      <li><b>Összenyomott.</b> Az oszlopok egy egyenesre esnek. A $b=(1,1)$ nincs rajta, tehát nincs megoldás. Állítsd (2, 1)-re, és megjelenik a megoldások egyenese.</li>
+      <li><b>Tükrözés.</b> A determináns −1, a rang mégis kettő. Az átfordítás nem veszít el semmit.</li>
+      <li><b>Nulla.</b> Minden az origóba esik. A nulltér az egész sík, és csak a $b=(0,0)$ érhető el.</li>
     </ol>
-    <p class="takeaway"><b>Jegyezd meg</b>A rang azt mutatja, hány irány marad a kimeneten; a nulla tér azt, hány irány veszik el.</p>
+    <p>Figyeld meg az Összenyomott esetnél a bal oldalt: a vörös és az arany vonal merőleges egymásra. Mindig így van. Az $Ax=0$ éppen azt mondja ki, hogy az $x$ merőleges minden sorra.</p>
+    <p class="takeaway"><b>Mérleg</b>A rang meg a nulltér dimenziója minden állásban kettő. Próbáld elrontani.</p>
     <span class="folio">31</span>
   </section>
 
@@ -1038,120 +1034,116 @@ KV.lapok("strang", String.raw`
         <div class="rowc"><label for="sc-d">d</label><input id="sc-d" type="range" data-k="d" min="-4" max="4" step="0.05" value="2"><span class="val" data-v="d">2,00</span></div>
         <div class="rowc"><label for="sc-p">$b_1$</label><input id="sc-p" type="range" data-k="p" min="-2" max="2" step="0.05" value="1"><span class="val" data-v="p">1,00</span></div>
         <div class="rowc"><label for="sc-q">$b_2$</label><input id="sc-q" type="range" data-k="q" min="-2" max="2" step="0.05" value="1"><span class="val" data-v="q">1,00</span></div>
-        <div class="readout"><span>rang: <b data-rank>2</b></span><span>nulltér: <b data-null>0</b></span><span>det: <b data-det>3,00</b></span><span>$A\cdot x$ $=$ b: <b data-b>van megoldás</b></span></div>
+        <div class="readout"><span>rang: <b data-rank>2</b></span><span>nulltér dimenziója: <b data-null>0</b></span><span>det: <b data-det>3,00</b></span><span>$A\cdot x$ $=$ b: <b data-b>van megoldás</b></span></div>
       </div>
     </div>
-    <p class="demo-note">Balra a bemenet: vörös szaggatott a nulla tér, arany a sortér. Jobbra a kimenet: arany az oszlopok tere, a vörös nyíl a b vektor.</p>
+    <p class="demo-note">Balra a bemenet: vörös szaggatott a nulltér, arany a sortér. Jobbra a kimenet: arany az oszloptér, vörös szaggatott a bal oldali nulltér, vörös nyíl a b.</p>
     <span class="folio">32</span>
   </section>
 
   <!-- ===== 33. lap (bal): 4. fejezet nyitó ===== -->
   <section class="pg chap" data-name="4. fejezet · Az ortogonalitás">
-    <p class="kicker">4. fejezet $\cdot $ merőleges irányok</p>
+    <p class="kicker">4. fejezet, merőleges irányok</p>
     <h2>Az ortogonalitás</h2>
-    <p class="dropcap">A lineáris algebra egyik legszebb gondolata, hogy a merőlegesség nemcsak geometria, hanem számolás is. Két vektor merőleges, ha a skalárszorzatuk nulla — és ez a feltétel minden dimenzióban működik.</p>
+    <p class="dropcap">Papíron a merőlegest derékszögű vonalzóval ellenőrzöd. Számokkal egyetlen szorzás és összeadás elég hozzá, és ez száz dimenzióban is működik, ahol vonalzó már nincs.</p>
     <figure class="fig">
       <svg viewBox="0 0 480 150" role="img" aria-label="Balra két merőleges vektor, jobbra egy vektor vetítése egy egyenesre">
         <rect class="fpanel" x="14" y="26" width="219" height="116" rx="4"/><rect class="fpanel" x="247" y="26" width="219" height="116" rx="4"/><text class="flt" x="26" y="16">MERŐLEGESEK</text><text class="flt" x="259" y="16">VETÍTÉS</text><path class="fax faxa" d="M28.0 122H220"/><path class="fax faxa" d="M120 134.0V32.0"/><path class="fa1" d="M120 122L180 102"/><path class="fa2" d="M120 122L100 62"/><path d="M128.5 119.2L125.7 110.6L117.2 113.5" style="fill:none;stroke:#3a2c1c;stroke-width:1.1"/><text class="fl" x="186" y="97" text-anchor="start">a</text><text class="fl" x="92" y="64" text-anchor="end">b</text><path d="M270.0 132.0L450.0 72.0" style="fill:none;stroke:#5f492a;stroke-width:1.5;"/><path class="fa2" d="M300 122L340 42"/><path d="M340 42L360 102" style="fill:none;stroke:#3a2c1c;stroke-width:1.5;stroke-dasharray:4 3"/><path class="fa1" d="M300 122L360 102"/><path d="M351.5 104.8L348.6 96.3L357.2 93.5" style="fill:none;stroke:#3a2c1c;stroke-width:1.1"/><text class="fl" x="334" y="44" text-anchor="end">b</text><text class="fl" x="364" y="117" text-anchor="start">p</text><text class="fl" x="357.0" y="75.0" text-anchor="start">r</text>
       </svg>
-      <figcaption>Balra: derékszögben állnak, ezért a skalárszorzatuk nulla. Jobbra: a p a b árnyéka az egyenesen, az r ami kimarad.</figcaption>
+      <figcaption>Balra két merőleges vektor. Jobbra a $b$ árnyéka az egyenesen a $p,$ és ami kimarad, az $r.$</figcaption>
     </figure>
-    <p>Ebben a fejezetben: mi a skalárszorzat, hogyan vetítünk egyenesre és alterekre, hogyan oldunk meg megoldhatatlan egyenletet legkisebb négyzetekkel, hogyan készítünk ortogonális bázist Gram–Schmidt-tel, és mit jelent, hogy egy mátrix ortogonális. A végén megint kísérlet és útmutató segít.</p>
+    <p>A jobb oldali ábra az egész fejezet. Van valami, amit el akarsz érni, és van, ami elérhető. A legjobb közelítés ott van, ahová a merőleges esik.</p>
+    <p>Így illesztünk egyenest szórt mérési pontokra, így bontunk erőt összetevőkre, és így javítja ki a GPS a sok pontatlan távolságot egyetlen helyzetté. Előbb egyenesre vetítünk, aztán altérre, végül készítünk olyan bázist, amelyben minden irány merőleges a többire.</p>
     <span class="folio">33</span>
   </section>
 
   <!-- ===== 34. lap (jobb): 4.1 skalárszorzat ===== -->
   <section class="pg chap" data-name="4.1 · Skalárszorzat és merőlegesség">
-    <p class="kicker">4.1 $\cdot $ skalárszorzat</p>
+    <p class="kicker">4.1, skalárszorzat</p>
     <h2>Merőlegesség számokkal</h2>
-    <p class="dropcap">Két vektor skalárszorzata nem mátrixszorzás, hanem egy szám: a vektorok összeszorzott koordinátáinak összege. Ez a szám megmondja, mennyire mutatnak egy irányba.</p>
-    <div class="formula">a $\cdot $ b $=$ $a_1b_1 + a_2b_2$</div>
-    <p>Ha a·b = 0, a két vektor merőleges. Ha pozitív, hegyesszöget zárnak be; ha negatív, tompaszöget. A hossz is kijön belőle: a·a = |a|².</p>
+    <p class="dropcap">Szorozd össze a két vektor megfelelő koordinátáit, és add össze. Egyetlen szám lesz belőle, és az megmondja, mennyire mutatnak egy irányba.</p>
+    <div class="formula">$$a\cdot b=a_1b_1+a_2b_2=|a|\,|b|\cos\theta$$</div>
     <figure class="fig">
       <svg viewBox="0 0 480 150" role="img" aria-label="Az a = (3, 1) és b = (2, 4) vektor 45 fokot zár be">
         <rect class="fpanel" x="14" y="8" width="452" height="134" rx="4"/><path class="fax faxa" d="M148 126H324"/><path class="fax faxa" d="M170 137.0V18.2"/><path class="fa1" d="M170 126L236 104"/><path class="fa2" d="M170 126L214 38"/><path d="M202.3 115.2A34 34 0 0 0 185.2 95.6" style="fill:none;stroke:#3a2c1c;stroke-width:1.2"/><text class="fl" x="242" y="99" text-anchor="start">a = (3, 1)</text><text class="fl" x="222" y="42" text-anchor="start">b = (2, 4)</text><text class="fl" x="205.5" y="96.5" text-anchor="start">45°</text>
       </svg>
-      <figcaption>Az a = (3, 1) és b = (2, 4) szöge a skalárszorzatból számolva 45 fok.</figcaption>
+      <figcaption>Két vektor, amelyről ránézésre nem mondanád meg, hogy éppen 45 fokot zár be.</figcaption>
     </figure>
-    <p>A skalárszorzat a hosszakból és a közbezárt szögből is megkapható: $a\cdot b=|a|\,|b|\cos\theta.$ Szimmetrikus, a·b = b·a, és mindkét tényezőjében lineáris.</p>
-    <p><b>Példa.</b> Legyen a = (3, 1) és b = (2, 4). Ekkor a·b = 6 + 4 = 10, |a| = √10 és |b| = √20. A szög koszinusza $10/\sqrt{200}=1/\sqrt2,$ tehát a két vektor 45 fokot zár be.</p>
-    <p class="takeaway"><b>A tanulság</b>A merőlegesség feltétele a·b = 0; a skalárszorzat a közös irány mérése.</p>
+    <p>Ha nulla, merőlegesek. Ha pozitív, hegyesszöget zárnak be, ha negatív, tompaszöget. Önmagával szorozva a hossz négyzetét kapod, ami Pitagorasz tétele.</p>
+    <p><b>Példa.</b> $a=(3,1)$ és $b=(2,4).$ A szorzat $6+4=10,$ a hosszak $\sqrt{10}$ és $\sqrt{20}.$ A szög koszinusza $10/\sqrt{200}=1/\sqrt2,$ tehát 45 fok.</p>
+    <p class="takeaway"><b>Munka</b>Ha az egyik vektor erő, a másik elmozdulás, a skalárszorzat a végzett munka. Az útra merőleges erő nem dolgozik.</p>
     <span class="folio">34</span>
   </section>
 
   <!-- ===== 35. lap (bal): 4.2 vetítés egyenesre ===== -->
   <section class="pg chap" data-name="4.2 · Vetítés egyenesre">
-    <p class="kicker">4.2 $\cdot $ vetítés</p>
+    <p class="kicker">4.2, vetítés</p>
     <h2>A legközelebbi pont egy egyenesen</h2>
-    <p class="dropcap">Adott egy b vektor és egy a egyenes. A vetítés (projekció) az a-ra az a legközelebbi pont b-hez: p = (b·a / a·a) · a. A maradék r = b − p merőleges az egyenesre.</p>
-    <div class="formula">p $=$ $(b \cdot  a / a \cdot  a) \cdot  a$ &nbsp;·&nbsp; r $=$ b $-$ p &nbsp;·&nbsp; r $\cdot $ a $=$ 0</div>
+    <p class="dropcap">Állsz a $b$ pontban, előtted egy egyenes. Melyik pontja van hozzád a legközelebb? Az, amelyikhez merőlegesen érsz oda.</p>
+    <div class="formula">$$p=\frac{a\cdot b}{a\cdot a}\,a,\qquad r=b-p,\qquad r\cdot a=0$$</div>
     <figure class="fig">
       <svg viewBox="0 0 480 150" role="img" aria-label="A b = (4, 8) vetülete az a = (3, 1) egyenesén p = (6, 2), a maradék r merőleges az egyenesre">
         <rect class="fpanel" x="14" y="8" width="452" height="134" rx="4"/><path d="M124 138.7L384 52" style="fill:none;stroke:#5f492a;stroke-width:1.5;"/><path class="fa2" d="M150 130L202 26"/><path d="M202 26L228 104" style="fill:none;stroke:#3a2c1c;stroke-width:1.5;stroke-dasharray:4 3"/><path class="fa1" d="M150 130L228 104"/><path d="M219.5 106.8L216.6 98.3L225.2 95.5" style="fill:none;stroke:#3a2c1c;stroke-width:1.1"/><circle class="fdotg" cx="189" cy="117" r="3.2"/><text class="fl" x="187" y="132" text-anchor="start">a</text><text class="fl" x="210" y="32" text-anchor="start">b = (4, 8)</text><text class="fl" x="232" y="121" text-anchor="start">p = (6, 2)</text><text class="fl" x="223" y="68" text-anchor="start">r</text><text class="fl" x="390" y="55">a egyenese</text>
       </svg>
-      <figcaption>A példa számaival. A p az egyenesen van, az r merőleges rá.</figcaption>
+      <figcaption>A lenti példa. A $p$ az egyenesen van, az $r$ merőleges rá.</figcaption>
     </figure>
-    <p>Miért ez a képlet? A p = t·a alakban keressük a legjobb t-t. A hiba r = b − t·a merőleges a-ra: r·a = 0. Ebből t = (b·a)/(a·a).</p>
-    <p><b>Példa.</b> Legyen a = (3, 1) és b = (4, 8). Ekkor t = 20/10 = 2, így p = (6, 2) és r = (−2, 6). Ellenőrzés: r·a = −6 + 6 = 0.</p>
-    <p>Ugyanez a gondolat segít majd a megoldhatatlan egyenleteknél: ha b nem érhető el, a hozzá legközelebbi elérhető pontot keressük.</p>
-    <p class="takeaway"><b>A tanulság</b>A vetítés a legközelebbi pont; a maradék merőleges az egyenesre.</p>
+    <p>A képletet nem kell megjegyezni. A keresett pont az egyenesen van, tehát $p=t\,a.$ A maradék merőleges, tehát $(b-t\,a)\cdot a=0.$ Ebből $t$ azonnal kijön.</p>
+    <p><b>Példa.</b> $a=(3,1)$ és $b=(4,8).$ Ekkor $t=20/10=2,$ a vetület $p=(6,2),$ a maradék $r=(-2,6).$ Ellenőrzés: $-6+6=0.$</p>
+    <p class="takeaway"><b>Miért a merőleges a legrövidebb?</b>Az egyenes bármely másik pontjáig mért távolság egy derékszögű háromszög átfogója, amelynek az $r$ az egyik befogója.</p>
     <span class="folio">35</span>
   </section>
 
   <!-- ===== 36. lap (jobb): 4.3 vetítés alterekre ===== -->
   <section class="pg chap" data-name="4.3 · Vetítés alterekre">
-    <p class="kicker">4.3 $\cdot $ projekciós mátrix</p>
+    <p class="kicker">4.3, projekciós mátrix</p>
     <h2>Vetítés egy altérre</h2>
-    <p class="dropcap">Ha a cél egy altér (nemcsak egy egyenes), a vetítés mátrixszal írható. Legyen A az altér bázisának oszlopai. A projekciós mátrix P = A(AᵀA)⁻¹Aᵀ.</p>
-    <div class="formula">P $=$ A(A$^T$A)$^{-1}$A$^T$ &nbsp;·&nbsp; P² $=$ P &nbsp;·&nbsp; P$^T$ $=$ P</div>
+    <p class="dropcap">Ha egyenes helyett síkra vagy nagyobb altérre vetítesz, a gondolat ugyanaz, csak a $t$ helyére több szám kerül. Tedd az altér bázisvektorait egy $A$ mátrix oszlopaiba.</p>
+    <div class="formula">$$P=A\,(A^{T}A)^{-1}A^{T}$$</div>
     <figure class="fig">
       <svg viewBox="0 0 480 150" role="img" aria-label="A b vektor merőleges vetülete egy síkra: p a síkban van, r merőleges a síkra">
         <rect class="fpanel" x="14" y="20" width="452" height="122" rx="4"/><path class="fimg" d="M150 130L194 82H318L274 130Z" style="opacity:.55"/><path class="fa2" d="M194 118L256 40"/><path class="fa1" d="M194 118L256 102"/><path d="M256 44V99" style="fill:none;stroke:#3a2c1c;stroke-width:1.5;stroke-dasharray:4 3"/><path d="M256 92L247 94.4V104" style="fill:none;stroke:#3a2c1c;stroke-width:1.1"/><text class="fl" x="262" y="42">b</text><text class="fl" x="262" y="108">p = Pb</text><text class="fl" x="262" y="72">r</text><text class="fl" x="162" y="127">S</text>
       </svg>
-      <figcaption>A síkra ejtett merőleges talppontja a p. Az r a sík minden irányára merőleges.</figcaption>
+      <figcaption>A $b$-ből a síkra ejtett merőleges talppontja a $p.$ Az $r$ a sík minden irányára merőleges.</figcaption>
     </figure>
-    <p>A P mátrix két tulajdonsága: P² = P (egyszer vetíteni elég) és Pᵀ = P (szimmetrikus). Ezért P·b mindig az S-ben van, és b − P·b merőleges S-re.</p>
-    <p>P képtere maga az S, a nulla tere az S-re merőleges altér, a rangja pedig S dimenziója.</p>
-    <p><b>Példa.</b> Az előző lap egyeneséhez, az a = (3, 1) irányhoz tartozó mátrix $P=\frac1{10}\begin{pmatrix}9&3\\3&1\end{pmatrix}.$ A b = (4, 8) vektort a (6, 2) pontba viszi, ahogy kézzel is kijött. A (6, 2)-t már a helyén hagyja.</p>
-    <p class="takeaway"><b>A tanulság</b>A projekciós mátrix P az identitásból „kivágja” az S altérre eső részt.</p>
+    <p>Két tulajdonsága van, és ezekről minden vetítés fölismerhető. $P^2=P,$ mert aki már rajta van a síkon, az a helyén marad. És $P^T=P,$ mert merőlegesen vetítünk, nem ferdén.</p>
+    <p><b>Példa.</b> Az előző lap egyeneséhez $P=\frac1{10}\begin{pmatrix}9&3\\3&1\end{pmatrix}$ tartozik. A (4, 8)-at a (6, 2)-be viszi, ahogy kézzel is kijött. A (6, 2)-t már nem mozdítja.</p>
+    <p class="takeaway"><b>A maradék is vetítés</b>Az $I-P$ mátrix az $r$-et adja, vagyis a merőleges irányra vetít. A kettő együtt az egész vektor, átfedés nélkül.</p>
     <span class="folio">36</span>
   </section>
 
   <!-- ===== 37. lap (bal): 4.4 legkisebb négyzetek ===== -->
   <section class="pg chap" data-name="4.4 · Legkisebb négyzetek">
-    <p class="kicker">4.4 $\cdot $ legkisebb négyzetek</p>
+    <p class="kicker">4.4, legkisebb négyzetek</p>
     <h2>Megoldhatatlan egyenlet megoldása</h2>
-    <p class="dropcap">Ha A·x = b megoldhatatlan (b nincs az oszlopok terében), a legjobb, amit tehetünk: minimalizáljuk a hibát |A·x − b|. A megoldás a normálegyenletekből jön.</p>
-    <div class="formula">A$^T$A $\cdot $ x $=$ A$^T$b &nbsp;·&nbsp; x $=$ (A$^T$A)$^{-1}$A$^T$b</div>
+    <p class="dropcap">Négy mérésed van, és egyenest keresel hozzájuk. Négy egyenlet, két ismeretlen, pontos megoldás nincs. A $b$ nem esik bele az oszloptérbe. Vetítsd rá.</p>
+    <div class="formula">$$A^{T}A\,\hat x=A^{T}b$$</div>
     <figure class="fig">
       <svg viewBox="0 0 480 150" role="img" aria-label="Balra négy mérés és a rájuk illesztett egyenes, jobbra ugyanez mint vetítés az oszlopok terére">
         <rect class="fpanel" x="14" y="26" width="219" height="116" rx="4"/><rect class="fpanel" x="247" y="26" width="219" height="116" rx="4"/><text class="flt" x="26" y="16">NÉGY MÉRÉS, EGY EGYENES</text><text class="flt" x="259" y="16">UGYANEZ VETÍTÉSKÉNT</text><path class="fax faxa" d="M44 130H222"/><path class="fax faxa" d="M58 138V34"/><path d="M48.4 104.0L211.6 36.0" style="fill:none;stroke:#8c1d1d;stroke-width:2"/><path d="M58 110L58 100.0" style="fill:none;stroke:#3a2c1c;stroke-width:1.4;stroke-dasharray:2 2"/><circle class="fdotg" cx="58" cy="110" r="3.6"/><path d="M106 70L106 80.0" style="fill:none;stroke:#3a2c1c;stroke-width:1.4;stroke-dasharray:2 2"/><circle class="fdotg" cx="106" cy="70" r="3.6"/><path d="M154 50L154 60.0" style="fill:none;stroke:#3a2c1c;stroke-width:1.4;stroke-dasharray:2 2"/><circle class="fdotg" cx="154" cy="50" r="3.6"/><path d="M202 50L202 40.0" style="fill:none;stroke:#3a2c1c;stroke-width:1.4;stroke-dasharray:2 2"/><circle class="fdotg" cx="202" cy="50" r="3.6"/><text class="fl" x="139.6" y="96.0">y = 1,5 + t</text><path class="fimg" d="M270 130L314 82H438L394 130Z" style="opacity:.55"/><path class="fa2" d="M314 118L376 40"/><path class="fa1" d="M314 118L376 102"/><path d="M376 44V99" style="fill:none;stroke:#3a2c1c;stroke-width:1.5;stroke-dasharray:4 3"/><path d="M376 92L367 94.4V104" style="fill:none;stroke:#3a2c1c;stroke-width:1.1"/><text class="fl" x="382" y="42">b</text><text class="fl" x="382" y="108">p = Ax̂</text><text class="fl" x="382" y="72">e</text><text class="fl" x="282" y="127">C(A)</text>
       </svg>
-      <figcaption>Balra a szaggatott szakaszok a hibák. Jobbra ugyanaz a feladat: a b-hez legközelebbi elérhető pont a p.</figcaption>
+      <figcaption>Balra a szaggatott szakaszok a hibák. Jobbra ugyanez a feladat: a $b$-hez legközelebbi elérhető pont a $p.$</figcaption>
     </figure>
-    <p>A hiba vektor e = b − A·x̂ merőleges az oszlopok terére, ezért Aᵀe = 0, amiből AᵀA·x̂ = Aᵀb. Ez a normálegyenlet.</p>
-    <p>Ha az oszlopok függetlenek, AᵀA invertálható, és x̂ = (AᵀA)⁻¹Aᵀb. A b előtt álló mátrix az A pszeudoinverze.</p>
-    <p><b>Példa.</b> Négy mérés a 0., 1., 2. és 3. órában: 1, 3, 4, 4. Nincs egyenes, amely mind a négyen átmegy. Az $y=C+Dt$ egyenesre a normálegyenletek: $4C+6D=12$ és $6C+14D=23.$ A megoldás $C=1{,}5$ és $D=1.$ A négy hiba −0,5; 0,5; 0,5; −0,5, az összegük nulla.</p>
-    <p class="takeaway"><b>A tanulság</b>A legkisebb négyzetek a megoldhatatlan egyenlet legjobb megoldását adják: a hiba merőleges az oszlopok terére.</p>
+    <p>Ez a <i>normálegyenlet</i>. Azt mondja ki, hogy az $e=b-A\hat x$ hiba merőleges minden oszlopra. Ennél közelebb nem lehet jutni, a négyzetösszeg itt a legkisebb.</p>
+    <p><b>Példa.</b> A 0., 1., 2. és 3. órában 1, 3, 4 és 4 a mért érték. Az $y=C+Dt$ egyeneshez $4C+6D=12$ és $6C+14D=23$ tartozik, ebből $C=1{,}5$ és $D=1.$ A hibák −0,5; 0,5; 0,5; −0,5. Az összegük nulla, a négyzetösszegük 1.</p>
+    <p class="takeaway"><b>Amire érzékeny</b>A négyzet a nagy hibát bünteti a legjobban. Egyetlen elrontott mérés az egész egyenest maga felé húzza. Illesztés előtt nézd meg a pontokat, utána a hibákat.</p>
     <span class="folio">37</span>
   </section>
 
   <!-- ===== 38. lap (jobb): 4.5 Gram-Schmidt ===== -->
   <section class="pg chap" data-name="4.5 · Gram–Schmidt">
-    <p class="kicker">4.5 $\cdot $ Gram–Schmidt</p>
-    <h2>Ortogonális bázis készítése</h2>
-    <p class="dropcap">Ha adott néhány független vektor, a Gram–Schmidt-eljárás ortogonális (merőleges) vektorokat készít belőlük: minden új vektort vetítünk a korábbiakra, és levonjuk.</p>
+    <p class="kicker">4.5, Gram–Schmidt</p>
+    <h2>Merőleges bázis készítése</h2>
+    <p class="dropcap">Merőleges irányokkal könnyű dolgozni, mert nem zavarják egymást. Ha nem ilyeneket kaptál, csinálhatsz belőlük: mindegyikből vond ki azt, ami az előzőkben már benne van.</p>
     <div class="formula">$$u_1=v_1,\qquad u_2=v_2-\frac{v_2\cdot u_1}{u_1\cdot u_1}\,u_1$$</div>
     <figure class="fig">
       <svg viewBox="0 0 480 150" role="img" aria-label="A v2 = (4, 8) vektorból levonva a (6, 2) vetületet az u2 = (-2, 6) marad, amely merőleges az u1-re">
         <rect class="fpanel" x="14" y="8" width="452" height="134" rx="4"/><path d="M124 138.7L384 52" style="fill:none;stroke:#5f492a;stroke-width:1.5;"/><path class="fa2" d="M150 130L202 26"/><path d="M202 26L228 104" style="fill:none;stroke:#3a2c1c;stroke-width:1.5;stroke-dasharray:4 3"/><path d="M202 26L124 52" style="fill:none;stroke:#3a2c1c;stroke-width:1.5;stroke-dasharray:4 3"/><path class="fak" d="M150 130L228 104"/><path class="fa1" d="M150 130L189 117"/><path class="fa1" d="M150 130L124 52"/><path d="M158.5 127.2L155.7 118.6L147.2 121.5" style="fill:none;stroke:#3a2c1c;stroke-width:1.1"/><text class="fl" x="185" y="133" text-anchor="start">u₁</text><text class="fl" x="210" y="32" text-anchor="start">v₂ = (4, 8)</text><text class="fl" x="232" y="121" text-anchor="start">levont vetület: (6, 2)</text><text class="fl" x="116" y="54" text-anchor="end">u₂ = (−2, 6)</text>
       </svg>
-      <figcaption>A példa számaival: a v₂ vetülete kiesik, és marad az u₂, amely merőleges az u₁-re.</figcaption>
+      <figcaption>A $v_2$-ből kivonjuk az $u_1$ irányú részét. Ami marad, az $u_2,$ merőleges rá.</figcaption>
     </figure>
-    <p>A harmadik vektorból már két vetítést vonunk le, a negyedikből hármat. A kapott vektorok merőlegesek, és ugyanazt az alteret feszítik ki, mint az eredetiek. Ha mindegyiket elosztjuk a hosszával, ortonormált bázist kapunk.</p>
-    <p><b>Példa.</b> Legyen v₁ = (3, 1) és v₂ = (4, 8). Ekkor u₁ = (3, 1), a levont vetítés (6, 2), tehát u₂ = (−2, 6). Egységnyire osztva: $\frac1{\sqrt{10}}(3,1)$ és $\frac1{\sqrt{10}}(-1,3).$</p>
-    <p>A QR-felbontás ezt mátrixnyelven mondja: A = Q·R, ahol Q oszlopai ortonormáltak, R pedig felső háromszög.</p>
-    <p class="takeaway"><b>A tanulság</b>Gram–Schmidt: minden új vektorból levonjuk a korábbiakra eső vetítést; a maradék merőleges rájuk.</p>
+    <p><b>Példa.</b> $v_1=(3,1)$ és $v_2=(4,8).$ A levont vetület (6, 2), tehát $u_2=(-2,6).$ Egységnyi hosszra osztva $\frac1{\sqrt{10}}(3,1)$ és $\frac1{\sqrt{10}}(-1,3).$</p>
+    <p>A harmadik vektorból két vetületet vonsz le, a negyedikből hármat. Az altér közben nem változik, csak a leírása lesz kényelmesebb. Mátrixszal fölírva ez az $A=QR$ fölbontás: a $Q$ oszlopai az új, egységnyi irányok, az $R$ a levonásokat őrzi, és a főátlója alatt csupa nulla áll.</p>
+    <p class="takeaway"><b>Kézben jó, gépen óvatosan</b>Majdnem párhuzamos vektoroknál két közeli számot vonsz ki egymásból, és a kerekítési hiba fölnagyul. A programok ezért többnyire más úton számolják a $QR$-t.</p>
     <span class="folio">38</span>
   </section>
 
@@ -1175,22 +1167,22 @@ KV.lapok("strang", String.raw`
 
   <!-- ===== 40. lap (jobb): összefoglaló 4 ===== -->
   <section class="pg chap" data-name="Összefoglaló · 4. fejezet">
-    <p class="kicker">4. fejezet $\cdot $ összefoglaló</p>
-    <h2>Amit ebből a fejezetből magaddal viszel</h2>
+    <p class="kicker">4. fejezet, összefoglaló</p>
+    <h2>Ami ebből megmarad</h2>
     <ul class="sumlist">
-      <li><b>Skalárszorzat</b>a·b = a₁b₁ + a₂b₂. Merőlegesség, ha nulla.</li>
-      <li><b>Vetítés egyenesre</b>p = (b·a / a·a)·a; a maradék merőleges rá.</li>
-      <li><b>Vetítés altérre</b>P = A(AᵀA)⁻¹Aᵀ; P² = P, Pᵀ = P.</li>
-      <li><b>Legkisebb négyzetek</b>AᵀA·x̂ = Aᵀb; a hiba merőleges az oszlopok terére.</li>
-      <li><b>Gram–Schmidt</b>Levonjuk a korábbiakra eső vetítést; ortogonális bázist kapunk.</li>
-      <li><b>Ortogonális mátrix</b>QᵀQ = I; forgatás vagy tükrözés. A négy altér merőleges párokban áll.</li>
+      <li><b>Skalárszorzat.</b> $a\cdot b=0,$ ha a két vektor merőleges.</li>
+      <li><b>Vetítés egyenesre.</b> A legközelebbi pont. A maradék merőleges az egyenesre.</li>
+      <li><b>Vetítés altérre.</b> $P=A(A^TA)^{-1}A^T.$ Kétszer vetíteni ugyanaz, mint egyszer.</li>
+      <li><b>Legkisebb négyzetek.</b> Ha nincs pontos megoldás, a hiba legyen merőleges az oszloptérre.</li>
+      <li><b>Gram–Schmidt.</b> Vond le, ami az előző irányokban már benne van.</li>
+      <li><b>Ortogonális mátrix.</b> $Q^TQ=I.$ A hosszak és a szögek maradnak.</li>
     </ul>
     <div class="qs">
       <p class="qs-h">Gondold tovább</p>
       <ol>
-        <li>Miért nulla a (2, 1) és az (1, −2) skalárszorzata? Mi a geometriai jelentése?</li>
-        <li>Projektáld a (3, 4) vektort az (1, 0) egyenesre! Mi a maradék?</li>
-        <li>Miért lesz a legkisebb négyzetek hibája merőleges az oszlopok terére?</li>
+        <li>Keress a (2, 1)-hez olyan vektort, amely merőleges rá és ugyanolyan hosszú. Hány ilyen van?</li>
+        <li>Vetítsd a (3, 4)-et a vízszintes tengelyre. Mennyi a maradék, és mire merőleges?</li>
+        <li>A 37. lap négy hibájának összege nulla. Véletlen? Nézd meg az $A$ első oszlopát.</li>
       </ol>
     </div>
     <span class="folio">40</span>
@@ -1198,16 +1190,17 @@ KV.lapok("strang", String.raw`
 
   <!-- ===== 41. lap (bal): kísérlet útmutató 4 ===== -->
   <section class="pg chap" data-name="Kísérlet · útmutató (4. fejezet)">
-    <p class="kicker">kísérlet $\cdot $ útmutató</p>
-    <h2>Hogyan olvasd a kísérletet</h2>
-    <p class="dropcap">A következő lapon egy egyenesen keresztül vetítünk. Az arany nyíl a b vektor, a vörös a vetítés p, a szaggatott a maradék r. A csúszkákkal az egyenes iránya (θ) és a b vektor állítható.</p>
+    <p class="kicker">kísérlet, útmutató</p>
+    <h2>Mire figyelj a kísérletben?</h2>
+    <p class="dropcap">Egy vektort vetítünk egy egyenesre. Az arany nyíl a $b,$ a vörös a vetülete, a $p,$ a szaggatott a maradék $r.$ A felső csúszka az egyenest forgatja, a két alsó a $b$-t mozgatja.</p>
     <ol class="steps">
-      <li><b>Merőleges</b>θ = 45°, b = (1, −1). A b merőleges az egyenesre: a vetítés nulla, a maradék maga b.</li>
-      <li><b>Párhuzamos</b>θ = 30°, b = (2, 1). A b közel párhuzamos az egyenessel: a maradék kicsi.</li>
-      <li><b>Általános</b>θ = 20°, b = (2, 2). A vetítés és a maradék is látható; r·a = 0.</li>
-      <li><b>Ellenőrzés</b>Mozgasd b-t úgy, hogy r merőleges a-ra maradjon: a skalárszorzat mindig nulla.</li>
+      <li><b>Általános.</b> Forgasd körbe az egyenest. A vetület nő és fogy, a maradék mindig merőleges marad.</li>
+      <li><b>Merőleges.</b> A vetület nulla, a maradék maga a $b.$</li>
+      <li><b>Párhuzamos.</b> Az egyenes 30 fokos, a $b$ kb. 27. A maradék hossza csak 0,13.</li>
+      <li><b>45°.</b> A $b=(2,2)$ pontosan az egyenesen van. Nincs maradék, a vetítés nem változtat rajta.</li>
     </ol>
-    <p class="takeaway"><b>Jegyezd meg</b>A vetítés a legközelebbi pont; a maradék mindig merőleges az egyenesre.</p>
+    <p>Ha csak az egyenest forgatod, a $|p|$ és az $|r|$ egymás rovására nő. A $|p|^2+|r|^2$ minden állásban a $b$ hosszának négyzete, mert a három vektor derékszögű háromszöget zár be.</p>
+    <p class="takeaway"><b>Keresd meg</b>Állíts be egy tetszőleges $b$-t, és forgasd az egyenest, amíg a maradék a legkisebb. Éppen a $b$ irányánál fogsz megállni.</p>
     <span class="folio">41</span>
   </section>
 
@@ -1229,7 +1222,7 @@ KV.lapok("strang", String.raw`
         <div class="readout"><span>b·u $=$ <b data-dot>—</b></span><span>|p| $=$ <b data-pn>—</b></span><span>|r| $=$ <b data-rn>—</b></span></div>
       </div>
     </div>
-    <p class="demo-note">Az arany nyíl a b vektor, a vörös a vetítés p az egyenesre, a szaggatott a maradék r (merőleges az egyenesre).</p>
+    <p class="demo-note">Arany nyíl: b. Vörös: a vetülete, p. Szaggatott: a maradék, r.</p>
     <span class="folio">42</span>
   </section>
 `);

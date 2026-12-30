@@ -520,7 +520,7 @@
           } else if (res.rank === 0) {
             ctx.fillStyle = 'rgba(255,106,80,.10)';
             ctx.fillRect(x0, top, pw, ph);
-            lab(ctx, 'nulla tér = sík', x0 + pw - 8, top + 16, '#ff6a50', 11, 'right');
+            lab(ctx, 'nulltér = sík', x0 + pw - 8, top + 16, '#ff6a50', 11, 'right');
           } else {
             var ur = unit(res.row);
             lineP(extentP([-ur[0], -ur[1]]), extentP(ur), '#ffc24a', 2, [7, 4]);
@@ -532,7 +532,7 @@
             }
             var er = extentP(ur), en = extentP(un);
             lineLabelP('sortér', er, '#ffc24a');
-            lineLabelP('nulla tér', en, '#ff6a50');
+            lineLabelP('nulltér', en, '#ff6a50');
           }
           if (res.solvable && res.xp) {
             var xp = res.xp, xi = p(xp[0], xp[1]);
@@ -547,19 +547,19 @@
           if (res.rank === 2) {
             ctx.fillStyle = 'rgba(201,164,92,.16)';
             ctx.fillRect(x0, top, pw, ph);
-            lab(ctx, 'oszlopok tere = sík', x0 + pw - 8, top + 16, '#ffc24a', 11, 'right');
+            lab(ctx, 'oszloptér = sík', x0 + pw - 8, top + 16, '#ffc24a', 11, 'right');
           } else if (res.rank === 0) {
             ctx.fillStyle = 'rgba(255,106,80,.10)';
             ctx.fillRect(x0, top, pw, ph);
-            lab(ctx, 'bal-nulla tér = sík', x0 + pw - 8, top + 16, '#ff6a50', 11, 'right');
+            lab(ctx, 'bal nulltér = sík', x0 + pw - 8, top + 16, '#ff6a50', 11, 'right');
           } else {
             var uc = unit(res.col);
             lineP(extentP([-uc[0], -uc[1]]), extentP(uc), '#ffc24a', 2, [7, 4]);
             var uln = [-uc[1], uc[0]];
             lineP(extentP([-uln[0], -uln[1]]), extentP(uln), '#ff6a50', 2, [7, 4]);
             var ec = extentP(uc), el = extentP(uln);
-            lineLabelP('oszlopok tere', ec, '#ffc24a');
-            lineLabelP('bal-nulla tér', el, '#ff6a50');
+            lineLabelP('oszloptér', ec, '#ffc24a');
+            lineLabelP('bal nulltér', el, '#ff6a50');
           }
           if (res.rank > 0) {
             [[[A.a, A.c], '#b9c3dc', 'a₁'], [[A.b, A.d], '#ffc24a', 'a₂']].forEach(function (item) {

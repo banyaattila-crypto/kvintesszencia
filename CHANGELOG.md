@@ -1,5 +1,13 @@
 # Változások
 
+## v0.20.0 — A tér nyelve új szöveggel
+
+- A Strang-kötet szövege a Strogatz-kötet hangján, új mérnöki példákkal. A lapok sorrendje, az ábrák és a kísérletek működése nem változott. A 39. lap még a régi szöveggel áll.
+- Forrásmegjelölés: 5. kiadás, 2016. A 6. kiadásból csak a megoldáskötet volt meg.
+- Javítva: a 3. kísérlet útmutatója szerint a tükrözésnél a nulltér is az egész sík lett volna; a 4. kísérlet „Ellenőrzés” pontja értelmetlen volt, az útmutató nem a valódi gombokat követte; hibás névelők.
+- Egységes szóhasználat: nulltér, oszloptér.
+- Új: `teszt/szamok/strang.py`, a kötet minden kidolgozott példája újraszámolva (48 egyezés).
+
 ## v0.19.0 — A káosz rendje, 12. fejezet: Különös attraktorok. A kötet teljes.
 
 - Új fejezet tizenhat lapon: a rázott lemez mint vezérpélda, nyújtás és hajtás, a pék leképezése, a Hénon-attraktor és finomszerkezete, a Rössler-szalag, mérnöki kitérő két lapon (attraktor egyetlen mért jelből és a módszer csapdái), zaj vagy káosz, Poincaré-metszet, fraktál vonzási határ, három kidolgozott feladat, összefoglaló, kötetzáró lap, útmutató, kísérlet.
