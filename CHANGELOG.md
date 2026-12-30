@@ -1,5 +1,10 @@
 # Változások
 
+## v0.16.0 — A káosz rendje, 9. fejezet: A Lorenz-egyenletek
+
+- Új fejezet tizenhat lapon: a vízikerék mint vezérpélda, a Lorenz-egyenletek levezetése, zsugorodás, fixpontok és bifurkációk, a különös attraktor, Ljapunov-kitevő és az előrejelzés határa, mit higgy el egy szimulációnak, nyújtás és hajtogatás, Lorenz-leképezés, átmeneti káosz, szinkronizáció, három kidolgozott feladat, összefoglaló, útmutató, kísérlet.
+- Új kísérlet: *A vízikerék* (`strogatz-i`). Állítható vízhozam, ikerkerék választható kezdeti eltéréssel.
+
 ## v0.15.0 — A káosz rendje, 8. fejezet: Bifurkációk a síkon
 
 - Új fejezet tizenhat lapon: a jeges távvezeték galoppozása, a Hopf-bifurkáció szelíd és veszélyes esete, a galoppozás határsebessége (EN 1991-1-4, E.2.2), ciklusok nyereg–csomó bifurkációja, homoklin bifurkáció, a hajtott inga hiszterézise, kémiai óra, kváziperiodikus mozgás, Poincaré-leképezés, három kidolgozott feladat, összefoglaló, útmutató, kísérlet.
