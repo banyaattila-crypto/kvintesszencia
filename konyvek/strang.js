@@ -1149,7 +1149,7 @@ KV.lapok("strang", String.raw`
 
   <!-- ===== 39. lap (bal): 4.6 ortogonális mátrixok ===== -->
   <section class="pg chap" data-name="4.6 · Ortogonális mátrixok">
-    <p class="kicker">4.6 $\cdot $ ortogonális mátrixok</p>
+    <p class="kicker">4.6, ortogonális mátrixok</p>
     <h2>Forgatás és tükrözés</h2>
     <p class="dropcap">Forgass el egy vektort, vagy tükrözd: a hossza és a szögek nem változnak. A síkban ezt teszi az <i>ortogonális</i> Q mátrix. Négyzetes, oszlopai egységnyi hosszúak és merőlegesek.</p>
     <div class="formula">Q$^T$Q $=$ I &nbsp;·&nbsp; Q$^{-1}$ $=$ Q$^T$ &nbsp;·&nbsp; |Q·x| $=$ |x|</div>
@@ -1160,7 +1160,7 @@ KV.lapok("strang", String.raw`
       <figcaption>Az arany nyíl elfordul a vörösbe. A két hegy ugyanazon a körön fekszik.</figcaption>
     </figure>
     <p>A $Q=\frac15\begin{pmatrix}3&-4\\4&3\end{pmatrix}$ forgatás például az (5, 10) vektort a (−5, 10)-be viszi, a hossza marad √125. Visszafelé elég felcserélni a sorait és oszlopait: a transzponált maga az inverz.</p>
-    <p>A merőlegesség minden m soros, n oszlopos, r rangú mátrixban ott van. A négy altér két merőleges pár: a bemeneten a sorok tere és a nulla tér, a kimeneten az oszlopok tere és a bal oldali nulla tér, a transzponálté. A párok kitöltik a terüket: <span style="white-space:nowrap">$r+(n-r)=n$</span> és <span style="white-space:nowrap">$r+(m-r)=m.$</span></p>
+    <p>A merőlegesség minden m soros, n oszlopos, r rangú mátrixban ott van. A négy altér két merőleges pár: a bemeneten a sortér és a nulltér, a kimeneten az oszloptér és a bal oldali nulltér. Ez utóbbi a transzponált mátrix nulltere. A párok kitöltik a terüket: <span style="white-space:nowrap">$r+(n-r)=n$</span> és <span style="white-space:nowrap">$r+(m-r)=m.$</span></p>
     <p class="takeaway"><b>Ezért szeretik</b>Négyzetes mátrixnál a QᵀQ = I ingyen adja az inverzet, és szorzáskor a hiba sem nő meg. Általános mátrixnál a négy altér két merőleges párra bontja a teret.</p>
     <span class="folio">39</span>
   </section>
