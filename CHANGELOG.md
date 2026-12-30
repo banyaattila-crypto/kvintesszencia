@@ -1,5 +1,11 @@
 # Változások
 
+## v0.17.0 — A káosz rendje, 10. fejezet: Egydimenziós leképezések
+
+- Új fejezet tizenhat lapon: pókháló, stabilitás, az évente ívó tó (logisztikus leképezés), a pályadiagram, perióduskettőződés, a túlbuzgó szabályozó, a hármas ablak és a szakaszosság, Ljapunov-kitevő, Feigenbaum állandója és a mérések, renormálás, három kidolgozott feladat, összefoglaló, útmutató, kísérlet.
+- Új kísérlet: *A fa* (`strogatz-j`). Nyolcszor nagyítható pályadiagram, pókháló és idősor.
+- „A könyvről” lap: hat fejezet fölött tömör tartalomjegyzék, így kis ablakban sem kicsinyül a betű.
+
 ## v0.16.0 — A káosz rendje, 9. fejezet: A Lorenz-egyenletek
 
 - Új fejezet tizenhat lapon: a vízikerék mint vezérpélda, a Lorenz-egyenletek levezetése, zsugorodás, fixpontok és bifurkációk, a különös attraktor, Ljapunov-kitevő és az előrejelzés határa, mit higgy el egy szimulációnak, nyújtás és hajtogatás, Lorenz-leképezés, átmeneti káosz, szinkronizáció, három kidolgozott feladat, összefoglaló, útmutató, kísérlet.
