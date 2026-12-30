@@ -1,6 +1,6 @@
 # Állapotjelentés: v0.25.0
 
-**Dátum:** 2026-12-30 · **Élő (main):** v0.24.0 (előkészületben: v0.25.0 a `schroeder-1-mely` ágon) · https://banyaattila-crypto.github.io/kvintesszencia/
+**Dátum:** 2026-12-30 · **Élő (main):** v0.25.0 · https://banyaattila-crypto.github.io/kvintesszencia/
 
 Arculat, felépítés, szabályok, munkamenet: [PROJEKT.md](PROJEKT.md). Tesztek: [teszt/README.md](teszt/README.md).
 
@@ -65,8 +65,7 @@ Az 1–4. fejezet szövege a v0.12.1-ben kapta meg az 5. fejezet óta használt 
 
 ## Következő lépések
 
-1. A Schroeder 1. fejezet mély átdolgozásának (`v0.25.0`) jóváhagyása és élesítése.
-2. A korábbi kötetek (Strang 1–4., Strogatz 1–12.) mély, tanító átdolgozása, illetve a Schroeder 4. fejezet megírása.
+1. A korábbi kötetek (II. A tér nyelve – Strang 1–4., majd V. A káosz rendje – Strogatz 1–12.) mély, tanító átdolgozása, illetve a Schroeder 4. fejezet megírása.
 
 ## Munkarend
 
