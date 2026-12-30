@@ -6,7 +6,7 @@ Arculat, felépítés, szabályok, munkamenet: [PROJEKT.md](PROJEKT.md). Pillana
 
 | Kötet | Forrás | Alak | Állapot |
 |---|---|---|---|
-| I. A rend ára | Schroeder: Thermal Physics | szétterjedő por | 3 fejezet, 84 lap |
+| I. A rend ára | Schroeder: Thermal Physics | szétterjedő por | 3 fejezet, 102 lap |
 | II. A tér nyelve | Strang: Linear Algebra | összeadódó körök | 4 fejezet, 42 lap |
 | III. Üzenet a zajban | MacKay: Information Theory | utak A és B között | címlap és témák |
 | IV. A hajló tér | do Carmo: Differential Geometry | hajló felület | címlap és témák |

@@ -1,5 +1,11 @@
 # Változások
 
+## v0.25.0 — A rend ára, 1. fejezet mély, tanító átdolgozása
+
+- A rend ára, 1. fejezet (*Energia a hőfizikában*) teljes átdolgozása 14 lapról 32 lapra (3–34. lap) a mély, tanító felépítés szerint: hőtágulás ($\beta=3\alpha$ levezetése), az ideális gáz nyomásának mikroszkopikus levezetése falütközésekből ($P=\frac{N}{V}m\overline{v_x^2}\to\overline{K}_{\text{hal}}=\frac{3}{2}kT$), ekvipartíció és a szabadsági fokok kvantumos befagyása ($\text{H}_2$ lépcsőgörbe és kristályok $3R$ határa), Joule keverőlapát-kísérlete és az első főtétel három útja, az izotermikus integrál és az adiabatikus törvény ($TV^{2/f}=\text{áll.}$, $PV^\gamma=\text{áll.}$) teljes levezetése, $C_P-C_V=nR$, entalpia ($\text{H}_2+\frac{1}{2}\text{O}_2\to\text{H}_2\text{O}$ példával) és látens hő, Fourier-törvény és réteges fal hőellenállása, a szabad úthossz ($\ell$) és a nyomásfüggetlen gáz-hővezetés ($\lambda$) kinetikus levezetése, viszkozitás és diffúzió ($\sqrt{2Dt}$), 21 számolt ábra, 15 lépésenként megoldott feladat (köztük egy háromlépéses pumpaciklus), áttekintő táblázat, összefoglaló, útmutató és a meglévő *A dugattyú* (`schroeder-a`) kísérlet.
+- A 2. fejezet (35–68. lap) és a 3. fejezet (69–102. lap) lapszámai, belső laphivatkozásai és tartalomjegyzék-mutatói a bővítéshez igazítva (összesen 102 lap a Schroeder-kötetben).
+- Bővített független számítások: `teszt/szamok/schroeder-1.py`.
+
 ## v0.24.0 — A rend ára, 3. fejezet: Kölcsönhatások és következmények
 
 - Új, mély tanító fejezet harmincnégy lapon (51–84. lap): a három fal vezérpéldája, a hőmérséklet definíciója ($1/T=\partial S/\partial U$) és az ekvipartíció levezetése, kalorimetria és harmadik főtétel, kétállapotú paramágnes (Curie-törvény, Schottky-púp, negatív abszolút hőmérséklet, mágneses hűtés), mechanikai egyensúly és a termodinamikai azonosság ($dU=T\,dS-P\,dV$), gumiszalag mint entrópia-rugó, diffúziós egyensúly és kémiai potenciál (Sackur–Tetrode deriválás és barometrikus formula), mérnöki kitérő a hőcserélők és fojtószelepek elveszett munkateljesítményéről ($T_0\dot S$), 17 számolt ábra, 13 lépésenként megoldott feladat, összefoglaló, útmutató és kísérlet.
