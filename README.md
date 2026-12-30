@@ -8,7 +8,7 @@ Interaktív könyvsorozat: hét matematikai és fizikai alapkönyv magyar nyelv�
 | II. A tér nyelve | Strang: Linear Algebra | összeadódó körök | 4 fejezet, 42 lap |
 | III. Üzenet a zajban | MacKay: Information Theory | utak A és B között | címlap és témák |
 | IV. A hajló tér | do Carmo: Differential Geometry | hajló felület | címlap és témák |
-| V. A káosz rendje | Strogatz: Nonlinear Dynamics | Lorenz-attraktor | 7 fejezet, 104 lap |
+| V. A káosz rendje | Strogatz: Nonlinear Dynamics | Lorenz-attraktor | 8 fejezet, 120 lap |
 | VI. A szimmetria arca | Carter: Visual Group Theory | forgó gyűrűk | címlap és témák |
 | VII. A kristály belseje | Kittel: Solid State Physics | elektronpálya | címlap és témák |
 

@@ -1,5 +1,11 @@
 # Változások
 
+## v0.15.0 — A káosz rendje, 8. fejezet: Bifurkációk a síkon
+
+- Új fejezet tizenhat lapon: a jeges távvezeték galoppozása, a Hopf-bifurkáció szelíd és veszélyes esete, a galoppozás határsebessége (EN 1991-1-4, E.2.2), ciklusok nyereg–csomó bifurkációja, homoklin bifurkáció, a hajtott inga hiszterézise, kémiai óra, kváziperiodikus mozgás, Poincaré-leképezés, három kidolgozott feladat, összefoglaló, útmutató, kísérlet.
+- A négyzetes szelvény légerő-együtthatói: Parkinson és Smith (1964).
+- Új kísérlet: *Szélcsatorna* (`strogatz-h`). Állítható és önműködő szél, élő válaszgörbe két stabil ággal.
+
 ## v0.14.0 — A káosz rendje, 7. fejezet: Határciklusok
 
 - Új fejezet tizenhat lapon: a tapadva csúszás mint vezérpélda, a rángató szán hiszterézise, Bendixson-feltétel, Poincaré–Bendixson-tétel, a van der Pol-egyenlet, relaxációs rezgés, energiamérleg, két időskála, a Tacoma-híd, három kidolgozott feladat, összefoglaló, útmutató, kísérlet.
