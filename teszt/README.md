@@ -29,3 +29,5 @@ Amit ezek nem mondanak meg: szép-e a lap, érthető-e a szöveg, és helyes-e a
 A `szamok/fejezet-NN` a Strogatz-kötet adott fejezetének számait állítja elő, az oldal kódjától függetlenül. Kiírják az értékeket; a szöveggel való összevetés kézi munka. A `07b` a 7. fejezet kiegészítése. Az 1. és a 2. fejezeté Node-dal fut, a többi Pythonnal. A 6. fejezeté nagyjából egy, a 12. fejezeté másfél percig fut, a többi fél percen belül kész.
 
 A Strang-kötet példáit a `szamok/strang.py` számolja újra. Ez össze is veti őket a várt értékkel, és eltérésnél hibával leáll.
+
+A Schroeder-kötet 1. fejezetének számait a `szamok/schroeder-1.py` számolja ki.

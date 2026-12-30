@@ -6,7 +6,7 @@ Arculat, felépítés, szabályok, munkamenet: [PROJEKT.md](PROJEKT.md). Pillana
 
 | Kötet | Forrás | Alak | Állapot |
 |---|---|---|---|
-| I. A rend ára | Schroeder: Thermal Physics | szétterjedő por | címlap és témák |
+| I. A rend ára | Schroeder: Thermal Physics | szétterjedő por | 1 fejezet, 16 lap |
 | II. A tér nyelve | Strang: Linear Algebra | összeadódó körök | 4 fejezet, 42 lap |
 | III. Üzenet a zajban | MacKay: Information Theory | utak A és B között | címlap és témák |
 | IV. A hajló tér | do Carmo: Differential Geometry | hajló felület | címlap és témák |
@@ -24,10 +24,12 @@ assets/sarkany.js    a sárkány leírása (SVG és részecskék)
 assets/kv.js         könyvnyitás, lapozó, útvonalak, kísérletek alapja
 assets/fo.css        főoldal (sötét)
 assets/kv.css        borító és olvasó (papír)
-assets/demo-01.js    a Strang-kötet kísérletei
-assets/abra.js       közös segédek a számolt ábrákhoz
+assets/demo-01.js         a Strang-kötet kísérletei
+assets/demo-schroeder-1.js  a Schroeder-kötet 1. fejezetének kísérlete
+assets/abra.js            közös segédek a számolt ábrákhoz
 assets/demo-strogatz*.js  a Strogatz-kötet kísérletei, fejezetenként
-konyvek/strang.js    a Strang-kötet lapjai
+konyvek/schroeder.js      a Schroeder-kötet lapjai
+konyvek/strang.js         a Strang-kötet lapjai
 konyvek/strogatz*.js a Strogatz-kötet lapjai fejezetenként, az ábrákat betöltéskor számolja
 teszt/               lapellenőrzés, kísérletek próbája, független számítások (a weboldalhoz nem kell)
 ```

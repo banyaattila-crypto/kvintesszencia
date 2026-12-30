@@ -1,5 +1,11 @@
 # Változások
 
+## v0.21.0 — A rend ára, 1. fejezet: Energia a hőfizikában
+
+- Új fejezet tizennégy lapon (3–16. lap): a forró kerékpárpumpa mint vezérpélda, termikus egyensúly és Kelvin-skála, az ideális gáz és a molekulasebesség, szabadsági fokok és ekvipartíció, az első főtétel három útja, izotermikus és adiabatikus összenyomás, hőkapacitás és entalpia, látens hő és a víz melegítési görbéje, mérnöki kitérő a hővezetésről és fal-hőszigetelésről, a szállítás három arca (diffúzió), három kidolgozott feladat, összefoglaló, útmutató és kísérlet.
+- Új kísérlet: *A dugattyú* (`schroeder-a`). Mozgó dugattyús henger és élő P–V diagram öt folyamattal (izotermikus, adiabatikus, állandó térfogat, állandó nyomás, körfolyamat), állítható térfogattal, melegítéssel és szabadsági fokkal.
+- Új: `teszt/szamok/schroeder-1.py`, a fejezet minden számított értékének független ellenőrzése.
+
 ## v0.20.0 — A tér nyelve új szöveggel
 
 - A Strang-kötet szövege a Strogatz-kötet hangján, új mérnöki példákkal. A lapok sorrendje, az ábrák és a kísérletek működése nem változott. A 39. lap szövegét az `agy` CLI írta át, külön ágon.
