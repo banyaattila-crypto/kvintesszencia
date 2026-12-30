@@ -20,7 +20,7 @@ A hét kötetből kettőnek vannak kész fejezetei, összesen 194 lappal és 14 
 
 | Fejezet | Lapok | Vezérpélda | Kísérlet | Verzió |
 |---|---|---|---|---|
-| 1. Áttekintés | 3–14 | inga | két inga, valódi és kis szögű | v0.8.0 |
+| 1. Áttekintés | 3–14 | inga | Az inga két arca | v0.8.0 |
 | 2. Áramlások az egyenesen | 15–28 | tartály, pontyos tó | Formáld az áramlást! | v0.9.0 |
 | 3. Bifurkációk | 29–44 | nyomott rúd, átpattanó ív | Terheld meg! | v0.10.0 |
 | 4. Áramlások a körön | 45–58 | szentjánosbogarak | Az összehangolódó rét | v0.11.0 |
