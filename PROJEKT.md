@@ -107,7 +107,7 @@ Az 1. fejezet 12 lapos, a többi 14 vagy 16.
 ## 7. Számok, ábrák, kísérletek
 
 - Minden számot, amely a szövegben eredményként szerepel, külön program is kiszámol (`teszt/szamok/`). A Strang-kötethez ilyen még nem készült.
-- Az ábrák betöltéskor, a képletből számolódnak. Kézzel rajzolt „kb. ilyen” görbe nincs.
+- Az ábrák betöltéskor, a képletből számolódnak. Kézzel rajzolt „kb. ilyen” görbe nincs. Egy kivétel van: a 177. lap vonzási képe előre kiszámolt bittérkép, mert betöltéskor túl sokáig tartana. A programja: `teszt/szamok/fejezet-12.py --kep`.
 - A példaadat legyen példaként megjelölve. Történeti vagy szabványadat csak forrásból kerülhet be; ami nincs ellenőrizve, az a STATUS_REPORT „Nem ellenőrizve” listájára kerül.
 - Szabványnál szerepeljen a szám és a szakasz vagy a táblázat.
 - Ábraméret: `viewBox` 480×150. Vörös a főszereplő, arany a mellékszereplő, teli kör a stabil, üres kör az instabil fixpont.

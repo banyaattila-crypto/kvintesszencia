@@ -16,8 +16,8 @@ A lapokat a tesztek a repó fájljaiból szolgálják ki, a KaTeX és a betűk a
 
 | Program | Mit néz | Idő |
 |---|---|---|
-| `lapok.py [kötet …]` | minden kész lap három ablakméretben és mobilnézetben: kifér-e, mennyire kicsinyül, van-e hibás képlet vagy JavaScript-hiba | kb. 5 perc |
-| `kiserletek.py [kötet …]` | minden kísérlet elindul, rajzol, a gombjai és csúszkái nem okoznak hibát | kb. 2 perc |
+| `lapok.py [kötet …]` | minden kész lap három ablakméretben és mobilnézetben: kifér-e, mennyire kicsinyül, van-e hibás képlet vagy JavaScript-hiba | kb. 7 perc |
+| `kiserletek.py [kötet …]` | minden kísérlet elindul, rajzol, a gombjai és csúszkái nem okoznak hibát | kb. 3 perc |
 | `kepek.py kötet tól ig [szélesség magasság]` | képernyőképek a `teszt/kepek` mappába, átnézéshez | terjedelmenként 2 s |
 
 Az első kettő 0 kilépési kóddal végez, ha nincs hiba.
@@ -26,6 +26,6 @@ Amit ezek nem mondanak meg: szép-e a lap, érthető-e a szöveg, és helyes-e a
 
 ## Számítások
 
-A `szamok/fejezet-NN` a Strogatz-kötet adott fejezetének számait állítja elő, az oldal kódjától függetlenül. Kiírják az értékeket; a szöveggel való összevetés kézi munka. A `07b` a 7. fejezet kiegészítése. Az 1. és a 2. fejezeté Node-dal fut, a többi Pythonnal. A 6. fejezeté nagyjából egy percig fut, a többi fél percen belül kész.
+A `szamok/fejezet-NN` a Strogatz-kötet adott fejezetének számait állítja elő, az oldal kódjától függetlenül. Kiírják az értékeket; a szöveggel való összevetés kézi munka. A `07b` a 7. fejezet kiegészítése. Az 1. és a 2. fejezeté Node-dal fut, a többi Pythonnal. A 6. fejezeté nagyjából egy, a 12. fejezeté másfél percig fut, a többi fél percen belül kész.
 
 A Strang-kötethez nincs ilyen program.

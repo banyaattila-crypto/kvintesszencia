@@ -1,5 +1,10 @@
 # Változások
 
+## v0.19.0 — A káosz rendje, 12. fejezet: Különös attraktorok. A kötet teljes.
+
+- Új fejezet tizenhat lapon: a rázott lemez mint vezérpélda, nyújtás és hajtás, a pék leképezése, a Hénon-attraktor és finomszerkezete, a Rössler-szalag, mérnöki kitérő két lapon (attraktor egyetlen mért jelből és a módszer csapdái), zaj vagy káosz, Poincaré-metszet, fraktál vonzási határ, három kidolgozott feladat, összefoglaló, kötetzáró lap, útmutató, kísérlet.
+- Új kísérlet: *A rázott lemez* (`strogatz-l`). Mozgó lemez, metszet, fokozatosan kirajzolódó vonzási kép, ikerlemez.
+
 ## Átadás (2026-12-30, a weboldal nem változott)
 
 - Új: `AGENTS.md`, rövid útmutató kódoló ágenseknek: mit olvassanak el, mit nem szabad, milyen tesztet futtassanak.
