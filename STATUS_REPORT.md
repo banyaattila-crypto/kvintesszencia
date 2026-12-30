@@ -2,6 +2,8 @@
 
 **Dátum:** 2026-12-30 · **Élő (main):** v0.17.0 · https://banyaattila-crypto.github.io/kvintesszencia/
 
+Arculat, felépítés, szabályok, munkamenet: [PROJEKT.md](PROJEKT.md). Tesztek: [teszt/README.md](teszt/README.md).
+
 ## Összkép
 
 A hét kötetből kettőnek vannak kész fejezetei, összesen 194 lappal és 14 interaktív kísérlettel. A Strogatz-kötet 12 fejezetéből 10 kész. A másik öt kötetnek címlapja és témalistája van.
@@ -36,9 +38,14 @@ Az 1–4. fejezet szövege a v0.12.1-ben kapta meg az 5. fejezet óta használt 
 ## Ellenőrizve
 
 - A Strogatz-kötet lapjai 1440×860, 1536×695 és 1920×1080 ablakban kiférnek. Kis ablakban a sűrűbb lapok arányosan kicsinyülnek.
-- Mobilnézetben (390×844, szimulált) nincs vízszintes túlcsordulás. KaTeX-hiba nincs.
+- Mobilnézetben (390×844, szimulált) a lap nem csúszik oldalra. Hat lapon egy-egy széles képlet a saját dobozában görgethető (6.3, 7.1, 7.6, 9.1, 9.2, 10.7). Hibás képlet nincs.
+- Mind a 14 kísérlet elindul, rajzol, a gombjai és csúszkái nem okoznak hibát.
 - A szövegben szereplő számított értékeket külön program is kiszámolta. A kísérletek kijelzett értékeit a képletekkel összevetettük.
 - Élesítés után minden verzióból néhány lapot Chrome-ban, az élő oldalon is megnéztünk.
+
+## Ismert hiba
+
+- Közvetlen linkkel megnyitott lapon a méretezés néha a betűk letöltése előtt fut le. Ilyenkor a szöveg alja néhány képponttal rácsúszhat a lapszámra. Eddig két lapon láttuk (Strang 31. és 39.), 1536×695-ös ablakban. Lapozáskor nem fordult elő.
 
 ## Nem ellenőrizve
 

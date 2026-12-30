@@ -1,5 +1,10 @@
 # Változások
 
+## Dokumentáció (2026-12-30, a weboldal nem változott)
+
+- Új: `PROJEKT.md`, a projekt kézikönyve: döntések, arculat, felépítés, fejezetrecept, szövegstílus, munkamenet.
+- Új: `teszt/` mappa lapellenőrzővel, kísérletpróbával, képernyőkép-készítővel és a Strogatz-kötet 1–10. fejezetének független számításaival.
+
 ## v0.17.0 — A káosz rendje, 10. fejezet: Egydimenziós leképezések
 
 - Új fejezet tizenhat lapon: pókháló, stabilitás, az évente ívó tó (logisztikus leképezés), a pályadiagram, perióduskettőződés, a túlbuzgó szabályozó, a hármas ablak és a szakaszosság, Ljapunov-kitevő, Feigenbaum állandója és a mérések, renormálás, három kidolgozott feladat, összefoglaló, útmutató, kísérlet.

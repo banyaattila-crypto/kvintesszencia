@@ -2,6 +2,8 @@
 
 Interaktív könyvsorozat: hét matematikai és fizikai alapkönyv magyar nyelvű, lapozható feldolgozása. Statikus oldal, build lépés nélkül.
 
+Arculat, felépítés, szabályok, munkamenet: [PROJEKT.md](PROJEKT.md). Pillanatnyi állás: [STATUS_REPORT.md](STATUS_REPORT.md).
+
 | Kötet | Forrás | Alak | Állapot |
 |---|---|---|---|
 | I. A rend ára | Schroeder: Thermal Physics | szétterjedő por | címlap és témák |
@@ -27,6 +29,7 @@ assets/abra.js       közös segédek a számolt ábrákhoz
 assets/demo-strogatz*.js  a Strogatz-kötet kísérletei, fejezetenként
 konyvek/strang.js    a Strang-kötet lapjai
 konyvek/strogatz*.js a Strogatz-kötet lapjai fejezetenként, az ábrákat betöltéskor számolja
+teszt/               lapellenőrzés, kísérletek próbája, független számítások (a weboldalhoz nem kell)
 ```
 
 ## Új kötet lapjai

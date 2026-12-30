@@ -1,0 +1,12 @@
+{
+  "name": "kvintesszencia-teszt",
+  "private": true,
+  "description": "A böngészős tesztek helyi KaTeX- és betűcsomagjai",
+  "dependencies": {
+    "@fontsource/cinzel": "^5",
+    "@fontsource/eb-garamond": "^5",
+    "@fontsource/jetbrains-mono": "^5",
+    "@fontsource/libre-caslon-display": "^5",
+    "katex": "0.16.9"
+  }
+}
