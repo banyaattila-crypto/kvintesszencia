@@ -1,16 +1,16 @@
-# Állapotjelentés: v0.23.0
+# Állapotjelentés: v0.24.0
 
-**Dátum:** 2026-12-30 · **Élő (main):** v0.23.0 · https://banyaattila-crypto.github.io/kvintesszencia/
+**Dátum:** 2026-12-30 · **Élő (main):** v0.23.0 (előkészületben: v0.24.0 a `schroeder-3` ágon) · https://banyaattila-crypto.github.io/kvintesszencia/
 
 Arculat, felépítés, szabályok, munkamenet: [PROJEKT.md](PROJEKT.md). Tesztek: [teszt/README.md](teszt/README.md).
 
 ## Összkép
 
-A hét kötetből háromnak vannak kész fejezetei, összesen 274 lappal és 18 interaktív kísérlettel. A Strogatz-kötet mind a 12 fejezete kész. A másik négy kötetnek címlapja és témalistája van.
+A hét kötetből háromnak vannak kész fejezetei, összesen 308 lappal és 19 interaktív kísérlettel. A Strogatz-kötet mind a 12 fejezete kész. A másik négy kötetnek címlapja és témalistája van.
 
 | Kötet | Kész | Hátravan |
 |---|---|---|
-| I. A rend ára (Schroeder) | 2 fejezet, 50 lap, 2 kísérlet (2. fej. mély tanító) | 1. fejezet átdolgozása, további 6 fejezet |
+| I. A rend ára (Schroeder) | 3 fejezet, 84 lap, 3 kísérlet (2–3. fej. mély tanító) | 1. fejezet átdolgozása, további 5 fejezet |
 | II. A tér nyelve (Strang) | 4 fejezet, 42 lap, 4 kísérlet | mély tanító átdolgozás, további fejezetek |
 | III. Üzenet a zajban (MacKay) | címlap, témák | minden fejezet |
 | IV. A hajló tér (do Carmo) | címlap, témák | minden fejezet |
@@ -43,7 +43,7 @@ Az 1–4. fejezet szövege a v0.12.1-ben kapta meg az 5. fejezet óta használt 
 
 - A Strogatz-kötet lapjai 1440×860, 1536×695 és 1920×1080 ablakban kiférnek. Kis ablakban a sűrűbb lapok arányosan kicsinyülnek.
 - Mobilnézetben (390×844, szimulált) a lap nem csúszik oldalra. Hat lapon egy-egy széles képlet a saját dobozában görgethető (6.3, 7.1, 7.6, 9.1, 9.2, 10.7). Hibás képlet nincs.
-- Mind a 18 kísérlet elindul, rajzol, a gombjai és csúszkái nem okoznak hibát.
+- Mind a 19 kísérlet elindul, rajzol, a gombjai és csúszkái nem okoznak hibát.
 - A szövegben szereplő számított értékeket külön program is kiszámolta. A kísérletek kijelzett értékeit a képletekkel összevetettük.
 - Élesítés után minden verzióból néhány lapot Chrome-ban, az élő oldalon is megnéztünk.
 
@@ -57,6 +57,7 @@ Az 1–4. fejezet szövege a v0.12.1-ben kapta meg az 5. fejezet óta használt 
 - A 10. fejezet Feigenbaum-mérései a forráskönyv táblázatából valók, nem az eredeti cikkekből.
 - A Schroeder 1. fejezetben a víz és diffúzió adatai a forráskönyvvel (1.6–1.7) egyeztetve; az olvadás- és forráshő kerekítése 0,1–0,3%-ban tér el (334/2257 vs. 333/2260 kJ/kg). Az acél hőtágulása és a fal hővezetési tényezői példaadatként szerepelnek.
 - A Schroeder 2. fejezetben Maxwell démona 1867-es évszáma a forráskönyvből (76. oldal) való, külön történeti forrásból nincs ellenőrizve.
+- A Schroeder 3. fejezetben a Curie-törvény 1895-ös évszáma történeti adat, külön forrásból nincs ellenőrizve; a Gouy–Stodola-tétel levezetése a 4. fejezetre van hagyva.
 
 ## Nyitott döntések
 
@@ -64,8 +65,8 @@ Az 1–4. fejezet szövege a v0.12.1-ben kapta meg az 5. fejezet óta használt 
 
 ## Következő lépések
 
-1. A Schroeder 2. fejezet mély, tanító mintájának jóváhagyása és élesítése.
-2. A korábbi fejezetek (Schroeder 1., Strang 1–4., Strogatz 1–12.) fokozatos átdolgozása és az új fejezetek megírása az új, mély tanító recept szerint.
+1. A Schroeder 3. fejezet jóváhagyása és élesítése.
+2. A Schroeder 1. fejezet mély, tanító átdolgozása, majd a korábbi kötetek (Strang, Strogatz) átdolgozása.
 
 ## Munkarend
 

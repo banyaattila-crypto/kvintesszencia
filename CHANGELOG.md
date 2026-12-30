@@ -1,5 +1,11 @@
 # Változások
 
+## v0.24.0 — A rend ára, 3. fejezet: Kölcsönhatások és következmények
+
+- Új, mély tanító fejezet harmincnégy lapon (51–84. lap): a három fal vezérpéldája, a hőmérséklet definíciója ($1/T=\partial S/\partial U$) és az ekvipartíció levezetése, kalorimetria és harmadik főtétel, kétállapotú paramágnes (Curie-törvény, Schottky-púp, negatív abszolút hőmérséklet, mágneses hűtés), mechanikai egyensúly és a termodinamikai azonosság ($dU=T\,dS-P\,dV$), gumiszalag mint entrópia-rugó, diffúziós egyensúly és kémiai potenciál (Sackur–Tetrode deriválás és barometrikus formula), mérnöki kitérő a hőcserélők és fojtószelepek elveszett munkateljesítményéről ($T_0\dot S$), 17 számolt ábra, 13 lépésenként megoldott feladat, összefoglaló, útmutató és kísérlet.
+- Új kísérlet: *A paramágnes* (`schroeder-c`). Elemi mágnesek rácsa, élő $S(U)$ görbe mozgó $1/T$ érintővel (negatív abszolút hőmérséklettel!), kapcsolható Schottky-hőkapacitás és mágnesezettség nézet, mágneses hűtés.
+- Új: `teszt/szamok/schroeder-3.py`, a 3. fejezet minden számított értékének független ellenőrzése.
+
 ## v0.23.0 — Mély, tanító felépítés: új fejezetrecept és a Schroeder 2. fejezet átdolgozása
 
 - Új tanító alapelv a `PROJEKT.md` (6. és 8. pont) és az `AGENTS.md` fájlban: elengedtük a 12–16 lapos korlátot; minden elméleti blokk az alapoktól épül fel, levezetésekkel, több számolt ábrával és blokkonként lépésenként megoldott feladatokkal.

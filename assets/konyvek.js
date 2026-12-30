@@ -7,7 +7,7 @@ const KONYVEK=[
  eq:TEX`S=k\,\ln\Omega`,felirat:'Szétterjedő szemcsék: a szórás az idő gyökével nő',
  lead:'Miért hűl ki a kávé, és miért nem melegszik vissza magától? A hőtan mögött számolás áll: a világ abba az állapotba jut, amelyik a legtöbbféleképpen valósulhat meg.',
  mondat:'A rendezetlenség nem erő. Egyszerűen sokkal többféle.',cimkek:['Entrópia','Hőmérséklet','Szabadenergia','Boltzmann-tényező','Kvantumstatisztika'],
- tema:['Energia a hőfizikában','A második főtétel','Kölcsönhatások és következmények','Hőerőgépek és hűtőgépek','Szabadenergia és kémiai termodinamika','Boltzmann-statisztika','Kvantumstatisztika','Kölcsönható részecskék rendszerei'],kesz:[['Energia a hőfizikában',1],['A második főtétel',8]],lapszam:50},
+ tema:['Energia a hőfizikában','A második főtétel','Kölcsönhatások és következmények','Hőerőgépek és hűtőgépek','Szabadenergia és kémiai termodinamika','Boltzmann-statisztika','Kvantumstatisztika','Kölcsönható részecskék rendszerei'],kesz:[['Energia a hőfizikában',1],['A második főtétel',8],['Kölcsönhatások és következmények',25]],lapszam:84},
 {id:'strang',alak:2,cim:'A tér nyelve',targy:'Lineáris algebra',szerzo:'Gilbert Strang',eredeti:'Introduction to Linear Algebra',forras:'5. kiadás, Wellesley–Cambridge Press, 2016',gerinc:'#8c1d1d',
  eq:TEX`A\,v=\lambda\,v`,felirat:'Három forgó kör összege, egyre több felhanggal',
  lead:'Négy szám, amely elmozdítja az egész síkot. A mátrix nem táblázat, hanem mozgás, és minden mozgásnak vannak irányai, amelyek megmaradnak.',
