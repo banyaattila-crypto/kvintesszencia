@@ -1,5 +1,10 @@
 # Változások
 
+## v0.18.0 — A káosz rendje, 11. fejezet: Fraktálok
+
+- Új fejezet tizennégy lapon: a part hossza, Richardson adatai, megszámlálható és megszámlálhatatlan, Cantor-halmaz, hasonlósági dimenzió, dobozszámlálás, mérnöki kitérő a mért adatból számolt dimenzió csapdáiról és a törésfelületről, korrelációs dimenzió, a tó a káosz küszöbén, három kidolgozott feladat, összefoglaló, útmutató, kísérlet.
+- Új kísérlet: *Dobozolj!* (`strogatz-k`). Öt kész alakzat vagy saját rajz, állítható rács és illesztési tartomány.
+
 ## v0.17.1 — Lapméretezés közvetlen linknél
 
 - Javítva: közvetlen linkkel megnyitott lapon a szöveg alja néha rácsúszott a lapszámra, mert a méretezés a betűk letöltése előtt futott le. A lap most a betűk megérkezése után újra beáll.

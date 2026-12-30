@@ -1,12 +1,12 @@
-# Állapotjelentés: v0.17.1
+# Állapotjelentés: v0.18.0
 
-**Dátum:** 2026-12-30 · **Élő (main):** v0.17.1 · https://banyaattila-crypto.github.io/kvintesszencia/
+**Dátum:** 2026-12-30 · **Élő (main):** v0.17.1, a v0.18.0 jóváhagyásra vár · https://banyaattila-crypto.github.io/kvintesszencia/
 
 Arculat, felépítés, szabályok, munkamenet: [PROJEKT.md](PROJEKT.md). Tesztek: [teszt/README.md](teszt/README.md).
 
 ## Összkép
 
-A hét kötetből kettőnek vannak kész fejezetei, összesen 194 lappal és 14 interaktív kísérlettel. A Strogatz-kötet 12 fejezetéből 10 kész. A másik öt kötetnek címlapja és témalistája van.
+A hét kötetből kettőnek vannak kész fejezetei, összesen 208 lappal és 15 interaktív kísérlettel. A Strogatz-kötet 12 fejezetéből 11 kész. A másik öt kötetnek címlapja és témalistája van.
 
 | Kötet | Kész | Hátravan |
 |---|---|---|
@@ -14,7 +14,7 @@ A hét kötetből kettőnek vannak kész fejezetei, összesen 194 lappal és 14 
 | II. A tér nyelve (Strang) | 4 fejezet, 42 lap, 4 kísérlet | további fejezetek, az új szövegstílus |
 | III. Üzenet a zajban (MacKay) | címlap, témák | minden fejezet |
 | IV. A hajló tér (do Carmo) | címlap, témák | minden fejezet |
-| V. A káosz rendje (Strogatz) | 10 fejezet, 152 lap, 10 kísérlet | 11. Fraktálok, 12. Különös attraktorok |
+| V. A káosz rendje (Strogatz) | 11 fejezet, 166 lap, 11 kísérlet | 12. Különös attraktorok |
 | VI. A szimmetria arca (Carter) | címlap, témák | minden fejezet |
 | VII. A kristály belseje (Kittel) | címlap, témák | minden fejezet |
 
@@ -32,6 +32,7 @@ A hét kötetből kettőnek vannak kész fejezetei, összesen 194 lappal és 14 
 | 8. Bifurkációk a síkon | 105–120 | jeges távvezeték | Szélcsatorna | v0.15.0 |
 | 9. A Lorenz-egyenletek | 121–136 | vízikerék | A vízikerék | v0.16.0 |
 | 10. Egydimenziós leképezések | 137–152 | évente ívó tó | A fa | v0.17.0 |
+| 11. Fraktálok | 153–166 | partvonal | Dobozolj! | v0.18.0 |
 
 Az 1–4. fejezet szövege a v0.12.1-ben kapta meg az 5. fejezet óta használt stílust.
 
@@ -39,7 +40,7 @@ Az 1–4. fejezet szövege a v0.12.1-ben kapta meg az 5. fejezet óta használt 
 
 - A Strogatz-kötet lapjai 1440×860, 1536×695 és 1920×1080 ablakban kiférnek. Kis ablakban a sűrűbb lapok arányosan kicsinyülnek.
 - Mobilnézetben (390×844, szimulált) a lap nem csúszik oldalra. Hat lapon egy-egy széles képlet a saját dobozában görgethető (6.3, 7.1, 7.6, 9.1, 9.2, 10.7). Hibás képlet nincs.
-- Mind a 14 kísérlet elindul, rajzol, a gombjai és csúszkái nem okoznak hibát.
+- Mind a 15 kísérlet elindul, rajzol, a gombjai és csúszkái nem okoznak hibát.
 - A szövegben szereplő számított értékeket külön program is kiszámolta. A kísérletek kijelzett értékeit a képletekkel összevetettük.
 - Élesítés után minden verzióból néhány lapot Chrome-ban, az élő oldalon is megnéztünk.
 
@@ -48,6 +49,7 @@ Az 1–4. fejezet szövege a v0.12.1-ben kapta meg az 5. fejezet óta használt 
 - Safari, valódi telefon, képernyőolvasó.
 - A 8. fejezet négyzetes szelvényének légerő-együtthatói (Parkinson és Smith, 1964) későbbi tanulmányból származnak, az eredeti cikk teljes szövegét nem láttuk.
 - A 9. fejezet történeti adatai (Lorenz 1961, Malkus kereke, Pecora és Carroll 1990) és a 10. fejezeté (May 1976, Feigenbaum 1975, Li és Yorke 1975, Sarkovszkij 1964) külön forrásból nincsenek ellenőrizve.
+- A 11. fejezetben Richardson partadatai Mandelbrot 1967-es cikkéből és a Yale oktatóanyagából, a törésfelület és az 1998-as fraktáláttekintés állításai a cikkek kivonatából valók; a teljes cikkeket nem láttuk. A korrelációs dimenziók (2,05 és 0,500) és a 0,538 a forráskönyvből származnak, a saját számítás 2,02-t, 0,496-ot és 0,52-t ad.
 - A 10. fejezet Feigenbaum-mérései a forráskönyv táblázatából valók, nem az eredeti cikkekből.
 
 ## Nyitott döntések
@@ -58,9 +60,8 @@ Az 1–4. fejezet szövege a v0.12.1-ben kapta meg az 5. fejezet óta használt 
 
 ## Következő lépések
 
-1. Strogatz 11. fejezet: Fraktálok.
-2. Strogatz 12. fejezet: Különös attraktorok. Ezzel a kötet kész.
-3. A nyitott döntések lezárása, majd a következő kötet kiválasztása.
+1. Strogatz 12. fejezet: Különös attraktorok. Ezzel a kötet kész.
+2. A nyitott döntések lezárása, majd a következő kötet kiválasztása.
 
 ## Munkarend
 
