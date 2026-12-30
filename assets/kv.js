@@ -1,7 +1,7 @@
 'use strict';
 /* Kvintesszencia: főoldal (porfelhő), könyvnyitás, lapozható olvasó. */
 {const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],REDUCED=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const VERZIO='0.22.0',ROM=['I','II','III','IV','V','VI','VII'],p2=n=>String(n).padStart(2,'0');
+const VERZIO='0.23.0',ROM=['I','II','III','IV','V','VI','VII'],p2=n=>String(n).padStart(2,'0');
 const KV=window.KV={VERZIO,colors:{ink:'#f6f1e7',mut:'#b9c3dc',gold:'#ffc24a',gold2:'#ffc24a',seal:'#ff6a50',paper:'#0a0c12'},isMobile:()=>matchMedia('(max-width:820px)').matches};
 const PECSET=(c='#8c1d1d',cls='')=>`<svg class="pecset ${cls}" viewBox="0 0 50 50" aria-hidden="true"><path d="M25 3c4 0 6 2 9 2s8-1 9 3-2 5-2 8 3 5 3 9-3 5-3 9 1 7-3 9-5-1-9 1-5 4-9 4-5-3-9-4-5 2-9-1-2-5-2-9-3-5-3-9 3-5 3-9-1-5 2-8 5 1 9-2 5-3 8-3z" fill="${c}"/><path d="M12 13c5-5 13-7 21-5" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.6" stroke-linecap="round"/><circle cx="25" cy="25" r="15.5" fill="none" stroke="#f3dcb4" stroke-opacity=".75"/><text x="25" y="31" text-anchor="middle" font-family="Cinzel,serif" font-size="17" font-weight="600" fill="#f7e8cf">Q</text></svg>`;
 const DISZ='<svg class="disz" viewBox="0 0 220 12" fill="none" aria-hidden="true"><path d="M0 6h92M128 6h92" stroke="currentColor"/><path d="M110 1l6 5-6 5-6-5z" fill="currentColor"/><path d="M97 6h4M119 6h4" stroke="currentColor" stroke-width="2"/></svg>';

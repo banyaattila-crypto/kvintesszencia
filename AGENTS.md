@@ -6,7 +6,7 @@ Kvintesszencia: magyar nyelvű interaktív könyvsorozat, statikus weboldal, bui
 
 1. `PROJEKT.md`: lezárt döntések, arculat, fejezetrecept, szövegstílus, munkamenet. Ez kötelező.
 2. `STATUS_REPORT.md`: hol tart a munka, mi nyitott, mi nincs ellenőrizve.
-3. Lapíráshoz a legutóbbi kész fejezet (`konyvek/strogatz-*.js`) és a hozzá tartozó kísérlet (`assets/demo-strogatz-*.js`). Ez a minta.
+3. Lapíráshoz a legutóbbi mély, tanító fejezet (`konyvek/schroeder-2.js`) és a hozzá tartozó kísérlet (`assets/demo-schroeder-2.js`). Minden elméleti blokk alapoktól épüljön fel (levezetés, több számolt ábra, lépésenkénti feladatok; lásd `PROJEKT.md` 6. és 8. pont).
 
 ## Tilos
 

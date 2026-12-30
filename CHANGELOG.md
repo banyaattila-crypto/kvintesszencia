@@ -1,5 +1,11 @@
 # Változások
 
+## v0.23.0 — Mély, tanító felépítés: új fejezetrecept és a Schroeder 2. fejezet átdolgozása
+
+- Új tanító alapelv a `PROJEKT.md` (6. és 8. pont) és az `AGENTS.md` fájlban: elengedtük a 12–16 lapos korlátot; minden elméleti blokk az alapoktól épül fel, levezetésekkel, több számolt ábrával és blokkonként lépésenként megoldott feladatokkal.
+- A rend ára, 2. fejezet (*A második főtétel*) teljes átdolgozása 16 lapról 34 lapra (17–50. lap): levezetett binomiális és Einstein-képlet, integrálos Stirling-levezetés a háromszög-csücskökkel, a nagy/kis energiás Einstein-határesetek és a Gauss-csúcs levezetése, fázistér és $3N$-dimenziós impulzusgömb, a Sackur–Tetrode-egyenlet, a keveredési entrópia és a Gibbs-paradoxon teljes levezetése, 22 egyedi számolt ábra és 13 lépésenként megoldott feladat.
+- Bővített független számítások: `teszt/szamok/schroeder-2.py`.
+
 ## v0.22.0 — A rend ára, 2. fejezet: A második főtétel
 
 - Új fejezet tizenhat lapon (17–32. lap): a két összetett fémkocka vezérpéldája, kétállapotú rendszerek (érmék, paramágnes), Einstein-féle szilárdtest, kölcsönható rendszerek és a statisztikus mechanika alaptétele, Stirling képlete és a multiplicitási csúcs élessége, az ideális gáz multiplicitása, az entrópia ($S=k\ln\Omega$), Sackur–Tetrode-egyenlet és szabad tágulás, keveredési entrópia és Gibbs-paradoxon, reverzibilis és irreverzibilis folyamatok, mérnöki kitérő a gépek entrópiatermeléséről (fojtószelep, légelválasztás), három kidolgozott feladat, összefoglaló, útmutató és kísérlet.

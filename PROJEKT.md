@@ -19,7 +19,7 @@ Ezeken csak a tulajdonos kérésére változtatunk.
 | Főoldali animációk | A II–VIII. animáció marad. A nyitókép a VI., a Lorenz-attraktor. |
 | Kötetek száma | Hét. A hetedikként bekerült kötet a Strang. |
 | Forráshasználat | Szöveget nem veszünk át a könyvekből, sem szó szerint, sem mondatonként fordítva. |
-| Szövegstílus | Emberi hangú, szűkszavú szakember stílusa (8. pont). |
+| Szövegstílus | Emberi hangú, tanító szakember stílusa (8. pont): alapoktól építkező levezetések, sok ábra, lépésenkénti feladatok. |
 | Élesítés | A `main` ágra csak jóváhagyás után kerül bármi. |
 
 ## 3. A hét kötet
@@ -92,17 +92,20 @@ A fájlok listája a [README.md](README.md)-ben van. A működés lényege:
 
 ## 6. Egy fejezet receptje
 
-Páros lapszám, 12–16 lap. A nyitólap bal oldalra kerül, a kísérlet jobb oldalra, a fejezet végére.
+Páros lapszám, annyi lap (tipikusan 24–40+), amennyi az elméleti ívek valódi, alapoktól induló megtanításához kell. A nyitólap bal oldalra kerül, az útmutató bal oldalra, a kísérlet jobb oldalra, a fejezet végére.
 
-1. **Nyitólap** a vezérpéldával: egy kézzelfogható dolog, amely végigkíséri a fejezetet (inga, nyomott rúd, távvezeték, tó).
-2. **Témalapok.** Laponként egy gondolat: rövid szöveg, számolt ábra, képlet vagy kis táblázat, a végén egy mondat, amit érdemes megjegyezni.
-3. **Mérnöki kitérő:** hol találkozik ezzel a tervező.
-4. **Három kidolgozott feladat.**
-5. **Összefoglaló:** „Ami ebből megmarad” és „Gondold tovább”.
-6. **Útmutató:** „Mire figyelj a kísérletben?”
-7. **Kísérlet.**
+1. **Nyitólap** a vezérpéldával: egy kézzelfogható dolog, amely végigkíséri a fejezetet (inga, kerékpárpumpa, két fémkocka).
+2. **Tanító elméleti blokkok.** Nem egyetlen lapra zsúfolva: minden komolyabb fogalom és képlet több egymásra épülő lapból álló ívet kap:
+   - alapok és kérdésfelvetés (miért van rá szükség, mi romlik el a naiv megoldással),
+   - lépésről lépésre levezetés (nincs „égből esett” képlet),
+   - több, egymásra épülő számolt ábra,
+   - lépésenként végigszámolt mintafeladatok a blokk végén.
+3. **Mérnöki kitérő:** hol találkozik ezzel a tervező, kidolgozott mérnöki feladattal.
+4. **Összekötő feladat és összefoglaló:** „Ami ebből megmarad” és „Gondold tovább”.
+5. **Útmutató:** „Mire figyelj a kísérletben?”
+6. **Kísérlet.**
 
-Az 1. fejezet 12 lapos, a többi 14 vagy 16.
+A korábbi (v0.22.0 előtti) rövidebb fejezetek (Schroeder 1., Strang 1–4., Strogatz 1–12.) fokozatosan kerülnek át erre a mély, tanító felépítésre.
 
 ## 7. Számok, ábrák, kísérletek
 
@@ -118,12 +121,12 @@ Az 1. fejezet 12 lapos, a többi 14 vagy 16.
 
 ## 8. Szövegstílus
 
-- Tegező, rövid mondatok. Előbb a jelenség, utána a képlet.
-- Úgy szóljon, mintha egy szűkszavú szakember magyarázná a kollégájának.
+- Tegező, világos, rövid mondatok. Előbb a jelenség és a kérdés, utána a levezetés és a képlet.
+- Úgy szóljon, mintha egy türelmes, alapos szakember tanítaná a kollégáját: nem siklik át a nehéz lépéseken, és nem dob be levezetetlen képleteket.
 - Nincs töltelék, reklámhang, emoji, reflexszerű hármas felsorolás. Gondolatjel a mondatban csak akkor, ha tényleg kell.
 - Magyar szakszó, ahol van. A ritkábbat az első előforduláskor megmagyarázzuk.
 - Az állítás legyen olyan erős, amennyit a számítás vagy a forrás elbír. Amit nem tudunk, azt kimondjuk.
-- Ez a stílus mindkét kész kötetben megvan.
+- A kidolgozott feladatokban minden köztes átalakítást és behelyettesítést mutatunk, nem csak a végeredményt.
 
 ## 9. Forráshasználat
 
