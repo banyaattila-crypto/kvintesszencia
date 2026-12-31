@@ -1,5 +1,11 @@
 # Változások
 
+## v0.30.0 — A káosz rendje, 1. fejezet mély, tanító átdolgozása
+
+- A káosz rendje (Strogatz), 1. fejezet (*Áttekintés: Ami mozog, annak alakja van*) teljes átdolgozása 12 lapról 24 lapra (3–26. lap) a mély, tanító felépítés és a higgadt, tömör szövegstílus szerint: a három sors és háromszáz év dinamika, az állapot és az elsőrendű rendszer, fázistér és az egyértelműség, dimenziómentesítés ($\omega_0=\sqrt{k/m},\;\zeta=b/(2\sqrt{km})$ három esete), az inga energiamegmaradása és potenciálgödre ($E=\frac{1}{2}\dot\theta^2+1-\cos\theta$), teljes fáziskép és a szeparatrix ($\dot\theta=\pm 2\cos(\theta/2)$) levezetése, a pontos lengésidő elliptikus integrálja és az $1+A^2/16$ javítás levezetése, az AGM-eljárás lépésenként, csillapított inga ($dE/d\tau=-b\dot\theta^2\le 0$), linearitás és szuperpozíció, mérnöki kitérő másodrendű ($P\text{–}\Delta$) hatásról nyomott konzolrúdon, az idő mint harmadik irány (autonóm rendszer és hajtott inga káosza), diszkrét rendszerek és az előrejelzési horizont ($t_{\text{hor}}=\frac{1}{\lambda}\ln(a/\delta_0)$), a dinamika térképe, 12 számolt ábra (`ABRA`), 9 lépésenként megoldott feladat (köztük egy összekötő feladat), áttekintő táblázat, összefoglaló, útmutató és a meglévő *Az inga két arca* (`strogatz-a`) kísérlet.
+- A 2–12. fejezetek lapszámai, belső laphivatkozásai (+12 lap, a 7. lapra mutató hivatkozás a 10. lapra igazítva, a névelők hozzáigazítva) és tartalomjegyzék-mutatói (+6 terjedelem) frissítve; a Strogatz-kötet összlapszáma 194 lap.
+- Új független számítási ellenőrzés: `teszt/szamok/fejezet-01.py` (37 egyezés).
+
 ## v0.29.1 — Stílus-letisztítás a korábbi mély fejezeteken
 
 - A `PROJEKT.md` 8. pontja és a `strogatz-12.js` higgadt, tömör, kijelentő szövegstílusához igazítottuk a korábbi hat mély, tanító fejezet szövegét és ábrafeliratait (`schroeder.js`, `schroeder-2.js`, `schroeder-3.js`, `strang.js`, `strang-2.js`, `strang-3.js`): eltávolítottuk a prózai és ábrafeliratokban szereplő felkiáltójeleket (a matematikai faktoriálisok érintetlenül hagyásával), a pipákat (`✓`, `✗`), a csupa nagybetűs kiemeléseket, a felesleges gondolatjeleket (`—`) és a lelkesedő/töltelék fordulatokat.
