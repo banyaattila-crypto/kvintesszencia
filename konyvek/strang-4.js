@@ -1,6 +1,6 @@
-/* A tér nyelve, 4. fejezet (69–78. lap). */
+/* A tér nyelve, 4. fejezet (87–96. lap). */
 KV.lapok("strang", String.raw`
-  <!-- ===== 69. lap (bal): 4. fejezet nyitó ===== -->
+  <!-- ===== 87. lap (bal): 4. fejezet nyitó ===== -->
   <section class="pg chap" data-name="4. fejezet · Az ortogonalitás">
     <p class="kicker">4. fejezet, merőleges irányok</p>
     <h2>Az ortogonalitás</h2>
@@ -13,10 +13,10 @@ KV.lapok("strang", String.raw`
     </figure>
     <p>A jobb oldali ábra az egész fejezet. Van valami, amit el akarsz érni, és van, ami elérhető. A legjobb közelítés ott van, ahová a merőleges esik.</p>
     <p>Így illesztünk egyenest szórt mérési pontokra, így bontunk erőt összetevőkre, és így javítja ki a GPS a sok pontatlan távolságot egyetlen helyzetté. Előbb egyenesre vetítünk, aztán altérre, végül készítünk olyan bázist, amelyben minden irány merőleges a többire.</p>
-    <span class="folio">69</span>
+    <span class="folio">87</span>
   </section>
 
-  <!-- ===== 70. lap (jobb): 4.1 skalárszorzat ===== -->
+  <!-- ===== 88. lap (jobb): 4.1 skalárszorzat ===== -->
   <section class="pg chap" data-name="4.1 · Skalárszorzat és merőlegesség">
     <p class="kicker">4.1, skalárszorzat</p>
     <h2>Merőlegesség számokkal</h2>
@@ -31,10 +31,10 @@ KV.lapok("strang", String.raw`
     <p>Ha nulla, merőlegesek. Ha pozitív, hegyesszöget zárnak be, ha negatív, tompaszöget. Önmagával szorozva a hossz négyzetét kapod, ami Pitagorasz tétele.</p>
     <p><b>Példa.</b> $a=(3,1)$ és $b=(2,4).$ A szorzat $6+4=10,$ a hosszak $\sqrt{10}$ és $\sqrt{20}.$ A szög koszinusza $10/\sqrt{200}=1/\sqrt2,$ tehát 45 fok.</p>
     <p class="takeaway"><b>Munka</b>Ha az egyik vektor erő, a másik elmozdulás, a skalárszorzat a végzett munka. Az útra merőleges erő nem dolgozik.</p>
-    <span class="folio">70</span>
+    <span class="folio">88</span>
   </section>
 
-  <!-- ===== 71. lap (bal): 4.2 vetítés egyenesre ===== -->
+  <!-- ===== 89. lap (bal): 4.2 vetítés egyenesre ===== -->
   <section class="pg chap" data-name="4.2 · Vetítés egyenesre">
     <p class="kicker">4.2, vetítés</p>
     <h2>A legközelebbi pont egy egyenesen</h2>
@@ -49,10 +49,10 @@ KV.lapok("strang", String.raw`
     <p>A képletet nem kell megjegyezni. A keresett pont az egyenesen van, tehát $p=t\,a.$ A maradék merőleges, tehát $(b-t\,a)\cdot a=0.$ Ebből $t$ azonnal kijön.</p>
     <p><b>Példa.</b> $a=(3,1)$ és $b=(4,8).$ Ekkor $t=20/10=2,$ a vetület $p=(6,2),$ a maradék $r=(-2,6).$ Ellenőrzés: $-6+6=0.$</p>
     <p class="takeaway"><b>Miért a merőleges a legrövidebb?</b>Az egyenes bármely másik pontjáig mért távolság egy derékszögű háromszög átfogója, amelynek az $r$ az egyik befogója.</p>
-    <span class="folio">71</span>
+    <span class="folio">89</span>
   </section>
 
-  <!-- ===== 72. lap (jobb): 4.3 vetítés alterekre ===== -->
+  <!-- ===== 90. lap (jobb): 4.3 vetítés alterekre ===== -->
   <section class="pg chap" data-name="4.3 · Vetítés alterekre">
     <p class="kicker">4.3, projekciós mátrix</p>
     <h2>Vetítés egy altérre</h2>
@@ -67,10 +67,10 @@ KV.lapok("strang", String.raw`
     <p>Két tulajdonsága van, és ezekről minden vetítés fölismerhető. $P^2=P,$ mert aki már rajta van a síkon, az a helyén marad. És $P^T=P,$ mert merőlegesen vetítünk, nem ferdén.</p>
     <p><b>Példa.</b> Az előző lap egyeneséhez $P=\frac1{10}\begin{pmatrix}9&3\\3&1\end{pmatrix}$ tartozik. A (4, 8)-at a (6, 2)-be viszi, ahogy kézzel is kijött. A (6, 2)-t már nem mozdítja.</p>
     <p class="takeaway"><b>A maradék is vetítés</b>Az $I-P$ mátrix az $r$-et adja, vagyis a merőleges irányra vetít. A kettő együtt az egész vektor, átfedés nélkül.</p>
-    <span class="folio">72</span>
+    <span class="folio">90</span>
   </section>
 
-  <!-- ===== 73. lap (bal): 4.4 legkisebb négyzetek ===== -->
+  <!-- ===== 91. lap (bal): 4.4 legkisebb négyzetek ===== -->
   <section class="pg chap" data-name="4.4 · Legkisebb négyzetek">
     <p class="kicker">4.4, legkisebb négyzetek</p>
     <h2>Megoldhatatlan egyenlet megoldása</h2>
@@ -85,10 +85,10 @@ KV.lapok("strang", String.raw`
     <p>Ez a <i>normálegyenlet</i>. Azt mondja ki, hogy az $e=b-A\hat x$ hiba merőleges minden oszlopra. Ennél közelebb nem lehet jutni, a négyzetösszeg itt a legkisebb.</p>
     <p><b>Példa.</b> A 0., 1., 2. és 3. órában 1, 3, 4 és 4 a mért érték. Az $y=C+Dt$ egyeneshez $4C+6D=12$ és $6C+14D=23$ tartozik, ebből $C=1{,}5$ és $D=1.$ A hibák −0,5; 0,5; 0,5; −0,5. Az összegük nulla, a négyzetösszegük 1.</p>
     <p class="takeaway"><b>Amire érzékeny</b>A négyzet a nagy hibát bünteti a legjobban. Egyetlen elrontott mérés az egész egyenest maga felé húzza. Illesztés előtt nézd meg a pontokat, utána a hibákat.</p>
-    <span class="folio">73</span>
+    <span class="folio">91</span>
   </section>
 
-  <!-- ===== 74. lap (jobb): 4.5 Gram-Schmidt ===== -->
+  <!-- ===== 92. lap (jobb): 4.5 Gram-Schmidt ===== -->
   <section class="pg chap" data-name="4.5 · Gram–Schmidt">
     <p class="kicker">4.5, Gram–Schmidt</p>
     <h2>Merőleges bázis készítése</h2>
@@ -103,10 +103,10 @@ KV.lapok("strang", String.raw`
     <p><b>Példa.</b> $v_1=(3,1)$ és $v_2=(4,8).$ A levont vetület (6, 2), tehát $u_2=(-2,6).$ Egységnyi hosszra osztva $\frac1{\sqrt{10}}(3,1)$ és $\frac1{\sqrt{10}}(-1,3).$</p>
     <p>A harmadik vektorból két vetületet vonsz le, a negyedikből hármat. Az altér közben nem változik, csak a leírása lesz kényelmesebb. Mátrixszal fölírva ez az $A=QR$ fölbontás: a $Q$ oszlopai az új, egységnyi irányok, az $R$ a levonásokat őrzi, és a főátlója alatt csupa nulla áll.</p>
     <p class="takeaway"><b>Kézben jó, gépen óvatosan</b>Majdnem párhuzamos vektoroknál két közeli számot vonsz ki egymásból, és a kerekítési hiba fölnagyul. A programok ezért többnyire más úton számolják a $QR$-t.</p>
-    <span class="folio">74</span>
+    <span class="folio">92</span>
   </section>
 
-  <!-- ===== 75. lap (bal): 4.6 ortogonális mátrixok ===== -->
+  <!-- ===== 93. lap (bal): 4.6 ortogonális mátrixok ===== -->
   <section class="pg chap" data-name="4.6 · Ortogonális mátrixok">
     <p class="kicker">4.6, ortogonális mátrixok</p>
     <h2>Forgatás és tükrözés</h2>
@@ -121,10 +121,10 @@ KV.lapok("strang", String.raw`
     <p>A $Q=\frac15\begin{pmatrix}3&-4\\4&3\end{pmatrix}$ forgatás például az (5, 10) vektort a (−5, 10)-be viszi, a hossza marad √125. Visszafelé elég felcserélni a sorait és oszlopait: a transzponált maga az inverz.</p>
     <p>A merőlegesség minden m soros, n oszlopos, r rangú mátrixban ott van. A négy altér két merőleges pár: a bemeneten a sortér és a nulltér, a kimeneten az oszloptér és a bal oldali nulltér. Ez utóbbi a transzponált mátrix nulltere. A párok kitöltik a terüket: <span style="white-space:nowrap">$r+(n-r)=n$</span> és <span style="white-space:nowrap">$r+(m-r)=m.$</span></p>
     <p class="takeaway"><b>Ezért szeretik</b>Négyzetes mátrixnál a QᵀQ = I ingyen adja az inverzet, és szorzáskor a hiba sem nő meg. Általános mátrixnál a négy altér két merőleges párra bontja a teret.</p>
-    <span class="folio">75</span>
+    <span class="folio">93</span>
   </section>
 
-  <!-- ===== 76. lap (jobb): összefoglaló 4 ===== -->
+  <!-- ===== 94. lap (jobb): összefoglaló 4 ===== -->
   <section class="pg chap" data-name="Összefoglaló · 4. fejezet">
     <p class="kicker">4. fejezet, összefoglaló</p>
     <h2>Ami ebből megmarad</h2>
@@ -141,13 +141,13 @@ KV.lapok("strang", String.raw`
       <ol>
         <li>Keress a (2, 1)-hez olyan vektort, amely merőleges rá és ugyanolyan hosszú. Hány ilyen van?</li>
         <li>Vetítsd a (3, 4)-et a vízszintes tengelyre. Mennyi a maradék, és mire merőleges?</li>
-        <li>A 73. lap négy hibájának összege nulla. Véletlen? Nézd meg az $A$ első oszlopát.</li>
+        <li>A 91. lap négy hibájának összege nulla. Véletlen? Nézd meg az $A$ első oszlopát.</li>
       </ol>
     </div>
-    <span class="folio">76</span>
+    <span class="folio">94</span>
   </section>
 
-  <!-- ===== 77. lap (bal): kísérlet útmutató 4 ===== -->
+  <!-- ===== 95. lap (bal): kísérlet útmutató 4 ===== -->
   <section class="pg chap" data-name="Kísérlet · útmutató (4. fejezet)">
     <p class="kicker">kísérlet, útmutató</p>
     <h2>Mire figyelj a kísérletben?</h2>
@@ -160,10 +160,10 @@ KV.lapok("strang", String.raw`
     </ol>
     <p>Ha csak az egyenest forgatod, a $|p|$ és az $|r|$ egymás rovására nő. A $|p|^2+|r|^2$ minden állásban a $b$ hosszának négyzete, mert a három vektor derékszögű háromszöget zár be.</p>
     <p class="takeaway"><b>Keresd meg</b>Állíts be egy tetszőleges $b$-t, és forgasd az egyenest, amíg a maradék a legkisebb. Éppen a $b$ irányánál fogsz megállni.</p>
-    <span class="folio">77</span>
+    <span class="folio">95</span>
   </section>
 
-  <!-- ===== 78. lap (jobb): kísérlet ===== -->
+  <!-- ===== 96. lap (jobb): kísérlet ===== -->
   <section class="pg demo-page" data-name="Kísérlet · Az ortogonalitás">
     <div class="demo-head"><h3>Az ortogonalitás</h3><span>húzd a csúszkákat</span></div>
     <div class="demo" data-demo="strang-d">
@@ -182,6 +182,6 @@ KV.lapok("strang", String.raw`
       </div>
     </div>
     <p class="demo-note">Arany nyíl: b. Vörös: a vetülete, p. Szaggatott: a maradék, r.</p>
-    <span class="folio">78</span>
+    <span class="folio">96</span>
   </section>
 `, 4);
