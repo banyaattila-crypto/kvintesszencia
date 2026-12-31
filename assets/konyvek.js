@@ -13,7 +13,7 @@ const KONYVEK=[
  lead:'Négy szám, amely elmozdítja az egész síkot. A mátrix nem táblázat, hanem mozgás, és minden mozgásnak vannak irányai, amelyek megmaradnak.',
  mondat:'A linearitás nem egyszerűsítés, hanem a világ egyik legfontosabb szimmetriája.',cimkek:['Mátrixok','Sajátvektorok','Alterek','Ortogonalitás','Determináns'],
  leiras:'A lineáris algebra mátrixokról, vektorokról, alterekről és sajátértékekről szól. Strang könyve nemcsak bizonyít, hanem meg is mutat: minden fogalomhoz rajz, példa és magyarázat tartozik. Ez a kötet négy csúcsát járja be.',
- lapszam:96,kesz:[['A mátrix mint mozgás',1],['A sajátvektorok',15],['A négy altér',29],['Az ortogonalitás',43]]},
+ lapszam:112,kesz:[['A mátrix mint mozgás',1],['A sajátvektorok',15],['A négy altér',29],['Az ortogonalitás',43]]},
 {id:'mackay',alak:3,cim:'Üzenet a zajban',targy:'Információelmélet',szerzo:'David J. C. MacKay',eredeti:'Information Theory, Inference, and Learning Algorithms',forras:'Cambridge University Press, 2003',gerinc:'#1f4a4d',
  eq:TEX`H(X)=\sum_x p(x)\,\log_2\frac1{p(x)}`,felirat:'340 lehetséges út az adótól a vevőig; a fényes szál a legkedvezőbb',
  lead:'Zajos vonalon is küldhető hibátlan üzenet, ha elég ügyesen kódolunk. Ugyanaz a gondolat tömöríti a fájlt, javítja a hibát és tanul az adatokból.',

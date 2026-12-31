@@ -237,29 +237,145 @@ egyezik('82. lap N(A^T)', A82.T @ [-1, -1, 1], [0, 0, 0])
 egyezik('82. lap ortog', [A([1, 0, 2]) @ [-2, -1, 1], A([0, 1, 1]) @ [-2, -1, 1], A([1, 0, 1]) @ [-1, -1, 1], A([0, 1, 1]) @ [-1, -1, 1]], [0, 0, 0, 0])
 egyezik('82. lap teljes meg.', [A82 @ [1, 2, 0], A82 @ [-1, 1, 1]], [[1, 2, 3], [1, 2, 3]])
 
-# --- 4. fejezet (87–96. lap) ---
+# --- 4. fejezet (mély, tanító változat, 87–112. lap) ---
+# 88. lap: skalárszorzat és szög
 a, b = A([3, 1]), A([2, 4])
+egyezik('88. lap a·b', a @ b, 10)
 egyezik('88. lap szög', np.degrees(np.arccos(a @ b / sqrt((a @ a) * (b @ b)))), 45)
-b = A([4, 8]); p = (b @ a) / (a @ a) * a
-egyezik('89. lap p, r', [p, b - p], [[6, 2], [-2, 6]])
-egyezik('89. lap r·a', (b - p) @ a, 0)
-Q = np.outer(a, a) / (a @ a)
-egyezik('90. lap P', Q, A([[9, 3], [3, 1]]) / 10)
-egyezik('90. lap P²=P', Q @ Q, Q)
-egyezik('90. lap Pb', [Q @ b, Q @ p], [p, p])
-X, y = np.c_[np.ones(4), range(4)], A([1, 3, 4, 4]); c = np.linalg.solve(X.T @ X, X.T @ y)
-egyezik('91. lap normálegyenlet', np.c_[X.T @ X, X.T @ y], [[4, 6, 12], [6, 14, 23]])
-egyezik('91. lap C, D', c, [1.5, 1])
-egyezik('91. lap hibák', y - X @ c, [-.5, .5, .5, -.5])
-egyezik('91. lap hiba ⟂ oszlopok', X.T @ (y - X @ c), [0, 0])
-print('       91. lap négyzetösszeg', ((y - X @ c) ** 2).sum())
-egyezik('92. lap QR', np.abs(np.linalg.qr(np.c_[a, b])[0]), A([[3, 1], [1, 3]]) / sqrt(10))
-egyezik('92. lap R', np.abs(np.linalg.qr(np.c_[a, b])[1]), [[sqrt(10), 2 * sqrt(10)], [0, 2 * sqrt(10)]])
+
+# 90. lap: 4.1 feladatok
+u90, v90 = A([1, 2, -1]), A([2, 0, 2])
+egyezik('90. lap 1. fel. ortog', u90 @ v90, 0)
+egyezik('90. lap 1. fel. Pitagorasz', [u90 @ u90, v90 @ v90, (u90 + v90) @ (u90 + v90)], [6, 8, 14])
+v90b, w90b = A([1, 2, 2]), A([2, -1, 2])
+egyezik('90. lap 2. fel. S perp', [v90b @ [-2, 1, 0], v90b @ [-2, 0, 1]], [0, 0])
+egyezik('90. lap 2. fel. cos', (v90b @ w90b) / (np.linalg.norm(v90b) * np.linalg.norm(w90b)), 4 / 9)
+egyezik('90. lap 2. fel. szög', np.degrees(np.arccos(4 / 9)), 63.61, 2e-2)
+
+# 91–92. lap: 1D vetítés és projekciós mátrix
+b91 = A([4, 8]); p91 = (b91 @ a) / (a @ a) * a
+egyezik('91. lap p, r', [p91, b91 - p91], [[6, 2], [-2, 6]])
+egyezik('91. lap r·a', (b91 - p91) @ a, 0)
+P92 = np.outer(a, a) / (a @ a)
+egyezik('92. lap P', P92, A([[9, 3], [3, 1]]) / 10)
+egyezik('92. lap I-P', np.eye(2) - P92, A([[1, -3], [-3, 9]]) / 10)
+egyezik('92. lap P²=P', P92 @ P92, P92)
+egyezik('92. lap Pb, (I-P)b', [P92 @ b91, (np.eye(2) - P92) @ b91], [[6, 2], [-2, 6]])
+
+# 93. lap: 4.2 feladatok
+a93, b93 = A([1, 1, 1]), A([1, 2, 2])
+P93 = np.outer(a93, a93) / (a93 @ a93)
+egyezik('93. lap 1. fel. p, r', [P93 @ b93, b93 - P93 @ b93], [[5 / 3, 5 / 3, 5 / 3], [-2 / 3, 1 / 3, 1 / 3]])
+egyezik('93. lap 1. fel. P²=P', P93 @ P93, P93)
+b93b = A([70, 80, 120])
+x93b = (b93b @ a93) / (a93 @ a93)
+egyezik('93. lap 2. fel. átlag', x93b, 90)
+egyezik('93. lap 2. fel. hiba²', ((b93b - x93b * a93) ** 2).sum(), 1400)
+
+# 96–97. lap: 3D síkra vetítés és 4.3 feladatok
+A96 = A([[1, 0], [1, 1], [0, 1]])
+b96 = A([2, 4, 3])
+egyezik('96. lap AᵀA', A96.T @ A96, [[2, 1], [1, 2]])
+egyezik('96. lap Aᵀb', A96.T @ b96, [6, 7])
+xh96 = np.linalg.solve(A96.T @ A96, A96.T @ b96)
+egyezik('96. lap x_hat', xh96, [5 / 3, 8 / 3])
+p96 = A96 @ xh96; e96 = b96 - p96
+egyezik('96. lap p, e', [p96, e96], [[5 / 3, 13 / 3, 8 / 3], [1 / 3, -1 / 3, 1 / 3]])
+egyezik('96. lap Aᵀe=0', A96.T @ e96, [0, 0])
+P96 = A96 @ np.linalg.inv(A96.T @ A96) @ A96.T
+egyezik('96. lap P', P96, A([[2, 1, -1], [1, 2, 1], [-1, 1, 2]]) / 3)
+egyezik('96. lap P²=P', P96 @ P96, P96)
+b97 = A([1, 0, 0]); p97 = P96 @ b97; e97 = b97 - p97
+egyezik('97. lap 1. fel. p, e', [p97, e97], [[2 / 3, 1 / 3, -1 / 3], [1 / 3, -1 / 3, 1 / 3]])
+egyezik('97. lap 1. fel. Pitagorasz', [p97 @ p97, e97 @ e97, p97 @ p97 + e97 @ e97], [2 / 3, 1 / 3, 1])
+egyezik('97. lap 2. fel. eig', sorted(np.linalg.eigvals(P96)), [0, 1, 1])
+egyezik('97. lap 2. fel. tr', np.trace(P96), 2)
+
+# 99–101. lap: legkisebb négyzetek, parabola, 4.4 feladatok
+X99, y99 = np.c_[np.ones(4), range(4)], A([1, 3, 4, 4])
+c99 = np.linalg.solve(X99.T @ X99, X99.T @ y99)
+egyezik('99. lap normálegyenlet', np.c_[X99.T @ X99, X99.T @ y99], [[4, 6, 12], [6, 14, 23]])
+egyezik('99. lap C, D', c99, [1.5, 1])
+egyezik('99. lap hibák', y99 - X99 @ c99, [-.5, .5, .5, -.5])
+egyezik('99. lap hiba ⟂ oszlopok', X99.T @ (y99 - X99 @ c99), [0, 0])
+egyezik('99. lap négyzetösszeg', ((y99 - X99 @ c99) ** 2).sum(), 1)
+# kiugró mérés: b = (1, 3, 4, 8)
+y99_out = A([1, 3, 4, 8])
+c99_out = np.linalg.solve(X99.T @ X99, X99.T @ y99_out)
+egyezik('99. lap kiugró C, D', c99_out, [0.7, 2.2])
+
+# 100. lap: parabola illesztés (Strang 4.3B)
+t100 = A([-2, -1, 0, 1, 2])
+A100 = np.c_[np.ones(5), t100, t100 ** 2]
+b100 = A([0, 0, 1, 0, 0])
+egyezik('100. lap AᵀA', A100.T @ A100, [[5, 0, 10], [0, 10, 0], [10, 0, 34]])
+c100 = np.linalg.solve(A100.T @ A100, A100.T @ b100)
+egyezik('100. lap C, D, E', c100, [17 / 35, 0, -1 / 7])
+
+# 101. lap: 4.4 feladatok
+a101, b101 = A([1, 2, 3]), A([2, 3, 7])
+D101 = (a101 @ b101) / (a101 @ a101)
+egyezik('101. lap 1. fel. D', D101, 29 / 14)
+egyezik('101. lap 1. fel. e·a', (b101 - D101 * a101) @ a101, 0)
+y101b = A([0, 2, 5, 6])
+c101b = np.linalg.solve(X99.T @ X99, X99.T @ y101b)
+egyezik('101. lap 2. fel. C, D', c101b, [0.1, 2.1])
+egyezik('101. lap 2. fel. hibák', y101b - X99 @ c101b, [-0.1, -0.2, 0.7, -0.4])
+egyezik('101. lap 2. fel. k (N/m)', 1000 / c101b[1], 476.19, 0.1)
+
+# 102–106. lap: ortogonális mátrixok, Gram-Schmidt, QR, stabilitás, 4.5 feladatok
 G = A([[3, -4], [4, 3]]) / 5
-egyezik('93. lap', [G @ [5, 10], [np.hypot(5, 10) ** 2, 125]], [[-5, 10], [125, 125]])
-egyezik('93. lap QᵀQ', G.T @ G, np.eye(2))
-egyezik('94. lap (2,1)·(1,−2)', A([2, 1]) @ [1, -2], 0)
+egyezik('102. lap forgatás', [G @ [5, 10], [np.hypot(5, 10) ** 2, 125]], [[-5, 10], [125, 125]])
+egyezik('102. lap QᵀQ', G.T @ G, np.eye(2))
+
+egyezik('103. lap 2D QR Q', np.abs(np.linalg.qr(np.c_[a, b91])[0]), A([[3, 1], [1, 3]]) / sqrt(10))
+egyezik('103. lap 2D QR R', np.abs(np.linalg.qr(np.c_[a, b91])[1]), [[sqrt(10), 2 * sqrt(10)], [0, 2 * sqrt(10)]])
+
+# 104. lap: 3x3 tiszta QR példa
+A104 = A([[1, 3, 1], [2, 0, 5], [2, 3, -1]])
+Q104 = A([[1, 2, 2], [2, -2, 1], [2, 1, -2]]) / 3
+R104 = A([[3, 3, 3], [0, 3, -3], [0, 0, 3]])
+egyezik('104. lap QᵀQ=I', Q104.T @ Q104, np.eye(3))
+egyezik('104. lap QR=A', Q104 @ R104, A104)
+
+# 105. lap: Householder példa 2D-ben (a=(3,4) -> (5,0))
+a105 = A([3.0, 4.0]); u105 = a105 - A([5.0, 0.0]); u105 = u105 / np.linalg.norm(u105)
+H105 = np.eye(2) - 2 * np.outer(u105, u105)
+egyezik('105. lap Householder', H105 @ a105, [5, 0])
+egyezik('105. lap HᵀH=I', H105.T @ H105, np.eye(2))
+
+# 106. lap: 4.5 feladatok (4x2 tiszta QR + R x_hat = Q^T b)
+A106 = A([[1, 2], [1, 0], [1, 2], [1, 0]])
+Q106 = A([[1, 1], [1, -1], [1, 1], [1, -1]]) / 2
+R106 = A([[2, 2], [0, 2]])
+egyezik('106. lap 1. fel. QᵀQ', Q106.T @ Q106, np.eye(2))
+egyezik('106. lap 1. fel. QR=A', Q106 @ R106, A106)
+b106 = A([3, 1, 5, 3])
+egyezik('106. lap 2. fel. Qᵀb', Q106.T @ b106, [6, 2])
+xh106 = np.linalg.solve(R106, Q106.T @ b106)
+egyezik('106. lap 2. fel. x_hat', xh106, [2, 1])
+egyezik('106. lap 2. fel. Aᵀe=0', A106.T @ (b106 - A106 @ xh106), [0, 0])
+
+# 107. lap: SVD példa A = [[2,2],[-1,1]]
+A107 = A([[2, 2], [-1, 1]])
+U107 = A([[1, 0], [0, -1]])
+S107 = A([[2 * sqrt(2), 0], [0, sqrt(2)]])
+V107 = A([[1, 1], [1, -1]]) / sqrt(2)
+egyezik('107. lap SVD UΣVᵀ', U107 @ S107 @ V107.T, A107)
+egyezik('107. lap SVD σ', np.linalg.svd(A107, compute_uv=False), [2 * sqrt(2), sqrt(2)])
+
+# 108. lap: összekötő feladat (96. lap A96, b96 QR-rel)
+Q108 = A([[1 / sqrt(2), -1 / sqrt(6)], [1 / sqrt(2), 1 / sqrt(6)], [0, 2 / sqrt(6)]])
+R108 = A([[sqrt(2), 1 / sqrt(2)], [0, sqrt(3 / 2)]])
+egyezik('108. lap QᵀQ=I', Q108.T @ Q108, np.eye(2))
+egyezik('108. lap QR=A', Q108 @ R108, A96)
+egyezik('108. lap QQᵀ=P', Q108 @ Q108.T, P96)
+egyezik('108. lap R x_hat = Qᵀb', np.linalg.solve(R108, Q108.T @ b96), [5 / 3, 8 / 3])
+egyezik('108. lap Pitagorasz', [p96 @ p96, e96 @ e96, b96 @ b96], [258 / 9, 3 / 9, 29])
+
+# 110–111. lap: összefoglaló és kísérleti gombok
+egyezik('110. lap (2,1)·(1,−2)', A([2, 1]) @ [1, -2], 0)
 for nev, t, b in (('általános', 20, (2, 2)), ('merőleges', 45, (1, -1)), ('párhuzamos', 30, (2, 1)), ('45°', 45, (2, 2))):
     u = A([np.cos(np.radians(t)), np.sin(np.radians(t))]); q = A(b) @ u
-    print('       95. lap', nev, 'b·u', round(q, 2), '|r|', round(np.hypot(*(A(b) - q * u)), 2))
+    print('       111. lap', nev, 'b·u', round(q, 2), '|r|', round(np.hypot(*(A(b) - q * u)), 2))
 print(n, 'egyezés')
