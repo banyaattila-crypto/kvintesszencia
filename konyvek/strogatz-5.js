@@ -13,46 +13,46 @@ const sik=({M:[a,b,c,d],x,y,w,h,R,ind,T=8,sz=A,egy=[],t='be'})=>{const cx=x+w/2,
 const korul=(r,n,e=0)=>[...Array(n)].map((_,i)=>[r*Math.cos(e+2*PI*i/n),r*Math.sin(e+2*PI*i/n)]);
 const lenges=(z,T,n)=>megold(s=>[s[1],-s[0]-2*z*s[1]],[1,0],T/n,n,Math.max(1,n/240|0));
 
-/* 71. lap: épület és a fázissíkja */
+/* 83. lap: épület és a fázissíkja */
 const haz=(()=>{const h=(x,e,o)=>{let s='';for(let i=0;i<=5;i++){const y=128-i*17,q=e*(i/5)**1.3;s+=`<path d="M${x+q} ${y}H${x+58+q}" style="stroke:#856022;stroke-width:${i?3:2};opacity:${o}"/>`;if(i){const r=e*((i-1)/5)**1.3;s+=`<path d="M${x+q+2} ${y}L${x+r+2} ${y+17}M${x+56+q} ${y}L${x+56+r} ${y+17}M${x+29+q} ${y}L${x+29+r} ${y+17}" style="stroke:#3a2c1c;stroke-width:1.4;opacity:${o}"/>`}}return s};
  return svg('Balra öt szintes vázépület kilendülve, jobbra ugyanez a mozgás a kitérés és a sebesség síkján, befelé tartó spirálként',`${doboz(14,219)}${doboz(247,219)}${cim(26,'AMIT LÁTSZ')}${cim(259,'AMIT AZ EGYENLET LÁT')}<path d="M62 130H188" style="stroke:#3a2c1c;stroke-width:2.4"/>${h(94,-13,.25)}${h(94,18,1)}<path class="fa1" d="M176 34H204"/>${fl(208,38,'x')}
  ${sik({M:[0,1,-1,-.16],x:247,y:26,w:219,h:116,R:1.15,ind:[[.98,0]],T:40,sz:V})}${fl(458,79,'x','end')}${fl(362,38,'v')}`)})();
 
-/* 72. lap: rugó, ellipszisek */
+/* 84. lap: rugó, ellipszisek */
 const rugo=svg('Csillapítatlan rugó: a pályák egymásba rajzolt zárt görbék',`${doboz(14,219)}${doboz(247,219)}${cim(26,'NYILAK')}${cim(259,'PÁLYÁK')}${(()=>{let s='<path class="fax" d="M20 84H227M123 32V136" style="opacity:.4"/>';for(let i=-4;i<=4;i++)for(let j=-2;j<=2;j++){if(!i&&!j)continue;const x=123+i*23,y=84-j*22,a=j*22,b=-i*23,n=Math.hypot(a,b),l=4+n*.09;s+=`<path d="M${(x-a/n*l).toFixed(1)} ${(y+b/n*l).toFixed(1)}L${(x+a/n*l).toFixed(1)} ${(y-b/n*l).toFixed(1)}" style="stroke:#a87420;stroke-width:1.3"/><circle cx="${(x+a/n*l).toFixed(1)}" cy="${(y-b/n*l).toFixed(1)}" r="1.7" fill="#3a2c1c"/>`}return s})()}${sik({M:[0,1,-1,0],x:247,y:26,w:219,h:116,R:1.15,ind:[[0,.35],[0,.68],[0,1.02]],T:3.3})}${fl(458,79,'x','end')}${fl(350,38,'v','end')}`);
 
-/* 73. lap: csomó és nyereg */
+/* 85. lap: csomó és nyereg */
 const kettes=svg('Balra csomó: a pályák előbb a gyors, aztán a lassú irány mentén érkeznek. Jobbra nyereg: az egyik irányból bejönnek, a másikon kiszaladnak',`${doboz(14,219)}${doboz(247,219)}${cim(26,'CSOMÓ')}${cim(259,'NYEREG')}${sik({M:[-1,0,0,-4],x:14,y:26,w:219,h:116,R:1,ind:[[1.2,.3],[-1.2,.3],[1.2,-.3],[-1.2,-.3],[.6,.3],[-.6,.3],[.6,-.3],[-.6,-.3]],egy:[[[1,0],V]]})}${sik({M:[1,0,0,-1],x:247,y:26,w:219,h:116,R:1,ind:[[.5,.5],[-.5,.5],[.5,-.5],[-.5,-.5],[.3,.3],[-.3,.3],[.3,-.3],[-.3,-.3]],egy:[[[1,0],V],[[0,1],K]],t:'ki'})}${ft(224,79,'lassú','end')}${ft(119,40,'gyors','end')}`);
 
-/* 74. lap: két szoba */
+/* 86. lap: két szoba */
 const szoba=(()=>{const X=t=>266+t*58,Y=v=>132-v*4.6,s=1/Math.SQRT2;
  return svg('Balra a két szoba fázissíkja a két sajátiránnyal, jobbra a hőmérsékletek az időben',`${doboz(14,219)}${doboz(247,219)}${cim(26,'A KÉT SZOBA SÍKJA')}${cim(259,'HŐFOK AZ IDŐBEN')}${sik({M:[-2,1,1,-2],x:14,y:26,w:219,h:116,R:1.1,ind:[[.6,.05],[.05,.6],[-.6,-.05],[-.05,-.6],[1.1,.3],[-1.1,-.3]],egy:[[[s,s],V],[[s,-s],K]]})}${fl(182,42,'(1, 1)')}${fl(182,134,'(1, −1)')}
  ${teng(260,460,132,138,32,266)}${vonal(ut(sor(0,3.1,80,t=>[t,10*Math.exp(-t)+10*Math.exp(-3*t)]),q=>X(q[0]),q=>Y(q[1])),V,2.2)}${vonal(ut(sor(0,3.1,80,t=>[t,10*Math.exp(-t)-10*Math.exp(-3*t)]),q=>X(q[0]),q=>Y(q[1])),A,2.2)}${fl(296,70,'fűtött')}${fl(284,126,'hideg')}${ft(460,126,'idő','end')}${ft(262,Y(20)+3,'20°','end')}`)})();
 
-/* 75. lap: lecsengés */
+/* 87. lap: lecsengés */
 const cseng=(()=>{const w=2*PI/.57,X=t=>50+t*68,Y=v=>78-v*54,p=sor(0,5.8,900,t=>[t,Math.exp(-.05*w*t)*Math.cos(w*t)]),b=j=>vonal(ut(sor(0,5.8,80,t=>[t,j*Math.exp(-.05*w*t)]),q=>X(q[0]),q=>Y(q[1])),K,1.2,SZ);
  return svg('Az épület kitérése 5 százalékos csillapítással: tíz lengés alatt majdnem teljesen elhal',`${doboz(14,452,8,134)}${teng(44,458,78,138,16,50)}${b(1)}${b(-1)}${vonal(ut(p,q=>X(q[0]),q=>Y(q[1])),V,1.8)}${[1,2,3,4,5].map(t=>`<path class="fax" d="M${X(t)} 75v6"/>`+ft(X(t),137,t,'middle')).join('')}${ft(458,137,'mp','end')}${fl(58,24,'kitérés')}${fl(250,36,'e^(−ζωt)')}`.replace('e^(−ζωt)','burkoló'))})();
 
-/* 76. lap: csillapítások */
+/* 88. lap: csillapítások */
 const fek=(()=>{const T=14,X=i=>52+396*i/240,Y=v=>94-v*74,g=(z,sz,w,e='')=>vonal('M'+lenges(z,T,2400).map((s,i)=>`${X(i).toFixed(1)} ${Y(s[0]).toFixed(1)}`).join('L'),sz,w,e),mut=(z,t,x,y)=>{const px=52+396*t/T,py=Y(lenges(z,t,600).at(-1)[0]);return`<path class="fax" d="M${x} ${y}L${px} ${py}"/><circle cx="${px}" cy="${py}" r="2.6" fill="#3a2c1c"/>`};
  return svg('Visszatérés négy csillapítással: a kicsi leng, a 0,7 alig lendül túl, a kritikus nem lendül túl, a nagy lomha',`${doboz(14,452,8,134)}<path d="M52 ${Y(.05)}H448V${Y(-.05)}H52Z" style="fill:#a87420;opacity:.18"/>${teng(46,458,94,138,16,52)}${g(.2,K,1.3)}${g(3,A,1.8)}${g(1,'stroke:#856022',2,SZ)}${g(.7,V,2.4)}${fl(250,50,'ζ = 3')}${mut(3,5.6,246,47)}${fl(170,132,'ζ = 0,2')}${fl(200,28,'ζ = 1')}${mut(1,3,196,28)}${fl(72,124,'0,7','middle')}${mut(.7,1.9,77,113)}${ft(458,132,'idő','end')}`)})();
 
-/* 77. lap: seprű */
+/* 89. lap: seprű */
 const sepru=(()=>{const a=9*FOK,cx=118,L=86,l=PI/4;
  return svg('Balra ujjhegyen egyensúlyozott seprű, jobbra a fázissíkja: nyereg, két különleges iránnyal',`${doboz(14,219)}${doboz(247,219)}${cim(26,'A SEPRŰ')}${cim(259,'A SÍKJA')}<path d="M${cx} 134V40" style="stroke:#3a2c1c;stroke-width:1;stroke-dasharray:3 4"/><path d="M${cx} 134L${cx+L*Math.sin(a)} ${134-L*Math.cos(a)}" style="stroke:#856022;stroke-width:4;stroke-linecap:round"/><path d="M${cx+L*Math.sin(a)-9} ${134-L*Math.cos(a)-2}l3 -13h16l5 15z" class="fimg"/><circle cx="${cx}" cy="134" r="4" fill="#3a2c1c"/>${fl(cx+5,70,'x')}
  ${sik({M:[0,1,1,0],x:247,y:26,w:219,h:116,R:1.05,ind:[[.45,0],[-.45,0],[0,.45],[0,-.45],[.8,0],[-.8,0],[0,.8],[0,-.8]],egy:[[[1,1],V],[[1,-1],K]],t:'ki'})}${ft(463,42,'eldől','end')}${ft(253,42,'megáll')}${fl(458,79,'x','end')}${fl(361,53,'v')}`)})();
 
-/* 78. lap: térkép */
+/* 90. lap: térkép */
 const terkep=(()=>{const X=d=>150+d*58,Y=t=>95-t*17,p=sor(-4.4,4.4,90,t=>[t*t/4,t]);
  const mini=(x,y,M,ind,t,egy=[],T=6)=>`<g><circle cx="${x+17}" cy="${y+17}" r="18" fill="#fbf7ec" stroke="#a87420" stroke-width=".8"/>${sik({M,x,y,w:34,h:34,R:1.15,ind,t,egy,T}).replace(/r="3.6"/g,'r="2"')}</g>`;
  return svg('A nyom és a determináns térképe: balra a nyergek, jobbra a parabola két oldalán csomók és spirálok, a tengelyen a centrumok',`${doboz(14,452,8,174)}<path d="M20 12H150V178H20Z" style="fill:#3a2c1c;opacity:.07"/><path d="${ut(p,q=>X(q[0]),q=>Y(q[1]))}Z" class="fimg" style="opacity:.28;stroke:none"/>${teng(22,460,95,180,12,150)}${vonal(ut(p,q=>X(q[0]),q=>Y(q[1])),V,2)}
  ${mini(66,78,[1,0,0,-1],[[.6,.6],[-.6,.6],[.6,-.6],[-.6,-.6]],'ki',[[[1,0],V],[[0,1],K]])}${mini(330,122,[-.25,1,-1,-.25],[[.8,0]],'be',[],14)}${mini(330,34,[.25,1,-1,.25],[[.4,0]],'ki',[],14)}${mini(392,78,[0,1,-1,0],[[0,.45],[0,.9]],'be',[],3.3)}${mini(168,140,[-1,0,0,-3],[[.6,.4],[-.6,.4],[.6,-.4],[-.6,-.4]],'be')}${mini(168,16,[1,0,0,3],[[.4,.3],[-.4,.3],[.4,-.3],[-.4,-.3]],'ki')}
  ${fl(83,136,'nyereg','middle')}${ft(208,174,'stabil csomó')}${ft(208,24,'instabil csomó')}${ft(370,152,'stabil spirál')}${ft(370,44,'instabil spirál')}${ft(386,91,'centrum','end')}${fl(458,110,'Δ','end')}${fl(156,20,'τ')}${ft(262,76,'τ² = 4Δ','middle')}`,190)})();
 
-/* 79. lap: centrum törékenysége */
+/* 91. lap: centrum törékenysége */
 const toro=svg('Ugyanaz a rezgés egy kevés fékkel, fék nélkül és egy kevés hajtással',[[-.12,'KEVÉS FÉK','be'],[0,'SEMMI','be'],[.12,'KEVÉS HAJTÁS','ki']].map(([e,c,t],i)=>doboz(14+155*i,142)+cim(22+155*i,c)+sik({M:[0,1,-1,e],x:14+155*i,y:26,w:142,h:116,R:1.1,ind:e?[[e<0?1:.12,0]]:[[0,.35],[0,.68],[0,1]],T:e?38:3.3,sz:i===1?A:V,t})).join(''));
 
-/* 80. lap: két bolt */
+/* 92. lap: két bolt */
 const bolt=svg('Két bolt árának eltérése: óvatos versenytársaknál visszatér a normál árra, hevesebbeknél elszalad',`${doboz(14,219)}${doboz(247,219)}${cim(26,'A KÖLTSÉG AZ ERŐSEBB')}${cim(259,'A MÁSIK ÁRA AZ ERŐSEBB')}${sik({M:[-1,.6,.6,-1],x:14,y:26,w:219,h:116,R:1.1,ind:[[.75,-.1],[-.75,.1],[-.1,.75],[.1,-.75],[1.4,.4],[-1.4,-.4]],egy:[[[1,1],V],[[1,-1],K]]})}${sik({M:[-1,1.2,1.2,-1],x:247,y:26,w:219,h:116,R:1.1,ind:[[.55,-.25],[.25,-.55],[-.55,.25],[-.25,.55],[.95,-.75],[-.95,.75]],egy:[[[1,1],V],[[1,-1],K]],t:'ki'})}${ft(228,94,'A ára','end')}${ft(119,138,'B ára','end')}${ft(424,54,'drágul')}${ft(290,117,'árháború','end')}`);
 
 KV.lapok('strogatz',String.raw`
@@ -63,7 +63,7 @@ KV.lapok('strogatz',String.raw`
   <figure class="fig">${haz}<figcaption>Jobbra ugyanaz a lengés. Minden pont egy pillanat, a vízszintes tengelyen a kitérés, a függőlegesen a sebesség.</figcaption></figure>
   <p>Eddig egy változónk volt, és a pont egy vonalon mozgott. Mostantól kettő van, tehát síkon mozog. Kevés változás, nagy következmény: a síkon ki lehet kerülni egymást, körbe lehet járni, és el lehet menni valami mellett.</p>
   <p>Először a lineáris eset jön. Unalmasnak hangzik, de megéri. Egyensúlyi helyzet közvetlen közelében szinte minden szerkezet lineárisan viselkedik, vagyis amit itt megtanulsz, azt a 6. fejezettől folyamatosan használni fogod.</p>
-  <span class="folio">71</span>
+  <span class="folio">83</span>
 </section>
 
 <section class="pg chap" data-name="5.1 · A rugó mint mátrix">
@@ -75,7 +75,7 @@ KV.lapok('strogatz',String.raw`
   <p>Az egyenletet meg sem oldottuk, a rajz mégis kész. Zárt görbe: a mozgás ismétli önmagát. Ez az $\omega^2x^2+v^2$ állandósága, vagyis az energiamegmaradás.</p>
   <p>Az ilyen fixpont neve <i>centrum</i>. Se nem vonz, se nem taszít. Ha meglököd, a lengés pontosan akkora marad, amekkorára meglökted.</p>
   <p>Általában négy szám ír le egy ilyen rendszert, $\dot{\mathbf x}=A\mathbf x.$ A fejezet hátralévő része arról szól, hogy ebből a négyből valójában kettő számít.</p>
-  <span class="folio">72</span>
+  <span class="folio">84</span>
 </section>
 
 <section class="pg chap" data-name="5.1 · Csomó és nyereg">
@@ -87,7 +87,7 @@ KV.lapok('strogatz',String.raw`
   <p><b>Csomó.</b> Mindkét $\lambda$ negatív, minden lecseng. De nem egyszerre. A gyors irány hamar elfogy, onnantól a pálya a lassú tengelyhez simulva érkezik. Mérésnél ez azt jelenti, hogy a végén már csak a lassú tag látszik, a gyorsról nem marad nyom.</p>
   <p><b>Nyereg.</b> Az egyik irány befelé visz, a másik kifelé. Elvben van két út, amely pontosan a fixpontba fut be. Gyakorlatban nincs: egy hajszálnyi eltérés, és a pálya elkanyarodik.</p>
   <p>Ha a két $\lambda$ egyenlő, a pályák egyenesek, a fixpont neve csillag. Ha az egyik nulla, az egész tengely fixpontokból áll. Ezek határesetek, tervezni nem érdemes rájuk.</p>
-  <span class="folio">73</span>
+  <span class="folio">85</span>
 </section>
 
 <section class="pg chap" data-name="5.2 · Ahol a sajátvektor dolgozik">
@@ -100,7 +100,7 @@ KV.lapok('strogatz',String.raw`
   <figure class="fig">${szoba}<figcaption>Kezdetben az egyik szoba 20 fokos, a másik 0. A hideg szoba 3,85 fokig melegszik, aztán együtt hűlnek ki.</figcaption></figure>
   <p>Mindkettőnek van fizikai jelentése. Az (1, 1) a közös hőfok, ez lassan hűl. Az (1, −1) a különbség, ez háromszor gyorsabban tűnik el, mert a közös falon át is fogy, mindkét oldalról. A sajátvektor megmondta, mit érdemes külön mérni.</p>
   <p>Hogy a sajátértéket hogyan kell kiszámolni, az <a href="#strang-8">A tér nyelve 15. lapján</a> van. Itt az derül ki, mire való.</p>
-  <span class="folio">74</span>
+  <span class="folio">86</span>
 </section>
 
 <section class="pg chap" data-name="5.2 · Spirál">
@@ -118,7 +118,7 @@ KV.lapok('strogatz',String.raw`
     <tr><td>10%</td><td class="n">53%</td><td class="n">0,2%</td></tr>
   </table>
   <p>A lengésidőt közben a csillapítás alig érinti, 5 százaléknál 1,3 ezreléket nyújt rajta. Ezért lehet a kettőt külön kezelni.</p>
-  <span class="folio">75</span>
+  <span class="folio">87</span>
 </section>
 
 <section class="pg chap" data-name="5.2 · Mennyi fék kell?">
@@ -136,7 +136,7 @@ KV.lapok('strogatz',String.raw`
   <p>Ha $\zeta>1,$ a két sajátérték valós, a lassabbik $-\omega\,(\zeta-\sqrt{\zeta^2-1}).$ Ez a $\zeta$ növelésével a nullához közeledik. A túlfékezett ajtó azért csukódik olyan kínosan lassan, mert az olaj nem a lengést fogja, hanem magát az ajtót.</p>
   <p>Sokan a kritikus csillapítást tartják a legjobbnak. Csak akkor az, ha a túllendülés tilos. Ha 4,6 százalék belefér, a 0,7 sokkal gyorsabb, ezért ezt az értéket szeretik a mérőműszerekben.</p>
   <p>Pont $\zeta=1$-nél a két sajátirány egybeesik, csak egy marad. Ugyanez az eset a nyírás <a href="#strang-8">A tér nyelve 16. lapján</a>.</p>
-  <span class="folio">76</span>
+  <span class="folio">88</span>
 </section>
 
 <section class="pg chap" data-name="5.2 · A seprű az ujjad hegyén">
@@ -147,8 +147,8 @@ KV.lapok('strogatz',String.raw`
   <figure class="fig">${sepru}<figcaption>Vörös egyenes: ezen távolodik. Fekete: aki pontosan ezen indul, az éppen a függőlegesben áll meg.</figcaption></figure>
   <p>Egy pozitív és egy negatív sajátérték, tehát nyereg. A fekete egyenes azt a lökést jelenti, amellyel a seprű éppen feláll a csúcsra. Létezik, ki is számolható, de még senki nem találta el.</p>
   <p>Az $\omega=3{,}5$ 1/s. A dőlés 0,2 másodpercenként megduplázódik, 1 fokból 0,85 másodperc alatt 10 fok lesz. Az ember reakcióideje szintén 0,2 másodperc körül van, ezért a seprűt még el lehet egyensúlyozni, a ceruzát már nem. A ceruza hétszer rövidebb, ott $\sqrt7\approx2{,}6$-szor kevesebb idő jut.</p>
-  <p>A 45. lap nyomott rúdja a kritikus teher fölött ugyanilyen nyereg, ha a tehetetlenségét is figyelembe vesszük. A kidőlő zsaluoszlopot is ezért kell az első pillanatban megfogni. Később már nem ugyanakkora erő kell hozzá.</p>
-  <span class="folio">77</span>
+  <p>Az 57. lap nyomott rúdja a kritikus teher fölött ugyanilyen nyereg, ha a tehetetlenségét is figyelembe vesszük. A kidőlő zsaluoszlopot is ezért kell az első pillanatban megfogni. Később már nem ugyanakkora erő kell hozzá.</p>
+  <span class="folio">89</span>
 </section>
 
 <section class="pg chap" data-name="5.2 · Az egész fejezet egy rajzon">
@@ -163,8 +163,8 @@ KV.lapok('strogatz',String.raw`
     <li><b>τ negatív?</b> Ha igen, stabil. Ha pozitív, instabil.</li>
     <li><b>Leng?</b> Ha $\tau^2<4\Delta,$ akkor igen, spirál. Különben csomó.</li>
   </ol>
-  <p>Szerkezetnél $\Delta=\omega^2$ és $\tau=-2\zeta\omega.$ A merevség a vízszintes tengely, a csillapítás a függőleges. Ha elfogy a merevség, balra esel ki a nyeregbe, az a kihajlás. Ha elfogy a csillapítás, felfelé, az a belengés. A 65. lap hídja felfelé ment el.</p>
-  <span class="folio">78</span>
+  <p>Szerkezetnél $\Delta=\omega^2$ és $\tau=-2\zeta\omega.$ A merevség a vízszintes tengely, a csillapítás a függőleges. Ha elfogy a merevség, balra esel ki a nyeregbe, az a kihajlás. Ha elfogy a csillapítás, felfelé, az a belengés. A 77. lap hídja felfelé ment el.</p>
+  <span class="folio">90</span>
 </section>
 
 <section class="pg chap" data-name="5.2 · Mit jelent a stabil?">
@@ -177,7 +177,7 @@ KV.lapok('strogatz',String.raw`
   <figure class="fig">${toro}<figcaption>Középen a tankönyvi centrum. Bármelyik oldalra egy leheletnyi eltérés, és már spirál.</figcaption></figure>
   <p>A térképen a centrum egyetlen vonal. Terület nincs mögötte, ezért valódi szerkezetben nem is fogsz találni: valamennyi súrlódás mindig van. A nyereg, a csomó és a spirál viszont egész tartományt foglal el. Ott a mátrix elemeit el lehet mérni két százalékkal, a válasz ugyanaz marad.</p>
   <p class="takeaway"><b>Amit érdemes megkérdezni</b>Nemcsak azt, hogy stabil-e, hanem azt is, milyen messze van a legközelebbi határ. A tartalékot ott kell keresni.</p>
-  <span class="folio">79</span>
+  <span class="folio">91</span>
 </section>
 
 <section class="pg chap" data-name="5.3 · Két bolt egymással szemben">
@@ -189,7 +189,7 @@ KV.lapok('strogatz',String.raw`
   <figure class="fig">${bolt}<figcaption>Balra a = 1, b = 0,6. Jobbra a = 1, b = 1,2. A vörös irányban a két ár együtt mozog.</figcaption></figure>
   <p>A $\lambda_2$ mindig negatív: a két ár mindenképpen összezárul. A kérdés az, hová mennek együtt. Ha $a>b,$ visszatérnek a normál árra. Ha $b>a,$ akkor nyereg van, és együtt szaladnak el. Hogy fel vagy le, azt az első ármódosítás dönti el. Lefelé ez az árháború, és nem kell hozzá rosszindulat, elég, hogy mindkettő kicsit jobban figyeli a másikat, mint a saját könyvelését.</p>
   <p>A modell persze csak a kezdetet írja le. Elszaladó árnál a feltevés, hogy a húzás arányos, hamar megdől. Hogy mi lesz utána, az már nemlineáris kérdés.</p>
-  <span class="folio">80</span>
+  <span class="folio">92</span>
 </section>
 
 <section class="pg chap" data-name="Három feladat, végigszámolva (5. fejezet)">
@@ -201,7 +201,7 @@ KV.lapok('strogatz',String.raw`
     <li><b>Melyik irányba forog?</b> $A=\begin{pmatrix}-1&2\\-2&-1\end{pmatrix},$ $\tau=-2,$ $\Delta=5,$ stabil spirál, $\lambda=-1\pm2i.$ A forgásirányhoz elég egyetlen nyíl. Az (1, 0) pontban a sebesség a mátrix első oszlopa, (−1, −2), vagyis lefelé visz. Az óramutató járása szerint forog.</li>
   </ol>
   <p>A harmadik fogását érdemes megjegyezni. A mátrix első oszlopa mindig az (1, 0) pontból induló nyíl. Ugyanezt mondja <a href="#strang-3">A tér nyelve 5. lapja</a>, csak ott pontokról van szó, itt sebességről.</p>
-  <span class="folio">81</span>
+  <span class="folio">93</span>
 </section>
 
 <section class="pg chap" data-name="Összefoglaló · 5. fejezet">
@@ -227,22 +227,22 @@ KV.lapok('strogatz',String.raw`
       <li>Mi történik a két bolttal, ha az egyik figyeli a másikat, de a másik nem figyel vissza?</li>
     </ol>
   </div>
-  <span class="folio">82</span>
+  <span class="folio">94</span>
 </section>
 
 <section class="pg chap" data-name="Kísérlet · útmutató (5. fejezet)">
   <p class="kicker">kísérlet, útmutató</p>
   <h2>Mire figyelj a kísérletben?</h2>
-  <p class="dropcap">Bal oldalt a 78. lap térképe van. Fogd meg rajta a pontot, és húzd. Jobb oldalt a fázissík azonnal átrendeződik, alul pedig az látszik, mit csinál közben az épület teteje.</p>
+  <p class="dropcap">Bal oldalt a 90. lap térképe van. Fogd meg rajta a pontot, és húzd. Jobb oldalt a fázissík azonnal átrendeződik, alul pedig az látszik, mit csinál közben az épület teteje.</p>
   <ol class="steps">
     <li><b>Indulj a centrumból,</b> és húzd a pontot egy kicsit lefelé. A zárt görbék kinyílnak, befelé tartó spirál lesz belőlük.</li>
-    <li><b>Húzd tovább lefelé,</b> át a parabolán. A lengés megszűnik. Ha még lejjebb mész, a visszatérés lassul, nem gyorsul. Erről szólt a 76. lap.</li>
+    <li><b>Húzd tovább lefelé,</b> át a parabolán. A lengés megszűnik. Ha még lejjebb mész, a visszatérés lassul, nem gyorsul. Erről szólt a 88. lap.</li>
     <li><b>Menj balra,</b> amíg elfogy a merevség. A tengelyen a visszahúzó erő nulla, túl rajta már eldől.</li>
     <li><b>Menj fel</b> a vízszintes tengely fölé. Merevség van, a csillapítás negatív, a lengés magától nő.</li>
     <li><b>Kattints a fázissíkra,</b> onnan indul az új mozgás. A nyeregnél próbálj a fehér egyenesre találni.</li>
   </ol>
   <p>A kísérlet mátrixa $\begin{pmatrix}0&1\\-\Delta&\tau\end{pmatrix},$ vagyis egy lengő szerkezet, $\Delta$ merevséggel és $-\tau$ csillapítással. Más mátrixnál a kép ferdébb vagy laposabb lehet, a típusa ugyanaz.</p>
-  <span class="folio">83</span>
+  <span class="folio">95</span>
 </section>
 
 <section class="pg demo-page" data-name="Kísérlet · Merevség és csillapítás">
@@ -264,7 +264,7 @@ KV.lapok('strogatz',String.raw`
     </div>
   </div>
   <p class="demo-note">Merevség: Δ. Csillapítás: −τ. A negatív csillapítás energiát ad a szerkezetnek.</p>
-  <span class="folio">84</span>
+  <span class="folio">96</span>
 </section>
 `,5);
 }

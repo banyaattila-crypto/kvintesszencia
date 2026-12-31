@@ -1,12 +1,12 @@
-# Állapotjelentés: v0.30.0
+# Állapotjelentés: v0.31.0
 
-**Dátum:** 2026-12-31 · **Élő (main):** v0.29.1 · https://banyaattila-crypto.github.io/kvintesszencia/
+**Dátum:** 2026-12-31 · **Élő (main):** v0.30.0 · https://banyaattila-crypto.github.io/kvintesszencia/
 
 Arculat, felépítés, szabályok, munkamenet: [PROJEKT.md](PROJEKT.md). Tesztek: [teszt/README.md](teszt/README.md).
 
 ## Összkép
 
-A hét kötetből háromnak vannak kész fejezetei, összesen 408 lappal és 19 interaktív kísérlettel. A Strogatz-kötet mind a 12 fejezete kész (az 1. fejezet mély, tanító felépítésű). A másik négy kötetnek címlapja és témalistája van.
+A hét kötetből háromnak vannak kész fejezetei, összesen 420 lappal és 19 interaktív kísérlettel. A Strogatz-kötet mind a 12 fejezete kész (az 1–2. fejezet mély, tanító felépítésű). A másik négy kötetnek címlapja és témalistája van.
 
 | Kötet | Kész | Hátravan |
 |---|---|---|
@@ -14,7 +14,7 @@ A hét kötetből háromnak vannak kész fejezetei, összesen 408 lappal és 19 
 | II. A tér nyelve (Strang) | 4 fejezet, 112 lap, 4 kísérlet (1–4. fej. mély tanító) | további fejezetek |
 | III. Üzenet a zajban (MacKay) | címlap, témák | minden fejezet |
 | IV. A hajló tér (do Carmo) | címlap, témák | minden fejezet |
-| V. A káosz rendje (Strogatz) | 12 fejezet, 194 lap, 12 kísérlet (1. fej. mély tanító) | 2–12. fejezet mély tanító átdolgozása |
+| V. A káosz rendje (Strogatz) | 12 fejezet, 206 lap, 12 kísérlet (1–2. fej. mély tanító) | 3–12. fejezet mély tanító átdolgozása |
 | VI. A szimmetria arca (Carter) | címlap, témák | minden fejezet |
 | VII. A kristály belseje (Kittel) | címlap, témák | minden fejezet |
 
@@ -23,17 +23,17 @@ A hét kötetből háromnak vannak kész fejezetei, összesen 408 lappal és 19 
 | Fejezet | Lapok | Vezérpélda | Kísérlet | Verzió |
 |---|---|---|---|---|
 | 1. Áttekintés | 3–26 | inga | Az inga két arca | v0.30.0 |
-| 2. Áramlások az egyenesen | 27–40 | tartály, pontyos tó | Formáld az áramlást! | v0.9.0 |
-| 3. Bifurkációk | 41–56 | nyomott rúd, átpattanó ív | Terheld meg! | v0.10.0 |
-| 4. Áramlások a körön | 57–70 | szentjánosbogarak | Az összehangolódó rét | v0.11.0 |
-| 5. Lineáris rendszerek | 71–84 | lengő épület | Merevség és csillapítás | v0.12.0 |
-| 6. A fázissík | 85–100 | átpattanó ív tehetetlenséggel | Lökd meg az ívet | v0.13.0 |
-| 7. Határciklusok | 101–116 | nyikorgó ajtó | A nyikorgó szalag | v0.14.0 |
-| 8. Bifurkációk a síkon | 117–132 | jeges távvezeték | Szélcsatorna | v0.15.0 |
-| 9. A Lorenz-egyenletek | 133–148 | vízikerék | A vízikerék | v0.16.0 |
-| 10. Egydimenziós leképezések | 149–164 | évente ívó tó | A fa | v0.17.0 |
-| 11. Fraktálok | 165–178 | partvonal | Dobozolj! | v0.18.0 |
-| 12. Különös attraktorok | 179–194 | rázott lemez két mágnes között | A rázott lemez | v0.19.0 |
+| 2. Áramlások az egyenesen | 27–52 | tartály, pontyos tó | Formáld az áramlást! | v0.31.0 |
+| 3. Bifurkációk | 53–68 | nyomott rúd, átpattanó ív | Terheld meg! | v0.10.0 |
+| 4. Áramlások a körön | 69–82 | szentjánosbogarak | Az összehangolódó rét | v0.11.0 |
+| 5. Lineáris rendszerek | 83–96 | lengő épület | Merevség és csillapítás | v0.12.0 |
+| 6. A fázissík | 97–112 | átpattanó ív tehetetlenséggel | Lökd meg az ívet | v0.13.0 |
+| 7. Határciklusok | 113–128 | nyikorgó ajtó | A nyikorgó szalag | v0.14.0 |
+| 8. Bifurkációk a síkon | 129–144 | jeges távvezeték | Szélcsatorna | v0.15.0 |
+| 9. A Lorenz-egyenletek | 145–160 | vízikerék | A vízikerék | v0.16.0 |
+| 10. Egydimenziós leképezések | 161–176 | évente ívó tó | A fa | v0.17.0 |
+| 11. Fraktálok | 177–190 | partvonal | Dobozolj! | v0.18.0 |
+| 12. Különös attraktorok | 191–206 | rázott lemez két mágnes között | A rázott lemez | v0.19.0 |
 
 A Strang-kötet szövege a v0.20.0-ban kapta meg ugyanezt a stílust.
 
@@ -65,7 +65,7 @@ Az 1–4. fejezet szövege a v0.12.1-ben kapta meg az 5. fejezet óta használt 
 
 ## Következő lépések
 
-1. A Strogatz 2–12. fejezetek mély, tanító átdolgozása, majd a Schroeder 4. fejezet (*Hőerőgépek és hűtőgépek*).
+1. A Strogatz 3–12. fejezetek mély, tanító átdolgozása, majd a Schroeder 4. fejezet (*Hőerőgépek és hűtőgépek*).
 
 ## Munkarend
 

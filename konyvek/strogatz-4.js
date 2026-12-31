@@ -9,45 +9,45 @@ const teng=(x0,x1,y,y0,y1,x=x0)=>`<path class="fax faxa" d="M${x0} ${y}H${x1}"/>
 const kor=(cx,cy,r,ny=[],m=5)=>`<circle cx="${cx}" cy="${cy}" r="${r}" style="fill:none;stroke:#a87420;stroke-width:2"/>`+ny.map(([a,d])=>{const x=cx+r*Math.cos(a),y=cy-r*Math.sin(a),q=a+PI/2*d,u=[Math.cos(q),-Math.sin(q)],v=[-u[1],u[0]];return`<path d="M${(x-u[0]*m+v[0]*m*.8).toFixed(1)} ${(y-u[1]*m+v[1]*m*.8).toFixed(1)}L${(x+u[0]*m).toFixed(1)} ${(y+u[1]*m).toFixed(1)}L${(x-u[0]*m-v[0]*m*.8).toFixed(1)} ${(y-u[1]*m-v[1]*m*.8).toFixed(1)}Z" fill="#3a2c1c"/>`}).join('');
 const pont=(cx,cy,r,a,t)=>fix((cx+r*Math.cos(a)).toFixed(1),(cy-r*Math.sin(a)).toFixed(1),t);
 
-/* 57. lap */
+/* 69. lap */
 const hajlit=svg('Balra az egyenes, amelyről a pont elfut, jobbra a kör, amelyen visszatér',`${doboz(14,219)}${doboz(247,219)}${cim(26,'AZ EGYENESEN ELMEGY')}${cim(259,'A KÖRÖN VISSZATÉR')}<path class="fax faxa" d="M30 84H222"/>${[60,105,150,195].map(x=>nyil(x,84,1)).join('')}<circle class="fdot" cx="38" cy="84" r="4.4"/>${kor(356,84,44,[[.4,1],[1.7,1],[3,1],[4.3,1],[5.5,1]])}<circle class="fdot" cx="400" cy="84" r="4.4"/>${fl(356,88,'θ','middle')}`);
 
-/* 58. lap: iránytű */
+/* 70. lap: iránytű */
 const tu=(()=>{const X=t=>30+(t+PI)*30.5,f=t=>-Math.sin(t);
  return svg('Az iránytű sebességgörbéje és ugyanaz körre rajzolva: észak stabil, dél instabil',`${doboz(14,219)}${doboz(247,219)}${cim(26,'KITERÍTVE')}${cim(259,'KÖRÖN')}<path class="fax faxa" d="M24 84H228"/>${vonal(ut(sor(-PI,PI,80,t=>[t,f(t)]),q=>X(q[0]),q=>84-q[1]*36),A,2)}${nyil(X(-1.6),84,1)}${nyil(X(1.6),84,-1)}${fix(X(0),84,'be')}${fix(X(-PI),84,'ki')}${fix(X(PI),84,'ki')}${ft(X(0)+7,76,'észak')}${ft(X(-PI)+4,102,'dél')}${ft(X(PI)-2,74,'dél','end')}
  <g transform="rotate(-90 356 84)">${kor(356,84,42,[[.8,-1],[2.2,-1],[-.8,1],[-2.2,1]])}${pont(356,84,42,0,'be')}${pont(356,84,42,PI,'ki')}</g><path d="M340 108L366 66" style="stroke:#8c1d1d;stroke-width:3;stroke-linecap:round"/><circle cx="353" cy="87" r="3" fill="#3a2c1c"/>${ft(366,40,'észak')}${ft(366,134,'dél')}`)})();
 
-/* 59. lap: lebegés */
+/* 71. lap: lebegés */
 const lebeg=(()=>{const X=t=>50+t*200,p=sor(0,2,1000,t=>[t,Math.cos(2*PI*22*t)+Math.cos(2*PI*20*t)]);
  return svg('Két egymáshoz közeli hang összege lüktet',`${doboz(14,452,8,134)}<path class="fax faxa" d="M44 76H458"/>${vonal(ut(p,q=>X(q[0]),q=>76-q[1]*26),A,1)}${vonal(ut(sor(0,2,120,t=>[t,Math.abs(2*Math.cos(2*PI*t))]),q=>X(q[0]),q=>76-q[1]*26),V,1.8)}${[.5,1,1.5,2].map(t=>ft(X(t),139,t===2?'2 mp':String(t).replace('.',','),'middle')).join('')}`)})();
 
-/* 60. lap: egyenetlen forgás */
+/* 72. lap: egyenetlen forgás */
 const egyen=(()=>{const X=t=>28+t*31,g=(a,sz,w)=>vonal(ut(sor(0,2*PI,90,t=>[t,1-a*Math.sin(t)]),q=>X(q[0]),q=>114-q[1]*36),sz,w),c=(cx,a,t)=>{const N=a<1?28:0;let s=kor(cx,84,28,a<1?[[PI*1.5,1]]:[[PI*1.5,1],[PI*.1,1]],4.5);if(N){const T=2*PI/Math.sqrt(1-a*a),q=megold(s=>[1-a*Math.sin(s[0])],[-PI/2],T/1400,1400,50);s+=q.slice(0,-1).map(v=>`<circle cx="${(cx+28*Math.cos(v[0])).toFixed(1)}" cy="${(84-28*Math.sin(v[0])).toFixed(1)}" r="2.1" fill="#8c1d1d"/>`).join('')}else{const u=Math.asin(1/a);s+=pont(cx,84,28,u,'be')+pont(cx,84,28,PI-u,'ki')}return s+fl(cx,134,t,'middle')};
  return svg('Balra a sebesség a szög függvényében három a értékre, jobbra a pont helyei egyenlő időközönként',`${doboz(14,219)}${doboz(247,219)}${cim(26,'SEBESSÉG')}${cim(259,'EGYENLŐ IDŐKÖZÖK')}${teng(22,228,114,138,32,28)}${g(.5,A,1.8)}${g(.95,V,2.2)}${g(1.3,K,1.5)}${fl(172,136,'θ')}${ft(X(PI/2),139,'90°','middle')}${ft(34,46,'a/ω: 0,5; 0,95; 1,3')}${c(286,.5,'0,5')}${c(357,.95,'0,95')}${c(428,1.3,'1,3')}`)})();
 
-/* 61. lap: szűk keresztmetszet */
+/* 73. lap: szűk keresztmetszet */
 const szuk=(()=>{const a=.99,T=2*PI/Math.sqrt(1-a*a),p=megold(s=>[1-a*Math.sin(s[0])],[PI/2-2.6],T*2.55/4000,4000,8),X=i=>52+396*i/(p.length-1),Y=v=>134-(v+1.1)*6.6;
  return svg('A szög lépcsőzve nő: hosszú várakozás, gyors fordulat, újabb várakozás',`${doboz(14,452,8,134)}${teng(46,458,134,139,16,52)}${vonal('M'+p.map((s,i)=>`${X(i).toFixed(1)} ${Y(s[0]).toFixed(1)}`).join('L'),V,2.2)}${[0,1,2].map(k=>vonal(`M52 ${Y(PI/2+2*PI*k)}H452`,K,.9,'stroke-dasharray:2 4')).join('')}${ft(46,Y(PI/2)+3,'90°','end')}${ft(46,Y(PI/2+2*PI)+3,'450°','end')}${ft(46,Y(PI/2+4*PI)+3,'810°','end')}${fl(118,Y(PI/2)-8,'várakozás','middle')}${fl(292,Y(PI/2+2*PI)-8,'várakozás','middle')}${ft(222,96,'gyors kör')}${ft(458,128,'idő','end')}${fl(58,24,'θ')}`)})();
 
-/* 62. lap: motoros inga */
+/* 74. lap: motoros inga */
 const motor=(()=>{const X=g=>272+g*60,Y=v=>132-v*32,f=sor(1,3,80,g=>[g,Math.sqrt(g*g-1)]),a=38*FOK,cx=118,cy=72,L=44,px=cx+L*Math.sin(a),py=cy+L*Math.cos(a);
  return svg('Balra motorral forgatott inga, jobbra az átlagos fordulatszám a nyomaték függvényében: a kritikus értékig nulla',`${doboz(14,219)}${doboz(247,219)}${cim(26,'A SZERKEZET')}${cim(259,'ÁTLAGOS FORDULAT')}<path d="M${cx} ${cy}V136" style="stroke:#3a2c1c;stroke-width:1;stroke-dasharray:3 4"/><path d="M${cx} ${cy}L${px} ${py}" style="stroke:#856022;stroke-width:4;stroke-linecap:round"/><circle class="fimg" cx="${px}" cy="${py}" r="9"/><circle cx="${cx}" cy="${cy}" r="5" fill="#3a2c1c"/><path class="fa1" d="M${cx-20} ${cy+10}A22 22 0 1 1 ${cx+22} ${cy+3}"/>${fl(cx+30,cy-14,'M')}${fl(px+13,py+4,'mg')}${fl(cx+4,cy+34,'θ')}
  ${teng(266,460,132,138,32,272)}${vonal(`M272 132H${X(1)}`,V,2.4)}${vonal(ut(f,q=>X(q[0]),q=>Y(q[1])),V,2.4)}${vonal(`M272 132L${X(3)} ${Y(3)}`,K,1.2,SZ)}${ft(X(1),143,'1','middle')}${ft(X(2),143,'2','middle')}${ft(460,126,'γ','end')}${ft(342,62,'súly nélkül')}`)})();
 
-/* 63. lap: bogár és lámpa */
+/* 75. lap: bogár és lámpa */
 const bogar=(()=>{const p=(x0,m,c,ny)=>{const X=f=>x0+12+(f+PI)*18.4,Y=v=>86-v*20,u=Math.abs(m)<1?Math.asin(m):null;return`${doboz(x0,142)}${cim(x0+8,c)}<path class="fax faxa" d="M${x0+8} 86H${x0+136}"/>${vonal(ut(sor(-PI,PI,70,f=>[f,m-Math.sin(f)]),q=>X(q[0]),q=>Y(q[1])),A,2)}${ny.map(([a,d])=>nyil(X(a),86,d)).join('')}${u===null?'':fix(X(u).toFixed(1),86,'be')+fix(X(PI-u).toFixed(1),86,'ki')}`};
  return svg('A fáziskülönbség sebessége: azonos ütemnél együtt villannak, kis eltérésnél állandó késés, nagynál sodródás',p(14,0,'EGYÜTT',[[-1.5,1],[1.5,-1]])+p(169,.588,'KÉSÉSSEL',[[-1.5,1],[1.6,-1]])+p(324,1.25,'SODRÓDIK',[[-1.5,1],[0,1],[2.3,1]]))})();
 
-/* 64. lap: futók */
+/* 76. lap: futók */
 const futok=(()=>{const w1=2*PI/80,w2=2*PI/90,X=t=>50+t*.198,Y=v=>132-v*7.4,g=(k,sz,w)=>vonal(ut(megold(s=>[w1-w2-2*k*Math.sin(s[0])],[0],1,2000,8).map((s,i)=>[i*8,s[0]]).filter(q=>Y(q[1])>14),q=>X(q[0]),q=>Y(q[1])),sz,w);
  return svg('A két futó közti szög az időben: csatolás nélkül egyenletesen nő, gyenge csatolásnál lépcsőzve, erősnél állandó marad',`${doboz(14,452,8,134)}${teng(44,458,132,138,16,50)}${g(0,K,1.5)}${g(.0038,A,2)}${g(.006,V,2.4)}${vonal(`M50 ${Y(2*PI)}H448`,K,.9,'stroke-dasharray:2 4')}${ft(44,Y(2*PI)+3,'1 kör','end')}${fl(216,40,'nem figyelnek')}${fl(446,52,'kicsit figyelnek','end')}${fl(446,117,'eléggé figyelnek','end')}${ft(X(720),141,'12','middle')}${ft(X(1440),141,'24','middle')}${ft(458,128,'perc','end')}`,)})();
 
-/* 65. lap: híd */
+/* 77. lap: híd */
 const hid=(()=>{const X=n=>270+n*.62,Y=v=>112-v*70,rez=(z,sz,y0,m)=>vonal(ut(sor(0,1,260,t=>[t,Math.exp(z*t)*Math.sin(2*PI*9*t)]),q=>30+q[0]*188,q=>y0-m*q[1]),sz,1.5);
  return svg('Balra a híd rezgése kevés és sok gyalogossal, jobbra a maradék csillapítás a létszám függvényében',`${doboz(14,219)}${doboz(247,219)}${cim(26,'A HÍD KITÉRÉSE')}${cim(259,'MARADÉK CSILLAPÍTÁS')}<path class="fax" d="M26 58H222M26 110H222" style="opacity:.4"/>${rez(-3,A,58,18)}${rez(2.7,V,110,1.6)}${ft(222,40,'100 gyalogos','end')}${ft(30,94,'200 gyalogos')}
  ${teng(264,460,112,138,32,270)}${vonal(`M270 ${Y(1)}L${X(160)} 112`,A,2.3)}${vonal(`M${X(160)} 112L${X(215)} ${Y(1-215/160)}`,V,2.3)}${fix(X(160).toFixed(1),112,'fel')}${ft(X(160),102,'160','middle')}${ft(460,126,'létszám','end')}${ft(300,56,'lecseng')}${ft(X(172),138,'megnő','end')}`)})();
 
-/* 66. lap: sokaság; Lorentz-eloszlású ütemek kvantilisei, N = 60 */
+/* 78. lap: sokaság; Lorentz-eloszlású ütemek kvantilisei, N = 60 */
 const sokan=(()=>{const N=60,w=[...Array(N)].map((_,i)=>Math.tan(PI*((i+.5)/N-.5))*.5),fut=k=>{let t=w.map((_,i)=>(i*2.399)%(2*PI));for(let s=0;s<900;s++){let c=0,d=0;for(const v of t){c+=Math.cos(v);d+=Math.sin(v)}c/=N;d/=N;t=t.map((v,i)=>v+.05*(w[i]+k*(d*Math.cos(v)-c*Math.sin(v))))}let c=0,d=0;for(const v of t){c+=Math.cos(v);d+=Math.sin(v)}return{t,c:c/N,d:d/N}};
  const kr=(cx,k,s)=>{const q=fut(k),e=Math.atan2(q.d,q.c),r=Math.hypot(q.c,q.d);return`<circle cx="${cx}" cy="78" r="27" style="fill:none;stroke:#a87420;stroke-width:1.2"/>${q.t.map(v=>`<circle cx="${(cx+27*Math.cos(v-e+PI/2)).toFixed(1)}" cy="${(78-27*Math.sin(v-e+PI/2)).toFixed(1)}" r="2.2" fill="#8c1d1d" fill-opacity=".75"/>`).join('')}<path class="fak" d="M${cx} 78V${(78-27*r).toFixed(1)}" style="stroke-dasharray:none"/>${fl(cx,128,s,'middle')}`};
  const X=k=>272+k*44,Y=r=>132-r*88;
@@ -63,7 +63,7 @@ KV.lapok('strogatz',String.raw`
   <p>Az állapot most egy szög, a szokásos jele $\theta.$ Szög írja le az óramutatót, a szívverés pillanatnyi szakaszát, a Hold fázisát és azt is, hol jár egy futó a körpályán.</p>
   <div class="formula">$$\dot\theta=f(\theta)$$</div>
   <p>Ehhez a ritmushoz egyetlen változó elég. A fejezet két ritmus találkozásáról szól. Mikor igazodnak egymáshoz, és mikor csúsznak el örökre?</p>
-  <span class="folio">57</span>
+  <span class="folio">69</span>
 </section>
 
 <section class="pg chap" data-name="4.1 · Mi fér el egy körön?">
@@ -76,7 +76,7 @@ KV.lapok('strogatz',String.raw`
   <p>Nem minden egyenlet rajzolható körre. A $\dot\theta=\theta$ például nem. A 0 és a 360 fok ugyanaz az irány, a képlet mégis két különböző sebességet adna rá. Egy teljes kör után $f$-nek ugyanazt kell mondania:</p>
   <div class="formula">$$f(\theta+2\pi)=f(\theta)$$</div>
   <p class="takeaway"><b>Fixpont vagy forgás</b>A körön két sors van. Ha van stabil fixpont, a pont megáll. Ha $f$ sehol sem nulla, örökké körbejár. A kettő egyszerre nem fordul elő.</p>
-  <span class="folio">58</span>
+  <span class="folio">70</span>
 </section>
 
 <section class="pg chap" data-name="4.2 · Egyenletes körbejárás">
@@ -88,7 +88,7 @@ KV.lapok('strogatz',String.raw`
   <p>A két mutatóra $1/60-1/720=11/720,$ tehát 65,5 percenként találkoznak. Ugyanígy számolható bármely két ritmus. Két gitárhúr, az egyik 440, a másik 442 rezgés másodpercenként. Együtt másodpercenként kétszer erősödnek fel. A hangoló ezt a lüktetést, a <i>lebegést</i> hallgatja, és addig húz a kulcson, amíg el nem tűnik.</p>
   <figure class="fig">${lebeg}<figcaption>Két rezgés összege, az ábrán 22 és 20 rezgés másodpercenként. Vörös: a hangerő burkolója.</figcaption></figure>
   <p class="takeaway"><b>A fogás</b>Két ritmus helyett egyetlen számot figyelünk, a <i>fáziskülönbséget</i>. A fejezet hátralévő része erre épül.</p>
-  <span class="folio">59</span>
+  <span class="folio">71</span>
 </section>
 
 <section class="pg chap" data-name="4.3 · Aki nem egyenletesen forog">
@@ -104,7 +104,7 @@ KV.lapok('strogatz',String.raw`
     <tr><td>Hányszorosára nő?</td><td class="n">1,15</td><td class="n">2,29</td><td class="n">7,09</td><td class="n">22,4</td></tr>
   </table>
   <p>Félig még alig érezni. Az utolsó egy százalék viszont mindent elront.</p>
-  <span class="folio">60</span>
+  <span class="folio">72</span>
 </section>
 
 <section class="pg chap" data-name="4.3 · A szellem a szűkületben">
@@ -115,9 +115,9 @@ KV.lapok('strogatz',String.raw`
   <p>Fixpont nincs, a nyoma mégis érezhető. Ott lassul le a pont, ahol egy hajszállal nagyobb $a$ esetén megállna. A fixpont kísértetének is szokták hívni.</p>
   <p>Mennyi ideig tart az átjutás? A szűkületben minden görbe parabola: $\dot x=r+cx^2,$ ahol $r$ a legkisebb sebesség, $c$ a görbület. A két végtelen közötti út ideje:</p>
   <div class="formula">$$T\approx\int_{-\infty}^{\infty}\frac{dx}{r+cx^2}=\frac{\pi}{\sqrt{rc}}$$</div>
-  <p><b>Ellenőrzés a halastavon.</b> A 43. lapon évi 130 halnál 44 évig tartott, amíg az állomány 700-ról 300-ra fogyott. Ott $r=5$ hal évente, $c=0{,}0005.$ A képlet a teljes átjutásra 63 évet ad, a 700 és 300 közötti részre 44-et. Egyezik.</p>
+  <p><b>Ellenőrzés a halastavon.</b> Az 55. lapon évi 130 halnál 44 évig tartott, amíg az állomány 700-ról 300-ra fogyott. Ott $r=5$ hal évente, $c=0{,}0005.$ A képlet a teljes átjutásra 63 évet ad, a 700 és 300 közötti részre 44-et. Egyezik.</p>
   <p class="takeaway"><b>Négyzetgyökös törvény</b>Ha négyszer közelebb mész a határhoz, a várakozás kétszeresére nő. Halra, kerékre és áramkörre egyformán igaz.</p>
-  <span class="folio">61</span>
+  <span class="folio">73</span>
 </section>
 
 <section class="pg chap" data-name="4.4 és 4.6 · Az inga és a szupravezető">
@@ -135,7 +135,7 @@ KV.lapok('strogatz',String.raw`
     <tr><td>a forgás sebessége</td><td>a feszültség</td></tr>
   </table>
   <p>A kritikus áram alatt az inga áll, tehát feszültség nélkül folyik áram. Fölötte forog, másodpercenként nagyjából százmilliárdszor.</p>
-  <span class="folio">62</span>
+  <span class="folio">74</span>
 </section>
 
 <section class="pg chap" data-name="4.5 · A bogár és a lámpa">
@@ -148,7 +148,7 @@ KV.lapok('strogatz',String.raw`
   <p>Ha $|\Omega-\omega|\lt A,$ van stabil fixpont, a bogár <i>befogja</i> a lámpa ütemét. Ettől még nem villan vele egyszerre. Mindig ugyanannyival marad le:</p>
   <div class="formula">$$\sin\varphi^*=\frac{\Omega-\omega}{A}$$</div>
   <p><b>Példa.</b> Egy bogár 0,9 másodpercenként villan, és legfeljebb 10 százalékot tud igazítani a tempóján. Akkor a 0,82 és 1,00 másodperc közötti ütemeket fogja be. Ha a lámpa 0,85-ös, a bogár 36 fokkal, 0,085 másodperccel jár mögötte. A 0,80-as lámpát már nem éri el, 12 másodpercenként egy teljes villanással lemarad.</p>
-  <span class="folio">63</span>
+  <span class="folio">75</span>
 </section>
 
 <section class="pg chap" data-name="4.5 · Két futó">
@@ -161,7 +161,7 @@ KV.lapok('strogatz',String.raw`
   <div class="formula">$$\dot\varphi=(\omega_1-\omega_2)-(K_1+K_2)\sin\varphi$$</div>
   <figure class="fig">${futok}<figcaption>A gyorsabb előnye. Ha nem figyelnek eléggé, egy ideig együtt haladnak, aztán megint elszakadnak.</figcaption></figure>
   <p>A közös futás feltétele $K_1+K_2>\omega_1-\omega_2.$ Mindegy, melyikük enged többet, csak együtt legyen elég. A közös tempó viszont függ tőle. Ha egyformán engednek, a kör 84,7 másodperces lesz. Aki kevésbé enged, annak a tempójához kerülnek közelebb. Aki dolgozott már két alvállalkozóval, annak ez nem újdonság.</p>
-  <span class="folio">64</span>
+  <span class="folio">76</span>
 </section>
 
 <section class="pg chap" data-name="Egy szép történet, amely nem igaz">
@@ -174,7 +174,7 @@ KV.lapok('strogatz',String.raw`
   <div class="formula">$$c_{ered}=c_{hid}-N\,\bar c\quad\Longrightarrow\quad N_{kr}=\frac{c_{hid}}{\bar c}$$</div>
   <p>Londonban ez nagyjából 160 ember volt. A lépések összehangolódása, ha volt is, csak utána jött, tehát következmény. A javítás is ehhez igazodott: a gyalogosokat békén hagyták, és a híd kapott csillapítókat.</p>
   <p class="takeaway"><b>Óvatosan a szép egyenletekkel</b>Attól, hogy egy egyenlet illik egy jelenségre, még nem az magyarázza. Belykh és társai, <i>Nature Communications</i>, 2021.</p>
-  <span class="folio">65</span>
+  <span class="folio">77</span>
 </section>
 
 <section class="pg chap" data-name="Kitekintés · Egy egész rét">
@@ -186,7 +186,7 @@ KV.lapok('strogatz',String.raw`
   <figure class="fig">${sokan}<figcaption>Balra: a csatolás a küszöbhöz mérve. A nyíl a súlypont. Jobbra a rend, végtelen sok bogárra számolva.</figcaption></figure>
   <p>Gyenge csatolásnál semmilyen rend nincs, kicsi sem. Egy küszöbnél aztán megjelenik egy mag, amely együtt villog, és egyre többeket ránt magával. Az ábra eloszlására, a széles szélű Lorentz-görbére pontos képlet is van: $r=\sqrt{1-K_{kr}/K}.$</p>
   <p class="takeaway"><b>Ismerős?</b>Ez a 3. fejezet villája. A küszöb alatt csak a nulla van, fölötte megszületik az új állapot. Ugyanaz az elágazás, csak itt egy egész rét ágazik el.</p>
-  <span class="folio">66</span>
+  <span class="folio">78</span>
 </section>
 
 <section class="pg chap" data-name="Három feladat, végigszámolva (4. fejezet)">
@@ -198,7 +198,7 @@ KV.lapok('strogatz',String.raw`
     <li><b>Milyen közel kell menni?</b> Mérés szerint egy szűkületen 10 óra az átjutás, és a paraméter 0,04-re van a határtól. Mikor lesz 40 óra? A várakozás a távolság négyzetgyökével fordítottan arányos, tehát a négyszereséhez tizenhatod akkora távolság kell, 0,0025.</li>
   </ol>
   <p class="takeaway"><b>Mérésnél fordítva is jó</b>Két átjutási időből kiszámolható, hol van a határ, anélkül hogy átmennél a túloldalra. Ez a kritikus lelassulás párja, csak a határ másik feléről nézve.</p>
-  <span class="folio">67</span>
+  <span class="folio">79</span>
 </section>
 
 <section class="pg chap" data-name="Összefoglaló · 4. fejezet">
@@ -219,7 +219,7 @@ KV.lapok('strogatz',String.raw`
       <li>Rajzold körre a $\dot\theta=\sin2\theta$ egyenletet. Hány fixpont van, és melyik stabil?</li>
     </ol>
   </div>
-  <span class="folio">68</span>
+  <span class="folio">80</span>
 </section>
 
 <section class="pg chap" data-name="Kísérlet · útmutató (4. fejezet)">
@@ -227,14 +227,14 @@ KV.lapok('strogatz',String.raw`
   <h2>Mire figyelj a kísérletben?</h2>
   <p class="dropcap">Balra egy éjszakai rét, jobbra ugyanazok a bogarak a körön, a fázisuk szerint. Amelyik a kör tetején jár, éppen felvillan. A nyíl a súlypont, a hossza a rend. Alul a rend története látszik.</p>
   <ol class="steps">
-    <li><b>Bogár és lámpa.</b> A 63. lap. A lámpa kék, a bogár arany. Növeld a tempókülönbséget. Amíg kisebb a csatolásnál, csak a késés nő. Fölötte a bogár elszakad, és újra meg újra lemarad.</li>
+    <li><b>Bogár és lámpa.</b> A 75. lap. A lámpa kék, a bogár arany. Növeld a tempókülönbséget. Amíg kisebb a csatolásnál, csak a késés nő. Fölötte a bogár elszakad, és újra meg újra lemarad.</li>
     <li><b>Magányosak.</b> Csatolás nélkül mindegyik a maga ütemében villog. A rend apró és ingadozó, de sosem nő meg.</li>
     <li><b>Küszöb alatt, küszöb fölött.</b> Lépj át az egyikből a másikba, és várj néhány másodpercet. Előbb egy kis csoport áll össze, aztán a rét nagy része.</li>
     <li><b>Szórás.</b> Növeld a tempók szórását. A küszöb vele arányosan feljebb kerül, és a rend széteshet.</li>
     <li><b>Szétzavarás.</b> Minden bogár véletlen fázisba kerül. A küszöb fölött a rend magától visszatér.</li>
   </ol>
-  <p class="takeaway"><b>Mi tartozik a könyvhöz?</b>A „Bogár és lámpa” a fejezet egyenlete. A többi gomb a Kuramoto-modell, vagyis kitekintés. A 65. lap hídja egyik sem.</p>
-  <span class="folio">69</span>
+  <p class="takeaway"><b>Mi tartozik a könyvhöz?</b>A „Bogár és lámpa” a fejezet egyenlete. A többi gomb a Kuramoto-modell, vagyis kitekintés. A 77. lap hídja egyik sem.</p>
+  <span class="folio">81</span>
 </section>
 
 <section class="pg demo-page" data-name="Kísérlet · Az összehangolódó rét">
@@ -255,7 +255,7 @@ KV.lapok('strogatz',String.raw`
     </div>
   </div>
   <p class="demo-note">A csatolás és a szórás egysége radián másodpercenként. A bogarak átlagosan 1,6 másodpercenként villannak.</p>
-  <span class="folio">70</span>
+  <span class="folio">82</span>
 </section>
 `,4);
 }
