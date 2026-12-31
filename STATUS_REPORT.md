@@ -1,6 +1,6 @@
 # Állapotjelentés: v0.27.0
 
-**Dátum:** 2026-12-30 · **Élő (main):** v0.26.0 (előkészületben: v0.27.0 a `strang-2-mely` ágon) · https://banyaattila-crypto.github.io/kvintesszencia/
+**Dátum:** 2026-12-31 · **Élő (main):** v0.27.0 · https://banyaattila-crypto.github.io/kvintesszencia/
 
 Arculat, felépítés, szabályok, munkamenet: [PROJEKT.md](PROJEKT.md). Tesztek: [teszt/README.md](teszt/README.md).
 
@@ -65,8 +65,7 @@ Az 1–4. fejezet szövege a v0.12.1-ben kapta meg az 5. fejezet óta használt 
 
 ## Következő lépések
 
-1. A Strang 2. fejezet mély átdolgozásának (`v0.27.0`) jóváhagyása és élesítése.
-2. A Strang 3–4. fejezet, majd a Strogatz-kötet mély, tanító átdolgozása (és a Schroeder 4. fejezet).
+1. A Strang 3–4. fejezet, majd a Strogatz-kötet mély, tanító átdolgozása (és a Schroeder 4. fejezet).
 
 ## Munkarend
 
