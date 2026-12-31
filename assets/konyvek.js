@@ -18,7 +18,7 @@ const KONYVEK=[
  eq:TEX`H(X)=\sum_x p(x)\,\log_2\frac1{p(x)}`,felirat:'340 lehetséges út az adótól a vevőig; a fényes szál a legkedvezőbb',
  lead:'Zajos vonalon is küldhető hibátlan üzenet, ha elég ügyesen kódolunk. Ugyanaz a gondolat tömöríti a fájlt, javítja a hibát és tanul az adatokból.',
  mondat:'Az információ annyit ér, amennyire meglep.',cimkek:['Entrópia','Tömörítés','Zajos csatorna','Bayes-következtetés','Neurális hálózatok'],
- tema:['Adattömörítés','Zajos csatornák kódolása','További témák az információelméletből','Valószínűség és következtetés','Neurális hálózatok','Ritka gráfokon alapuló kódok']},
+ tema:['Információ, zaj és valószínűség','Adattömörítés','Zajos csatornák kódolása','További témák az információelméletből','Valószínűség és következtetés','Neurális hálózatok','Ritka gráfokon alapuló kódok'],kesz:[['Információ, zaj és valószínűség',1]],lapszam:26},
 {id:'docarmo',alak:4,cim:'A hajló tér',targy:'Differenciálgeometria',szerzo:'Manfredo P. do Carmo',eredeti:'Differential Geometry of Curves and Surfaces',forras:'2. átdolgozott kiadás, Dover, 2016',gerinc:'#27406f',
  eq:TEX`\int_S K\,dA=2\pi\,\chi(S)`,felirat:'Hajló felület csúccsal és gödörrel: a csúcsnál pozitív, a lejtőn negatív a görbület',
  lead:'Honnan tudná egy hangya, hogy gömbön él, ha sosem hagyhatja el a felületet? Megméri egy háromszög szögeit. A görbület belülről is látszik.',
