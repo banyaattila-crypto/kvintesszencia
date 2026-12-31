@@ -96,7 +96,7 @@ const haromEset=(()=>{
   `<path class="fax" d="M178 102H302M210 128V38"/>`+
   `<path d="M180 102H300" style="stroke:#8c1d1d;stroke-width:2;stroke-dasharray:5 3"/>`+
   `<polygon class="fimg" points="210,102 234,102 258,78 234,78"/>`+
-  `${ft(240,138,'λ = 1, 1 (csak 1 irány!)','middle')}`+
+  `${ft(240,138,'λ = 1, 1 (csak 1 irány)','middle')}`+
   /* 3: komplex forgatás */
   `<path class="fax" d="M336 90H456M396 128V38"/>`+
   `<circle cx="396" cy="90" r="28" style="fill:none;stroke:#a87420;stroke-width:1.4;stroke-dasharray:3 2"/>`+
@@ -108,7 +108,7 @@ const haromEset=(()=>{
 const spektral=(()=>{
  const cx=102,cy=90;
  return svg('Balra egy általános mátrix ferde sajátvektorai, jobbra egy szimmetrikus mátrix mindig merőleges sajátvektorai (90 fokos sarok)',
-  `${doboz(14,218)}${doboz(244,222)}${cim(26,'ÁLTALÁNOS MÁTRIX: FERDE')}${cim(256,'SZIMMETRIKUS (Aᵀ = A): 90°!')}`+
+  `${doboz(14,218)}${doboz(244,222)}${cim(26,'ÁLTALÁNOS MÁTRIX: FERDE')}${cim(256,'SZIMMETRIKUS (Aᵀ = A): 90°')}`+
   /* bal: C = [[3,1],[2,4]] v1=(1,2), v2=(1,-1) */
   `<path class="fax faxa" d="M34 ${cy}H214M${cx} 134V36"/>`+
   `${nyil(cx,cy,cx+24,cy-48,'#8c1d1d',2.2)}${nyil(cx,cy,cx+36,cy+36,'#a87420',2.2)}`+
@@ -117,7 +117,7 @@ const spektral=(()=>{
   `<path class="fax faxa" d="M262 ${cy}H452M352 134V36"/>`+
   `${nyil(352,cy,352+52,cy-26,'#8c1d1d',2.2)}${nyil(352,cy,352-26,cy-52,'#a87420',2.2)}`+
   `<path d="M362 85L357 75L347 80" style="fill:none;stroke:#3a2c1c;stroke-width:1.2"/>`+
-  `${fl(406,cy-22,'(2, 1)')}${fl(320,cy-48,'(−1, 2)','end')}${ft(356,126,'v₁·v₂ = 0 (mindig merőleges!)','middle')}`)})();
+  `${fl(406,cy-22,'(2, 1)')}${fl(320,cy-48,'(−1, 2)','end')}${ft(356,126,'v₁·v₂ = 0 (mindig merőleges)','middle')}`)})();
 
 /* 40. lap: pozitív definit energia-tál (ellipszis kontúrok) vs határozatlan nyereg (hiperbolák) */
 const energTal=(()=>{
@@ -267,7 +267,7 @@ KV.lapok('strang',String.raw`
   <h2>A sajátvektorok</h2>
   <p class="dropcap">Rajzolj nyilakat egy gumilapra, és húzd meg a lapot átlósan. Szinte mindegyik nyíl elfordul. Kettő viszont nem: az átló irányú csak megnyúlik, a rá merőleges irányú pedig a helyén marad.</p>
   <figure class="fig">${nyito}<figcaption>Balra az egységnégyzet minden oldala elfordult. Jobbra az (1, 1) háromszorosára nyúlt, az (1, −1) változatlan maradt.</figcaption></figure>
-  <p>Az ilyen kitartó irány a <i>sajátvektor</i>, a nyúlás szorzója a <i>sajátérték</i>. Ha ezt a kettőt megtalálod, a mátrix már nem kever össze irányokat: a sajátirányokon puszta szorzássá egyszerűsödik!</p>
+  <p>Az ilyen kitartó irány a <i>sajátvektor</i>, a nyúlás szorzója a <i>sajátérték</i>. Ha ezt a kettőt megtalálod, a mátrix már nem kever össze irányokat: a sajátirányokon puszta szorzássá egyszerűsödik.</p>
   <p>Ebben a fejezetben az alapoktól építjük fel a sajátértékek elméletét: a karakterisztikus egyenlettől és a szimmetrikus mátrixok spektráltételétől eljutunk a pozitív definit energia-tálig, a csatolt tömegek lengésmódusaiig, a Fibonacci-számok zárt képletéig és a Google PageRank-ig.</p>
   <span class="folio">31</span>
 </section>
@@ -275,10 +275,10 @@ KV.lapok('strang',String.raw`
 <section class="pg chap" data-name="2.1 · A megmaradó irány">
   <p class="kicker">2.1, sajátvektor és sajátérték</p>
   <h2>A megmaradó irány</h2>
-  <p class="dropcap">A $\left(\begin{smallmatrix}2&1\\1&2\end{smallmatrix}\right)$ mátrix az $(1,1)$ vektort a $(3,3)$-ba viszi: ugyanaz az irány, háromszoros hossz. Az $(1,-1)$-et önmagába viszi. Míg egy átlagos vektor — mint $(1,0)\mapsto(2,1)$ — elfordul, ez a kettő a saját egyenesén marad:</p>
+  <p class="dropcap">A $\left(\begin{smallmatrix}2&1\\1&2\end{smallmatrix}\right)$ mátrix az $(1,1)$ vektort a $(3,3)$-ba viszi: ugyanaz az irány, háromszoros hossz. Az $(1,-1)$-et önmagába viszi. Míg egy átlagos vektor, például $(1,0)\mapsto(2,1)$, elfordul, ez a kettő a saját egyenesén marad:</p>
   <div class="formula">$$A\,v = \lambda\,v,\qquad v \neq 0$$</div>
   <figure class="fig">${elojelLam}<figcaption>A λ sajátérték megmondja, hogyan nyújtja, zsugorítja, fordítja meg vagy tünteti el a mátrix a sajátvektort.</figcaption></figure>
-  <p>Balra bonyolult mátrixszorzás, jobbra egyetlen számmal való szorzás! A $v\ne 0$ feltétel azért kell, mert $A0=\lambda\cdot 0$ minden $\lambda$-ra triviálisan igaz lenne. Maga a $\lambda$ viszont lehet nulla (ha $Av=0$, a vektor a nulltérben ül), lehet negatív (a nyíl $180^\circ$-kal megfordul), és lehet kisebb egynél (zsugorodás).</p>
+  <p>Balra bonyolult mátrixszorzás, jobbra egyetlen számmal való szorzás. A $v\ne 0$ feltétel azért kell, mert $A0=\lambda\cdot 0$ minden $\lambda$-ra triviálisan igaz lenne. Maga a $\lambda$ viszont lehet nulla (ha $Av=0$, a vektor a nulltérben ül), lehet negatív (a nyíl $180^\circ$-kal megfordul), és lehet kisebb egynél (zsugorodás).</p>
   <p>Ha $v$ sajátvektor, akkor $2v$, $-5v$ és minden $cv$ ($c\ne 0$) is pontosan ugyanahhoz a $\lambda$-hoz tartozó sajátvektor: $A(cv)=c(Av)=\lambda(cv)$. A sajátvektor tehát valójában egy egész <b>sajátegyenest</b> jelöl ki.</p>
   <p class="takeaway"><b>Ezért csak arányokat ad a lengéskép</b>Egy híd vagy épület sajátmódusa sajátvektor: az emeletek elmozdulásainak arányát határozza meg, nem a kilengés nagyságát.</p>
   <span class="folio">32</span>
@@ -287,15 +287,15 @@ KV.lapok('strang',String.raw`
 <section class="pg chap" data-name="2.1 · Sajátértékek ránézésre">
   <p class="kicker">2.1, öt gyors eset</p>
   <h2>Sajátértékek ránézésre, számolás nélkül</h2>
-  <p class="dropcap">Mielőtt egyenleteket oldanánk meg, nézzünk meg öt fontos mátrixtípust, ahol a geometria vagy az alak alapján azonnal leolvashatod a sajátértékeket!</p>
+  <p class="dropcap">Mielőtt egyenleteket oldanánk meg, nézzünk meg öt fontos mátrixtípust, ahol a geometria vagy az alak alapján azonnal leolvashatod a sajátértékeket.</p>
   <figure class="fig">${kulonleg}<figcaption>Balra vetítés (λ = 1 a vonalon, λ = 0 rá merőlegesen). Jobbra tükrözés (λ = 1 a tengelyen, λ = −1 rá merőlegesen).</figcaption></figure>
   <ol class="steps">
-    <li><b>Diagonális és háromszögmátrix:</b> a sajátértékek egyszerűen a <b>főátló elemei</b>! Például $\left(\begin{smallmatrix}3&7\\0&4\end{smallmatrix}\right)$ sajátértékei $3$ és $4$.</li>
-    <li><b>Vetítés ($P^2=P$):</b> a vetítés egyenesén minden vektor helyben marad ($\lambda=1$), a rá merőlegesek nullába lapulnak ($\lambda=0$). Csak $0$ és $1$ lehet sajátérték!</li>
+    <li><b>Diagonális és háromszögmátrix:</b> a sajátértékek egyszerűen a <b>főátló elemei</b>. Például $\left(\begin{smallmatrix}3&7\\0&4\end{smallmatrix}\right)$ sajátértékei $3$ és $4$.</li>
+    <li><b>Vetítés ($P^2=P$):</b> a vetítés egyenesén minden vektor helyben marad ($\lambda=1$), a rá merőlegesek nullába lapulnak ($\lambda=0$). Csak $0$ és $1$ lehet sajátérték.</li>
     <li><b>Tükrözés ($T^2=I$):</b> a tükörtengely helyben marad ($\lambda=1$), a merőleges irány megfordul ($\lambda=-1$).</li>
-    <li><b>Szinguláris mátrix ($\det A=0$):</b> létezik nemnulla $v$, amelyre $Av=0=0\cdot v$, tehát $\mathbf{\lambda=0}$ biztosan sajátérték!</li>
+    <li><b>Szinguláris mátrix ($\det A=0$):</b> létezik nemnulla $v$, amelyre $Av=0=0\cdot v$, tehát $\mathbf{\lambda=0}$ biztosan sajátérték.</li>
   </ol>
-  <p class="takeaway"><b>A $P^2=P$ trükk</b>Ha $Pv=\lambda v$, akkor $P^2v=\lambda^2 v$. Mivel $P^2=P$, kapjuk $\lambda^2=\lambda\implies\lambda\in\{0,1\}$! Ugyanígy $T^2=I\implies\lambda^2=1\implies\lambda=\pm1$.</p>
+  <p class="takeaway"><b>A $P^2=P$ trükk</b>Ha $Pv=\lambda v$, akkor $P^2v=\lambda^2 v$. Mivel $P^2=P$, kapjuk $\lambda^2=\lambda\implies\lambda\in\{0,1\}$. Ugyanígy $T^2=I\implies\lambda^2=1\implies\lambda=\pm1$.</p>
   <span class="folio">33</span>
 </section>
 
@@ -303,12 +303,12 @@ KV.lapok('strang',String.raw`
   <p class="kicker">2.1, kidolgozott feladatok</p>
   <h2>Sajátvektorok ránézésre: lépésről lépésre</h2>
   <ol class="steps">
-    <li><b>Felső háromszögmátrix: $A=\left(\begin{smallmatrix}4&2\\0&-1\end{smallmatrix}\right)$.</b> Add meg a sajátértékeit ránézésre, majd keresd meg a két sajátvektorát!<br>
+    <li><b>Felső háromszögmátrix: $A=\left(\begin{smallmatrix}4&2\\0&-1\end{smallmatrix}\right)$.</b> Add meg a sajátértékeit ránézésre, majd keresd meg a két sajátvektorát.<br>
     <i>1. lépés (sajátértékek):</i> Felső háromszög, tehát a főátló elemei: $\mathbf{\lambda_1=4}$ és $\mathbf{\lambda_2=-1}$.<br>
-    <i>2. lépés ($\lambda_1=4$):</i> Az első oszlop $(4,0)=4(1,0)$, tehát $v_1=\mathbf{(1,0)}$ azonnal megvan!<br>
+    <i>2. lépés ($\lambda_1=4$):</i> Az első oszlop $(4,0)=4(1,0)$, tehát $v_1=\mathbf{(1,0)}$ azonnal megvan.<br>
     <i>3. lépés ($\lambda_2=-1$):</i> $(A+I)v=\left(\begin{smallmatrix}5&2\\0&0\end{smallmatrix}\right)\binom{x}{y}=0\implies 5x+2y=0\implies v_2=\mathbf{(-2,5)}$. Próba: $A\binom{-2}{5}=\binom{2}{-5}=-1\binom{-2}{5}$.</li>
-    <li><b>Vetítés a $45^\circ$-os egyenesre: $P=\frac{1}{2}\left(\begin{smallmatrix}1&1\\1&1\end{smallmatrix}\right)$.</b> Ellenőrizd, hogy vetítés, és add meg sajátértékeit és sajátvektorait!<br>
-    <i>1. lépés ($P^2=P$):</i> $\frac{1}{4}\left(\begin{smallmatrix}2&2\\2&2\end{smallmatrix}\right)=P$ — valóban vetítés!<br>
+    <li><b>Vetítés a $45^\circ$-os egyenesre: $P=\frac{1}{2}\left(\begin{smallmatrix}1&1\\1&1\end{smallmatrix}\right)$.</b> Ellenőrizd, hogy vetítés, és add meg sajátértékeit és sajátvektorait.<br>
+    <i>1. lépés ($P^2=P$):</i> $\frac{1}{4}\left(\begin{smallmatrix}2&2\\2&2\end{smallmatrix}\right)=P$, valóban vetítés.<br>
     <i>2. lépés ($\lambda_1=1$):</i> Az $y=x$ egyenes minden vektora helyben marad: $P\binom{1}{1}=\binom{1}{1}\implies v_1=\mathbf{(1,1)}$.<br>
     <i>3. lépés ($\lambda_2=0$):</i> A rá merőleges irány eltűnik: $P\binom{1}{-1}=\binom{0}{0}\implies v_2=\mathbf{(1,-1)}$.</li>
   </ol>
@@ -319,29 +319,29 @@ KV.lapok('strang',String.raw`
 <section class="pg chap" data-name="2.2 · A karakterisztikus egyenlet">
   <p class="kicker">2.2, a karakterisztikus egyenlet</p>
   <h2>Honnan jön a sajátérték?</h2>
-  <p class="dropcap">Általános mátrixnál nem látszik ránézésre $\lambda$. Hozzuk mindent a bal oldalra! Az $Av=\lambda v$ egyenletben írjuk $\lambda v$-t $\lambda I v$-nek (hogy mátrixból mátrixot vonhassunk ki):</p>
+  <p class="dropcap">Általános mátrixnál nem látszik ránézésre $\lambda$. Vigyünk mindent a bal oldalra. Az $Av=\lambda v$ egyenletben írjuk $\lambda v$-t $\lambda I v$-nek (hogy mátrixból mátrixot vonhassunk ki):</p>
   <div class="formula">$$(A - \lambda I)\,v = 0 \;\Longleftrightarrow\; \det(A - \lambda I) = 0$$</div>
-  <p>Miért pont a determináns? Mert <i>nemnulla</i> $v$ megoldást keresünk! Az 1. fejezetben (17. lap) láttuk: egy homogén rendszernek pontosan akkor van nemnulla megoldása, ha a mátrix szinguláris, vagyis nulla a determinánsa!</p>
+  <p>Miért pont a determináns? Mert <i>nemnulla</i> $v$ megoldást keresünk. Az 1. fejezetben (17. lap) láttuk: egy homogén rendszernek pontosan akkor van nemnulla megoldása, ha a mátrix szinguláris, vagyis nulla a determinánsa.</p>
   <figure class="fig">${parabola}<figcaption>A C = (3 1; 2 4) mátrix karakterisztikus parabolája: a két tengelymetszet λ = 2 és λ = 5.</figcaption></figure>
   <p>Kifejtve $2\times2$-re: $\det\left(\begin{smallmatrix}a-\lambda&b\\c&d-\lambda\end{smallmatrix}\right)=(a-\lambda)(d-\lambda)-bc$, amiből a <i>karakterisztikus egyenlet</i>:</p>
   <div class="formula">$$\lambda^2 - (a+d)\,\lambda + (ad - bc) = 0$$</div>
-  <p>Példánkon, $C=\left(\begin{smallmatrix}3&1\\2&4\end{smallmatrix}\right)$-nél $a+d=7$, $ad-bc=10$, tehát $\lambda^2-7\lambda+10=(\lambda-2)(\lambda-5)=0\implies \mathbf{\lambda_1=5,\; \lambda_2=2}$!</p>
-  <p class="takeaway"><b>A képletet nem kell bemagolni</b>Csak vond ki $\lambda$-t a főátlóból, és tedd egyenlővé nullával a determinánst!</p>
+  <p>Példánkon, $C=\left(\begin{smallmatrix}3&1\\2&4\end{smallmatrix}\right)$-nél $a+d=7$, $ad-bc=10$, tehát $\lambda^2-7\lambda+10=(\lambda-2)(\lambda-5)=0\implies \mathbf{\lambda_1=5,\; \lambda_2=2}$.</p>
+  <p class="takeaway"><b>A képletet nem kell bemagolni</b>Csak vond ki $\lambda$-t a főátlóból, és tedd egyenlővé nullával a determinánst.</p>
   <span class="folio">35</span>
 </section>
 
 <section class="pg chap" data-name="2.2 · Nyom, determináns és a sajátvektorok">
-  <p class="kicker">2.2, két arany-ellenőrzés</p>
+  <p class="kicker">2.2, nyom és determináns</p>
   <h2>Nyom, determináns és a sajátvektorok kiszámítása</h2>
-  <p class="dropcap">Ha $\lambda_1$ és $\lambda_2$ a karakterisztikus egyenlet két gyöke, a polinom szorzatalakja $(\lambda-\lambda_1)(\lambda-\lambda_2)=\lambda^2-(\lambda_1+\lambda_2)\lambda+\lambda_1\lambda_2$. Vessük össze ezt az előző lap $\lambda^2-(a+d)\lambda+\det A$ képletével!</p>
+  <p class="dropcap">Ha $\lambda_1$ és $\lambda_2$ a karakterisztikus egyenlet két gyöke, a polinom szorzatalakja $(\lambda-\lambda_1)(\lambda-\lambda_2)=\lambda^2-(\lambda_1+\lambda_2)\lambda+\lambda_1\lambda_2$. Vessük össze ezt az előző lap $\lambda^2-(a+d)\lambda+\det A$ képletével.</p>
   <div class="formula">$$\lambda_1 + \lambda_2 = a + d = \text{tr}(A),\qquad \lambda_1 \cdot \lambda_2 = \det A$$</div>
-  <p>Ez a két összefüggés <b>minden</b> $n\times n$-es mátrixra igaz! A sajátértékek összege mindig a főátló összege (a <i>nyom</i>, $\text{tr}(A)$), a szorzatuk pedig mindig a determináns! Ha egyetlen sajátértéket megsejtesz, $2\times2$-ben a másikat egyetlen kivonással azonnal megkapod.</p>
-  <p><b>Hogyan lesz meg a sajátvektor?</b> Minden megtalált $\lambda$-t visszaírunk az $(A-\lambda I)v=0$ egyenletbe, és keressük a nullterét! Nézzük $C=\left(\begin{smallmatrix}3&1\\2&4\end{smallmatrix}\right)$-re:</p>
+  <p>Ez a két összefüggés <b>minden</b> $n\times n$-es mátrixra igaz. A sajátértékek összege mindig a főátló összege (a <i>nyom</i>, $\text{tr}(A)$), a szorzatuk pedig mindig a determináns. Ha egyetlen sajátértéket megsejtesz, $2\times2$-ben a másikat egyetlen kivonással azonnal megkapod.</p>
+  <p><b>Hogyan lesz meg a sajátvektor?</b> Minden megtalált $\lambda$-t visszaírunk az $(A-\lambda I)v=0$ egyenletbe, és keressük a nullterét. Nézzük $C=\left(\begin{smallmatrix}3&1\\2&4\end{smallmatrix}\right)$-re:</p>
   <ol class="steps">
-    <li><b>$\lambda_1=5$:</b> $C-5I=\left(\begin{smallmatrix}-2&1\\2&-1\end{smallmatrix}\right)$. A két sor egymás $(-1)$-szerese (mert $\det=0$!). Az első sor $-2v_1+v_2=0\implies v_2=2v_1$, tehát $v_1=\mathbf{(1,2)}$.</li>
-    <li><b>$\lambda_2=2$:</b> $C-2I=\left(\begin{smallmatrix}1&1\\2&2\end{smallmatrix}\right)$. A második sor az első kétszerese! Innen $v_1+v_2=0\implies v_2=\mathbf{(1,-1)}$.</li>
+    <li><b>$\lambda_1=5$:</b> $C-5I=\left(\begin{smallmatrix}-2&1\\2&-1\end{smallmatrix}\right)$. A két sor egymás $(-1)$-szerese (mert $\det=0$). Az első sor $-2v_1+v_2=0\implies v_2=2v_1$, tehát $v_1=\mathbf{(1,2)}$.</li>
+    <li><b>$\lambda_2=2$:</b> $C-2I=\left(\begin{smallmatrix}1&1\\2&2\end{smallmatrix}\right)$. A második sor az első kétszerese. Innen $v_1+v_2=0\implies v_2=\mathbf{(1,-1)}$.</li>
   </ol>
-  <p class="takeaway"><b>Beépített hibadetektor</b>Ha $A-\lambda I$ sorai nem arányosak ($2\times2$-ben), akkor biztosan elszámoltad $\lambda$-t!</p>
+  <p class="takeaway"><b>Beépített hibadetektor</b>Ha $A-\lambda I$ sorai nem arányosak ($2\times2$-ben), akkor biztosan elszámoltad $\lambda$-t.</p>
   <span class="folio">36</span>
 </section>
 
@@ -349,11 +349,11 @@ KV.lapok('strang',String.raw`
   <p class="kicker">2.2, kidolgozott feladatok</p>
   <h2>Karakterisztikus egyenlet: lépésről lépésre</h2>
   <ol class="steps">
-    <li><b>Szimmetrikus $2\times2$: $A=\left(\begin{smallmatrix}5&2\\2&2\end{smallmatrix}\right)$.</b> Keresd meg a sajátértékeit és sajátvektorait, majd ellenőrizd a szögüket!<br>
+    <li><b>Szimmetrikus $2\times2$: $A=\left(\begin{smallmatrix}5&2\\2&2\end{smallmatrix}\right)$.</b> Keresd meg a sajátértékeit és sajátvektorait, majd ellenőrizd a szögüket.<br>
     <i>1. lépés (nyom és det):</i> $\text{tr}(A)=5+2=7$, $\det A=10-4=6\implies \lambda^2-7\lambda+6=(\lambda-6)(\lambda-1)=0\implies \mathbf{\lambda_1=6,\; \lambda_2=1}$.<br>
     <i>2. lépés ($\lambda=6$):</i> $A-6I=\left(\begin{smallmatrix}-1&2\\2&-4\end{smallmatrix}\right)\implies -x+2y=0\implies v_1=\mathbf{(2,1)}$.<br>
-    <i>3. lépés ($\lambda=1$):</i> $A-I=\left(\begin{smallmatrix}4&2\\2&1\end{smallmatrix}\right)\implies 2x+y=0\implies v_2=\mathbf{(-1,2)}$. Skaláris szorzatuk $v_1\cdot v_2=-2+2=\mathbf{0}$ — merőlegesek!</li>
-    <li><b>Blokk-háromszög $3\times3$: $B=\left(\begin{smallmatrix}2&0&0\\1&3&1\\0&2&4\end{smallmatrix}\right)$.</b> Számítsd ki mindhárom sajátértékét!<br>
+    <i>3. lépés ($\lambda=1$):</i> $A-I=\left(\begin{smallmatrix}4&2\\2&1\end{smallmatrix}\right)\implies 2x+y=0\implies v_2=\mathbf{(-1,2)}$. Skaláris szorzatuk $v_1\cdot v_2=-2+2=\mathbf{0}$, tehát merőlegesek.</li>
+    <li><b>Blokk-háromszög $3\times3$: $B=\left(\begin{smallmatrix}2&0&0\\1&3&1\\0&2&4\end{smallmatrix}\right)$.</b> Számítsd ki mindhárom sajátértékét.<br>
     <i>1. lépés (1. sor szerinti kifejtés):</i> $\det(B-\lambda I)=(2-\lambda)\det\left(\begin{smallmatrix}3-\lambda&1\\2&4-\lambda\end{smallmatrix}\right)=(2-\lambda)(\lambda^2-7\lambda+10)$.<br>
     <i>2. lépés (gyökök):</i> $\mathbf{\lambda=2,\; 2,\; 5}$. Ellenőrzés: összegük $2+2+5=9=\text{tr}(B)$, szorzatuk $2\cdot2\cdot5=20=\det B$.</li>
   </ol>
@@ -364,23 +364,23 @@ KV.lapok('strang',String.raw`
 <section class="pg chap" data-name="2.3 · Valós, kétszeres, komplex">
   <p class="kicker">2.3, a három eset</p>
   <h2>Valós, kétszeres és komplex sajátértékek</h2>
-  <p class="dropcap">A másodfokú karakterisztikus egyenletnek háromféle kimenetele lehet — és mindhárom egészen más geometriai mozgást takar!</p>
+  <p class="dropcap">A másodfokú karakterisztikus egyenletnek háromféle kimenetele lehet, és mindhárom más geometriai mozgást takar.</p>
   <figure class="fig">${haromEset}<figcaption>Balra két külön valós irány. Középen csak egyetlen irány marad (hiányos mátrix). Jobbra minden vektor elfordul.</figcaption></figure>
-  <p><b>1. Két különböző valós gyök:</b> például $\left(\begin{smallmatrix}2&1\\1&2\end{smallmatrix}\right)$ ($\lambda=3,1$). Biztosan létezik két független sajátvektor — a sík bármely vektora felbontható rájuk.</p>
-  <p><b>2. Kétszeres gyök (hiányos eset):</b> a nyírásnál $\left(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\right)$ a polinom $(\lambda-1)^2=0\implies \lambda=1,1$, de $(A-I)=\left(\begin{smallmatrix}0&1\\0&0\end{smallmatrix}\right)$ nulltere csak egyetlen irány, az $(1,0)$! Nincs második sajátirány — az ilyen mátrix <i>nem diagonalizálható</i>.</p>
-  <p><b>3. Komplex konjugált gyökök:</b> a $90^\circ$-os forgatásnál $\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)$ kapjuk $\lambda^2+1=0\implies \mathbf{\lambda=\pm i}$. Valós sajátirány nincs, hiszen minden nyíl elfordul! Általában a komplex sajátértékek <b>forgást vagy spirált</b> jeleznek.</p>
-  <p class="takeaway"><b>A 3 eset dinamikája</b>Hogyan lesz ezekből nyereg, csomópont vagy spirál egy időben mozgó rendszerben? Lásd <a href="#strogatz-31">A káosz rendje 62. lapjától</a>!</p>
+  <p><b>1. Két különböző valós gyök:</b> például $\left(\begin{smallmatrix}2&1\\1&2\end{smallmatrix}\right)$ ($\lambda=3,1$). Biztosan létezik két független sajátvektor, a sík bármely vektora felbontható rájuk.</p>
+  <p><b>2. Kétszeres gyök (hiányos eset):</b> a nyírásnál $\left(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\right)$ a polinom $(\lambda-1)^2=0\implies \lambda=1,1$, de $(A-I)=\left(\begin{smallmatrix}0&1\\0&0\end{smallmatrix}\right)$ nulltere csak egyetlen irány, az $(1,0)$. Nincs második sajátirány, az ilyen mátrix <i>nem diagonalizálható</i>.</p>
+  <p><b>3. Komplex konjugált gyökök:</b> a $90^\circ$-os forgatásnál $\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)$ kapjuk $\lambda^2+1=0\implies \mathbf{\lambda=\pm i}$. Valós sajátirány nincs, hiszen minden nyíl elfordul. Általában a komplex sajátértékek <b>forgást vagy spirált</b> jeleznek.</p>
+  <p class="takeaway"><b>A 3 eset dinamikája</b>Hogyan lesz ezekből nyereg, csomópont vagy spirál egy időben mozgó rendszerben? Lásd <a href="#strogatz-31">A káosz rendje 62. lapjától</a>.</p>
   <span class="folio">38</span>
 </section>
 
-<section class="pg chap" data-name="2.3 · A szimmetrikus mátrixok csodája">
+<section class="pg chap" data-name="2.3 · Szimmetrikus mátrixok">
   <p class="kicker">2.3, spektráltétel</p>
-  <h2>A szimmetrikus mátrixok csodája ($A^T=A$)</h2>
-  <p class="dropcap">Az alkalmazott matematika legfontosabb mátrixai — merevségi mátrixok, tehetetlenségi tenzorok, kovarianciamátrixok — <i>szimmetrikusak</i>: a főátlóra tükrözve önmagukat adják ($A^T=A$). Rájuk a lineáris algebra egyik legszebb tétele, a <b>spektráltétel</b> teljesül!</p>
+  <h2>Szimmetrikus mátrixok ($A^T=A$)</h2>
+  <p class="dropcap">Az alkalmazott matematika sok alapvető mátrixa (merevségi mátrixok, tehetetlenségi tenzorok, kovarianciamátrixok) <i>szimmetrikus</i>: a főátlóra tükrözve önmagukat adják ($A^T=A$). Rájuk teljesül a <b>spektráltétel</b>.</p>
   <figure class="fig">${spektral}<figcaption>Általános mátrix sajátvektorai ferdék; szimmetrikus mátrix különböző sajátértékeihez tartozó vektorai mindig 90°-ot zárnak be.</figcaption></figure>
-  <p><b>1. Minden sajátértéke valós</b> (soha nincs komplex gyök!). <b>2. Mindig van $n$ független sajátvektora</b> (soha nem hiányos!). <b>3. Különböző sajátértékek sajátvektorai merőlegesek ($v_1\perp v_2$)!</b> Bizonyítsuk be a harmadikat három lépésben ($Av_1=\lambda_1 v_1$, $Av_2=\lambda_2 v_2$, $\lambda_1\ne\lambda_2$):</p>
+  <p><b>1. Minden sajátértéke valós</b> (soha nincs komplex gyök). <b>2. Mindig van $n$ független sajátvektora</b> (soha nem hiányos). <b>3. Különböző sajátértékek sajátvektorai merőlegesek ($v_1\perp v_2$).</b> Bizonyítsuk be a harmadikat három lépésben ($Av_1=\lambda_1 v_1$, $Av_2=\lambda_2 v_2$, $\lambda_1\ne\lambda_2$):</p>
   <div class="formula">$$\lambda_1(v_1^T v_2) = (Av_1)^T v_2 = v_1^T A^T v_2 = v_1^T A v_2 = \lambda_2(v_1^T v_2)$$</div>
-  <p>Vigyük át balra: $(\lambda_1-\lambda_2)(v_1^T v_2)=0$. Mivel $\lambda_1\ne\lambda_2$, biztosan $v_1^T v_2=0$, tehát $v_1\perp v_2$! Ha az egységnyi sajátvektorokat egy $Q$ ortogonális mátrixba tesszük ($Q^{-1}=Q^T$), kapjuk: $A=Q\Lambda Q^T$!</p>
+  <p>Vigyük át balra: $(\lambda_1-\lambda_2)(v_1^T v_2)=0$. Mivel $\lambda_1\ne\lambda_2$, biztosan $v_1^T v_2=0$, tehát $v_1\perp v_2$. Ha az egységnyi sajátvektorokat egy $Q$ ortogonális mátrixba tesszük ($Q^{-1}=Q^T$), kapjuk: $A=Q\Lambda Q^T$.</p>
   <p class="takeaway"><b>A szimmetria rendet tesz</b>Egy szimmetrikus mátrix egyszerűen elforgatja a tengelyeket ($Q^T$), a főtengelyek mentén nyújt ($\Lambda$), majd visszaforgat ($Q$).</p>
   <span class="folio">39</span>
 </section>
@@ -388,12 +388,12 @@ KV.lapok('strang',String.raw`
 <section class="pg chap" data-name="2.3 · Pozitív definit mátrixok: az energia-tál">
   <p class="kicker">2.3, pozitív definit mátrixok</p>
   <h2>Az energia-tál: pozitív definit mátrixok</h2>
-  <p class="dropcap">Mikor stabil egy mechanikai egyensúly, vagy mikor van biztos minimuma egy többváltozós függvénynek? Amikor a hozzá tartozó szimmetrikus $A$ mátrix <i>pozitív definit</i>: minden nemnulla $x$ vektorra az $E(x)=x^T A x$ kvadratikus energia szigorúan pozitív!</p>
+  <p class="dropcap">Mikor stabil egy mechanikai egyensúly, vagy mikor van biztos minimuma egy többváltozós függvénynek? Amikor a hozzá tartozó szimmetrikus $A$ mátrix <i>pozitív definit</i>: minden nemnulla $x$ vektorra az $E(x)=x^T A x$ kvadratikus energia szigorúan pozitív.</p>
   <figure class="fig">${energTal}<figcaption>Balra pozitív definit mátrix (λ₁, λ₂ > 0): az origó stabil völgy. Jobbra ellentétes előjelű sajátértékek: nyeregpont.</figcaption></figure>
-  <p>Nézzük $A=\left(\begin{smallmatrix}2&-1\\-1&2\end{smallmatrix}\right)$-t! Az energia $E(x_1,x_2)=x^TAx=2x_1^2-2x_1x_2+2x_2^2$. Hogyan döntjük el biztosan, hogy minden $(x_1,x_2)\ne(0,0)$-ra pozitív? Négy teljesen egyenértékű teszt létezik:</p>
+  <p>Nézzük $A=\left(\begin{smallmatrix}2&-1\\-1&2\end{smallmatrix}\right)$-t. Az energia $E(x_1,x_2)=x^TAx=2x_1^2-2x_1x_2+2x_2^2$. Hogyan döntjük el biztosan, hogy minden $(x_1,x_2)\ne(0,0)$-ra pozitív? Négy teljesen egyenértékű teszt létezik:</p>
   <div class="formula">$$\begin{aligned}x^T A x \gt 0 \;\Longleftrightarrow\; \text{minden }\lambda_i \gt 0 &\;\Longleftrightarrow\; \text{minden pivot } d_i \gt 0\\ &\;\Longleftrightarrow\; \text{minden bal felső } \det_k \gt 0\end{aligned}$$</div>
-  <p>Ellenőrizzük $A$-n mind a négyet! (1) Sajátértékek: $\lambda=3$ és $1\gt 0$. (2) Eliminációs pivotok: $2$ és $2-\frac{1}{2}=\frac{3}{2}\gt 0$. (3) Bal felső determinánsok: $a_{11}=2\gt 0$ és $\det A=4-1=3\gt 0$. (4) Teljes négyzetté kiegészítve: $2(x_1-\frac{1}{2}x_2)^2+\frac{3}{2}x_2^2\gt 0$!</p>
-  <p class="takeaway"><b>A legolcsóbb teszt $2\times2$-ben</b>Elég ránézni két számra: $a\gt0$ és $ad-b^2\gt0$ (nem kell kiszámolni a sajátértékeket!).</p>
+  <p>Ellenőrizzük $A$-n mind a négyet. (1) Sajátértékek: $\lambda=3$ és $1\gt 0$. (2) Eliminációs pivotok: $2$ és $2-\frac{1}{2}=\frac{3}{2}\gt 0$. (3) Bal felső determinánsok: $a_{11}=2\gt 0$ és $\det A=4-1=3\gt 0$. (4) Teljes négyzetté kiegészítve: $2(x_1-\frac{1}{2}x_2)^2+\frac{3}{2}x_2^2\gt 0$.</p>
+  <p class="takeaway"><b>A legolcsóbb teszt $2\times2$-ben</b>Elég ránézni két számra: $a\gt0$ és $ad-b^2\gt0$ (nem kell kiszámolni a sajátértékeket).</p>
   <span class="folio">40</span>
 </section>
 
@@ -402,12 +402,12 @@ KV.lapok('strang',String.raw`
   <h2>Három eset és szimmetria: lépésről lépésre</h2>
   <ol class="steps">
     <li><b>Pozitív definit-e $M_1=\left(\begin{smallmatrix}2&2\\2&5\end{smallmatrix}\right)$ és $M_2=\left(\begin{smallmatrix}2&3\\3&2\end{smallmatrix}\right)$?</b><br>
-    <i>1. lépés ($M_1$):</i> Szimmetrikus, $a=2\gt0$, $\det M_1=10-4=6\gt0$. Pivotok: $2$ és $3\gt0$; sajátértékek: $\lambda^2-7\lambda+6=0\implies\lambda=6,1\gt0$. Tehát <b>igen, pozitív definit</b> (minimum)!<br>
-    <i>2. lépés ($M_2$):</i> Szimmetrikus, $a=2\gt0$, de $\det M_2=4-9=-5\lt0$! Sajátértékei $\lambda=5$ és $-1$: ellentétes előjelűek, tehát <b>nem pozitív definit</b> (nyereg: $(1,-1)$ irányban $x^TM_2x=-2\lt0$!).</li>
+    <i>1. lépés ($M_1$):</i> Szimmetrikus, $a=2\gt0$, $\det M_1=10-4=6\gt0$. Pivotok: $2$ és $3\gt0$; sajátértékek: $\lambda^2-7\lambda+6=0\implies\lambda=6,1\gt0$. Tehát <b>igen, pozitív definit</b> (minimum).<br>
+    <i>2. lépés ($M_2$):</i> Szimmetrikus, $a=2\gt0$, de $\det M_2=4-9=-5\lt0$. Sajátértékei $\lambda=5$ és $-1$: ellentétes előjelűek, tehát <b>nem pozitív definit</b> (nyereg: $(1,-1)$ irányban $x^TM_2x=-2\lt0$).</li>
     <li><b>A $45^\circ$-os forgatás $R(45^\circ)=\frac{\sqrt2}{2}\left(\begin{smallmatrix}1&-1\\1&1\end{smallmatrix}\right)$ komplex sajátértékei.</b><br>
     <i>1. lépés (nyom és det):</i> $\text{tr}(R)=\sqrt2$, $\det R=1\implies \lambda^2-\sqrt2\,\lambda+1=0$.<br>
     <i>2. lépés (megoldóképlet):</i> $\lambda=\frac{\sqrt2\pm\sqrt{2-4}}{2}=\mathbf{\frac{\sqrt2}{2}\pm i\frac{\sqrt2}{2}}=e^{\pm i\pi/4}$.<br>
-    <i>3. lépés (abszolút érték):</i> $|\lambda|=\sqrt{\frac{1}{2}+\frac{1}{2}}=\mathbf{1}$ — minden tiszta forgatás sajátértékei a komplex egységkörön ülnek!</li>
+    <i>3. lépés (abszolút érték):</i> $|\lambda|=\sqrt{\frac{1}{2}+\frac{1}{2}}=\mathbf{1}$: minden tiszta forgatás sajátértékei a komplex egységkörön ülnek.</li>
   </ol>
   <p class="takeaway"><b>A determináns előjele azonnal figyelmeztet</b>Ha egy $2\times2$-es szimmetrikus mátrix determinánsa negatív, biztosan nyeregpontról van szó.</p>
   <span class="folio">41</span>
@@ -416,24 +416,24 @@ KV.lapok('strang',String.raw`
 <section class="pg chap" data-name="2.4 · Diagonalizálás: A = S Λ S⁻¹">
   <p class="kicker">2.4, diagonalizálás</p>
   <h2>A mátrix szétbontása: $A = S\Lambda S^{-1}$</h2>
-  <p class="dropcap">Ha egy $n\times n$-es $A$ mátrixnak van $n$ független sajátvektora ($v_1,\dots,v_n$), akkor megtehetjük a lineáris algebra egyik legnagyobb bűvésztrükkjét: tegyük a sajátvektorokat egy $S$ mátrix oszlopaiba, a sajátértékeket pedig egy $\Lambda$ diagonális mátrix főátlójába!</p>
+  <p class="dropcap">Ha egy $n\times n$-es $A$ mátrixnak van $n$ független sajátvektora ($v_1,\dots,v_n$), akkor a sajátvektorokat egy $S$ mátrix oszlopaiba, a sajátértékeket pedig egy $\Lambda$ diagonális mátrix főátlójába tehetjük.</p>
   <figure class="fig">${diagUt}<figcaption>Az A = S Λ S⁻¹ felbontás: S⁻¹ áttér a sajátbázisba, Λ ott csak egyszerűen megszoroz, S visszavált.</figcaption></figure>
-  <p>Szorozzuk meg $A$-t az $S=[v_1\;\; v_2]$ mátrixszal oszloponként! Mivel $Av_1=\lambda_1 v_1$ és $Av_2=\lambda_2 v_2$:</p>
+  <p>Szorozzuk meg $A$-t az $S=[v_1\;\; v_2]$ mátrixszal oszloponként. Mivel $Av_1=\lambda_1 v_1$ és $Av_2=\lambda_2 v_2$:</p>
   <div class="formula">$$A S = A\begin{pmatrix}\vert & \vert\\ v_1 & v_2\\ \vert & \vert\end{pmatrix} = \begin{pmatrix}\vert & \vert\\ \lambda_1 v_1 & \lambda_2 v_2\\ \vert & \vert\end{pmatrix} = S\begin{pmatrix}\lambda_1 & 0\\ 0 & \lambda_2\end{pmatrix} = S\Lambda$$</div>
-  <p>Mivel a sajátvektorok függetlenek, $S$ invertálható — szorozzunk jobbról $S^{-1}$-gyel: <b>$A = S\Lambda S^{-1}$</b>! Ellenőrizzük $A=\left(\begin{smallmatrix}2&1\\1&2\end{smallmatrix}\right)$-n: $S=\left(\begin{smallmatrix}1&1\\1&-1\end{smallmatrix}\right)$, $\Lambda=\left(\begin{smallmatrix}3&0\\0&1\end{smallmatrix}\right)$, $S^{-1}=\frac{1}{2}\left(\begin{smallmatrix}1&1\\1&-1\end{smallmatrix}\right)$, és $S\Lambda S^{-1}=\frac{1}{2}\left(\begin{smallmatrix}3&1\\3&-1\end{smallmatrix}\right)\left(\begin{smallmatrix}1&1\\1&-1\end{smallmatrix}\right)=\left(\begin{smallmatrix}2&1\\1&2\end{smallmatrix}\right)$!</p>
+  <p>Mivel a sajátvektorok függetlenek, $S$ invertálható. Szorozzunk jobbról $S^{-1}$-gyel: <b>$A = S\Lambda S^{-1}$</b>. Ellenőrizzük $A=\left(\begin{smallmatrix}2&1\\1&2\end{smallmatrix}\right)$-n: $S=\left(\begin{smallmatrix}1&1\\1&-1\end{smallmatrix}\right)$, $\Lambda=\left(\begin{smallmatrix}3&0\\0&1\end{smallmatrix}\right)$, $S^{-1}=\frac{1}{2}\left(\begin{smallmatrix}1&1\\1&-1\end{smallmatrix}\right)$, és $S\Lambda S^{-1}=\frac{1}{2}\left(\begin{smallmatrix}3&1\\3&-1\end{smallmatrix}\right)\left(\begin{smallmatrix}1&1\\1&-1\end{smallmatrix}\right)=\left(\begin{smallmatrix}2&1\\1&2\end{smallmatrix}\right)$.</p>
   <p class="takeaway"><b>Mikor nem működik?</b>Csak akkor, ha a mátrix hiányos (kevesebb független sajátvektora van, mint $n$, mint a nyírásnál), mert akkor nincs $S^{-1}$.</p>
   <span class="folio">42</span>
 </section>
 
 <section class="pg chap" data-name="2.4 · Hatványok és a domináns irány">
   <p class="kicker">2.4, mátrixhatványok</p>
-  <h2>Hatványok villámgyorsan: $A^k = S\Lambda^k S^{-1}$</h2>
-  <p class="dropcap">Miért olyan értékes az $A=S\Lambda S^{-1}$ felbontás? Emeljük négyzetre $A$-t! A belső $S^{-1}S=I$ azonnal kiesik:</p>
+  <h2>Mátrixhatványok: $A^k = S\Lambda^k S^{-1}$</h2>
+  <p class="dropcap">Miért olyan értékes az $A=S\Lambda S^{-1}$ felbontás? Emeljük négyzetre $A$-t. A belső $S^{-1}S=I$ azonnal kiesik:</p>
   <div class="formula">$$A^2=(S\Lambda S^{-1})(S\Lambda S^{-1})=S\Lambda^2 S^{-1} \;\Longrightarrow\; A^k = S\Lambda^k S^{-1}$$</div>
   <figure class="fig">${hatvany}<figcaption>A (2 1; 1 2) mátrixnál (λ = 3, 1) az (1, 0) vektor már 3 lépés után 1,08-es aránnyal áll a domináns (1, 1) irányba.</figcaption></figure>
-  <p>Nem kell $100$-szor mátrixot szorozni $A^{100}$-hoz: elég a főátlóban lévő két számot $100$-adik hatványra emelni! Ugyanez egy $v_0=c_1 v_1+c_2 v_2$ kezdővektorra alkalmazva:</p>
+  <p>Nem kell $100$-szor mátrixot szorozni $A^{100}$-hoz: elég a főátlóban lévő két számot $100$-adik hatványra emelni. Ugyanez egy $v_0=c_1 v_1+c_2 v_2$ kezdővektorra alkalmazva:</p>
   <div class="formula">$$A^k v_0 = c_1 \lambda_1^k v_1 + c_2 \lambda_2^k v_2$$</div>
-  <p>Ha $|\lambda_1|\gt|\lambda_2|$ (és $c_1\ne0$), akkor sok lépés után a $\lambda_1^k$ tag teljesen elnyomja a másikat: a vektor iránya beáll a <b>domináns sajátvektor</b> ($v_1$) irányába! Példánkon $\left(\begin{smallmatrix}2&1\\1&2\end{smallmatrix}\right)$-nél $3^8=6561$ szemben $1^8=1$-gyel: a 8. lépésben $(3281,3280)$, az arány $1{,}0003$!</p>
+  <p>Ha $|\lambda_1|\gt|\lambda_2|$ (és $c_1\ne0$), akkor sok lépés után a $\lambda_1^k$ tag teljesen elnyomja a másikat: a vektor iránya beáll a <b>domináns sajátvektor</b> ($v_1$) irányába. Példánkon $\left(\begin{smallmatrix}2&1\\1&2\end{smallmatrix}\right)$-nél $3^8=6561$ szemben $1^8=1$-gyel: a 8. lépésben $(3281,3280)$, az arány $1{,}0003$.</p>
   <p class="takeaway"><b>Az egyetlen kivétel</b>Ha $v_0$ pontosan a kisebb sajátvektor egyenesén indul ($c_1=0$), akkor sosem tér át a domináns irányra.</p>
   <span class="folio">43</span>
 </section>
@@ -441,28 +441,28 @@ KV.lapok('strang',String.raw`
 <section class="pg chap" data-name="2.4 · Differenciálegyenletek: du/dt = Au">
   <p class="kicker">2.4, folytonos idő</p>
   <h2>Differenciálegyenletek egyetlen ötlettel</h2>
-  <p class="dropcap">Eddig diszkrét lépéseket tettünk ($u_{k+1}=Au_k$). Mi történik, ha az idő folytonosan telik, és két mennyiség egymás változási sebességét szabja meg ($\frac{du}{dt}=Au$)? Pontosan ugyanez a sajátvektoros kulcs nyitja ki!</p>
+  <p class="dropcap">Eddig diszkrét lépéseket tettünk ($u_{k+1}=Au_k$). Mi történik, ha az idő folytonosan telik, és két mennyiség egymás változási sebességét szabja meg ($\frac{du}{dt}=Au$)? Pontosan ugyanez a sajátvektoros módszer oldja meg.</p>
   <figure class="fig">${odeAbra}<figcaption>A du/dt = (−2 1; 1 −2)u megoldása u(0) = (4, 0)-ból: a gyorsabb e⁻³ᵗ módus hamar lecseng, a két komponens kiegyenlítődik.</figcaption></figure>
-  <p>Egy skalár egyenlet ($\frac{du}{dt}=\lambda u$) megoldása $e^{\lambda t}$. Próbáljunk meg a rendszerre tiszta exponenciális megoldást keresni: $u(t)=e^{\lambda t}v$! Deriváljuk $t$ szerint, és írjuk be $\frac{du}{dt}=Au$-ba:</p>
+  <p>Egy skalár egyenlet ($\frac{du}{dt}=\lambda u$) megoldása $e^{\lambda t}$. Próbáljunk meg a rendszerre tiszta exponenciális megoldást keresni: $u(t)=e^{\lambda t}v$. Deriváljuk $t$ szerint, és írjuk be $\frac{du}{dt}=Au$-ba:</p>
   <div class="formula">$$\lambda e^{\lambda t} v = A e^{\lambda t} v \;\Longleftrightarrow\; Av = \lambda v \;\Longrightarrow\; u(t) = c_1 e^{\lambda_1 t} v_1 + c_2 e^{\lambda_2 t} v_2$$</div>
-  <p>Az $e^{\lambda t}\ne0$ kiesik, és visszakaptuk az $Av=\lambda v$ sajátérték-egyenletet! Példánkon $A=\left(\begin{smallmatrix}-2&1\\1&-2\end{smallmatrix}\right)$ sajátértékei $\lambda_1=-1$ és $\lambda_2=-3$. Mivel mindkettő <b>negatív</b>, mindkét exponenciális tag nullához tart: a rendszer <i>stabil</i>! (Ha bármelyik $\text{Re}(\lambda)\gt0$, a megoldás felrobban.)</p>
-  <p class="takeaway"><b>Diszkrét vs. folytonos stabilitás</b>Diszkrét lépéseknél $|\lambda|\lt1$ ad stabilitást ($0{,}7^k\to0$); folytonos időben $\text{Re}(\lambda)\lt0$ ($e^{-t}\to0$)!</p>
+  <p>Az $e^{\lambda t}\ne0$ kiesik, és visszakaptuk az $Av=\lambda v$ sajátérték-egyenletet. Példánkon $A=\left(\begin{smallmatrix}-2&1\\1&-2\end{smallmatrix}\right)$ sajátértékei $\lambda_1=-1$ és $\lambda_2=-3$. Mivel mindkettő <b>negatív</b>, mindkét exponenciális tag nullához tart: a rendszer <i>stabil</i>. (Ha bármelyik $\text{Re}(\lambda)\gt0$, a megoldás felrobban.)</p>
+  <p class="takeaway"><b>Diszkrét vs. folytonos stabilitás</b>Diszkrét lépéseknél $|\lambda|\lt1$ ad stabilitást ($0{,}7^k\to0$); folytonos időben $\text{Re}(\lambda)\lt0$ ($e^{-t}\to0$).</p>
   <span class="folio">44</span>
 </section>
 
 <section class="pg chap" data-name="Mérnöki kitérő · Két csatolt tömeg lengésmódusai">
   <p class="kicker">2.4, mérnöki kitérő</p>
   <h2>Két csatolt tömeg lengésmódusai</h2>
-  <p class="dropcap">Köss össze két azonos $m$ tömeget három azonos $k$ rugóval két fal között! Ha az egyiket meglököd, a mozgás elsőre kaotikusnak tűnik: az energia oda-vissza vándorol a két tömeg között. A sajátvektorok viszont azonnal kibogozzák!</p>
-  <figure class="fig">${rugok}<figcaption>Bármilyen bonyolult lengés e két tiszta sajátmódus (együtt lengés és ellenfázis) összege!</figcaption></figure>
+  <p class="dropcap">Köss össze két azonos $m$ tömeget három azonos $k$ rugóval két fal között. Ha az egyiket meglököd, a mozgás elsőre kaotikusnak tűnik: az energia oda-vissza vándorol a két tömeg között. A sajátvektorok viszont azonnal kibogozzák.</p>
+  <figure class="fig">${rugok}<figcaption>Bármilyen bonyolult lengés e két tiszta sajátmódus (együtt lengés és ellenfázis) összege.</figcaption></figure>
   <p>Newton törvénye a két $x_1, x_2$ kitérésre $m\ddot x_1=-k x_1-k(x_1-x_2)$ és $m\ddot x_2=-k x_2-k(x_2-x_1)$, mátrixalakban $m\ddot x=-Kx$, ahol a szimmetrikus, pozitív definit merevségi mátrix:</p>
   <div class="formula">$$K = k\begin{pmatrix}2 & -1\\ -1 & 2\end{pmatrix} \;\Longrightarrow\; \lambda_1=k,\;\; \lambda_2=3k$$</div>
-  <p>Keressünk tiszta szinuszos lengést ($x(t)=\cos(\omega t)\,v \implies \ddot x=-\omega^2 x$): ez pontosan $Kv=m\omega^2 v$! Két alaprezgés (<i>sajátmódus</i>) létezik:</p>
+  <p>Keressünk tiszta szinuszos lengést ($x(t)=\cos(\omega t)\,v \implies \ddot x=-\omega^2 x$): ez pontosan $Kv=m\omega^2 v$. Két alaprezgés (<i>sajátmódus</i>) létezik:</p>
   <ol class="steps">
-    <li><b>1. módus ($v_1=(1,1)$, $\omega_1=\sqrt{k/m}$):</b> a két tömeg <i>együtt</i> mozog, a középső rugó nem nyúlik — lassabb rezgés.</li>
-    <li><b>2. módus ($v_2=(1,-1)$, $\omega_2=\sqrt{3k/m}\approx1{,}73\,\omega_1$):</b> <i>ellenfázisban</i> mozognak, a középső rugó duplán dolgozik — gyorsabb rezgés!</li>
+    <li><b>1. módus ($v_1=(1,1)$, $\omega_1=\sqrt{k/m}$):</b> a két tömeg <i>együtt</i> mozog, a középső rugó nem nyúlik, ezért lassabb a rezgés.</li>
+    <li><b>2. módus ($v_2=(1,-1)$, $\omega_2=\sqrt{3k/m}\approx1{,}73\,\omega_1$):</b> <i>ellenfázisban</i> mozognak, a középső rugó kétszeresen dolgozik, ezért gyorsabb a rezgés.</li>
   </ol>
-  <p class="takeaway"><b>Így méreteznek hidakat és toronyházakat</b>Egy $n$-emeletes épületnek $n$ sajátfrekvenciája és $n$ merőleges sajátmódusa van — a földrengés és a szél ezeket gerjeszti.</p>
+  <p class="takeaway"><b>Így méreteznek hidakat és toronyházakat</b>Egy $n$-emeletes épületnek $n$ sajátfrekvenciája és $n$ merőleges sajátmódusa van; a földrengés és a szél ezeket gerjeszti.</p>
   <span class="folio">45</span>
 </section>
 
@@ -473,41 +473,41 @@ KV.lapok('strang',String.raw`
     <li><b>Zárt képlet $S^k\binom{1}{0}$-ra ($S=\left(\begin{smallmatrix}2&1\\1&2\end{smallmatrix}\right)$), és $k=8$ kiszámítása.</b><br>
     <i>1. lépés (felbontás a sajátvektorokra):</i> $v_1=\binom{1}{1}$ ($\lambda_1=3$), $v_2=\binom{1}{-1}$ ($\lambda_2=1$). Mivel $\binom{1}{1}+\binom{1}{-1}=\binom{2}{0}$, kapjuk: $\binom{1}{0}=\frac{1}{2}v_1+\frac{1}{2}v_2$.<br>
     <i>2. lépés ($k$-adik hatvány):</i> $S^k\binom{1}{0}=\frac{1}{2}\cdot3^k\binom{1}{1}+\frac{1}{2}\cdot1^k\binom{1}{-1}=\mathbf{\frac{1}{2}\binom{3^k+1}{3^k-1}}$.<br>
-    <i>3. lépés (próba $k=3$ és $k=8$):</i> $k=3\implies\frac{1}{2}(28,26)=(14,13)$; $k=8\implies 3^8=6561\implies \mathbf{(3281,\; 3280)}$!</li>
-    <li><b>Oldd meg $\frac{du}{dt}=\left(\begin{smallmatrix}-2&1\\1&-2\end{smallmatrix}\right)u$ rendszert $u(0)=\binom{4}{0}$ kezdőfeltétellel, és számítsd ki $u(1)$-et!</b><br>
+    <i>3. lépés (próba $k=3$ és $k=8$):</i> $k=3\implies\frac{1}{2}(28,26)=(14,13)$; $k=8\implies 3^8=6561\implies \mathbf{(3281,\; 3280)}$.</li>
+    <li><b>Oldd meg $\frac{du}{dt}=\left(\begin{smallmatrix}-2&1\\1&-2\end{smallmatrix}\right)u$ rendszert $u(0)=\binom{4}{0}$ kezdőfeltétellel, és számítsd ki $u(1)$-et.</b><br>
     <i>1. lépés (sajátértékek):</i> Nyom $-4$, det $3\implies \lambda_1=-1$ ($v_1=\binom{1}{1}$), $\lambda_2=-3$ ($v_2=\binom{1}{-1}$).<br>
     <i>2. lépés (súlyok $t=0$-ban):</i> $\binom{4}{0}=2\binom{1}{1}+2\binom{1}{-1}\implies u(t)=\mathbf{2e^{-t}\binom{1}{1}+2e^{-3t}\binom{1}{-1}}$.<br>
     <i>3. lépés ($t=1$):</i> $2e^{-1}\approx0{,}7358$, $2e^{-3}\approx0{,}0996\implies u(1)\approx\mathbf{(0{,}835;\; 0{,}636)}$.</li>
   </ol>
-  <p class="takeaway"><b>A képlet mindig csak 3 lépés</b>1. Sajátértékek és sajátvektorok. 2. Kezdővektor felbontása ($c_1,c_2$). 3. Minden tag kap egy $\lambda_i^k$-t vagy $e^{\lambda_i t}$-t!</p>
+  <p class="takeaway"><b>A képlet mindig csak 3 lépés</b>1. Sajátértékek és sajátvektorok. 2. Kezdővektor felbontása ($c_1,c_2$). 3. Minden tag kap egy $\lambda_i^k$-t vagy $e^{\lambda_i t}$-t.</p>
   <span class="folio">46</span>
 </section>
 
 <section class="pg chap" data-name="2.5 · Fibonacci-számok mátrixból">
   <p class="kicker">2.5, Fibonacci és aranymetszés</p>
   <h2>Fibonacci-számok egyetlen mátrixból</h2>
-  <p class="dropcap">A Fibonacci-sorozatban minden szám az előző kettő összege: $0,1,1,2,3,5,8,13,21,34,55,\dots$ ($F_{k+1}=F_k+F_{k-1}$). Elsőre két lépéssel visszatekintő szabály — de egy okos trükkel egylépéses mátrixszorzássá alakíthatjuk!</p>
-  <p>Tegyünk két egymás melletti tagot egyetlen $u_k=\binom{F_{k+1}}{F_k}$ vektorba! Akkor a következő pár $u_{k+1}=\binom{F_{k+2}}{F_{k+1}}=\binom{F_{k+1}+F_k}{F_{k+1}}$:</p>
+  <p class="dropcap">A Fibonacci-sorozatban minden szám az előző kettő összege: $0,1,1,2,3,5,8,13,21,34,55,\dots$ ($F_{k+1}=F_k+F_{k-1}$). Elsőre két lépéssel visszatekintő szabály, de vektorba fogva egylépéses mátrixszorzássá alakíthatjuk.</p>
+  <p>Tegyünk két egymás melletti tagot egyetlen $u_k=\binom{F_{k+1}}{F_k}$ vektorba. Akkor a következő pár $u_{k+1}=\binom{F_{k+2}}{F_{k+1}}=\binom{F_{k+1}+F_k}{F_{k+1}}$:</p>
   <div class="formula">$$u_{k+1} = \begin{pmatrix}1 & 1\\ 1 & 0\end{pmatrix} u_k = F\,u_k \;\Longrightarrow\; u_k = F^k \begin{pmatrix}1\\0\end{pmatrix}$$</div>
   <figure class="fig">${fibAbra}<figcaption>A szomszédos Fibonacci-számok hányadosai oszcillálva simulnak rá az aranymetszésre (φ ≈ 1,61803).</figcaption></figure>
-  <p>Számoljuk ki az $F=\left(\begin{smallmatrix}1&1\\1&0\end{smallmatrix}\right)$ szimmetrikus mátrix sajátértékeit! A nyom $1$, a determináns $-1$, tehát a karakterisztikus egyenlet $\lambda^2-\lambda-1=0$. A két gyök pontosan az <b>aranymetszés</b> és negatív párja:</p>
+  <p>Számoljuk ki az $F=\left(\begin{smallmatrix}1&1\\1&0\end{smallmatrix}\right)$ szimmetrikus mátrix sajátértékeit. A nyom $1$, a determináns $-1$, tehát a karakterisztikus egyenlet $\lambda^2-\lambda-1=0$. A két gyök pontosan az <b>aranymetszés</b> és negatív párja:</p>
   <div class="formula">$$\lambda_1 = \varphi = \frac{1+\sqrt5}{2} \approx 1{,}6180,\qquad \lambda_2 = 1-\varphi = \frac{1-\sqrt5}{2} \approx -0{,}6180$$</div>
-  <p class="takeaway"><b>Miért billeg fel-le a hányados?</b>Mert $\lambda_2\approx-0{,}618$ negatív, így $\lambda_2^k$ minden lépésben előjelet vált, miközben zsugorodik!</p>
+  <p class="takeaway"><b>Miért billeg fel-le a hányados?</b>Mert $\lambda_2\approx-0{,}618$ negatív, így $\lambda_2^k$ minden lépésben előjelet vált, miközben zsugorodik.</p>
   <span class="folio">47</span>
 </section>
 
 <section class="pg chap" data-name="2.5 · A Binet-képlet teljes levezetése">
   <p class="kicker">2.5, a zárt képlet levezetése</p>
   <h2>A Binet-képlet levezetése sajátvektorokból</h2>
-  <p class="dropcap">Most már megvan $F$ két sajátértéke ($\varphi$ és $1-\varphi$). Lépjünk végig a 46. lap háromlépéses receptjén, és kapjuk meg egyetlen zárt képletben a $k$-adik Fibonacci-számot — anélkül, hogy az előző $k-1$-et össze kellene adni!</p>
+  <p class="dropcap">Most már megvan $F$ két sajátértéke ($\varphi$ és $1-\varphi$). Lépjünk végig a 46. lap háromlépéses receptjén, és kapjuk meg egyetlen zárt képletben a $k$-adik Fibonacci-számot, anélkül hogy az előző $k-1$-et össze kellene adni.</p>
   <ol class="steps">
-    <li><b>Sajátvektorok:</b> Az $(F-\lambda I)v=0$ második sora $v_1-\lambda v_2=0\implies v_1=\lambda v_2$. Így $v_1=\binom{\varphi}{1}$ és $v_2=\binom{1-\varphi}{1}$! (Szimmetrikus a mátrix, ellenőrizzük: $v_1\cdot v_2=\varphi(1-\varphi)+1=-1+1=0$, valóban merőlegesek!)</li>
+    <li><b>Sajátvektorok:</b> Az $(F-\lambda I)v=0$ második sora $v_1-\lambda v_2=0\implies v_1=\lambda v_2$. Így $v_1=\binom{\varphi}{1}$ és $v_2=\binom{1-\varphi}{1}$. (Szimmetrikus a mátrix, ellenőrizzük: $v_1\cdot v_2=\varphi(1-\varphi)+1=-1+1=0$, valóban merőlegesek.)</li>
     <li><b>A kezdővektor $u_0=\binom{1}{0}$ felbontása ($c_1 v_1+c_2 v_2=\binom{1}{0}$):</b><br>
-    Az alsó sor $c_1+c_2=0\implies c_2=-c_1$. A felső sor $c_1\varphi-c_1(1-\varphi)=c_1(2\varphi-1)=1$. Mivel $2\varphi-1=\sqrt5$, azonnal adódik $\mathbf{c_1=\frac{1}{\sqrt5}}$ és $\mathbf{c_2=-\frac{1}{\sqrt5}}$!</li>
+    Az alsó sor $c_1+c_2=0\implies c_2=-c_1$. A felső sor $c_1\varphi-c_1(1-\varphi)=c_1(2\varphi-1)=1$. Mivel $2\varphi-1=\sqrt5$, azonnal adódik $\mathbf{c_1=\frac{1}{\sqrt5}}$ és $\mathbf{c_2=-\frac{1}{\sqrt5}}$.</li>
     <li><b>$k$-adik hatvány ($u_k=c_1\lambda_1^k v_1+c_2\lambda_2^k v_2$):</b> az alsó koordináta pontosan $F_k$:</li>
   </ol>
   <div class="formula">$$F_k = \frac{1}{\sqrt5}\left[\left(\frac{1+\sqrt5}{2}\right)^k - \left(\frac{1-\sqrt5}{2}\right)^k\right]$$</div>
-  <p>Bámulatos: csupa irracionális $\sqrt5$-ös szám összevonása minden egész $k$-ra pontosan egész Fibonacci-számot ad! Mivel $|1-\varphi|\approx0{,}618\lt1$, a második tag gyorsan $0$-hoz tart, ezért $F_k$ egyszerűen a $\varphi^k/\sqrt5$-höz legközelebbi egész, és $F_{k+1}/F_k\to\varphi$!</p>
+  <p>Irracionális $\sqrt5$-ös számok összevonása minden egész $k$-ra pontosan egész Fibonacci-számot ad. Mivel $|1-\varphi|\approx0{,}618\lt1$, a második tag gyorsan $0$-hoz tart, ezért $F_k$ egyszerűen a $\varphi^k/\sqrt5$-höz legközelebbi egész, és $F_{k+1}/F_k\to\varphi$.</p>
   <p class="takeaway"><b>Minden lineáris rekurzió megoldható így</b>Elég a szabályt egy mátrixba csomagolni, és a sajátértékei azonnal kiadják a növekedési ütemet.</p>
   <span class="folio">48</span>
 </section>
@@ -516,14 +516,14 @@ KV.lapok('strang',String.raw`
   <p class="kicker">2.5, kidolgozott feladatok</p>
   <h2>Rekurziók mátrixszal: lépésről lépésre</h2>
   <ol class="steps">
-    <li><b>Számítsd ki a 10. Fibonacci-számot közvetlenül a Binet-képlettel!</b><br>
+    <li><b>Számítsd ki a 10. Fibonacci-számot közvetlenül a Binet-képlettel.</b><br>
     <i>1. lépés (főtag):</i> $\varphi^{10}=(1{,}618034)^{10}\approx122{,}992$. Elosztva $\sqrt5\approx2{,}23607$-tel: $\mathbf{55{,}0036}$.<br>
     <i>2. lépés (korrekciós tag):</i> $(1-\varphi)^{10}/{\sqrt5}=(-0{,}618034)^{10}/\sqrt5\approx+0{,}0036$.<br>
-    <i>3. lépés (különbség):</i> $55{,}0036-0{,}0036=\mathbf{55}$ — pontosan $F_{10}$! (A 34 után 55 jön!)</li>
-    <li><b>Új rekurzió: $g_{k+1}=g_k+2g_{k-1}$, kezdés $g_0=0,\; g_1=1$.</b> Keresd meg a zárt képletet mátrixszal!<br>
+    <i>3. lépés (különbség):</i> $55{,}0036-0{,}0036=\mathbf{55}$, pontosan $F_{10}$ (a 34 után 55 következik).</li>
+    <li><b>Új rekurzió: $g_{k+1}=g_k+2g_{k-1}$, kezdés $g_0=0,\; g_1=1$.</b> Keresd meg a zárt képletet mátrixszal.<br>
     <i>1. lépés (mátrix és sajátértékek):</i> $G=\left(\begin{smallmatrix}1&2\\1&0\end{smallmatrix}\right)$. Nyom $1$, det $-2\implies \lambda^2-\lambda-2=(\lambda-2)(\lambda+1)=0\implies \mathbf{\lambda_1=2,\; \lambda_2=-1}$.<br>
     <i>2. lépés (sajátvektorok és felbontás):</i> $v_1=\binom{2}{1}$, $v_2=\binom{-1}{1}$. $\binom{1}{0}=\frac{1}{3}v_1-\frac{1}{3}v_2$.<br>
-    <i>3. lépés (zárt képlet és próba):</i> $g_k=\mathbf{\frac{1}{3}(2^k-(-1)^k)}$. Próba: $k=0\dots5$-re $0,1,1,3,5,11$ — stimmel ($3+2\cdot1=5$, $5+2\cdot3=11$)!</li>
+    <i>3. lépés (zárt képlet és próba):</i> $g_k=\mathbf{\frac{1}{3}(2^k-(-1)^k)}$. Próba: $k=0\dots5$-re $0,1,1,3,5,11$, stimmel ($3+2\cdot1=5$, $5+2\cdot3=11$).</li>
   </ol>
   <p class="takeaway"><b>A domináns gyök a növekedés</b>Míg Fibonacci $\approx1{,}618$-szeresére nő lépésenként, a $g_k$ sorozat megduplázódik ($\lambda_1=2$).</p>
   <span class="folio">49</span>
@@ -534,8 +534,8 @@ KV.lapok('strang',String.raw`
   <h2>Miért mindig sajátérték a $\lambda_1 = 1$?</h2>
   <p class="dropcap">Sok folyamatban a teljes mennyiség megmarad, csak átrendeződik: lakosság költözik város és vidék között, vevők váltanak márkát, vagy egy szörföző kattintgat weblapok között. Az ilyen átmeneteket <i>Markov-mátrix</i> írja le: minden eleme $\ge0$, és <b>minden oszlopának összege pontosan $1$</b>.</p>
   <div class="formula">$$\sum_{i} K_{ij} = 1 \;\Longrightarrow\; (1, 1, \dots, 1)(K - I) = 0 \;\Longrightarrow\; \lambda_1 = 1$$</div>
-  <p><b>Bizonyítsuk be, hogy $\lambda_1=1$ mindig sajátérték!</b> Vonjunk ki $1$-et minden főátlóbeli elemből ($K-I$). Ekkor $K-I$ minden oszlopának összege $1-1=0$! Vagyis ha összeadjuk $K-I$ összes sorát, pontosan a nullsort kapjuk: a sorok lineárisan összefüggők, tehát $\det(K-I)=0$ — így $\mathbf{\lambda_1=1}$ garantáltan sajátérték!</p>
-  <p><b>És miért nem lehet $|\lambda_i|\gt 1$?</b> Mert ha lenne $|\lambda|\gt 1$ sajátérték, akkor $K^k$ elemei minden határon túl megnőnének — holott $K^k$ is Markov-mátrix, minden eleme $0$ és $1$ között marad! Ezért minden más sajátértékre $|\lambda_i|\le 1$.</p>
+  <p><b>Bizonyítsuk be, hogy $\lambda_1=1$ mindig sajátérték.</b> Vonjunk ki $1$-et minden főátlóbeli elemből ($K-I$). Ekkor $K-I$ minden oszlopának összege $1-1=0$. Vagyis ha összeadjuk $K-I$ összes sorát, pontosan a nullsort kapjuk: a sorok lineárisan összefüggők, tehát $\det(K-I)=0$, így $\mathbf{\lambda_1=1}$ biztosan sajátérték.</p>
+  <p><b>És miért nem lehet $|\lambda_i|\gt 1$?</b> Mert ha lenne $|\lambda|\gt 1$ sajátérték, akkor $K^k$ elemei minden határon túl megnőnének, holott $K^k$ is Markov-mátrix, minden eleme $0$ és $1$ között marad. Ezért minden más sajátértékre $|\lambda_i|\le 1$.</p>
   <p class="takeaway"><b>Az egyensúly neve sajátvektor</b>A $\lambda_1=1$-hez tartozó (összegre $1$-re normált) $v_1$ sajátvektor az a stacionárius eloszlás, amely többé nem változik: $Kv_1=v_1$.</p>
   <span class="folio">50</span>
 </section>
@@ -543,25 +543,25 @@ KV.lapok('strang',String.raw`
 <section class="pg chap" data-name="2.6 · Város és vidék: egyensúly és felezési idő">
   <p class="kicker">2.6, vándorlási egyensúly</p>
   <h2>Város és vidék: merre és milyen gyorsan?</h2>
-  <p class="dropcap">Képzelj el egy országot, ahol évente a városlakók $10\%$-a vidékre költözik ($90\%$ marad), a vidékiek $20\%$-a pedig városba ($80\%$ marad). Az éves átmenet mátrixa $K=\left(\begin{smallmatrix}0{,}9&0{,}2\\0{,}1&0{,}8\end{smallmatrix}\right)$ — mindkét oszlop összege $1$!</p>
+  <p class="dropcap">Képzelj el egy országot, ahol évente a városlakók $10\%$-a vidékre költözik ($90\%$ marad), a vidékiek $20\%$-a pedig városba ($80\%$ marad). Az éves átmenet mátrixa $K=\left(\begin{smallmatrix}0{,}9&0{,}2\\0{,}1&0{,}8\end{smallmatrix}\right)$, mindkét oszlop összege $1$.</p>
   <figure class="fig">${markov}<figcaption>Ha mindenki városból indul, 1 év után (0,90; 0,10), 10 év után (0,68; 0,32), végül a (2/3; 1/3) egyensúlyba áll be.</figcaption></figure>
-  <p><b>1. Sajátértékek egy pillanat alatt:</b> Markov-mátrix, tehát $\lambda_1=1$ biztos! A nyom $0{,}9+0{,}8=1{,}7$, így a másik sajátérték kivonással $\mathbf{\lambda_2=0{,}7}$.</p>
-  <p><b>2. Sajátvektorok:</b> $(K-I)=\left(\begin{smallmatrix}-0{,}1&0{,}2\\0{,}1&-0{,}2\end{smallmatrix}\right)\implies 0{,}1x=0{,}2y\implies v_1=\mathbf{(2/3,\; 1/3)}$ (évente ugyanannyian mennek el, ahányan jönnek!). $\lambda_2=0{,}7$-hez $v_2=(1,-1)$ (nulla összegű eltérés).</p>
+  <p><b>1. Sajátértékek egy pillanat alatt:</b> Markov-mátrix, tehát $\lambda_1=1$ biztos. A nyom $0{,}9+0{,}8=1{,}7$, így a másik sajátérték kivonással $\mathbf{\lambda_2=0{,}7}$.</p>
+  <p><b>2. Sajátvektorok:</b> $(K-I)=\left(\begin{smallmatrix}-0{,}1&0{,}2\\0{,}1&-0{,}2\end{smallmatrix}\right)\implies 0{,}1x=0{,}2y\implies v_1=\mathbf{(2/3,\; 1/3)}$ (évente ugyanannyian mennek el, ahányan jönnek). $\lambda_2=0{,}7$-hez $v_2=(1,-1)$ (nulla összegű eltérés).</p>
   <div class="formula">$$u_k = \begin{pmatrix}2/3\\ 1/3\end{pmatrix} + \frac{1}{3}\,(0{,}7)^k \begin{pmatrix}1\\ -1\end{pmatrix}$$</div>
-  <p>Ha mindenki városból indul ($u_0=(1,0)$): az eltérés évente $0{,}7$-szeresére csökken, tehát a felezési idő $\ln(0{,}5)/\ln(0{,}7)\approx\mathbf{1{,}94\;\text{év}}$! Tíz év után $0{,}7^{10}\approx0{,}028$, a megoszlás már $(0{,}68;\; 0{,}32)$.</p>
-  <p class="takeaway"><b>A kezdet elfelejtődik</b>Pozitív Markov-mátrixnál a végállapot nem függ $u_0$-tól: ha mindenki vidékről indul, akkor is $2/3$ lesz a városi!</p>
+  <p>Ha mindenki városból indul ($u_0=(1,0)$): az eltérés évente $0{,}7$-szeresére csökken, tehát a felezési idő $\ln(0{,}5)/\ln(0{,}7)\approx\mathbf{1{,}94\;\text{év}}$. Tíz év után $0{,}7^{10}\approx0{,}028$, a megoszlás már $(0{,}68;\; 0{,}32)$.</p>
+  <p class="takeaway"><b>A kezdet elfelejtődik</b>Pozitív Markov-mátrixnál a végállapot nem függ $u_0$-tól: ha mindenki vidékről indul, akkor is $2/3$ lesz a városi.</p>
   <span class="folio">51</span>
 </section>
 
 <section class="pg chap" data-name="2.6 · Google PageRank mint sajátvektor">
   <p class="kicker">2.6, hálózati rangsorolás</p>
-  <h2>Google PageRank: a világ legdrágább sajátvektora</h2>
-  <p class="dropcap">Hogyan dönti el egy keresőmotor, melyik weboldal a legfontosabb? A Google alapötlete egy hatalmas Markov-lánc! Képzelj el egy véletlen böngészőt, aki minden oldalon egyenlő eséllyel rákattint valamelyik kimenő linkre. Az oldal <i>PageRank</i>-ja az az arány, amennyi időt a böngésző hosszú távon ott tölt!</p>
-  <figure class="fig">${pagerank}<figcaption>A 3. oldalra mindenki mutat, a 3. oldal pedig minden rangját továbbadja az 1.-nek — így 1. és 3. holtversenyben vezet (40–40%).</figcaption></figure>
-  <p>Nézzük a fenti apró, 3 oldalas hálózatot! Az 1. oldal fele-fele arányban a 2.-ra és 3.-ra mutat; a 2. csak a 3.-ra; a 3. csak az 1.-re. Az átmeneti Markov-mátrix (oszlopösszegek $=1$):</p>
+  <h2>Google PageRank mint sajátvektor</h2>
+  <p class="dropcap">Hogyan dönti el egy keresőmotor, melyik weboldal a legfontosabb? A Google alapötlete egy nagy Markov-lánc. Képzelj el egy véletlen böngészőt, aki minden oldalon egyenlő eséllyel rákattint valamelyik kimenő linkre. Az oldal <i>PageRank</i>-ja az az arány, amennyi időt a böngésző hosszú távon ott tölt.</p>
+  <figure class="fig">${pagerank}<figcaption>A 3. oldalra mindenki mutat, a 3. oldal pedig minden rangját továbbadja az 1.-nek, így az 1. és a 3. holtversenyben vezet (40–40%).</figcaption></figure>
+  <p>Nézzük a fenti apró, 3 oldalas hálózatot. Az 1. oldal fele-fele arányban a 2.-ra és 3.-ra mutat; a 2. csak a 3.-ra; a 3. csak az 1.-re. Az átmeneti Markov-mátrix (oszlopösszegek $=1$):</p>
   <div class="formula">$$P = \begin{pmatrix}0 & 0 & 1\\ 0{,}5 & 0 & 0\\ 0{,}5 & 1 & 0\end{pmatrix},\qquad P\,x = 1\cdot x \;\Longrightarrow\; x = \begin{pmatrix}0{,}40\\ 0{,}20\\ 0{,}40\end{pmatrix}$$</div>
-  <p>Ellenőrizzük $Px=x$-et! Az első sor $x_3=x_1$, a második $0{,}5 x_1=x_2$. Mivel $x_1+x_2+x_3=1$, adódik $2{,}5 x_1=1\implies x_1=0{,}40,\; x_2=0{,}20,\; x_3=0{,}40$! Milliárdnyi oldalnál a gépek nem determinánst számolnak, hanem egyszerűen $P^k x_0$-t szoroznak (hatványmódszer, 43. lap)!</p>
-  <p class="takeaway"><b>A minőségi link számít</b>Az 1. oldalra csak egyetlen link mutat (a 3.-ról), mégis 40%-ot kap — mert egy fontos oldal ajánlja!</p>
+  <p>Ellenőrizzük $Px=x$-et. Az első sor $x_3=x_1$, a második $0{,}5 x_1=x_2$. Mivel $x_1+x_2+x_3=1$, adódik $2{,}5 x_1=1\implies x_1=0{,}40,\; x_2=0{,}20,\; x_3=0{,}40$. Milliárdnyi oldalnál a gépek nem determinánst számolnak, hanem egyszerűen $P^k x_0$-t szoroznak (hatványmódszer, 43. lap).</p>
+  <p class="takeaway"><b>A minőségi link számít</b>Az 1. oldalra csak egyetlen link mutat (a 3.-ról), mégis 40%-ot kap, mert egy fontos oldal ajánlja.</p>
   <span class="folio">52</span>
 </section>
 
@@ -572,9 +572,9 @@ KV.lapok('strang',String.raw`
     <li><b>Időjárás-modell: $M=\left(\begin{smallmatrix}0{,}8&0{,}4\\0{,}2&0{,}6\end{smallmatrix}\right)$ (napos/esős).</b> Ha ma napos ($80\%$-kal holnap is napos), ha esős ($40\%$-kal holnap napos). Mi a hosszú távú arány és a lecsengési tényező?<br>
     <i>1. lépés (sajátértékek):</i> Markov-mátrix $\implies \mathbf{\lambda_1=1}$. Nyom $0{,}8+0{,}6=1{,}4\implies \mathbf{\lambda_2=0{,}4}$.<br>
     <i>2. lépés (stacionárius sajátvektor):</i> $(M-I)=\left(\begin{smallmatrix}-0{,}2&0{,}4\\0{,}2&-0{,}4\end{smallmatrix}\right)\implies x=2y\implies \mathbf{(2/3,\; 1/3)}$.<br>
-    <i>3. lépés (sebesség):</i> Mivel $\lambda_2=0{,}4$, már $2$ nap után $0{,}4^2=16\%$, $5$ nap után alig $1\%$ marad a mai időjárás hatásából!</li>
+    <i>3. lépés (sebesség):</i> Mivel $\lambda_2=0{,}4$, már $2$ nap után $0{,}4^2=16\%$, $5$ nap után alig $1\%$ marad a mai időjárás hatásából.</li>
     <li><b>Szimmetrikus Markov-mátrix: $\left(\begin{smallmatrix}0{,}8&0{,}2\\0{,}2&0{,}8\end{smallmatrix}\right)$.</b> Mi az egyensúlya számolás nélkül, és mi $\lambda_2$?<br>
-    <i>1. lépés (szimmetria):</i> Mindkét irányban pontosan $20\%$ vándorol át, tehát egyensúlyban egyenlők: $\mathbf{(0{,}5;\; 0{,}5)}$!<br>
+    <i>1. lépés (szimmetria):</i> Mindkét irányban pontosan $20\%$ vándorol át, tehát egyensúlyban egyenlők: $\mathbf{(0{,}5;\; 0{,}5)}$.<br>
     <i>2. lépés ($\lambda_2$):</i> Nyom $1{,}6\implies \lambda_2=1{,}6-1=\mathbf{0{,}6}$.</li>
   </ol>
   <p class="takeaway"><b>Kétirányú szimmetria = egyenlő eloszlás</b>Ha a sorösszegek is $1$-ek (duplán sztochasztikus mátrix), a stacionárius állapot mindig az egyenletes eloszlás.</p>
@@ -584,16 +584,16 @@ KV.lapok('strang',String.raw`
 <section class="pg chap" data-name="2. fejezet · Összekötő feladat">
   <p class="kicker">2. fejezet, összekötő feladat</p>
   <h2>A fejezet eszközei egyetlen feladatban</h2>
-  <p class="dropcap">Fogjuk össze minden eszközünket a 35. lap $C=\left(\begin{smallmatrix}3&1\\2&4\end{smallmatrix}\right)$ mátrixán! Számoljuk ki lépésről lépésre a sajátértékeit, sajátvektorait, az $S\Lambda S^{-1}$ felbontását, majd adjunk zárt képletet $C^k\binom{3}{0}$-ra — és ellenőrizzük $k=0, 1, 2$-re!</p>
+  <p class="dropcap">Fogjuk össze minden eszközünket a 35. lap $C=\left(\begin{smallmatrix}3&1\\2&4\end{smallmatrix}\right)$ mátrixán. Számoljuk ki lépésről lépésre a sajátértékeit, sajátvektorait, az $S\Lambda S^{-1}$ felbontását, majd adjunk zárt képletet $C^k\binom{3}{0}$-ra, és ellenőrizzük $k=0, 1, 2$-re.</p>
   <ol class="steps">
     <li><b>1. Karakterisztikus egyenlet:</b> $\text{tr}(C)=7$, $\det C=10\implies \lambda^2-7\lambda+10=0\implies \mathbf{\lambda_1=5,\; \lambda_2=2}$.</li>
     <li><b>2. Sajátvektorok és $S, S^{-1}$:</b> A 36. lap alapján $v_1=\binom{1}{2}$ és $v_2=\binom{1}{-1}$, így $S=\left(\begin{smallmatrix}1&1\\2&-1\end{smallmatrix}\right)$ ($\det S=-3$). Az 1. fejezet $2\times2$-es inverzképletével:
     $$S^{-1}=\frac{1}{-3}\begin{pmatrix}-1&-1\\-2&1\end{pmatrix}=\frac{1}{3}\begin{pmatrix}1&1\\2&-1\end{pmatrix}$$</li>
-    <li><b>3. Kezdővektor felbontása ($c=S^{-1}\binom{3}{0}$):</b> $c=\frac{1}{3}\left(\begin{smallmatrix}1&1\\2&-1\end{smallmatrix}\right)\binom{3}{0}=\binom{1}{2}$, vagyis $\binom{3}{0}=1\cdot\binom{1}{2}+2\cdot\binom{1}{-1}$!</li>
+    <li><b>3. Kezdővektor felbontása ($c=S^{-1}\binom{3}{0}$):</b> $c=\frac{1}{3}\left(\begin{smallmatrix}1&1\\2&-1\end{smallmatrix}\right)\binom{3}{0}=\binom{1}{2}$, vagyis $\binom{3}{0}=1\cdot\binom{1}{2}+2\cdot\binom{1}{-1}$.</li>
     <li><b>4. Zárt képlet és próba:</b> $C^k\binom{3}{0}=\mathbf{5^k\binom{1}{2}+2^k\binom{2}{-2}}$.<br>
-    • $k=0$: $(1,2)+(2,-2)=(3,0)$ ✓ &nbsp; • $k=1$: $(5,10)+(4,-4)=(9,6)=C\binom{3}{0}$ ✓ &nbsp; • $k=2$: $(25,50)+(8,-8)=(33,42)=C\binom{9}{6}$ ✓!</li>
+    • $k=0$: $(1,2)+(2,-2)=(3,0)$ &nbsp; • $k=1$: $(5,10)+(4,-4)=(9,6)=C\binom{3}{0}$ &nbsp; • $k=2$: $(25,50)+(8,-8)=(33,42)=C\binom{9}{6}$.</li>
   </ol>
-  <p class="takeaway"><b>Az egész fejezet egyetlen képletben</b>Minden nagy rendszer — rekurzió, lengés, Markov-lánc — pontosan erre a négy lépésre épül.</p>
+  <p class="takeaway"><b>Az egész fejezet egyetlen képletben</b>Minden ilyen rendszer (rekurzió, lengés, Markov-lánc) erre a négy lépésre épül.</p>
   <span class="folio">54</span>
 </section>
 
@@ -613,7 +613,7 @@ KV.lapok('strang',String.raw`
     </tbody>
   </table>
   <p><b>Négy örök szabály:</b> (1) $\sum\lambda_i=\text{tr}(A)$; (2) $\prod\lambda_i=\det A$; (3) $A=S\Lambda S^{-1}\implies A^k=S\Lambda^k S^{-1}$; (4) $du/dt=Au\implies u(t)=\sum c_i e^{\lambda_i t}v_i$.</p>
-  <p class="takeaway"><b>A következő kérdés</b>Mi van, ha a mátrix nem is négyzetes ($m\times n$)? Ehhez jön a 3. fejezet: a négy alapvető altér!</p>
+  <p class="takeaway"><b>A következő kérdés</b>Mi van, ha a mátrix nem is négyzetes ($m\times n$)? Ehhez jön a 3. fejezet: a négy alapvető altér.</p>
   <span class="folio">55</span>
 </section>
 
@@ -645,11 +645,11 @@ KV.lapok('strang',String.raw`
   <p class="dropcap">Itt ugyanazt a mátrixot alkalmazzuk egymás után. A vörös nyíl a $k$-adik lépés, a pontok az előzők, az arany szaggatott a domináns sajátirány.</p>
   <ol class="steps">
     <li><b>Nyújtás.</b> Vidd a $k$-t nulláról fölfelé. A nyíl néhány lépés alatt ráfordul az aranyvonalra ($(1,1)$), és onnan csak $3$-szorosára nő minden lépésben.</li>
-    <li><b>Fibonacci.</b> $k=8$-nál a vektor $(34,21)$. A hányadosuk $1{,}619$ — már két tizedesre az aranymetszés!</li>
+    <li><b>Fibonacci.</b> $k=8$-nál a vektor $(34,21)$. A hányadosuk $1{,}619$, már két tizedesre az aranymetszés.</li>
     <li><b>Markov.</b> Tíz lépés után $(0{,}68;\; 0{,}32)$. A nyíl alig változik, elérte a $(2/3;\; 1/3)$ stacionárius sajátvektort.</li>
     <li><b>Forgatás.</b> A nyíl körbejár, és négy lépés után visszaér. Nincs valós sajátirány, amelyre ráállhatna.</li>
   </ol>
-  <p>Aztán rontsd el! A Nyújtásnál a $b$-t és a $c$-t vidd egyszerre nullához közel. A két sajátérték összeér ($2$ és $2$), és a nyíl egyre lassabban talál irányt.</p>
+  <p>Aztán rontsd el. A Nyújtásnál a $b$-t és a $c$-t vidd egyszerre nullához közel. A két sajátérték összeér ($2$ és $2$), és a nyíl egyre lassabban talál irányt.</p>
   <p class="takeaway"><b>Mi dönti el a sebességet?</b>A két sajátérték aránya ($|\lambda_2/\lambda_1|$). Ha a kisebbik fele a nagyobbiknak, minden lépés felezi a hibát.</p>
   <span class="folio">57</span>
 </section>

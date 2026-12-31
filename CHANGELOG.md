@@ -1,5 +1,10 @@
 # Változások
 
+## v0.29.1 — Stílus-letisztítás a korábbi mély fejezeteken
+
+- A `PROJEKT.md` 8. pontja és a `strogatz-12.js` higgadt, tömör, kijelentő szövegstílusához igazítottuk a korábbi hat mély, tanító fejezet szövegét és ábrafeliratait (`schroeder.js`, `schroeder-2.js`, `schroeder-3.js`, `strang.js`, `strang-2.js`, `strang-3.js`): eltávolítottuk a prózai és ábrafeliratokban szereplő felkiáltójeleket (a matematikai faktoriálisok érintetlenül hagyásával), a pipákat (`✓`, `✗`), a csupa nagybetűs kiemeléseket, a felesleges gondolatjeleket (`—`) és a lelkesedő/töltelék fordulatokat.
+- Minden levezetés, képlet, szám, ábra, feladat és kísérlet változatlanul megmaradt.
+
 ## v0.29.0 — A tér nyelve, 4. fejezet mély, tanító átdolgozása
 
 - A tér nyelve (Strang), 4. fejezet (*Az ortogonalitás*) teljes átdolgozása 10 lapról 26 lapra (87–112. lap) a mély, tanító felépítés és a higgadt, tömör szövegstílus szerint: skalárszorzat és szög levezetése a koszinusztételből (Cauchy–Schwarz), Pitagorasz $n$ dimenzióban és ortogonális komplementer ($S^\perp$, a négy altér párjai), vetítés egyenesre (Pitagorasz-bizonyítás, 1D projekciós mátrix $P=aa^T/(a^Ta)$ és $I-P$, a számtani közép mint vetítés), vetítés alterekre (normálegyenlet $A^TA\hat x=A^Tb$, $A^TA$ invertálhatóságának és $P^2=P,\;P^T=P$ bizonyítása, a 65. lap $3\times 2$-es példájának teljes 3D vetítése, projekciós mátrix sajátértékei és nyoma), legkisebb négyzetek (geometria + deriválás, négy mérés és kiugró pont hatása), mérnöki kitérő (parabola illesztése és a GPS túlhatározott egyenleteinek elve), ortogonális mátrixok ($Q^TQ=I$, hossz- és szögtartás, $P=QQ^T$), Gram–Schmidt 2D-ben és 3D-ben ($A=QR$, $R\hat x=Q^Tb$), numerikus stabilitás ($A^TA$ kondíciószám-csapdája és Householder-tükrözés), kitekintés a szingulárisérték-felbontásra ($A=U\Sigma V^T$), 14 számolt ábra (`ABRA`), 11 lépésenként megoldott feladat (köztük a 96. lap feladatát $A=QR$ úton bezáró összekötő feladat), áttekintő táblázat, összefoglaló, útmutató és a meglévő *Az ortogonalitás* (`strang-d`) kísérlet.

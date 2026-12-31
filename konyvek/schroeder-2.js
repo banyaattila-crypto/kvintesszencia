@@ -351,7 +351,7 @@ KV.lapok('schroeder',String.raw`
 <section class="pg chap" data-name="2.1 · Mikroállapot és makroállapot">
   <p class="kicker">2.1, kétállapotú rendszerek</p>
   <h2>Mikroállapot és makroállapot</h2>
-  <p class="dropcap">Kezdjük a legegyszerűbb rendszerrel: dobj fel három pénzérmét, és sorban jegyezd fel, melyik lett fej (F) vagy írás (Í). Mindegyik pontos sorrend — például FÍF — egyetlen <i>mikroállapot</i>. Három érménél $2\cdot2\cdot2=2^3=8$ van belőlük.</p>
+  <p class="dropcap">Kezdjük a legegyszerűbb rendszerrel: dobj fel három pénzérmét, és sorban jegyezd fel, melyik lett fej (F) vagy írás (Í). Mindegyik pontos sorrend (például FÍF) egyetlen <i>mikroállapot</i>. Három érménél $2\cdot2\cdot2=2^3=8$ van belőlük.</p>
   <figure class="fig">${haromErme}<figcaption>Mind a nyolc sorrend egyformán esélyes, de a „két fej” három sorrendet fog össze, a „három fej” csak egyet.</figcaption></figure>
   <p>Ha nem érdekel, pontosan melyik érme lett fej, csak az, hogy <i>hány</i> fej esett ki, akkor egy <i>makroállapotot</i> adtál meg. A három érmének négy makroállapota van: 0, 1, 2 vagy 3 fej.</p>
   <p>Egy makroállapothoz tartozó mikroállapotok számát <i>multiplicitásnak</i> hívjuk, és $\Omega$-val jelöljük. Ha a pénzérmék szabályosak, mind a 8 mikroállapot $1/8$ eséllyel jön ki. A „két fej” mégis háromszor gyakoribb a „három fejnél”, mert $\Omega(3,2)=3$, míg $\Omega(3,3)=1$.</p>
@@ -362,7 +362,7 @@ KV.lapok('schroeder',String.raw`
 <section class="pg chap" data-name="2.1 · Honnan jön a binomiális képlet?">
   <p class="kicker">2.1, a képlet levezetése</p>
   <h2>Honnan jön a binomiális képlet?</h2>
-  <p class="dropcap">Tíz érménél már $2^{10}=1024$ sorrend van — ezt nem írod ki egyesével. Vezessük le, hányféleképpen választhatsz ki $N$ érméből pontosan $n$ darabot, amelyik fej legyen.</p>
+  <p class="dropcap">Tíz érménél már $2^{10}=1024$ sorrend van; ezt nem írod ki egyesével. Vezessük le, hányféleképpen választhatsz ki $N$ érméből pontosan $n$ darabot, amelyik fej legyen.</p>
   <p>Gondolkodj lépésenként. Az első fej helyét $N$-féleképpen választhatod ki. A másodikét a maradék $N-1$ helyről, a harmadikét $N-2$-ről, egészen az $n$-edikig, amelynek $N-n+1$ hely marad. Ez együtt $N(N-1)\cdots(N-n+1)=N!/(N-n)!$ sorrend.</p>
   <p>De így túl sokat számoltunk: ha az 1., 4., 7. érme lett fej, az ugyanaz a mikroállapot, mint ha 7., 1., 4. sorrendben választottuk volna ki őket. Mivel $n$ kiválasztott érme $n!$-féleképpen rendezhető sorba, elosztunk $n!$-sal:</p>
   <div class="formula">$$\Omega(N,n)=\binom{N}{n}=\frac{N!}{n!\,(N-n)!}$$</div>
@@ -416,7 +416,7 @@ KV.lapok('schroeder',String.raw`
   <p class="dropcap">Hogyan számoljuk meg $\Omega(N,q)$-t tetszőleges $N$ oszcillátorra és $q$ adagra? Képzeld el, hogy a $q$ energiaadagot $q$ piros golyóként egymás mellé teszed, és $N-1$ elválasztó fallal $N$ rekeszre osztod őket.</p>
   <figure class="fig">${golyok}<figcaption>Balra három különböző 7-jeles sorozat (4 golyó + 3 fal). Jobbra Ω(4, q) már q = 8-nál eléri a 165-öt.</figcaption></figure>
   <p>Minden golyó-és-fal sorozat pontosan egyetlen mikroállapotot jelent, és fordítva: az első fal előtti golyók az 1. oszcillátorba, az első és második fal köztiek a 2.-ba kerülnek, és így tovább. Összesen $q+(N-1)$ jelet írtunk egymás mellé, amelyből $q$ darab golyó, a maradék $N-1$ fal.</p>
-  <p>De hányféleképpen választhatod ki a $q+N-1$ helyből azt a $q$-t, ahová golyó kerül? Ezt már a 37. lapon levezettük — pontosan a binomiális együttható:</p>
+  <p>De hányféleképpen választhatod ki a $q+N-1$ helyből azt a $q$-t, ahová golyó kerül? Ezt már a 37. lapon levezettük, pontosan a binomiális együttható:</p>
   <div class="formula">$$\Omega(N,q)=\binom{q+N-1}{q}=\frac{(q+N-1)!}{q!\,(N-1)!}$$</div>
   <p>Ellenőrzés: $N=3, q=3$-nál $\binom{5}{3}=10$, egyezik az előző lappal. $N=4, q=4$-nél $\binom{7}{4}=35$; $N=10, q=10$-nél már $\binom{19}{10}=92\,378$.</p>
   <span class="folio">41</span>
@@ -440,8 +440,8 @@ KV.lapok('schroeder',String.raw`
   <p class="dropcap">Mi történik, ha a két kocka nem egyforma? Legyen $A$-ban $N_A=240$, $B$-ben $N_B=160$ oszcillátor, és osztozzanak $q=100$ energiaadagon. Hogyan oszlik el az energia egyensúlyban?</p>
   <figure class="fig">${aszim}<figcaption>Balra ΩA meredeken nő, ΩB meredeken csökken. Jobbra a szorzatuk tűhegyes csúcsot ad 60-nál.</figcaption></figure>
   <p>Ahogy növeled $q_A$-t, az $A$ kocka lehetőségei ($\Omega_A$) rohamosan nőnek, közben viszont $B$ veszít energiát, így $\Omega_B$ zuhan. A kettő szorzata pontosan ott a legnagyobb, ahol az egyik százalékos növekedése kiegyenlíti a másik százalékos csökkenését.</p>
-  <p>Ez $q_A=60, q_B=40$-nél következik be: $A$-ban van az oszcillátorok 60%-a, és egyensúlyban az energia 60%-át kapja meg. Vagyis oszcillátoronként mindkét kockában ugyanannyi energia jut — ez a <i>termikus egyensúly</i> mikroszkopikus képe.</p>
-  <p>És a számok már 400 oszcillátornál is megdöbbentőek: a $(60,40)$ makroállapot $10^{18}$-szor több mikroállapotból áll, mint az egyoldalú $(100,0)$. Ha minden energia $A$-ból indul, a véletlen cserék pillanatok alatt a csúcsba sodorják — vissza már gyakorlatilag soha nem jut.</p>
+  <p>Ez $q_A=60, q_B=40$-nél következik be: $A$-ban van az oszcillátorok 60%-a, és egyensúlyban az energia 60%-át kapja meg. Vagyis oszcillátoronként mindkét kockában ugyanannyi energia jut: ez a <i>termikus egyensúly</i> mikroszkopikus képe.</p>
+  <p>Már 400 oszcillátornál is éles az arány: a $(60,40)$ makroállapot $10^{18}$-szor több mikroállapotból áll, mint az egyoldalú $(100,0)$. Ha minden energia $A$-ból indul, a véletlen cserék hamar a csúcsba sodorják, és vissza gyakorlatilag soha nem jut.</p>
   <p class="takeaway"><b>Az egyensúly definíciója</b>Két érintkező test ott áll meg, ahol a szorzat $\Omega_A\Omega_B$ a legnagyobb.</p>
   <span class="folio">43</span>
 </section>
@@ -475,9 +475,9 @@ KV.lapok('schroeder',String.raw`
     <tr><td>nagyon nagy</td><td>$10^{10^{23}}$</td><td>még $\times 10^{23}$ sem látszik</td></tr>
   </table>
   <figure class="fig">${lnTeglalap}<figcaption>A trükk: a szorzatból logaritmussal összeg lesz, az összeg pedig téglalapok területe az y = ln x görbe alatt.</figcaption></figure>
-  <p>A faktoriális szorzat: $N!=1\cdot2\cdot3\cdots N$. Hogy ne kelljen elképesztően nagy számokkal szorozni, vegyük a természetes logaritmusát — a szorzatból egyszerű összeg lesz:</p>
+  <p>A faktoriális szorzat: $N!=1\cdot2\cdot3\cdots N$. Hogy ne kelljen ilyen nagy számokkal szorozni, vegyük a természetes logaritmusát, így a szorzatból egyszerű összeg lesz:</p>
   <div class="formula">$$\ln N! = \ln 1 + \ln 2 + \ln 3 + \cdots + \ln N = \sum_{k=1}^{N}\ln k$$</div>
-  <p class="takeaway"><b>A következő lépés kulcsa</b>A fenti ábrán a téglalapok összterülete majdnem megegyezik a $\ln x$ görbe alatti területtel — azt pedig már integrálni tudjuk.</p>
+  <p class="takeaway"><b>A következő lépés kulcsa</b>A fenti ábrán a téglalapok összterülete majdnem megegyezik a $\ln x$ görbe alatti területtel, azt pedig már integrálni tudjuk.</p>
   <span class="folio">45</span>
 </section>
 
@@ -487,7 +487,7 @@ KV.lapok('schroeder',String.raw`
   <p class="dropcap">Közelítsük az előző lap összegét integrállal: $\ln N!=\sum_{k=1}^{N}\ln k\approx\int_1^N\ln x\,dx$. Számoljuk ki ezt az integrált parciális integrálással ($u=\ln x$, $dv=dx$, így $du=\frac1x dx$, $v=x$):</p>
   <div class="formula">$$\int_1^N \ln x\,dx = \bigl[x\ln x - x\bigr]_1^N = N\ln N - N + 1$$</div>
   <figure class="fig">${stirlingLev}<figcaption>Balra a téglalapok túllógó háromszögei adják a ½ ln N korrekciót. Jobbra a hiba 100-nál már 1% alatt van.</figcaption></figure>
-  <p>Honnan jön a hiányzó különbség? Nézd meg a bal oldali ábrát! Minden $[k, k+1]$ lépésnél a felső téglalap egy kis háromszöggel a $\ln x$ görbe fölé nyúlik. A háromszög alapja $1$, magassága $\ln(k+1)-\ln k$, területe a fele. Összeadva $k=1$-től $N-1$-ig a tagok teleszkopikusan kiejtik egymást, és marad $\tfrac12\ln N$!</p>
+  <p>Honnan jön a hiányzó különbség? Nézd meg a bal oldali ábrát. Minden $[k, k+1]$ lépésnél a felső téglalap egy kis háromszöggel a $\ln x$ görbe fölé nyúlik. A háromszög alapja $1$, magassága $\ln(k+1)-\ln k$, területe a fele. Összeadva $k=1$-től $N-1$-ig a tagok teleszkopikusan kiejtik egymást, és marad $\tfrac12\ln N$.</p>
   <p>Ha a görbe hajlását is pontosan figyelembe vesszük, az $+1$ helyére $\tfrac12\ln(2\pi)\approx0{,}919$ kerül. Visszaemelve $e$ hatványára megkapjuk <i>Stirling képletét</i>:</p>
   <div class="formula">$$\ln N!\approx N\ln N - N + \frac{1}{2}\ln(2\pi N),\qquad N!\approx N^N e^{-N}\sqrt{2\pi N}$$</div>
   <p class="takeaway"><b>Melyik alak kell?</b>Ha magát $N!$-t keresed, kell a $\sqrt{2\pi N}$ (már $N=10$-nél 0,83% a hiba). Ha csak $\ln N!$ kell $N=10^{23}$-ra, elég az $N\ln N-N$.</p>
@@ -499,7 +499,7 @@ KV.lapok('schroeder',String.raw`
   <h2>A nagy Einstein-szilárdtest képlete</h2>
   <p class="dropcap">Most alkalmazzuk Stirling képletét a 41. lap $\Omega(N,q)=\frac{(q+N-1)!}{q!(N-1)!}$ formulájára. Nagy $N, q$ esetén a $-1$ elhanyagolható; vegyük a logaritmust, és írjuk be $\ln M!\approx M\ln M-M$-et mindhárom faktoriálisba:</p>
   <div class="formula">$$\begin{aligned}\ln\Omega &\approx (q+N)\ln(q+N)-(q+N)-(q\ln q-q)\\ &\quad -(N\ln N-N) = (q+N)\ln(q+N)-q\ln q-N\ln N\end{aligned}$$</div>
-  <p>A lineáris $-q-N+q+N$ tagok pontosan kiesnek! Nézzük meg a <b>magas hőmérsékletű ($q\gg N$)</b> esetet. Emeljük ki $q$-t az első logaritmusból: $\ln(q+N)=\ln q+\ln(1+N/q)$. Mivel $N/q$ kicsi, $\ln(1+N/q)\approx N/q$:</p>
+  <p>A lineáris $-q-N+q+N$ tagok pontosan kiesnek. Nézzük meg a <b>magas hőmérsékletű ($q\gg N$)</b> esetet. Emeljük ki $q$-t az első logaritmusból: $\ln(q+N)=\ln q+\ln(1+N/q)$. Mivel $N/q$ kicsi, $\ln(1+N/q)\approx N/q$:</p>
   <div class="formula">$$\begin{aligned}\ln\Omega &\approx (q+N)\left(\ln q+\frac{N}{q}\right)-q\ln q-N\ln N\\ &\approx N\ln\frac{q}{N}+N = N\ln\frac{eq}{N}\end{aligned}$$</div>
   <figure class="fig">${einstHatar}<figcaption>N = 50 oszcillátorra a pontos görbe, mellette a kis-q és a nagy-q határeset: saját tartományában mindkettő simul rá.</figcaption></figure>
   <p>Így $q\gg N$-nél $\Omega(N,q)\approx(eq/N)^N$. Mivel a fenti képlet szimmetrikus $q$-ban és $N$-ben, <b>alacsony energián ($q\ll N$)</b> csak fel kell cserélni a két betűt: $\Omega(N,q)\approx(eN/q)^q$.</p>
@@ -532,7 +532,7 @@ KV.lapok('schroeder',String.raw`
     <tr><td>$10^{10}$</td><td class="n">$3{,}5\times10^{-6}$</td><td class="n">$e^{-4\cdot10^6}$ (reménytelen)</td></tr>
     <tr><td>$10^{20}$</td><td class="n">$3{,}5\times10^{-11}$</td><td class="n">$e^{-4\cdot10^{16}}$ (soha)</td></tr>
   </table>
-  <p>Látod a fordulatot? Tíz atomnál az energia vadul lötyög. Tízezernél egy 1%-os kilengés még megfigyelhető. Egy valódi fémkockában ($N\sim10^{20}$–$10^{23}$) viszont már a harmincmilliárdod résznyi eltérés is elképzelhetetlenül ritka.</p>
+  <p>Látod a fordulatot? Tíz atomnál az energia vadul lötyög. Tízezernél egy 1%-os kilengés még megfigyelhető. Egy valódi fémkockában ($N\sim10^{20}$–$10^{23}$) viszont már a harmincmilliárdod résznyi eltérés is gyakorlatilag kizárt.</p>
   <p class="takeaway"><b>Ezért működik a termodinamika</b>A második főtétel statisztikai állítás, de nagy $N$-nél a csúcs olyan vékony, hogy a kivétel sosem fordul elő.</p>
   <span class="folio">49</span>
 </section>
@@ -544,7 +544,7 @@ KV.lapok('schroeder',String.raw`
     <li><b>Mennyire pontos Stirling képlete $20!$-ra?</b><br>
       <i>1. lépés (behelyettesítés):</i> $20!\approx 20^{20}\,e^{-20}\,\sqrt{2\pi\cdot20}$.<br>
       <i>2. lépés (külön tényezők):</i> $20^{20}=1{,}0486\times10^{26}$, $e^{-20}=2{,}0612\times10^{-9}$, $\sqrt{40\pi}=11{,}210$.<br>
-      <i>3. lépés (szorzás és összevetés):</i> a szorzat $2{,}4228\times10^{18}$. A pontos érték $20!=2{,}4329\times10^{18}$ — a relatív hiba már 20-nál is csak $0{,}42\%$!</li>
+      <i>3. lépés (szorzás és összevetés):</i> a szorzat $2{,}4228\times10^{18}$. A pontos érték $20!=2{,}4329\times10^{18}$; a relatív hiba már 20-nál is csak $0{,}42\%$.</li>
     <li><b>Egy nagy Einstein-kocka ($N=10^{23}, q=10^{25}$) multiplicitása és kilengése.</b><br>
       <i>1. lépés (ellenőrzés):</i> $q/N=100\gg 1$, tehát a 47. lap nagy energiás képlete alkalmazható.<br>
       <i>2. lépés ($\ln\Omega$):</i> $\ln\Omega\approx N\ln(eq/N)=10^{23}\cdot\ln(100\,e)=10^{23}\cdot(4{,}605+1)=5{,}605\times10^{23}$.<br>
@@ -573,7 +573,7 @@ KV.lapok('schroeder',String.raw`
   <div class="formula">$$U = \sum_{i=1}^{3N}\frac{p_i^2}{2m} \quad\Longrightarrow\quad p_1^2+p_2^2+\cdots+p_{3N}^2 = 2mU$$</div>
   <figure class="fig">${impGomb}<figcaption>Balra d = 2 esetén a képlet kört ad, jobbra d = 3-nál gömbhéjat. 3N dimenzióban ugyanennek a sugara r = √(2mU).</figcaption></figure>
   <p>Ez egy $d=3N$ dimenziós gömb egyenlete, amelynek a sugara $r=\sqrt{2mU}$. Mivel az energia csak egy nagyon vékony héjon belül rögzített, a megengedett lendületállapotok ezen a gömbfelületen ülnek.</p>
-  <p>Egy $d$ dimenziós, $r$ sugarú gömb felülete $A_d=\frac{2\pi^{d/2}}{(d/2-1)!}\,r^{d-1}$. Ellenőrizd ismert esetekben: $d=2$-re $\frac{2\pi^1}{0!}r=2\pi r$ (kör kerülete); $d=3$-ra $\frac{2\pi^{3/2}}{(1/2)!}r^2=4\pi r^2$ (mert $(1/2)!=\sqrt\pi/2$, gömb felszíne)!</p>
+  <p>Egy $d$ dimenziós, $r$ sugarú gömb felülete $A_d=\frac{2\pi^{d/2}}{(d/2-1)!}\,r^{d-1}$. Ellenőrizd ismert esetekben: $d=2$-re $\frac{2\pi^1}{0!}r=2\pi r$ (kör kerülete); $d=3$-ra $\frac{2\pi^{3/2}}{(1/2)!}r^2=4\pi r^2$ (mert $(1/2)!=\sqrt\pi/2$, gömb felszíne).</p>
   <p>Beírva $d=3N$-et és $r=\sqrt{2mU}$-t (és nagy $N$-nél a $-1$-et elhagyva), az impulzustér pontosan $U^{3N/2}$-vel arányos: minden energia-növelés a $3N/2$-edik hatványon tágítja az impulzusgömböt.</p>
   <span class="folio">52</span>
 </section>
@@ -585,7 +585,7 @@ KV.lapok('schroeder',String.raw`
   <div class="formula">$$\Omega(N,V,U)=\frac{1}{N!}\,\frac{V^N}{h^{3N}}\,\frac{\pi^{3N/2}}{(3N/2)!}\,(2mU)^{3N/2}$$</div>
   <figure class="fig">${ketGaz}<figcaption>Két gáz mozgó dugattyúval (60 és 40 molekula): a multiplicitás csúcsa pontosan 60–40%-os térfogatnál áll be.</figcaption></figure>
   <p>Ez az egyatomos ideális gáz teljes multiplicitása. Látod benne a négy építőelemet? $1/N!$ az azonosságért, $V^N/h^{3N}$ a helycellákért, a $\pi$-s tört a $3N$-dimenziós gömbért, $(2mU)^{3N/2}$ pedig az energiáért.</p>
-  <p>Mi történik, ha két gáztartályt ($N_A, N_B$) egy szabadon mozgó dugattyú választ el, közös $V_{\text{össz}}=V_A+V_B$ térfogattal? A szorzatban a térfogatfüggés $V_A^{N_A} V_B^{N_B}$, amely éles csúcsot ad $V_A/N_A=V_B/N_B$-nél — vagyis amikor a két oldalon egyenlő a sűrűség (és azonos $T$-nél a nyomás)!</p>
+  <p>Mi történik, ha két gáztartályt ($N_A, N_B$) egy szabadon mozgó dugattyú választ el, közös $V_{\text{össz}}=V_A+V_B$ térfogattal? A szorzatban a térfogatfüggés $V_A^{N_A} V_B^{N_B}$, amely éles csúcsot ad $V_A/N_A=V_B/N_B$-nél, vagyis amikor a két oldalon egyenlő a sűrűség (és azonos $T$-nél a nyomás).</p>
   <p class="takeaway"><b>A képlet ereje</b>Ugyanaz a multiplicitás-elv adja meg a hőmérséklet-kiegyenlítődést ($U$) és a nyomás-kiegyenlítődést <span style="white-space:nowrap">($V$)</span> is.</p>
   <span class="folio">53</span>
 </section>
@@ -597,7 +597,7 @@ KV.lapok('schroeder',String.raw`
     <li><b>Egy $N=100$ molekulás gáz térfogata duplázódik ($2V$), energiája $1{,}5$-szeresére nő ($1{,}5U$). Hányszorosára nő $\Omega$?</b><br>
       <i>1. lépés (arány felírása):</i> az 53. lap képletéből $N, m, h$ kiesik, csak a térfogat- és energiatag marad: $\frac{\Omega_2}{\Omega_1}=\left(\frac{V_2}{V_1}\right)^N\left(\frac{U_2}{U_1}\right)^{3N/2}$.<br>
       <i>2. lépés (behelyettesítés $N=100$-zal):</i> $2^{100}\cdot 1{,}5^{150}$.<br>
-      <i>3. lépés (kiszámolás):</i> $2^{100}=1{,}268\times10^{30}$ és $1{,}5^{150}=2{,}592\times10^{26}$. A szorzat $3{,}29\times10^{56}$-szoros növekedés!</li>
+      <i>3. lépés (kiszámolás):</i> $2^{100}=1{,}268\times10^{30}$ és $1{,}5^{150}=2{,}592\times10^{26}$. A szorzat $3{,}29\times10^{56}$-szoros növekedés.</li>
     <li><b>Két gáz mozgó fallal ($N_A=60, N_B=40$, $V_{\text{össz}}=10\;\text{l}$). Hol maximális $\Omega_A\Omega_B$?</b><br>
       <i>1. lépés (logaritmus):</i> könnyebb $\ln(V_A^{N_A}(V_{\text{össz}}-V_A)^{N_B})=N_A\ln V_A+N_B\ln(V_{\text{össz}}-V_A)$ maximumát keresni.<br>
       <i>2. lépés (deriválás $V_A$ szerint, $=0$):</i> $\frac{N_A}{V_A}-\frac{N_B}{V_{\text{össz}}-V_A}=0\;\Rightarrow\;\frac{N_A}{V_A}=\frac{N_B}{V_B}$.<br>
@@ -613,7 +613,7 @@ KV.lapok('schroeder',String.raw`
   <p class="dropcap">Az eddigi számolásokban folyton felbukkant egy gond: $\Omega$ kezelhetetlenül nagy ($10^{10^{23}}$), és két rendszernél összeszorzódik. Ha vesszük a természetes logaritmusát és megszorozzuk a Boltzmann-állandóval ($k$), minden kisimul. Ez az <i>entrópia</i>.</p>
   <div class="formula">$$S \equiv k\ln\Omega,\qquad S_{\text{össz}} = k\ln(\Omega_A\Omega_B) = S_A + S_B$$</div>
   <figure class="fig">${entropia}<figcaption>Ugyanaz a 240+160 oszcillátoros rendszer. A logaritmus kisimítja a tűhegyes csúcsot, de a maximum helye változatlan.</figcaption></figure>
-  <p>Három előny egy lépésben. Első: az összetett rendszer entrópiája egyszerűen a részek összege. Második: a számok hétköznapi méretűek lesznek — az 50. lap $N=10^{23}, q=10^{25}$ Einstein-kockájánál $S=1{,}381\times10^{-23}\cdot5{,}605\times10^{23}=7{,}74\;\text{J/K}$. Összevetésül egy 52 lapos kártyapakli megkeverése ($\ln 52!=156{,}4$) csak $2{,}16\times10^{-21}\;\text{J/K}$.</p>
+  <p>Három előny egy lépésben. Első: az összetett rendszer entrópiája egyszerűen a részek összege. Második: a számok hétköznapi méretűek lesznek. Az 50. lap $N=10^{23}, q=10^{25}$ Einstein-kockájánál $S=1{,}381\times10^{-23}\cdot5{,}605\times10^{23}=7{,}74\;\text{J/K}$. Összevetésül egy 52 lapos kártyapakli megkeverése ($\ln 52!=156{,}4$) csak $2{,}16\times10^{-21}\;\text{J/K}$.</p>
   <p>Harmadik: a logaritmus szigorúan növekvő függvény, tehát a legnagyobb $\Omega$ egyben a legnagyobb $S$. Innen kapja rövid alakját a <i>második főtétel</i>: egy elszigetelt rendszer entrópiája nem csökken.</p>
   <p class="takeaway"><b>A lapos görbe ne tévesszen meg</b>A jobb oldali ív szelídnek látszik, de ha $S$ akár $100k$-val kisebb a csúcsnál, az $e^{-100}\approx10^{-43}$-szoros esélyt jelent.</p>
   <span class="folio">55</span>
@@ -621,11 +621,11 @@ KV.lapok('schroeder',String.raw`
 
 <section class="pg chap" data-name="2.6 · Mit jelent a „rendetlenség”?">
   <p class="kicker">2.6, gyakori tévhitek</p>
-  <h2>Mit jelent — és mit nem — a „rendetlenség”?</h2>
+  <h2>Mit jelent, és mit nem a „rendetlenség”?</h2>
   <p class="dropcap">Gyakran hallani, hogy az entrópia „a rendetlenség mértéke”. Ez képszerű, de könnyen félrevisz, mert az emberi szem a nagy formákat látja, az entrópia viszont a mikroszkopikus elrendezések számát méri.</p>
   <figure class="fig">${rendetlen}<figcaption>Balra a zúzott jég szemre kuszább, mégis kisebb az entrópiája. Jobbra a hűtőgép helyben csökkenti S-t, de kint többet termel.</figcaption></figure>
   <p>Tegyél egy pohárba zúzott jeget, mellé egy másikba ugyanannyi vizet. Szemre a jégdarabok kupaca rendetlenebb, a nyugodt víz „rendezett”. A valóság pontosan fordított: a jégben az atomok rácsba vannak zárva, a folyékony vízben szabadon mozognak és fordulnak, így a víznek sokkal több mikroállapota, tehát nagyobb entrópiája van.</p>
-  <p>A másik gyakori félreértés: „semmiben sem csökkenhet az entrópia”. Dehogynem — egy hűtőgép belsejében vagy egy fagyó vízcseppben csökken az entrópia, mert a rendszer <i>nem elszigetelt</i>. A hűtő hátulján kiadott hő viszont több entrópiát teremt a konyhában, mint amennyit bent elvett, így az összeg ($\Delta S_{\text{össz}}$) pozitív marad.</p>
+  <p>A másik gyakori félreértés: „semmiben sem csökkenhet az entrópia”. Egy hűtőgép belsejében vagy egy fagyó vízcseppben valóban csökken az entrópia, mert a rendszer <i>nem elszigetelt</i>. A hűtő hátulján kiadott hő viszont több entrópiát teremt a konyhában, mint amennyit bent elvett, így az összeg ($\Delta S_{\text{össz}}$) pozitív marad.</p>
   <p class="takeaway"><b>Pontosabb szó</b>Ha bizonytalan vagy, „rendetlenség” helyett mindig arra gondolj: hányféleképpen rendezhető el az energia és az anyag.</p>
   <span class="folio">56</span>
 </section>
@@ -634,10 +634,10 @@ KV.lapok('schroeder',String.raw`
   <p class="kicker">2.6, levezetés</p>
   <h2>A Sackur–Tetrode-egyenlet levezetése</h2>
   <p class="dropcap">Vezessük le az egyatomos ideális gáz pontos entrópiáját az 53. lap multiplicitásából: $\Omega=\frac{1}{N!}\frac{V^N}{h^{3N}}\frac{\pi^{3N/2}}{(3N/2)!}(2mU)^{3N/2}$. Vegyük a logaritmusát, és írjuk szét szorzatból összegre:</p>
-  <p><b>1. lépés (Stirling a két faktoriálisra):</b> $\ln N!\approx N\ln N-N$ és $\ln(3N/2)!\approx \frac{3N}{2}\ln\frac{3N}{2}-\frac{3N}{2}$. Mivel mindkettő a nevezőben áll, előjelet váltanak, így a lineáris tagok összege $+N+\frac{3}{2}N=+\frac{5}{2}N$!</p>
+  <p><b>1. lépés (Stirling a két faktoriálisra):</b> $\ln N!\approx N\ln N-N$ és $\ln(3N/2)!\approx \frac{3N}{2}\ln\frac{3N}{2}-\frac{3N}{2}$. Mivel mindkettő a nevezőben áll, előjelet váltanak, így a lineáris tagok összege $+N+\frac{3}{2}N=+\frac{5}{2}N$.</p>
   <p><b>2. lépés (minden más egyetlen logaritmusba):</b> minden maradék tagnak $N$ az együtthatója: $N\ln V - N\ln N + \frac{3N}{2}\ln(2\pi m U) - 3N\ln h - \frac{3N}{2}\ln\frac{3N}{2}$. Összevonva és $k$-val szorozva megkapjuk a <i>Sackur–Tetrode-egyenletet</i>:</p>
   <div class="formula">$$S = Nk\left[\ln\left(\frac{V}{N}\left(\frac{4\pi m U}{3 N h^2}\right)^{3/2}\right)+\frac{5}{2}\right]$$</div>
-  <p><b>Hol érvényes?</b> Egyatomos, ritka, elég meleg ideális gázra. Ha $U\to 0$ (abszolút nulla közelében), a logaritmus belseje 1 alá esne és $S$ negatívvá válna — ez jelzi, hogy ott már elromlik a klasszikus közelítés, és kvantumstatisztika kell (7. fejezet).</p>
+  <p><b>Hol érvényes?</b> Egyatomos, ritka, elég meleg ideális gázra. Ha $U\to 0$ (abszolút nulla közelében), a logaritmus belseje 1 alá esne és $S$ negatívvá válna; ez jelzi, hogy ott már elromlik a klasszikus közelítés, és kvantumstatisztika kell (7. fejezet).</p>
   <p class="takeaway"><b>A +5/2 eredete</b>Nem misztikus állandó: $+1$ az $1/N!$ osztóból, $+3/2$ pedig az impulzusgömb $(3N/2)!$ nevezőjéből jött.</p>
   <span class="folio">57</span>
 </section>
@@ -668,11 +668,11 @@ KV.lapok('schroeder',String.raw`
 
 <section class="pg chap" data-name="2.6 · A Gibbs-paradoxon">
   <p class="kicker">2.6, a Gibbs-paradoxon</p>
-  <h2>Miért volt életbevágó az 1/N!?</h2>
+  <h2>Miért szükséges az 1/N!?</h2>
   <p class="dropcap">Most ismételd meg az előző kísérletet úgy, hogy a válaszfal mindkét oldalán <i>ugyanolyan</i> gáz van: balra 1 mol argon, jobbra 1 mol argon, azonos $T$-n és $P$-n. Húzd ki a falat. Fizikailag semmi sem történt, tehát $\Delta S=0$ kell legyen.</p>
   <figure class="fig">${gibbs}<figcaption>Azonos gáznál az 1/N! osztó biztosítja, hogy kétszer annyi gáz pontosan kétszer akkora entrópiájú legyen (extenzív).</figcaption></figure>
-  <p>Ellenőrizzük az 57. lap Sackur–Tetrode-képletével! A fal kihúzása után a rendszer egyszerre $2N$ molekula, $2V$ térfogatban, $2U$ energiával. Nézd meg a logaritmus belsejét: a $\frac{2V}{2N}=\frac{V}{N}$ és a $\frac{2U}{2N}=\frac{U}{N}$ hányadosban minden 2-es kiesik! Így $S(2N,2V,2U)=2S(N,V,U)$, tehát $\Delta S=2S-2S=0$.</p>
-  <p>De mi lett volna, ha az 53. lapon elhagytuk volna az $1/N!$ osztót? Akkor a logaritmusban $V/N$ helyett sima $V$ állt volna, így $S(2N,2V,2U)-2S(N,V,U)=+2Nk\ln 2$ jött volna ki — mintha egy puszta válaszfal betolása csökkenthetné az entrópiát! Ez a híres <i>Gibbs-paradoxon</i>.</p>
+  <p>Ellenőrizzük az 57. lap Sackur–Tetrode-képletével. A fal kihúzása után a rendszer egyszerre $2N$ molekula, $2V$ térfogatban, $2U$ energiával. Nézd meg a logaritmus belsejét: a $\frac{2V}{2N}=\frac{V}{N}$ és a $\frac{2U}{2N}=\frac{U}{N}$ hányadosban minden 2-es kiesik. Így $S(2N,2V,2U)=2S(N,V,U)$, tehát $\Delta S=2S-2S=0$.</p>
+  <p>De mi lett volna, ha az 53. lapon elhagytuk volna az $1/N!$ osztót? Akkor a logaritmusban $V/N$ helyett sima $V$ állt volna, így $S(2N,2V,2U)-2S(N,V,U)=+2Nk\ln 2$ jött volna ki, mintha egy válaszfal betolása csökkenthetné az entrópiát. Ez a híres <i>Gibbs-paradoxon</i>.</p>
   <p class="takeaway"><b>Kvantumfizika a hőtanban</b>Az $1/N!$ nem ügyeskedés: a természetben az azonos részecskék valóban megkülönböztethetetlenek.</p>
   <span class="folio">60</span>
 </section>
@@ -683,7 +683,7 @@ KV.lapok('schroeder',String.raw`
   <p class="dropcap">A második főtétel két éles csoportra osztja a folyamatokat. Ha a folyamat során új entrópia keletkezik ($\Delta S_{\text{össz}}\gt0$), akkor magától nem tud visszafelé lejátszódni: <i>irreverzibilis</i>. Ha az összentrópia változatlan ($\Delta S_{\text{össz}}=0$), akkor <i>reverzibilis</i>.</p>
   <figure class="fig">${irrev}<figcaption>Balra végtelenül lassú, súrlódásmentes mozgás (ideális határ). Jobbra valódi folyamatok: itt mindig születik új entrópia.</figcaption></figure>
   <p>Lassú, egyensúlyi állapotokon át vezető, súrlódásmentes összenyomásnál nem keletkezik új entrópia. Amint viszont hirtelen nyitsz ki egy szelepet (szabad tágulás), súrlódással kevered a gázt, vagy véges hőmérséklet-ugráson át vezetsz hőt, a folyamat visszafordíthatatlanná válik.</p>
-  <p>James Clerk Maxwell 1867-ben elképzelt egy parányi lényt (<i>Maxwell démona</i>), amely csak a gyors molekulákat engedi át egy ajtón, így hűtené az egyik oldalt a másik rovására. Miért nem sérti ez a második főtételt? Mert a démonnak mérnie, tárolnia, majd törölnie kell az adatot a memóriájából — és az információ törlése legalább annyi entrópiát termel, mint amennyit az ajtóval megspórolna.</p>
+  <p>James Clerk Maxwell 1867-ben elképzelt egy parányi lényt (<i>Maxwell démona</i>), amely csak a gyors molekulákat engedi át egy ajtón, így hűtené az egyik oldalt a másik rovására. Miért nem sérti ez a második főtételt? Mert a démonnak mérnie, tárolnia, majd törölnie kell az adatot a memóriájából, és az információ törlése legalább annyi entrópiát termel, mint amennyit az ajtóval megspórolna.</p>
   <p class="takeaway"><b>Mire jó a reverzibilis határeset?</b>A valóságban minden irreverzibilis, de a reverzibilis folyamat adja meg a legjobb elérhető teljesítményt.</p>
   <span class="folio">61</span>
 </section>
@@ -701,7 +701,7 @@ KV.lapok('schroeder',String.raw`
       <i>2. lépés (logaritmusok):</i> $0{,}21\ln 0{,}21=-0{,}3277$ és $0{,}79\ln 0{,}79=-0{,}1862$; összegük $-0{,}5139$.<br>
       <i>3. lépés (szorzás $R$-rel):</i> $\Delta S_{\text{kev}}=-8{,}314\cdot(-0{,}5139)=4{,}27\;\text{J/K}$.</li>
   </ol>
-  <p class="takeaway"><b>Számolási tipp</b>A Sackur–Tetrode-képletben mindig $V/N$ és $U/N$ alakban számolj — így $10^{23}$-as számok helyett kezelhető mennyiségeket kapsz.</p>
+  <p class="takeaway"><b>Számolási tipp</b>A Sackur–Tetrode-képletben mindig $V/N$ és $U/N$ alakban számolj, így $10^{23}$-as számok helyett kezelhető mennyiségeket kapsz.</p>
   <span class="folio">62</span>
 </section>
 
@@ -731,7 +731,7 @@ KV.lapok('schroeder',String.raw`
       <i>3. lépés (mit mond ez?):</i> minden egyes másodpercben ennyi entrópia keletkezik munka nélkül; a 3. fejezetben megmutatjuk, hogy $T$-vel szorozva ez közvetlenül wattban elveszett teljesítményt jelent.</li>
     <li><b>Légelválasztó üzem: $\dot n=50\;\text{mol/s}$ levegő (79% $\text{N}_2$, 21% $\text{O}_2$) szétválasztása.</b><br>
       <i>1. lépés (egy mól szétválasztása):</i> a 62. lap alapján a keverék entrópiája $4{,}27\;\text{J/K}$-nel nagyobb a tiszta gázokénál, tehát mólonként ennyit kell elvenni tőle.<br>
-      <i>2. lépés (teljes üzem):</i> $\dot S_{\min}=50\cdot4{,}27=213{,}7\;\text{W/K}$. A második főtétel miatt legalább ennyi entrópiát le kell adni a környezetbe — ennél kevesebb veszteséggel semmilyen eljárás sem tudja szétválasztani a levegőt.</li>
+      <i>2. lépés (teljes üzem):</i> $\dot S_{\min}=50\cdot4{,}27=213{,}7\;\text{W/K}$. A második főtétel miatt legalább ennyi entrópiát le kell adni a környezetbe; ennél kevesebb veszteséggel semmilyen eljárás sem tudja szétválasztani a levegőt.</li>
   </ol>
   <p class="takeaway"><b>Az alsó korlát ereje</b>A második főtétel még a gép tervrajza előtt megmondja, mi az a fizikai határ, amely alá nem lehet menni.</p>
   <span class="folio">64</span>
@@ -740,11 +740,11 @@ KV.lapok('schroeder',String.raw`
 <section class="pg chap" data-name="Összekötő feladat · A két kocka egyben">
   <p class="kicker">2. fejezet, összekötő feladat</p>
   <h2>A fejezet eszközei egyetlen feladatban</h2>
-  <p class="dropcap">Tegyünk össze két egyforma, $N_A=N_B=100$ oszcillátoros Einstein-kockát, $q=100$ energiaadaggal, amelyek eleinte mind $A$-ban vannak. Számoljuk ki lépésről lépésre, mennyi entrópia születik, mire beáll a fele-fele egyensúly — előbb pontosan, aztán Stirlinggel!</p>
+  <p class="dropcap">Tegyünk össze két egyforma, $N_A=N_B=100$ oszcillátoros Einstein-kockát, $q=100$ energiaadaggal, amelyek eleinte mind $A$-ban vannak. Számoljuk ki lépésről lépésre, mennyi entrópia születik, mire beáll a fele-fele egyensúly, előbb pontosan, aztán Stirlinggel.</p>
   <ol class="steps">
     <li><b>Kezdőállapot $(100, 0)$:</b> $B$-ben nincs energia ($\Omega_B=1$), $A$-ban $\Omega_A=\binom{199}{100}$. Logaritmusa pontosan $\ln\Omega_{\text{kezd}}=135{,}06$. Stirlinggel ($\ln\Omega\approx 200\ln 200-100\ln 100-100\ln 100=200\ln 2$): $138{,}63$.</li>
     <li><b>Egyensúly $(50, 50)$:</b> mindkét kockában $\binom{149}{50}$ eset van, összesen $\ln\Omega_{\text{vég}}=2\ln\binom{149}{50}=184{,}79$. Stirlinggel ($2\cdot[150\ln 150-50\ln 50-100\ln 100]$): $190{,}95$.</li>
-    <li><b>Az entrópia növekedése:</b> pontosan $\Delta S/k=184{,}79-135{,}06=49{,}73$ (Stirlinggel $52{,}32$, alig 5% eltérés már $N=100$-nál is!). Visszaemelve $e$ hatványára: $e^{49{,}73}\approx 4\times10^{21}$-szer több mikroállapot tartozik az egyensúlyhoz, mint a kezdőállapothoz.</li>
+    <li><b>Az entrópia növekedése:</b> pontosan $\Delta S/k=184{,}79-135{,}06=49{,}73$ (Stirlinggel $52{,}32$, alig 5% eltérés már $N=100$-nál is). Visszaemelve $e$ hatványára: $e^{49{,}73}\approx 4\times10^{21}$-szer több mikroállapot tartozik az egyensúlyhoz, mint a kezdőállapothoz.</li>
   </ol>
   <p class="takeaway"><b>Így zárul a kör</b>A 35. lap kérdésére itt a számolt válasz: már száz-száz oszcillátornál is $4\times10^{21}$-szer esélyesebb az egyensúly, mint a kezdőállapot.</p>
   <span class="folio">65</span>
@@ -780,7 +780,7 @@ KV.lapok('schroeder',String.raw`
   <ol class="steps">
     <li><b>Indulj egy oldalról.</b> Kattints a <i>Minden az A-ban</i> gombra. A véletlen ugrálások hamar elsodorják a rendszert a jobb oldali görbe csúcsa felé, és többé nem tér vissza a szélére.</li>
     <li><b>Kicsi kontra nagy.</b> Válts a <i>Kicsi (10+10)</i> és a <i>Nagy (80+80)</i> között. A kicsinél a jelölő láthatóan ide-oda lötyög; a nagynál a csúcs összeszűkül, a szórás töredékére esik.</li>
-    <li><b>Aszimmetrikus kockák.</b> A <i>60+20</i> gombbal $A$-ban háromszor annyi oszcillátor van, ezért az egyensúlyi csúcs $q_A=61$-nél áll be (a 44. lapon kiszámolt $N-1$ hatás miatt!).</li>
+    <li><b>Aszimmetrikus kockák.</b> A <i>60+20</i> gombbal $A$-ban háromszor annyi oszcillátor van, ezért az egyensúlyi csúcs $q_A=61$-nél áll be (a 44. lapon kiszámolt $N-1$ hatás miatt).</li>
     <li><b>Kapcsold át entrópiára.</b> Az <i>Entrópia (ln Ω)</i> gomb ugyanannak a görbének a logaritmusát mutatja: a tűhegyes csúcs szelíd dombbá simul, de a pont ugyanúgy a tetején marad.</li>
   </ol>
   <p class="takeaway"><b>Semmi csalás nincs a szimulációban</b>A program nem tud a második főtételről: csak véletlen oszcillátor-párokat sorsol, a kiegyenlítődés magától jön ki.</p>

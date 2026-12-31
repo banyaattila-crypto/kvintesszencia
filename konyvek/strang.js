@@ -127,7 +127,7 @@ const elim=(()=>{
   `<rect x="294" y="44" width="158" height="58" rx="4" style="fill:#a87420;fill-opacity:.14;stroke:#a87420;stroke-width:1.2"/>`+
   `${fl(373,65,'L = [1 0 ; 2 1]','middle')}`+
   `${fl(373,88,'L · U = A','middle')}`+
-  `${ft(373,118,'L őrzi a szorzókat!','middle')}`)})();
+  `${ft(373,118,'L őrzi a szorzókat','middle')}`)})();
 
 /* 11. lap: 2x2 determináns geometriai levezetése (3,1) és (1,2) befoglaló téglalapban */
 const detLevez=(()=>{
@@ -234,7 +234,7 @@ const szing=(()=>{
   `<path d="M40 127L202 46" style="stroke:#8c1d1d;stroke-width:2.3"/>`+
   `<circle cx="170" cy="62" r="3.6" fill="#8c1d1d"/>`+
   `<circle cx="170" cy="40" r="3.6" fill="#3a2c1c"/>`+
-  `${fl(176,68,'(4,2) ✓')}${fl(176,43,'(4,3) ✗')}${ft(58,92,'oszloptér')}`+
+  `${fl(176,68,'(4,2) rajta')}${fl(176,43,'(4,3) kívül')}${ft(58,92,'oszloptér')}`+
   `${ft(124,136,'rajta: ∞ megoldás · kívül: 0','middle')}`+
   /* jobb: két párhuzamos egyenes (0 megoldás) vs egybeeső */
   `<path class="fax faxa" d="M264 122H450M294 134V36"/>`+
@@ -314,7 +314,7 @@ const szorzas=(()=>{
   `${nyil(110,73,178,73,'#8c1d1d',2)}${fl(144,64,'1. A','middle')}`+
   `${nyil(274,73,342,73,'#a87420',2)}${fl(308,64,'2. B','middle')}`+
   `<path d="M66 104Q233 134 400 104" style="fill:none;stroke:#3a2c1c;stroke-width:1.7;stroke-dasharray:4 3"/>`+
-  `${fl(233,134,'egyetlen mátrix: B · A (jobbról balra hat!)','middle')}`)})();
+  `${fl(233,134,'egyetlen mátrix: B · A (jobbról balra hat)','middle')}`)})();
 
 /* 24. lap: sorrend számít – TB vs BT a (0, 1) ponton */
 const sorrend=(()=>{
@@ -356,9 +356,9 @@ KV.lapok('strang',String.raw`
 <section class="pg chap" data-name="1. fejezet · A mátrix mint mozgás">
   <p class="kicker">1. fejezet, lineáris leképezések</p>
   <h2>A mátrix mint mozgás</h2>
-  <p class="dropcap">Vedd kezedbe a síkot, és mondd meg, mi történjen két nyíllal: a vízszintes egységgel ($e_1$) és a függőlegessel ($e_2$). Ennyi elég. A sík minden többi pontjának helye ebből már egyértelműen következik — és amit felírtál, az egy $2\times2$-es mátrix.</p>
+  <p class="dropcap">Vedd kezedbe a síkot, és mondd meg, mi történjen két nyíllal: a vízszintes egységgel ($e_1$) és a függőlegessel ($e_2$). Ennyi elég. A sík minden többi pontjának helye ebből már egyértelműen következik, és amit felírtál, az egy $2\times2$-es mátrix.</p>
   <figure class="fig">${nyito}<figcaption>Az egységnégyzetből paralelogramma lesz. A mátrix két oszlopa a két egységvektor új helye, a területe a determináns.</figcaption></figure>
-  <p>Gilbert Strang könyvének első nagy gondolata, hogy a mátrixot nem számtáblázatnak nézi, hanem <i>gépnek</i>: bemegy egy vektor, és elfordítva, megnyújtva vagy összelapítva jön ki. Ettől a mátrixszorzás, a determináns és az inverz sem bemagolandó recept lesz, hanem átlátható geometria.</p>
+  <p>Gilbert Strang könyvének első alapgondolata, hogy a mátrixot nem számtáblázatnak nézi, hanem <i>gépnek</i>: bemegy egy vektor, és elfordítva, megnyújtva vagy összelapítva jön ki. Ettől a mátrixszorzás, a determináns és az inverz sem bemagolandó recept lesz, hanem átlátható geometria.</p>
   <p>Ebben a fejezetben az alapoktól építjük fel ezt a nyelvet: a vektoroktól és az egyenletrendszerek két képétől eljutunk a Gauss-eliminációig, a determináns levezetéséig, az inverzig, a forgatási mátrixig és a mátrixszorzásig.</p>
   <span class="folio">3</span>
 </section>
@@ -366,11 +366,11 @@ KV.lapok('strang',String.raw`
 <section class="pg chap" data-name="1.1 · Vektorok és lineáris kombinációk">
   <p class="kicker">1.1, vektorok</p>
   <h2>Mi az a vektor, és mi a lineáris kombináció?</h2>
-  <p class="dropcap">Egy síkbeli vektor egyszerűen két rendezett szám: a $(3,2)$ azt mondja, lépj hármat jobbra és kettőt fölfelé. Oszlopként is írjuk: $\binom{3}{2}$. Hely, sebesség, erő vagy áram — ami nagyságból és irányból áll, az vektor.</p>
+  <p class="dropcap">Egy síkbeli vektor egyszerűen két rendezett szám: a $(3,2)$ azt mondja, lépj hármat jobbra és kettőt fölfelé. Oszlopként is írjuk: $\binom{3}{2}$. Hely, sebesség, erő vagy áram: ami nagyságból és irányból áll, az vektor.</p>
   <figure class="fig">${vektorok}<figcaption>Balra egyetlen vektor. Jobbra két lépés egymás után fűzve: (2, 1) + (1, 3) = (3, 4).</figcaption></figure>
   <p>Két alapműveletünk van. Az <i>összeadás</i> koordinátánként történik (két lépés egymás után), a <i>skalárral szorzás</i> pedig megnyújtja vagy megfordítja a nyilat: $2\binom{2}{1}=\binom{4}{2}$, $-1\binom{2}{1}=\binom{-2}{-1}$.</p>
   <div class="formula">$$c\,u + d\,v = c\begin{pmatrix}2\\1\end{pmatrix} + d\begin{pmatrix}1\\3\end{pmatrix},\qquad 2u - v = \begin{pmatrix}3\\-1\end{pmatrix}$$</div>
-  <p>Ha két vektort számokkal megszorzunk és összeadunk ($cu+dv$), azt <i>lineáris kombinációnak</i> hívjuk. Strang egész könyve ebből az egyetlen műveletből nő ki: ha $c$ és $d$ végigfut az összes valós számon, két nem párhuzamos vektor kombinációi bejárják az egész síkot!</p>
+  <p>Ha két vektort számokkal megszorzunk és összeadunk ($cu+dv$), azt <i>lineáris kombinációnak</i> hívjuk. Strang egész könyve ebből az egyetlen műveletből nő ki: ha $c$ és $d$ végigfut az összes valós számon, két nem párhuzamos vektor kombinációi bejárják az egész síkot.</p>
   <p class="takeaway"><b>A lineáris algebra alapköve</b>Összeadás + nyújtás = lineáris kombináció. Minden mátrixszorzás és egyenletrendszer erről szól.</p>
   <span class="folio">4</span>
 </section>
@@ -378,12 +378,12 @@ KV.lapok('strang',String.raw`
 <section class="pg chap" data-name="1.1 · Sor-kép és oszlop-kép">
   <p class="kicker">1.1, egyenletrendszerek két arca</p>
   <h2>Két szemüveg ugyanarra az egyenletre</h2>
-  <p class="dropcap">Nézzük meg Strang klasszikus kétismeretlenes egyenletrendszerét: $2x-y=0$ és $-x+2y=3$. Két teljesen eltérő — mégis ugyanoda vezető — módon rajzolhatod le!</p>
+  <p class="dropcap">Nézzük meg Strang klasszikus kétismeretlenes egyenletrendszerét: $2x-y=0$ és $-x+2y=3$. Két eltérő, mégis ugyanoda vezető módon rajzolhatod le.</p>
   <figure class="fig">${sorOszlop}<figcaption>Balra a sor-kép: a két egyenes a (1, 2) pontban metszi egymást. Jobbra az oszlop-kép: 1·(2,−1) + 2·(−1,2) = (0,3).</figcaption></figure>
   <p><b>1. A sor-kép (iskolai módszer):</b> minden sor egy egyenes a síkon. Az első az $y=2x$, a második az $y=\frac{1}{2}x+\frac{3}{2}$. A megoldás a két egyenes metszéspontja: $(x,y)=(1,2)$.</p>
-  <p><b>2. Az oszlop-kép (Strang módszere):</b> olvassuk függőlegesen az egyenletet! Milyen $x$ és $y$ súlyokkal kell összekeverni a két oszlopvektort, hogy megkapjuk a jobb oldali $b$ vektort?</p>
+  <p><b>2. Az oszlop-kép (Strang módszere):</b> olvassuk függőlegesen az egyenletet. Milyen $x$ és $y$ súlyokkal kell összekeverni a két oszlopvektort, hogy megkapjuk a jobb oldali $b$ vektort?</p>
   <div class="formula">$$x\begin{pmatrix}2\\-1\end{pmatrix} + y\begin{pmatrix}-1\\2\end{pmatrix} = \begin{pmatrix}0\\3\end{pmatrix} \;\Longrightarrow\; x=1,\; y=2$$</div>
-  <p class="takeaway"><b>Miért erősebb az oszlop-kép?</b>Három egyenletnél még el tudsz képzelni három síkot, de tíz ismeretlennél a tíz dimenziós síkok helyett az oszlopvektorok kombinációja tisztán működik tovább!</p>
+  <p class="takeaway"><b>Miért erősebb az oszlop-kép?</b>Három egyenletnél még el tudsz képzelni három síkot, de tíz ismeretlennél a tíz dimenziós síkok helyett az oszlopvektorok kombinációja ugyanúgy működik tovább.</p>
   <span class="folio">5</span>
 </section>
 
@@ -391,11 +391,11 @@ KV.lapok('strang',String.raw`
   <p class="kicker">1.1, kidolgozott feladatok</p>
   <h2>Vektorok és lineáris kombinációk: lépésről lépésre</h2>
   <ol class="steps">
-    <li><b>Keverd ki az $(5,5)$ vektort az $u=(1,2)$ és $v=(3,1)$ vektorokból!</b> Keressük $c$ és $d$ számokat úgy, hogy $c\binom{1}{2}+d\binom{3}{1}=\binom{5}{5}$.<br>
+    <li><b>Keverd ki az $(5,5)$ vektort az $u=(1,2)$ és $v=(3,1)$ vektorokból.</b> Keressük $c$ és $d$ számokat úgy, hogy $c\binom{1}{2}+d\binom{3}{1}=\binom{5}{5}$.<br>
     <i>1. lépés (koordinátákra bontás):</i> $c+3d=5$ és $2c+d=5$.<br>
     <i>2. lépés (kiküszöbölés):</i> Az elsőt megszorozva $2$-vel ($2c+6d=10$) és kivonva belőle a másodikat: $5d=5\implies \mathbf{d=1}$.<br>
     <i>3. lépés (visszahelyettesítés és próba):</i> $c=5-3\cdot1=\mathbf{2}$. Ellenőrzés: $2\binom{1}{2}+1\binom{3}{1}=\binom{2+3}{4+1}=\binom{5}{5}$.</li>
-    <li><b>Írd fel sor-képpel és oszlop-képpel is az $x+2y=5,\; 3x-y=1$ rendszert, és oldd meg!</b><br>
+    <li><b>Írd fel sor-képpel és oszlop-képpel is az $x+2y=5,\; 3x-y=1$ rendszert, és oldd meg.</b><br>
     <i>1. lépés (oszlop-kép):</i> $x\binom{1}{3}+y\binom{2}{-1}=\binom{5}{1}$.<br>
     <i>2. lépés (megoldás):</i> A másodikból $y=3x-1$; beírva az elsőbe: $x+2(3x-1)=5\implies 7x=7\implies \mathbf{x=1}$, innen $\mathbf{y=2}$.<br>
     <i>3. lépés (ellenőrzés mindkét képpel):</i> Sor-kép: $1+4=5$ és $3-2=1$. Oszlop-kép: $1\binom{1}{3}+2\binom{2}{-1}=\binom{5}{1}$.</li>
@@ -411,7 +411,7 @@ KV.lapok('strang',String.raw`
   <figure class="fig">${oszlopok}<figcaption>Minden (x₁, x₂) pont az új oszlopok ugyanazzal az x₁, x₂ súllyal képzett kombinációjába kerül.</figcaption></figure>
   <p>Miért elég ez a két pont az egész sík leírásához? Mert bármely $x=(x_1,x_2)$ pont felírható $x=x_1 e_1+x_2 e_2$ alakban, és egy <i>lineáris leképezés</i> megtartja a lineáris kombinációkat:</p>
   <div class="formula">$$A(c u + d v) = c\,Au + d\,Av \;\Longrightarrow\; Ax = x_1(Ae_1) + x_2(Ae_2)$$</div>
-  <p>Ennek két fontos geometriai következménye van. Először: az origó mindig a helyén marad ($A0=0$), tehát puszta mátrixszorzással nem tudsz eltolni. Másodszor: minden egyenesből egyenes (vagy pont), és párhuzamos egyenesekből párhuzamosak lesznek — a négyzetrács szabályos paralelogramma-ráccsá torzul.</p>
+  <p>Ennek két fontos geometriai következménye van. Először: az origó mindig a helyén marad ($A0=0$), tehát puszta mátrixszorzással nem tudsz eltolni. Másodszor: minden egyenesből egyenes (vagy pont), és párhuzamos egyenesekből párhuzamosak lesznek: a négyzetrács szabályos paralelogramma-ráccsá torzul.</p>
   <p class="takeaway"><b>A mátrix definíciója</b>$Ax$ egyszerűen $A$ oszlopainak lineáris kombinációja az $x$ koordinátáival mint súlyokkal.</p>
   <span class="folio">7</span>
 </section>
@@ -419,12 +419,12 @@ KV.lapok('strang',String.raw`
 <section class="pg chap" data-name="1.2 · Ax kétféle kiszámítása">
   <p class="kicker">1.2, számolás két szemüveggel</p>
   <h2>Hogyan számoljuk ki $Ax$-et?</h2>
-  <p class="dropcap">Szorozzuk meg az $A=\left(\begin{smallmatrix}2&1\\3&-1\end{smallmatrix}\right)$ mátrixot az $x=\binom{4}{-2}$ vektorral! Két teljesen egyenértékű módszer van — érdemes mindkettőt csukott szemmel ismerni.</p>
+  <p class="dropcap">Szorozzuk meg az $A=\left(\begin{smallmatrix}2&1\\3&-1\end{smallmatrix}\right)$ mátrixot az $x=\binom{4}{-2}$ vektorral. Két egyenértékű módszer van, érdemes mindkettőt ismerni.</p>
   <figure class="fig">${ketUt}<figcaption>Balra oszloponként (geometriai kép), jobbra soronként (gyors kézi számolás). Mindkettő (6, 14)-et ad.</figcaption></figure>
   <p><b>1. Oszloponként (a mélyebb kép):</b> vegyél $4$-szer az első oszlopból és $-2$-szer a másodikból:</p>
   <div class="formula">$$Ax = 4\begin{pmatrix}2\\3\end{pmatrix} + (-2)\begin{pmatrix}1\\-1\end{pmatrix} = \begin{pmatrix}8-2\\12+2\end{pmatrix} = \begin{pmatrix}6\\14\end{pmatrix}$$</div>
   <p><b>2. Soronként (skalárszorzattal):</b> az eredmény első száma az első sor és $x$ szorzata ($2\cdot4+1\cdot(-2)=6$), a második száma a második sor és $x$ szorzata ($3\cdot4+(-1)\cdot(-2)=14$).</p>
-  <p>Miért adnak mindig ugyanazt? Mert mindkettő pontosan a $(a_{11}x_1+a_{12}x_2,\; a_{21}x_1+a_{22}x_2)$ kifejezést számolja ki — csak az oszlopkép egyben mutatja a kimenet geometriáját, míg a sorkép számolásnál gyors.</p>
+  <p>Miért adnak mindig ugyanazt? Mert mindkettő pontosan a $(a_{11}x_1+a_{12}x_2,\; a_{21}x_1+a_{22}x_2)$ kifejezést számolja ki. Az oszlopkép egyben mutatja a kimenet geometriáját, a sorkép számolásnál gyors.</p>
   <p class="takeaway"><b>Mikor melyiket használd?</b>Ha elméletet értesz meg (mi érhető el $Ax$-szel?), gondolj az oszlopokra. Ha konkrét számokat szorzol papíron, a sorok gyorsabbak.</p>
   <span class="folio">8</span>
 </section>
@@ -432,12 +432,12 @@ KV.lapok('strang',String.raw`
 <section class="pg chap" data-name="1.2 · Gauss-elimináció és A = LU">
   <p class="kicker">1.2, Gauss-elimináció</p>
   <h2>Hogyan oldjuk meg $Ax=b$-t? Elimináció és $A=LU$</h2>
-  <p class="dropcap">Két egyenletet könnyű fejben megoldani, de százat már terv szerint kell. A <i>Gauss-elimináció</i> ötlete pofonegyszerű: a sorokból kivonjuk a felsőbb sorok megfelelő többszöröseit, amíg a főátló alá csupa nulla nem kerül — vagyis felső háromszögmátrixot ($U$) nem kapunk.</p>
+  <p class="dropcap">Két egyenletet könnyű fejben megoldani, de százat már terv szerint kell. A <i>Gauss-elimináció</i> ötlete egyszerű: a sorokból kivonjuk a felsőbb sorok megfelelő többszöröseit, amíg a főátló alá csupa nulla nem kerül, vagyis felső háromszögmátrixot ($U$) nem kapunk.</p>
   <figure class="fig">${elim}<figcaption>A 2-es pivot alól a 2-es szorzóval tüntetjük el a 4-est. A szorzókat az L alsó háromszögmátrix őrzi meg.</figcaption></figure>
-  <p>Nézzük $A=\left(\begin{smallmatrix}2&1\\4&-6\end{smallmatrix}\right)$-n! Az első <i>pivot</i> a bal felső $2$. Hogy alatta a $4$ eltűnjön, a második sorból kivonjuk az első $\ell_{21}=4/2=2$-szeresét. Ezt az $E_{21}=\left(\begin{smallmatrix}1&0\\-2&1\end{smallmatrix}\right)$ eliminációs mátrix végzi el:</p>
+  <p>Nézzük $A=\left(\begin{smallmatrix}2&1\\4&-6\end{smallmatrix}\right)$-n. Az első <i>pivot</i> a bal felső $2$. Hogy alatta a $4$ eltűnjön, a második sorból kivonjuk az első $\ell_{21}=4/2=2$-szeresét. Ezt az $E_{21}=\left(\begin{smallmatrix}1&0\\-2&1\end{smallmatrix}\right)$ eliminációs mátrix végzi el:</p>
   <div class="formula">$$\begin{aligned}E_{21}A &= \begin{pmatrix}1&0\\-2&1\end{pmatrix}\begin{pmatrix}2&1\\4&-6\end{pmatrix}=\begin{pmatrix}2&1\\0&-8\end{pmatrix}=U\\ A &= \begin{pmatrix}1&0\\2&1\end{pmatrix}\begin{pmatrix}2&1\\0&-8\end{pmatrix}=LU\end{aligned}$$</div>
-  <p>Ugyanez működik $3\times3$-ban is! A $\left(\begin{smallmatrix}1&2&1\\3&8&1\\0&4&1\end{smallmatrix}\right)$ mátrixnál előbb $\text{sor}_2-3\cdot\text{sor}_1$ ad $(0,2,-2)$-t, majd $\text{sor}_3-2\cdot\text{sor}_2$ ad $(0,0,5)$-öt: a három pivot $1, 2, 5$, és $L=\left(\begin{smallmatrix}1&0&0\\3&1&0\\0&2&1\end{smallmatrix}\right)$, $U=\left(\begin{smallmatrix}1&2&1\\0&2&-2\\0&0&5\end{smallmatrix}\right)$, pontosan $LU=A$!</p>
-  <p class="takeaway"><b>Miért kincs az $A=LU$?</b>Ha $U$ megvan, $Ux=c$ alulról felfelé másodpercek alatt megoldható — és ha új $b$ jobb oldal jön, nem kell újrakezdeni az eliminációt!</p>
+  <p>Ugyanez működik $3\times3$-ban is. A $\left(\begin{smallmatrix}1&2&1\\3&8&1\\0&4&1\end{smallmatrix}\right)$ mátrixnál előbb $\text{sor}_2-3\cdot\text{sor}_1$ ad $(0,2,-2)$-t, majd $\text{sor}_3-2\cdot\text{sor}_2$ ad $(0,0,5)$-öt: a három pivot $1, 2, 5$, és $L=\left(\begin{smallmatrix}1&0&0\\3&1&0\\0&2&1\end{smallmatrix}\right)$, $U=\left(\begin{smallmatrix}1&2&1\\0&2&-2\\0&0&5\end{smallmatrix}\right)$, pontosan $LU=A$.</p>
+  <p class="takeaway"><b>Miért hasznos az $A=LU$?</b>Ha $U$ megvan, $Ux=c$ alulról felfelé gyorsan megoldható, és új $b$ jobb oldal esetén nem kell újrakezdeni az eliminációt.</p>
   <span class="folio">9</span>
 </section>
 
@@ -445,11 +445,11 @@ KV.lapok('strang',String.raw`
   <p class="kicker">1.2, kidolgozott feladatok</p>
   <h2>Mátrixok és elimináció: lépésről lépésre</h2>
   <ol class="steps">
-    <li><b>Oldd meg eliminációval a $\left(\begin{smallmatrix}2&1\\4&-6\end{smallmatrix}\right)\binom{x}{y}=\binom{4}{-8}$ rendszert!</b><br>
+    <li><b>Oldd meg eliminációval a $\left(\begin{smallmatrix}2&1\\4&-6\end{smallmatrix}\right)\binom{x}{y}=\binom{4}{-8}$ rendszert.</b><br>
     <i>1. lépés (előre elimináció):</i> A szorzó $\ell_{21}=4/2=2$. Vonjuk ki a 2. sorból az 1. sor kétszeresét mindkét oldalon: $2x+y=4$, alatta $0\cdot x+(-6-2)y=-8-8\implies -8y=-16$.<br>
     <i>2. lépés (visszahelyettesítés):</i> Alulról felfelé: $\mathbf{y=2}$, majd $2x+2=4\implies \mathbf{x=1}$.<br>
-    <i>3. lépés (próba):</i> $2\cdot1+2=4$ és $4\cdot1-6\cdot2=-8$ — pontos!</li>
-    <li><b>Oldd meg $A=LU$-val a 9. lap $3\times3$-as rendszerét $b=(2,12,2)$ jobb oldalra!</b> ($L=\left(\begin{smallmatrix}1&0&0\\3&1&0\\0&2&1\end{smallmatrix}\right)$, $U=\left(\begin{smallmatrix}1&2&1\\0&2&-2\\0&0&5\end{smallmatrix}\right)$.)<br>
+    <i>3. lépés (próba):</i> $2\cdot1+2=4$ és $4\cdot1-6\cdot2=-8$, stimmel.</li>
+    <li><b>Oldd meg $A=LU$-val a 9. lap $3\times3$-as rendszerét $b=(2,12,2)$ jobb oldalra.</b> ($L=\left(\begin{smallmatrix}1&0&0\\3&1&0\\0&2&1\end{smallmatrix}\right)$, $U=\left(\begin{smallmatrix}1&2&1\\0&2&-2\\0&0&5\end{smallmatrix}\right)$.)<br>
     <i>1. lépés ($Lc=b$ előre):</i> $c_1=2$; $3c_1+c_2=12\implies c_2=6$; $2c_2+c_3=2\implies c_3=-10$.<br>
     <i>2. lépés ($Ux=c$ vissza):</i> $5x_3=-10\implies \mathbf{x_3=-2}$; $2x_2-2(-2)=6\implies \mathbf{x_2=1}$; $x_1+2(1)+(-2)=2\implies \mathbf{x_1=2}$.<br>
     <i>3. lépés (próba $Ax=b$):</i> $2+2-2=2$, $6+8-2=12$, $0+4-2=2$.</li>
@@ -461,12 +461,12 @@ KV.lapok('strang',String.raw`
 <section class="pg chap" data-name="1.3 · A 2×2 determináns levezetése">
   <p class="kicker">1.3, determináns</p>
   <h2>Honnan jön az $ad-bc$ képlet?</h2>
-  <p class="dropcap">Az egységnégyzet területe $1$. Az $A=\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)$ mátrix paralelogrammát csinál belőle, amelyet az $(a,c)$ és $(b,d)$ oszlopvektorok feszítenek ki. De miért pont $ad-bc$ a területe? Vezessük le puszta elemi geometriával!</p>
+  <p class="dropcap">Az egységnégyzet területe $1$. Az $A=\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)$ mátrix paralelogrammát csinál belőle, amelyet az $(a,c)$ és $(b,d)$ oszlopvektorok feszítenek ki. De miért pont $ad-bc$ a területe? Vezessük le elemi geometriával.</p>
   <figure class="fig">${detLevez}<figcaption>Példa: a (3, 1) és (1, 2) vektorok paralelogrammája egy 4×3-as téglalapban. A levágott részek területe 7, így marad 5 = 3·2 − 1·1.</figcaption></figure>
-  <p>Tegyük az egész paralelogrammát egy $(a+b)$ széles és $(c+d)$ magas téglalapba ($a,b,c,d\gt0$, $ad\gt bc$). A téglalapból hat felesleges darabot kell levágnunk: két $\frac{1}{2}ac$ háromszöget, két $\frac{1}{2}bd$ háromszöget és két $bc$ kis téglalapot!</p>
+  <p>Tegyük az egész paralelogrammát egy $(a+b)$ széles és $(c+d)$ magas téglalapba ($a,b,c,d\gt0$, $ad\gt bc$). A téglalapból hat felesleges darabot kell levágnunk: két $\frac{1}{2}ac$ háromszöget, két $\frac{1}{2}bd$ háromszöget és két $bc$ kis téglalapot.</p>
   <div class="formula">$$\begin{aligned}T &= (a+b)(c+d) - 2\cdot\frac{ac}{2} - 2\cdot\frac{bd}{2} - 2bc\\ &= (ac+ad+bc+bd) - ac - bd - 2bc = ad - bc\end{aligned}$$</div>
-  <p>Minden $ac$, $bd$ kiesik, és a $+bc-2bc=-bc$ marad! Mivel bármely alakzat felbontható apró négyzetekre, a determináns <b>minden</b> síkidom (kör, háromszög, térkép) területét pontosan ugyanannyiszorosára változtatja.</p>
-  <p class="takeaway"><b>A képlet mögött egy olló van</b>Nem kellett semmi varázslat: egyetlen nagy téglalapból kivágtuk a hat szélső darabot, és megkaptuk az $ad-bc$-t.</p>
+  <p>Minden $ac$ és $bd$ kiesik, és a $+bc-2bc=-bc$ marad. Mivel bármely alakzat felbontható apró négyzetekre, a determináns <b>minden</b> síkidom (kör, háromszög, térkép) területét pontosan ugyanannyiszorosára változtatja.</p>
+  <p class="takeaway"><b>A képlet mögött egy olló van</b>Egyetlen nagy téglalapból kivágtuk a hat szélső darabot, és megkaptuk az $ad-bc$-t.</p>
   <span class="folio">11</span>
 </section>
 
@@ -476,9 +476,9 @@ KV.lapok('strang',String.raw`
   <p class="dropcap">A determináns nem csak nagyság: van <i>előjele</i> is, és lehet pontosan <i>nulla</i>. Mindkettőnek közvetlen, látható jelentése van.</p>
   <figure class="fig">${elojel}<figcaption>Balra a tükrözés átfordítja a síkot (det = −1). Jobbra az 1 2, 2 4 mátrix egyetlen egyenesre lapítja a négyzetet (det = 0).</figcaption></figure>
   <p><b>Negatív determináns ($\det A\lt 0$):</b> a sík <i>átfordul</i>, mintha egy átlátszó fóliát megfordítanál a kezedben. Az $e_1$-től $e_2$-ig vezető forgásirány az óramutatóval ellentétesről azzal megegyezőre vált. A terület abszolút értéke $|\det A|$.</p>
-  <p><b>Nulla determináns ($\det A=0$):</b> a két oszlop egy egyenesbe esik (például $(1,2)$ és $(2,4)$). A négyzet területe eltűnik, a sík vonallá lapul össze — és ami összelapult, azt nem lehet egyértelműen visszacsinálni!</p>
+  <p><b>Nulla determináns ($\det A=0$):</b> a két oszlop egy egyenesbe esik (például $(1,2)$ és $(2,4)$). A négyzet területe eltűnik, a sík vonallá lapul össze, és ami összelapult, azt nem lehet egyértelműen visszacsinálni.</p>
   <div class="formula">$$\det(AB) = (\det A)\cdot(\det B)$$</div>
-  <p>Miért igaz a szorzatszabály? Ha $B$ megszorozza minden alakzat területét $\det B$-vel, majd $A$ az eredményt megszorozza $\det A$-val, a teljes területváltozás pontosan a két szorzó szorzata!</p>
+  <p>Miért igaz a szorzatszabály? Ha $B$ megszorozza minden alakzat területét $\det B$-vel, majd $A$ az eredményt megszorozza $\det A$-val, a teljes területváltozás pontosan a két szorzó szorzata.</p>
   <p class="takeaway"><b>Egyetlen szám elárulja a sorsát</b>$\det A\ne 0$: visszafordítható. $\det A=0$: összelapít, nincs inverz. $\det A\lt 0$: közben át is fordít.</p>
   <span class="folio">12</span>
 </section>
@@ -486,12 +486,12 @@ KV.lapok('strang',String.raw`
 <section class="pg chap" data-name="1.3 · A 3×3 determináns és a térfogat">
   <p class="kicker">1.3, három dimenzióban</p>
   <h2>A $3\times3$-as determináns: térfogat és pivotok</h2>
-  <p class="dropcap">Három dimenzióban a mátrixnak három oszlopa van, és az egységkockából egy ferde dobozt (<i>paralelepipedont</i>) csinál. A $3\times3$-as determináns ennek az előjeles <b>térfogata</b> — és kétféleképpen is kiszámolhatod.</p>
+  <p class="dropcap">Három dimenzióban a mátrixnak három oszlopa van, és az egységkockából egy ferde dobozt (<i>paralelepipedont</i>) csinál. A $3\times3$-as determináns ennek az előjeles <b>térfogata</b>, és kétféleképpen is kiszámolhatod.</p>
   <figure class="fig">${det3d}<figcaption>Balra a három oszlopvektor által kifeszített doboz térfogata. Jobbra a kofaktor-kifejtés sakktábla-előjelei.</figcaption></figure>
   <p><b>1. Kofaktor-kifejtés az első sor szerint:</b> végigmegyünk az első sor elemein $+, -, +$ előjelekkel, és mindegyiket megszorozzuk a maradék $2\times2$-es almátrix (<i>minor</i>) determinánsával:</p>
   <div class="formula">$$\det\begin{pmatrix}a&b&c\\d&e&f\\g&h&i\end{pmatrix} = a(ei-fh) - b(di-fg) + c(dh-eg)$$</div>
-  <p><b>2. Gyorsabb út eliminációból:</b> mivel sorok kivonása nem változtatja meg a paralelepipedon térfogatát (nyírás!), $\det A = \det U = \text{pivotok szorzata}$! Próbáljuk ki a 9. lap $A=\left(\begin{smallmatrix}1&2&1\\3&8&1\\0&4&1\end{smallmatrix}\right)$ mátrixán: pivotokkal $1\cdot2\cdot5=\mathbf{10}$; kofaktorral $1(8-4)-2(3-0)+1(12-0)=4-6+12=\mathbf{10}$!</p>
-  <p class="takeaway"><b>Számítógép sosem kofaktorozik</b>Nagy mátrixnál a kofaktor-kifejtés $n!$ lépés (lehetetlen), az $A=LU$ pivot-szorzat viszont villámgyors!</p>
+  <p><b>2. Gyorsabb út eliminációból:</b> mivel sorok kivonása nem változtatja meg a paralelepipedon térfogatát (nyírás), $\det A = \det U = \text{pivotok szorzata}$. Próbáljuk ki a 9. lap $A=\left(\begin{smallmatrix}1&2&1\\3&8&1\\0&4&1\end{smallmatrix}\right)$ mátrixán: pivotokkal $1\cdot2\cdot5=\mathbf{10}$; kofaktorral $1(8-4)-2(3-0)+1(12-0)=4-6+12=\mathbf{10}$.</p>
+  <p class="takeaway"><b>Számítógép sosem kofaktorozik</b>Nagy mátrixnál a kofaktor-kifejtés $n!$ lépés, az $A=LU$ pivot-szorzat viszont gyors.</p>
   <span class="folio">13</span>
 </section>
 
@@ -503,12 +503,12 @@ KV.lapok('strang',String.raw`
     <i>1. lépés:</i> $A=\left(\begin{smallmatrix}3&1\\1&4\end{smallmatrix}\right)$, innen $\det A=3\cdot4-1\cdot1=\mathbf{11}$. A terület $11$ területegység.<br>
     <i>2. lépés (oszlopcsere):</i> $B=\left(\begin{smallmatrix}1&3\\4&1\end{smallmatrix}\right)$, innen $\det B=1\cdot1-3\cdot4=\mathbf{-11}$.<br>
     <i>3. lépés (jelentése):</i> A paralelogramma területe maradt $11$, de két oszlop cseréje mindig <b>előjelet vált</b>, mert megfordítja az orientációt.</li>
-    <li><b>$3\times3$-as determináns kofaktorral.</b> Számítsd ki $M=\left(\begin{smallmatrix}2&1&0\\1&3&1\\0&2&2\end{smallmatrix}\right)$ determinánsát az első sor szerint!<br>
+    <li><b>$3\times3$-as determináns kofaktorral.</b> Számítsd ki $M=\left(\begin{smallmatrix}2&1&0\\1&3&1\\0&2&2\end{smallmatrix}\right)$ determinánsát az első sor szerint.<br>
     <i>1. lépés (1. elem, $+$):</i> $+2\cdot\det\left(\begin{smallmatrix}3&1\\2&2\end{smallmatrix}\right)=2\cdot(6-2)=+8$.<br>
     <i>2. lépés (2. elem, $-$):</i> $-1\cdot\det\left(\begin{smallmatrix}1&1\\0&2\end{smallmatrix}\right)=-1\cdot(2-0)=-2$.<br>
     <i>3. lépés (3. elem, $+$):</i> $+0\cdot(\dots)=0$. Összesen: $\det M=8-2+0=\mathbf{6}$.</li>
   </ol>
-  <p class="takeaway"><b>Keress nullákat a sorokban</b>Kofaktor-kifejtésnél bármelyik sor vagy oszlop választható — mindig azt válaszd, amelyikben a legtöbb a nulla!</p>
+  <p class="takeaway"><b>Keress nullákat a sorokban</b>Kofaktor-kifejtésnél bármelyik sor vagy oszlop választható: mindig azt válaszd, amelyikben a legtöbb a nulla.</p>
   <span class="folio">14</span>
 </section>
 
@@ -517,9 +517,9 @@ KV.lapok('strang',String.raw`
   <h2>A visszaút: a $2\times2$-es inverz levezetése</h2>
   <p class="dropcap">Ha egy $A$ mozgás nem lapította össze a síkot ($\det A\ne 0$), minden képponthoz egyetlen eredeti pont tartozik. A visszaút maga is lineáris mozgás: ő az $A^{-1}$ <i>inverz mátrix</i>, amelyre $A^{-1}A=AA^{-1}=I$ (az $I=\left(\begin{smallmatrix}1&0\\0&1\end{smallmatrix}\right)$ egységmátrix).</p>
   <figure class="fig">${inverz}<figcaption>Ha M megkétszerezi a területet (det = 2), akkor M⁻¹ a felére kicsinyíti (det = 1/2), és minden pontot visszatesz a helyére.</figcaption></figure>
-  <p>Vezessük le a $2\times2$-es inverz képletét! Próbáljuk meg megszorozni $A=\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)$-t a „főátló cserélve, mellékátló mínuszolva” $\left(\begin{smallmatrix}d&-b\\-c&a\end{smallmatrix}\right)$ mátrixszal:</p>
+  <p>Vezessük le a $2\times2$-es inverz képletét. Próbáljuk meg megszorozni $A=\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)$-t a „főátló cserélve, mellékátló mínuszolva” $\left(\begin{smallmatrix}d&-b\\-c&a\end{smallmatrix}\right)$ mátrixszal:</p>
   <div class="formula">$$\begin{pmatrix}a&b\\c&d\end{pmatrix}\begin{pmatrix}d&-b\\-c&a\end{pmatrix} = \begin{pmatrix}ad-bc & -ab+ba\\cd-dc & -bc+ad\end{pmatrix} = (ad-bc)\,I$$</div>
-  <p>A két mellékátló-elem pontosan kiejti egymást! Így elég leosztani a $\det A=ad-bc$ számmal (pont ezért kell $\det A\ne0$):</p>
+  <p>A két mellékátló-elem pontosan kiejti egymást. Így elég leosztani a $\det A=ad-bc$ számmal (pont ezért kell $\det A\ne0$):</p>
   <div class="formula">$$A^{-1} = \frac{1}{ad-bc}\begin{pmatrix}d&-b\\-c&a\end{pmatrix},\qquad \begin{pmatrix}2&1\\0&1\end{pmatrix}^{-1} = \frac{1}{2}\begin{pmatrix}1&-1\\0&2\end{pmatrix}$$</div>
   <p class="takeaway"><b>Mire jó az inverz?</b>Ha $Ax=b$, és ismered $A^{-1}$-et, egyetlen szorzással megvan a megoldás: $x=A^{-1}b$. És mindig igaz: $\det(A^{-1})=1/\det A$.</p>
   <span class="folio">15</span>
@@ -528,23 +528,23 @@ KV.lapok('strang',String.raw`
 <section class="pg chap" data-name="1.4 · Gauss–Jordan és a szorzat inverze">
   <p class="kicker">1.4, Gauss–Jordan és (AB)⁻¹</p>
   <h2>Hogyan találjuk meg $A^{-1}$-et nagyobb mátrixnál?</h2>
-  <p class="dropcap">A $2\times2$-es képlet szép, de $3\times3$-ban vagy $10\times10$-ben már nem használjuk. Helyette a <i>Gauss–Jordan eljárás</i> egyetlen ötlettel megadja $A^{-1}$-et: tegyük egymás mellé $A$-t és $I$-t ($[A\mid I]$), és ugyanazokkal a sorműveletekkel alakítsuk át a bal oldalt $I$-vé — ekkor a jobb oldalon automatikusan $A^{-1}$ jelenik meg!</p>
-  <p>Próbáljuk ki $A=\left(\begin{smallmatrix}1&3\\2&7\end{smallmatrix}\right)$-en! 1. $\text{sor}_2-2\cdot\text{sor}_1$: $\left(\begin{smallmatrix}1&3&\mid&1&0\\0&1&\mid&-2&1\end{smallmatrix}\right)$. 2. Felfelé elimináció, $\text{sor}_1-3\cdot\text{sor}_2$: $\left(\begin{smallmatrix}1&0&\mid&7&-3\\0&1&\mid&-2&1\end{smallmatrix}\right)$. Kész: $A^{-1}=\left(\begin{smallmatrix}7&-3\\-2&1\end{smallmatrix}\right)$!</p>
+  <p class="dropcap">A $2\times2$-es képlet szép, de $3\times3$-ban vagy $10\times10$-ben már nem használjuk. Helyette a <i>Gauss–Jordan eljárás</i> egyetlen ötlettel megadja $A^{-1}$-et: tegyük egymás mellé $A$-t és $I$-t ($[A\mid I]$), és ugyanazokkal a sorműveletekkel alakítsuk át a bal oldalt $I$-vé. Ekkor a jobb oldalon $A^{-1}$ jelenik meg.</p>
+  <p>Próbáljuk ki $A=\left(\begin{smallmatrix}1&3\\2&7\end{smallmatrix}\right)$-en. 1. $\text{sor}_2-2\cdot\text{sor}_1$: $\left(\begin{smallmatrix}1&3&\mid&1&0\\0&1&\mid&-2&1\end{smallmatrix}\right)$. 2. Felfelé elimináció, $\text{sor}_1-3\cdot\text{sor}_2$: $\left(\begin{smallmatrix}1&0&\mid&7&-3\\0&1&\mid&-2&1\end{smallmatrix}\right)$. Kész: $A^{-1}=\left(\begin{smallmatrix}7&-3\\-2&1\end{smallmatrix}\right)$.</p>
   <figure class="fig">${zokni}<figcaption>A „zokni–cipő” szabály: amit utoljára tettél fel (A), azt kell először levenned (A⁻¹).</figcaption></figure>
-  <p>Miért működik a Gauss–Jordan? Mert minden sorművelet balról szorzás egy mátrixszal: ha az összes lépés szorzata $M$, akkor $MA=I\implies M=A^{-1}$, a jobb oldalon pedig éppen $MI=M=A^{-1}$ jön ki!</p>
+  <p>Miért működik a Gauss–Jordan? Mert minden sorművelet balról szorzás egy mátrixszal: ha az összes lépés szorzata $M$, akkor $MA=I\implies M=A^{-1}$, a jobb oldalon pedig éppen $MI=M=A^{-1}$ jön ki.</p>
   <div class="formula">$$(AB)^{-1} = B^{-1}A^{-1}$$</div>
-  <p class="takeaway"><b>A sorrend megfordul!</b>Ha előbb $B$-t, majd $A$-t alkalmaztad, visszafelé előbb $A^{-1}$-et, majd $B^{-1}$-et kell végrehajtanod.</p>
+  <p class="takeaway"><b>A sorrend megfordul</b>Ha előbb $B$-t, majd $A$-t alkalmaztad, visszafelé előbb $A^{-1}$-et, majd $B^{-1}$-et kell végrehajtanod.</p>
   <span class="folio">16</span>
 </section>
 
 <section class="pg chap" data-name="1.4 · Amikor det A = 0: nulla vagy végtelen sok megoldás">
   <p class="kicker">1.4, a szinguláris eset</p>
   <h2>Mi történik, ha nincs inverz ($\det A = 0$)?</h2>
-  <p class="dropcap">Ha $\det A=0$, a mátrix <i>szinguláris</i>: nem tudunk visszafelé menni. De ez még nem jelenti automatikusan azt, hogy az $Ax=b$ egyenletnek nincs megoldása! Két nagyon különböző eset fordulhat elő.</p>
+  <p class="dropcap">Ha $\det A=0$, a mátrix <i>szinguláris</i>: nem tudunk visszafelé menni. De ez még nem jelenti automatikusan azt, hogy az $Ax=b$ egyenletnek nincs megoldása. Két nagyon különböző eset fordulhat elő.</p>
   <figure class="fig">${szing}<figcaption>Az A = [2 4 ; 1 2] mátrix oszloptere egyetlen egyenes. Ha b rajta van: végtelen sok megoldás. Ha nincs rajta: nulla.</figcaption></figure>
-  <p>Nézzük meg az $A=\left(\begin{smallmatrix}2&4\\1&2\end{smallmatrix}\right)$ mátrixot! A második oszlop pontosan az első kétszerese: $(4,2)=2\cdot(2,1)$, így $\det A=4-4=0$. Bármilyen $x_1, x_2$ súlyt választasz, $Ax=x_1\binom{2}{1}+x_2\binom{4}{2}=(x_1+2x_2)\binom{2}{1}$ <b>mindig</b> a $(2,1)$ irányú egyenesre esik!</p>
-  <p><b>1. eset — $b=(4,2)$ (rajta van az egyenesen):</b> $x_1+2x_2=2$. Megoldás $(2,0)$, $(0,1)$, $(-2,2)$ és <b>végtelen sok</b> másik pont! A két sor-egyenes egybeesik.</p>
-  <p><b>2. eset — $b=(4,3)$ (nincs rajta az egyenesen):</b> lehetetlen a $(2,1)$ többszöröséből $(4,3)$-at keverni — <b>nulla megoldás</b>! A sor-képben a $2x+4y=4$ és $x+2y=3$ egyenesek párhuzamosak, sosem találkoznak.</p>
+  <p>Nézzük meg az $A=\left(\begin{smallmatrix}2&4\\1&2\end{smallmatrix}\right)$ mátrixot. A második oszlop pontosan az első kétszerese: $(4,2)=2\cdot(2,1)$, így $\det A=4-4=0$. Bármilyen $x_1, x_2$ súlyt választasz, $Ax=x_1\binom{2}{1}+x_2\binom{4}{2}=(x_1+2x_2)\binom{2}{1}$ <b>mindig</b> a $(2,1)$ irányú egyenesre esik.</p>
+  <p><b>1. eset: $b=(4,2)$ (rajta van az egyenesen).</b> $x_1+2x_2=2$. Megoldás $(2,0)$, $(0,1)$, $(-2,2)$ és <b>végtelen sok</b> másik pont. A két sor-egyenes egybeesik.</p>
+  <p><b>2. eset: $b=(4,3)$ (nincs rajta az egyenesen).</b> Lehetetlen a $(2,1)$ többszöröséből $(4,3)$-at keverni: <b>nulla megoldás</b>. A sor-képben a $2x+4y=4$ és $x+2y=3$ egyenesek párhuzamosak, sosem találkoznak.</p>
   <p class="takeaway"><b>Előrejelzés a 3. fejezethez</b>Azt a vonalat, ahová $Ax$ eljut, <i>oszloptérnek</i> hívják; azt a vonalat, amelyik a nullába lapul, <i>nulltérnek</i>.</p>
   <span class="folio">17</span>
 </section>
@@ -553,16 +553,16 @@ KV.lapok('strang',String.raw`
   <p class="kicker">1.4, kidolgozott feladatok</p>
   <h2>Inverz és megoldhatóság: lépésről lépésre</h2>
   <ol class="steps">
-    <li><b>$2\times2$-es inverz és egyenletrendszer.</b> Számítsd ki $A=\left(\begin{smallmatrix}3&2\\4&3\end{smallmatrix}\right)$ inverzét, és oldd meg vele az $Ax=\binom{5}{7}$ egyenletet!<br>
+    <li><b>$2\times2$-es inverz és egyenletrendszer.</b> Számítsd ki $A=\left(\begin{smallmatrix}3&2\\4&3\end{smallmatrix}\right)$ inverzét, és oldd meg vele az $Ax=\binom{5}{7}$ egyenletet.<br>
     <i>1. lépés (determináns):</i> $\det A=3\cdot3-2\cdot4=9-8=1\ne0$, tehát létezik $A^{-1}$.<br>
     <i>2. lépés (képlet):</i> $A^{-1}=\frac{1}{1}\left(\begin{smallmatrix}3&-2\\-4&3\end{smallmatrix}\right)=\mathbf{\left(\begin{smallmatrix}3&-2\\-4&3\end{smallmatrix}\right)}$.<br>
     <i>3. lépés (megoldás):</i> $x=A^{-1}b=\left(\begin{smallmatrix}3&-2\\-4&3\end{smallmatrix}\right)\binom{5}{7}=\binom{15-14}{-20+21}=\mathbf{\binom{1}{1}}$. Próba: $3+2=5$, $4+3=7$.</li>
-    <li><b>Gauss–Jordan $3\times3$-as alsó háromszögmátrixra.</b> Keresd meg $L=\left(\begin{smallmatrix}1&0&0\\2&1&0\\0&3&1\end{smallmatrix}\right)$ inverzét!<br>
+    <li><b>Gauss–Jordan $3\times3$-as alsó háromszögmátrixra.</b> Keresd meg $L=\left(\begin{smallmatrix}1&0&0\\2&1&0\\0&3&1\end{smallmatrix}\right)$ inverzét.<br>
     <i>1. lépés ($\text{sor}_2-2\cdot\text{sor}_1$):</i> a 2. sorban balra $(0,1,0)$, jobbra $(-2,1,0)$ jelenik meg.<br>
-    <i>2. lépés ($\text{sor}_3-3\cdot\text{sor}_2$):</i> balra kész az $I$! Jobbra a 3. sor: $(0,0,1)-3(-2,1,0)=\mathbf{(6,-3,1)}$.<br>
-    <i>3. lépés (tanulság):</i> $L^{-1}=\left(\begin{smallmatrix}1&0&0\\-2&1&0\\6&-3&1\end{smallmatrix}\right)$ — figyelj a $+6$-ra! A 2. lépés hatása továbbgyűrűzött a 3. sorba!</li>
+    <i>2. lépés ($\text{sor}_3-3\cdot\text{sor}_2$):</i> balra kész az $I$. Jobbra a 3. sor: $(0,0,1)-3(-2,1,0)=\mathbf{(6,-3,1)}$.<br>
+    <i>3. lépés (tanulság):</i> $L^{-1}=\left(\begin{smallmatrix}1&0&0\\-2&1&0\\6&-3&1\end{smallmatrix}\right)$. Figyelj a $+6$-ra: a 2. lépés hatása továbbgyűrűzött a 3. sorba.</li>
   </ol>
-  <p class="takeaway"><b>A $+6$ titka</b>Két egymást követő sorművelet ($E_{32}E_{21}$) sorrendje megfordul az inverzben, ezért nem elég csak minden nemnulla elemet mínuszolni!</p>
+  <p class="takeaway"><b>A $+6$ titka</b>Két egymást követő sorművelet ($E_{32}E_{21}$) sorrendje megfordul az inverzben, ezért nem elég csak minden nemnulla elemet mínuszolni.</p>
   <span class="folio">18</span>
 </section>
 
@@ -572,21 +572,21 @@ KV.lapok('strang',String.raw`
   <p class="dropcap">Mielőtt bonyolult mátrixokat tanulmányoznánk, ismerjük meg az öt „építőkockát”, amelyekből minden síkbeli lineáris leképezés megérthető. Az első három azonnal leolvasható a két oszlopából:</p>
   <figure class="fig">${alap3}<figcaption>A szaggatott a kiinduló egységnégyzet, a színes a képe. A nyírás elferdíti a négyzetet, de a területe 1 marad.</figcaption></figure>
   <p><b>1. Nyújtás (skálázás):</b> $\left(\begin{smallmatrix}k_1&0\\0&k_2\end{smallmatrix}\right)$. Mindkét tengely a helyén marad, csak a hosszuk változik; $\det=k_1 k_2$. Például $k_1=2, k_2=1$ kétszeresére nyújt vízszintesen ($\det=2$).</p>
-  <p><b>2. Nyírás:</b> $\left(\begin{smallmatrix}1&k\\0&1\end{smallmatrix}\right)$. A vízszintes tengely mozdulatlan, a függőleges $k$-val jobbra dől. Meglepő: $\det=1\cdot1-k\cdot0=1$! Gondolj egy ferde papírkötegre: a lapok elcsúsznak, a papír mennyisége nem változik.</p>
+  <p><b>2. Nyírás:</b> $\left(\begin{smallmatrix}1&k\\0&1\end{smallmatrix}\right)$. A vízszintes tengely mozdulatlan, a függőleges $k$-val jobbra dől. A determináns $\det=1\cdot1-k\cdot0=1$. Gondolj egy ferde papírkötegre: a lapok elcsúsznak, a papír mennyisége nem változik.</p>
   <p><b>3. Vetítés:</b> $\left(\begin{smallmatrix}1&0\\0&0\end{smallmatrix}\right)$. Az $x$-koordinátát meghagyja, az $y$-t lenullázza: minden pont az $x$-tengelyre lapul ($\det=0$). Ha kétszer vetítesz, semmi új nem történik ($P^2=P$).</p>
-  <p class="takeaway"><b>Olvasd oszloponként!</b>Ne képleteket magolj: nézd meg, hová megy $(1,0)$ és hová $(0,1)$, és azonnal látod a mozgást.</p>
+  <p class="takeaway"><b>Olvasd oszloponként</b>Ne képleteket magolj: nézd meg, hová megy $(1,0)$ és hová $(0,1)$, és azonnal látod a mozgást.</p>
   <span class="folio">19</span>
 </section>
 
 <section class="pg chap" data-name="1.5 · Forgatás és tükrözés levezetése">
   <p class="kicker">1.5, öt alapmozgás (2/2)</p>
   <h2>A forgatási mátrix levezetése és a tükrözés</h2>
-  <p class="dropcap">Hogyan írjuk fel mátrixszal a sík elforgatását $\theta$ szöggel az óramutatóval ellentétesen? Elég megkérdeznünk, hová kerül az $e_1=(1,0)$ és az $e_2=(0,1)$ az egységkörön!</p>
+  <p class="dropcap">Hogyan írjuk fel mátrixszal a sík elforgatását $\theta$ szöggel az óramutatóval ellentétesen? Elég megkérdeznünk, hová kerül az $e_1=(1,0)$ és az $e_2=(0,1)$ az egységkörön.</p>
   <figure class="fig">${forgas}<figcaption>Balra a két tengely elfordulása θ szöggel megadja R(θ) oszlopait. Jobbra az y = x egyenesre tükrözés felcseréli a két koordinátát.</figcaption></figure>
-  <p>Az $e_1=(1,0)$ vektor $\theta$-val elfordulva pontosan a $(\cos\theta,\;\sin\theta)$ pontba jut. Az $e_2=(0,1)$ vektor $90^\circ$-kal előrébb jár: a $(-\sin\theta,\;\cos\theta)$ pontba kerül. Tegyük őket két oszlopba!</p>
+  <p>Az $e_1=(1,0)$ vektor $\theta$-val elfordulva pontosan a $(\cos\theta,\;\sin\theta)$ pontba jut. Az $e_2=(0,1)$ vektor $90^\circ$-kal előrébb jár: a $(-\sin\theta,\;\cos\theta)$ pontba kerül. Tegyük őket két oszlopba.</p>
   <div class="formula">$$R(\theta)=\begin{pmatrix}\cos\theta & -\sin\theta\\ \sin\theta & \cos\theta\end{pmatrix},\qquad \det R(\theta)=\cos^2\theta+\sin^2\theta=1$$</div>
-  <p>Mi a forgatás inverze? Egyszerűen visszafordulunk $-\theta$-val! Mivel $\cos(-\theta)=\cos\theta$ és $\sin(-\theta)=-\sin\theta$, kapjuk, hogy $R(\theta)^{-1}=R(-\theta)=R(\theta)^T$ (a <i>transzponáltja</i>!). Például $90^\circ$-ra $R(90^\circ)=\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)$.</p>
-  <p><b>Tükrözés:</b> az $x$-tengelyre $T_x=\left(\begin{smallmatrix}1&0\\0&-1\end{smallmatrix}\right)$, az $y=x$ átlóra $T_{yx}=\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$. Mindkettőnél $\det=-1$, és kétszer tükrözve visszaérünk: $T^2=I$, tehát $T^{-1}=T$!</p>
+  <p>Mi a forgatás inverze? Egyszerűen visszafordulunk $-\theta$-val. Mivel $\cos(-\theta)=\cos\theta$ és $\sin(-\theta)=-\sin\theta$, kapjuk, hogy $R(\theta)^{-1}=R(-\theta)=R(\theta)^T$ (a <i>transzponáltja</i>). Például $90^\circ$-ra $R(90^\circ)=\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)$.</p>
+  <p><b>Tükrözés:</b> az $x$-tengelyre $T_x=\left(\begin{smallmatrix}1&0\\0&-1\end{smallmatrix}\right)$, az $y=x$ átlóra $T_{yx}=\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$. Mindkettőnél $\det=-1$, és kétszer tükrözve visszaérünk: $T^2=I$, tehát $T^{-1}=T$.</p>
   <p class="takeaway"><b>Hossz- és szögtartók</b>Mind a forgatás, mind a tükrözés megtartja a távolságokat; a 4. fejezetben <i>ortogonális mátrixként</i> találkozunk velük újra.</p>
   <span class="folio">20</span>
 </section>
@@ -594,9 +594,9 @@ KV.lapok('strang',String.raw`
 <section class="pg chap" data-name="Mérnöki kitérő · Kétcsuklós robotkar">
   <p class="kicker">1.5, mérnöki kitérő</p>
   <h2>Kétcsuklós robotkar forgatási mátrixokkal</h2>
-  <p class="dropcap">Hol élnek a forgatási mátrixok a valóságban? Például minden ipari robotkar vezérlőjében! A csuklók szögét motorok mérik, a gépnek viszont azt kell tudnia, pontosan melyik $(x,y)$ pontban van a megfogó hegye.</p>
+  <p class="dropcap">Hol élnek a forgatási mátrixok a valóságban? Például minden ipari robotkar vezérlőjében. A csuklók szögét motorok mérik, a gépnek viszont azt kell tudnia, pontosan melyik $(x,y)$ pontban van a megfogó hegye.</p>
   <figure class="fig">${robotkar}<figcaption>Az első rúd 30°-kal fordul el, a második ehhez képest még 45°-kal (összesen 75°-ra). A végpont a két elmozdulás vektori összege.</figcaption></figure>
-  <p>Legyen az első rúd $L_1=1{,}0\;\text{m}$, a második $L_2=0{,}8\;\text{m}$, a csuklók szöge pedig $\theta_1=30^\circ$ és relatív $\theta_2=45^\circ$! Mindkét rúd alaphelyzetben a vízszintes tengely mentén feküdt:</p>
+  <p>Legyen az első rúd $L_1=1{,}0\;\text{m}$, a második $L_2=0{,}8\;\text{m}$, a csuklók szöge pedig $\theta_1=30^\circ$ és relatív $\theta_2=45^\circ$. Mindkét rúd alaphelyzetben a vízszintes tengely mentén feküdt:</p>
   <ol class="steps">
     <li><b>1. csukló helye:</b> $p_1 = R(30^\circ)\binom{1{,}0}{0} = \binom{\cos 30^\circ}{\sin 30^\circ} = \mathbf{(0{,}866;\; 0{,}500)\;\text{m}}$.</li>
     <li><b>2. rúd a közös rendszerben:</b> előbb $45^\circ$-kal elfordítjuk a saját csuklójában, aztán az első kar $30^\circ$-ával együtt tovább: $p_2 = R(30^\circ)R(45^\circ)\binom{0{,}8}{0} = R(75^\circ)\binom{0{,}8}{0} = \mathbf{(0{,}207;\; 0{,}773)\;\text{m}}$.</li>
@@ -610,12 +610,12 @@ KV.lapok('strang',String.raw`
   <p class="kicker">1.5, kidolgozott feladatok</p>
   <h2>Alapmozgások: lépésről lépésre</h2>
   <ol class="steps">
-    <li><b>$60^\circ$-os forgatás kétszer.</b> Írd fel $R(60^\circ)$-ot, és alkalmazd a $v=(2,0)$ vektorra kétszer egymás után! ($\cos 60^\circ=\frac{1}{2}$, $\sin 60^\circ=\frac{\sqrt3}{2}$.)<br>
+    <li><b>$60^\circ$-os forgatás kétszer.</b> Írd fel $R(60^\circ)$-ot, és alkalmazd a $v=(2,0)$ vektorra kétszer egymás után. ($\cos 60^\circ=\frac{1}{2}$, $\sin 60^\circ=\frac{\sqrt3}{2}$.)<br>
     <i>1. lépés (mátrix):</i> $R(60^\circ)=\frac{1}{2}\left(\begin{smallmatrix}1&-\sqrt3\\\sqrt3&1\end{smallmatrix}\right)$.<br>
-    <i>2. lépés (első forgatás):</i> $v_1=R(60^\circ)\binom{2}{0}=\mathbf{(1,\;\sqrt3)}$ (hossza $\sqrt{1+3}=2$, megmaradt!).<br>
-    <i>3. lépés (második forgatás):</i> $v_2=R(60^\circ)\binom{1}{\sqrt3}=\frac{1}{2}\binom{1-3}{\sqrt3+\sqrt3}=\mathbf{(-1,\;\sqrt3)}$ — pontosan $120^\circ$!</li>
+    <i>2. lépés (első forgatás):</i> $v_1=R(60^\circ)\binom{2}{0}=\mathbf{(1,\;\sqrt3)}$ (hossza $\sqrt{1+3}=2$, megmaradt).<br>
+    <i>3. lépés (második forgatás):</i> $v_2=R(60^\circ)\binom{1}{\sqrt3}=\frac{1}{2}\binom{1-3}{\sqrt3+\sqrt3}=\mathbf{(-1,\;\sqrt3)}$, pontosan $120^\circ$.</li>
     <li><b>Hatszoros nyírás és visszacsinálása.</b> Legyen $S=\left(\begin{smallmatrix}1&0{,}5\\0&1\end{smallmatrix}\right)$. Mennyi $S^2$, $S^6$ és $S^{-1}$?<br>
-    <i>1. lépés ($S^2$):</i> $\left(\begin{smallmatrix}1&0{,}5\\0&1\end{smallmatrix}\right)\left(\begin{smallmatrix}1&0{,}5\\0&1\end{smallmatrix}\right)=\left(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\right)$ — a nyírások egyszerűen összeadódnak!<br>
+    <i>1. lépés ($S^2$):</i> $\left(\begin{smallmatrix}1&0{,}5\\0&1\end{smallmatrix}\right)\left(\begin{smallmatrix}1&0{,}5\\0&1\end{smallmatrix}\right)=\left(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\right)$: a nyírások egyszerűen összeadódnak.<br>
     <i>2. lépés ($S^6$):</i> $6\cdot0{,}5=3$, tehát $S^6=\mathbf{\left(\begin{smallmatrix}1&3\\0&1\end{smallmatrix}\right)}$ (és $\det S^6 = 1^6 = 1$).<br>
     <i>3. lépés (inverz):</i> Visszafelé toljuk a papírköteget: $S^{-1}=\mathbf{\left(\begin{smallmatrix}1&-0{,}5\\0&1\end{smallmatrix}\right)}$.</li>
   </ol>
@@ -626,24 +626,24 @@ KV.lapok('strang',String.raw`
 <section class="pg chap" data-name="1.6 · Miért ilyen a mátrixszorzás?">
   <p class="kicker">1.6, mátrixszorzás levezetése</p>
   <h2>Miért pont ilyen a mátrixszorzás szabálya?</h2>
-  <p class="dropcap">Sokan az egyetemen úgy találkoznak először a mátrixszorzással, mint egy érthetetlen „sor szorozva oszlop” recepttel. Pedig a szabály <b>egyetlen követelményből</b> fakad: két lineáris mozgás egymás után megint egyetlen mátrix legyen!</p>
-  <figure class="fig">${szorzas}<figcaption>A B·A mátrixszorzat első oszlopa B(Ae₁), második oszlopa B(Ae₂). Mindig jobbról balra hat!</figcaption></figure>
-  <p>Alkalmazzunk egy $x$ vektorra előbb $A$-t, aztán az eredményre $B$-t: ez $B(Ax)$. Milyen mátrix írja le ezt egyetlen lépésben? Elég megnéznünk, hová jut $e_1$ és $e_2$! Először $A$ elviszi $e_1$-et az $A$ első oszlopába ($a_1$), majd $B$ ezt elviszi $Ba_1$-be:</p>
+  <p class="dropcap">Sokan az egyetemen úgy találkoznak először a mátrixszorzással, mint egy érthetetlen „sor szorozva oszlop” recepttel. Pedig a szabály <b>egyetlen követelményből</b> fakad: két lineáris mozgás egymás után megint egyetlen mátrix legyen.</p>
+  <figure class="fig">${szorzas}<figcaption>A B·A mátrixszorzat első oszlopa B(Ae₁), második oszlopa B(Ae₂). Mindig jobbról balra hat.</figcaption></figure>
+  <p>Alkalmazzunk egy $x$ vektorra előbb $A$-t, aztán az eredményre $B$-t: ez $B(Ax)$. Milyen mátrix írja le ezt egyetlen lépésben? Elég megnéznünk, hová jut $e_1$ és $e_2$. Először $A$ elviszi $e_1$-et az $A$ első oszlopába ($a_1$), majd $B$ ezt elviszi $Ba_1$-be:</p>
   <div class="formula">$$BA = \begin{pmatrix}\vert & \vert \\ B a_1 & B a_2 \\ \vert & \vert\end{pmatrix} \;\Longleftrightarrow\; (BA)_{ij} = \sum_k B_{ik} A_{kj}$$</div>
-  <p>Látod? A $BA$ mátrix $j$-edik oszlopa egyszerűen $B$ megszorozva $A$ $j$-edik oszlopával! Ha ezt kiszámoljuk soronként (8. lap), pontosan megkapjuk a klasszikus „$B$ $i$-edik sora szorozva $A$ $j$-edik oszlopával” képletet. A recept tehát nem önkényes — az egyetlen szabály, amellyel $(BA)x=B(Ax)$ mindig teljesül!</p>
-  <p class="takeaway"><b>Mikor szorozható össze két mátrix?</b>$B$ ($m\times n$) és $A$ ($n\times p$) akkor és csak akkor, ha a belső méretek egyeznek — mert $B$-nek $n$ hosszú oszlopokat kell fogadnia.</p>
+  <p>A $BA$ mátrix $j$-edik oszlopa tehát $B$ megszorozva $A$ $j$-edik oszlopával. Ha ezt kiszámoljuk soronként (8. lap), pontosan megkapjuk a klasszikus „$B$ $i$-edik sora szorozva $A$ $j$-edik oszlopával” képletet. A recept tehát nem önkényes: ez az egyetlen szabály, amellyel $(BA)x=B(Ax)$ mindig teljesül.</p>
+  <p class="takeaway"><b>Mikor szorozható össze két mátrix?</b>$B$ ($m\times n$) és $A$ ($n\times p$) akkor és csak akkor, ha a belső méretek egyeznek, mert $B$-nek $n$ hosszú oszlopokat kell fogadnia.</p>
   <span class="folio">23</span>
 </section>
 
 <section class="pg chap" data-name="1.6 · Sorrend és a szorzás négy nézőpontja">
   <p class="kicker">1.6, AB ≠ BA és négy nézőpont</p>
   <h2>Miért számít a sorrend?</h2>
-  <p class="dropcap">Számoknál $3\cdot5=5\cdot3$, de mozgásoknál a sorrend majdnem mindig számít! Lépj hármat előre, majd fordulj jobbra — aztán kezdd elölről, de előbb fordulj! Két teljesen különböző helyen állsz.</p>
+  <p class="dropcap">Számoknál $3\cdot5=5\cdot3$, de mozgásoknál a sorrend majdnem mindig számít. Lépj hármat előre, majd fordulj jobbra, aztán kezdd elölről úgy, hogy előbb fordulsz. Két teljesen különböző helyen állsz.</p>
   <figure class="fig">${sorrend}<figcaption>Ugyanaz a két lépés (B nyírás, T tükrözés) két sorrendben: a (0, 1) pont (1, −1)-be, illetve (−1, −1)-be érkezik.</figcaption></figure>
   <p>Számoljuk ki mindkét szorzatot $B=\left(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\right)$ és $T=\left(\begin{smallmatrix}1&0\\0&-1\end{smallmatrix}\right)$ esetén:</p>
   <div class="formula">$$TB=\begin{pmatrix}1&1\\0&-1\end{pmatrix} \;\neq\; BT=\begin{pmatrix}1&-1\\0&-1\end{pmatrix}$$</div>
-  <p><b>Strang négy nézőpontja $BA$-ra:</b> (1) <i>elemenként</i>: $B$ sorai $\cdot$ $A$ oszlopai; (2) <i>oszloponként</i>: $BA$ oszlopai a $B$ oszlopainak kombinációi; (3) <i>soronként</i>: $BA$ sorai az $A$ sorainak kombinációi; (4) <i>külső szorzatok összege</i>: $B$ $k$-adik oszlopa szorozva $A$ $k$-adik sorával, összeadva!</p>
-  <p class="takeaway"><b>A zárójel viszont átrakható!</b>$AB\ne BA$, de <i>asszociatív</i>: $(AB)C=A(BC)$ — mert ugyanaz a három mozgás sorrendben, akárhogy csoportosítod.</p>
+  <p><b>Strang négy nézőpontja $BA$-ra:</b> (1) <i>elemenként</i>: $B$ sorai $\cdot$ $A$ oszlopai; (2) <i>oszloponként</i>: $BA$ oszlopai a $B$ oszlopainak kombinációi; (3) <i>soronként</i>: $BA$ sorai az $A$ sorainak kombinációi; (4) <i>külső szorzatok összege</i>: $B$ $k$-adik oszlopa szorozva $A$ $k$-adik sorával, összeadva.</p>
+  <p class="takeaway"><b>A zárójel viszont átrakható</b>$AB\ne BA$, de <i>asszociatív</i>: $(AB)C=A(BC)$, mert ugyanaz a három mozgás sorrendben, akárhogy csoportosítod.</p>
   <span class="folio">24</span>
 </section>
 
@@ -651,11 +651,11 @@ KV.lapok('strang',String.raw`
   <p class="kicker">1.6, kidolgozott feladatok</p>
   <h2>Mátrixszorzás: lépésről lépésre</h2>
   <ol class="steps">
-    <li><b>Vezesd le $\cos(\alpha+\beta)$ és $\sin(\alpha+\beta)$ képletét egyetlen mátrixszorzásból!</b><br>
+    <li><b>Vezesd le $\cos(\alpha+\beta)$ és $\sin(\alpha+\beta)$ képletét egyetlen mátrixszorzásból.</b><br>
     <i>1. lépés (geometria):</i> Előbb $\beta$-val, majd $\alpha$-val forgatni ugyanaz, mint egyszerre $(\alpha+\beta)$-val: $R(\alpha)R(\beta)=R(\alpha+\beta)$.<br>
     <i>2. lépés (szorzás első oszlopa):</i> $\left(\begin{smallmatrix}\cos\alpha&-\sin\alpha\\\sin\alpha&\cos\alpha\end{smallmatrix}\right)\binom{\cos\beta}{\sin\beta}=\binom{\cos\alpha\cos\beta-\sin\alpha\sin\beta}{\sin\alpha\cos\beta+\cos\alpha\sin\beta}$.<br>
-    <i>3. lépés (leolvasás):</i> Ez épp $R(\alpha+\beta)$ első oszlopa, $\binom{\cos(\alpha+\beta)}{\sin(\alpha+\beta)}$ — egy sor alatt bebizonyítottuk mindkét addíciós tételt!</li>
-    <li><b>Szorozd össze $\left(\begin{smallmatrix}1&2\\3&1\end{smallmatrix}\right)\left(\begin{smallmatrix}2&-1\\1&4\end{smallmatrix}\right)$-t kétféleképpen (sor$\times$oszlop és külső szorzat)!</b><br>
+    <i>3. lépés (leolvasás):</i> Ez épp $R(\alpha+\beta)$ első oszlopa, $\binom{\cos(\alpha+\beta)}{\sin(\alpha+\beta)}$, ezzel egy sorban megvan mindkét addíciós tétel.</li>
+    <li><b>Szorozd össze $\left(\begin{smallmatrix}1&2\\3&1\end{smallmatrix}\right)\left(\begin{smallmatrix}2&-1\\1&4\end{smallmatrix}\right)$-t kétféleképpen (sor$\times$oszlop és külső szorzat).</b><br>
     <i>1. lépés (sor$\times$oszlop):</i> $(1\cdot2+2\cdot1,\; 1(-1)+2\cdot4)=(4,7)$; alul $(3\cdot2+1\cdot1,\; 3(-1)+1\cdot4)=(7,1)$.<br>
     <i>2. lépés (külső szorzatok):</i> $\binom{1}{3}(2\;-1)+\binom{2}{1}(1\;4)=\left(\begin{smallmatrix}2&-1\\6&-3\end{smallmatrix}\right)+\left(\begin{smallmatrix}2&8\\1&4\end{smallmatrix}\right)=\mathbf{\left(\begin{smallmatrix}4&7\\7&1\end{smallmatrix}\right)}$.</li>
   </ol>
@@ -666,14 +666,14 @@ KV.lapok('strang',String.raw`
 <section class="pg chap" data-name="1. fejezet · Összekötő feladat">
   <p class="kicker">1. fejezet, összekötő feladat</p>
   <h2>A fejezet eszközei egyetlen feladatban</h2>
-  <p class="dropcap">Zárjuk be a kört a 3. lap nyitómátrixával! Alakítsuk át a síkot két alapmozgással egymás után: előbb vízszintesen kétszerezzünk ($B=\left(\begin{smallmatrix}2&0\\0&1\end{smallmatrix}\right)$), majd nyírjunk ($A=\left(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\right)$). Kövessük végig az eredményt, a területet és a visszaút mátrixát!</p>
+  <p class="dropcap">Zárjuk be a kört a 3. lap nyitómátrixával. Alakítsuk át a síkot két alapmozgással egymás után: előbb vízszintesen kétszerezzünk ($B=\left(\begin{smallmatrix}2&0\\0&1\end{smallmatrix}\right)$), majd nyírjunk ($A=\left(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\right)$). Kövessük végig az eredményt, a területet és a visszaút mátrixát.</p>
   <figure class="fig">${korZaras}<figcaption>A 3. lap nyitómátrixa pontosan egy nyújtás és egy nyírás szorzata: C = A·B, területe 2·1 = 2, inverze B⁻¹·A⁻¹.</figcaption></figure>
   <ol class="steps">
-    <li><b>Eredő mátrix ($C=AB$):</b> $C=\left(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\right)\left(\begin{smallmatrix}2&0\\0&1\end{smallmatrix}\right)=\mathbf{\left(\begin{smallmatrix}2&1\\0&1\end{smallmatrix}\right)}$ — pontosan a 3. lap nyitómátrixa! Az $(1,1)$ pont képe $C\binom{1}{1}=\binom{3}{1}$.</li>
+    <li><b>Eredő mátrix ($C=AB$):</b> $C=\left(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\right)\left(\begin{smallmatrix}2&0\\0&1\end{smallmatrix}\right)=\mathbf{\left(\begin{smallmatrix}2&1\\0&1\end{smallmatrix}\right)}$, pontosan a 3. lap nyitómátrixa. Az $(1,1)$ pont képe $C\binom{1}{1}=\binom{3}{1}$.</li>
     <li><b>Terület a szorzatszabályból:</b> $\det B=2$, $\det A=1\implies \det C=\det A\cdot\det B=\mathbf{2}$.</li>
-    <li><b>Visszaút fordított sorrendben ($C^{-1}=B^{-1}A^{-1}$):</b> $B^{-1}=\left(\begin{smallmatrix}0{,}5&0\\0&1\end{smallmatrix}\right)$, $A^{-1}=\left(\begin{smallmatrix}1&-1\\0&1\end{smallmatrix}\right)\implies C^{-1}=\mathbf{\left(\begin{smallmatrix}0{,}5&-0{,}5\\0&1\end{smallmatrix}\right)}$. Próba: $C^{-1}\binom{3}{1}=\binom{1{,}5-0{,}5}{1}=\binom{1}{1}$!</li>
+    <li><b>Visszaút fordított sorrendben ($C^{-1}=B^{-1}A^{-1}$):</b> $B^{-1}=\left(\begin{smallmatrix}0{,}5&0\\0&1\end{smallmatrix}\right)$, $A^{-1}=\left(\begin{smallmatrix}1&-1\\0&1\end{smallmatrix}\right)\implies C^{-1}=\mathbf{\left(\begin{smallmatrix}0{,}5&-0{,}5\\0&1\end{smallmatrix}\right)}$. Próba: $C^{-1}\binom{3}{1}=\binom{1{,}5-0{,}5}{1}=\binom{1}{1}$.</li>
   </ol>
-  <p class="takeaway"><b>Így áll össze a kép</b>Egyetlen bonyolultabb mátrix egyszerű mozgások lánca — és minden tulajdonsága (terület, inverz) követi a lánc szabályait.</p>
+  <p class="takeaway"><b>Így áll össze a kép</b>Egyetlen bonyolultabb mátrix egyszerű mozgások lánca, és minden tulajdonsága (terület, inverz) követi a lánc szabályait.</p>
   <span class="folio">26</span>
 </section>
 
@@ -692,7 +692,7 @@ KV.lapok('strang',String.raw`
     </tbody>
   </table>
   <p><b>Négy alapszabály:</b> (1) $A(cu+dv)=cAu+dAv$; (2) $\det(AB)=\det A\cdot\det B$; (3) $(AB)^{-1}=B^{-1}A^{-1}$; (4) $A=LU$ (elimináció $\implies \det A=\text{pivotok szorzata}$).</p>
-  <p class="takeaway"><b>A következő kérdés</b>Vannak-e olyan irányok, amelyek a mozgás közben egyáltalán nem fordulnak el? Erről szól a 2. fejezet!</p>
+  <p class="takeaway"><b>A következő kérdés</b>Vannak-e olyan irányok, amelyek a mozgás közben egyáltalán nem fordulnak el? Erről szól a 2. fejezet.</p>
   <span class="folio">27</span>
 </section>
 
@@ -722,7 +722,7 @@ KV.lapok('strang',String.raw`
 <section class="pg chap" data-name="Kísérlet · útmutató">
   <p class="kicker">kísérlet, útmutató</p>
   <h2>Mire figyelj a kísérletben?</h2>
-  <p class="dropcap">A kék rács az egész sík képe, az arany négyzet az egységnégyzeté. A szaggatott vonalak olyan irányok, amelyek nem fordulnak el — róluk szól majd a 2. fejezet.</p>
+  <p class="dropcap">A kék rács az egész sík képe, az arany négyzet az egységnégyzeté. A szaggatott vonalak olyan irányok, amelyek nem fordulnak el; róluk szól majd a 2. fejezet.</p>
   <ol class="steps">
     <li><b>Nyújtás.</b> A determináns $1{,}26$, mert vízszintesen $1{,}8$-szoros, függőlegesen $0{,}7$-szeres a méret. Told a $d$-t is $1{,}8$-ra: $3{,}24$ lesz.</li>
     <li><b>Forgatás.</b> A négyzet elfordul, a determináns $1{,}01$. Azért nem pontosan $1$, mert a $0{,}87$ kerekített $\cos 30^\circ$.</li>
@@ -730,7 +730,7 @@ KV.lapok('strang',String.raw`
     <li><b>Tükrözés.</b> Vidd a $d$-t lassan $1$-ről $-1$-re. Félúton, nullánál az egész sík egy vonalba csukódik, és a túloldalon fordítva nyílik ki.</li>
     <li><b>Vetítés.</b> A rács vonallá lapul. Innen nincs visszaút, a determináns nulla.</li>
   </ol>
-  <p class="takeaway"><b>Próbáld előre</b>Állíts be négy számot, tippeld meg a determinánst ($ad-bc$), és csak utána nézz a kijelzőre!</p>
+  <p class="takeaway"><b>Próbáld előre</b>Állíts be négy számot, tippeld meg a determinánst ($ad-bc$), és csak utána nézz a kijelzőre.</p>
   <span class="folio">29</span>
 </section>
 

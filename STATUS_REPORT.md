@@ -1,6 +1,6 @@
-# Állapotjelentés: v0.29.0
+# Állapotjelentés: v0.29.1
 
-**Dátum:** 2026-12-31 · **Élő (main):** v0.28.0 · https://banyaattila-crypto.github.io/kvintesszencia/
+**Dátum:** 2026-12-31 · **Élő (main):** v0.29.0 · https://banyaattila-crypto.github.io/kvintesszencia/
 
 Arculat, felépítés, szabályok, munkamenet: [PROJEKT.md](PROJEKT.md). Tesztek: [teszt/README.md](teszt/README.md).
 
@@ -65,7 +65,7 @@ Az 1–4. fejezet szövege a v0.12.1-ben kapta meg az 5. fejezet óta használt 
 
 ## Következő lépések
 
-1. Stílus-letisztítás a korábbi mély fejezeteken (Schroeder 1–3, Strang 1–3), majd a Strogatz-kötet mély, tanító átdolgozása (vagy a Schroeder 4. fejezet).
+1. A Strogatz-kötet mély, tanító átdolgozása (vagy a Schroeder 4. fejezet).
 
 ## Munkarend
 

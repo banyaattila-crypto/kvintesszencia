@@ -224,7 +224,7 @@ const munkaTer=(()=>{
   `<rect x="268" y="46" width="86" height="54" fill="#8c1d1d" fill-opacity=".16"/>`+
   `<path d="M355 44V102" style="stroke:#8c1d1d;stroke-width:2;stroke-dasharray:4 3"/>`+
   `${fl(311,77,'gáz','middle')}${fl(400,77,'vákuum','middle')}`+
-  `${ft(355,119,'nincs ellennyomás → W = 0','middle')}${ft(355,133,'pedig ΔV > 0!','middle')}`)})();
+  `${ft(355,119,'nincs ellennyomás → W = 0','middle')}${ft(355,133,'pedig ΔV > 0','middle')}`)})();
 
 /* 18. lap: izotermikus 5x összenyomás görbéje és integrál-területe */
 const izoGorbe=(()=>{
@@ -323,13 +323,13 @@ const uthossz=(()=>{
   `<path d="M58 76H164" style="stroke:#8c1d1d;stroke-width:1.8"/><path d="M158 72L166 76L158 80" style="fill:none;stroke:#8c1d1d;stroke-width:1.6"/>`+
   `<circle cx="176" cy="64" r="7" style="fill:#3a2c1c;fill-opacity:.8"/>`+
   `<circle cx="114" cy="40" r="4" fill="#3a2c1c" fill-opacity=".35"/><circle cx="136" cy="112" r="4" fill="#3a2c1c" fill-opacity=".35"/>`+
-  `${ft(105,122,'ℓ ≈ 143 nm (1 bar, 20 °C)','middle')}${ft(105,135,'42× a molekula-távolság!','middle')}`+
+  `${ft(105,122,'ℓ ≈ 143 nm (1 bar, 20 °C)','middle')}${ft(105,135,'42× a molekula-távolság','middle')}`+
   /* jobb: P vs ℓ és λ */
   `${fl(262,56,'Ha a nyomást felezed (P/2):')}`+
   `${ft(266,76,'• sűrűség N/V → fele')}`+
   `${ft(266,94,'• szabad úthossz ℓ → kétszeres')}`+
   `<rect x="262" y="106" width="188" height="26" rx="3" style="fill:#8c1d1d;fill-opacity:.12;stroke:#8c1d1d;stroke-width:1.1"/>`+
-  `${fl(356,123,'(N/V)·ℓ = állandó → λ állandó!','middle')}`)})();
+  `${fl(356,123,'(N/V)·ℓ = állandó → λ állandó','middle')}`)})();
 
 /* 27. lap: viszkozitás – nyírt rétegek és gáz vs folyadék T-függése */
 const viszkoz=(()=>{
@@ -393,7 +393,7 @@ KV.lapok('schroeder',String.raw`
   <h2>Amerre a hő magától folyik</h2>
   <p class="dropcap">Tegyél össze egy forró és egy hideg testet. A melegebb hűl, a hidegebb melegszik, végül mindkettő ugyanazon az állandó értéken állapodik meg. Ez a <i>termikus egyensúly</i>.</p>
   <figure class="fig">${egyensuly}<figcaption>Egy 80 °C-os és egy 20 °C-os, azonos hőkapacitású test érintkezve exponenciálisan közelít a közös 50 °C-hoz.</figcaption></figure>
-  <p>Ha $A$ test egyensúlyban van $B$-vel, és $B$ egyensúlyban van $C$-vel, akkor $A$ és $C$ is egyensúlyban lesz — ez a <i>nulladik főtétel</i>. Pontosan erre épül minden hőmérő: kicsi testként gyorsan felveszi a mért tárgy hőmérsékletét anélkül, hogy érdemben megváltoztatná.</p>
+  <p>Ha $A$ test egyensúlyban van $B$-vel, és $B$ egyensúlyban van $C$-vel, akkor $A$ és $C$ is egyensúlyban lesz: ez a <i>nulladik főtétel</i>. Pontosan erre épül minden hőmérő: kicsi testként gyorsan felveszi a mért tárgy hőmérsékletét anélkül, hogy érdemben megváltoztatná.</p>
   <div class="formula">$$T\,[\text{K}] = t\,[{}^\circ\text{C}] + 273{,}15$$</div>
   <p>A Celsius-skála nullája a víz fagyáspontja (önkényes választás), a Kelvin-skála nullája viszont a valódi alsó határ ($-273{,}15\;{}^\circ\text{C}$): alatta nincs hidegebb állapot.</p>
   <p class="takeaway"><b>A képletekben mindig kelvin kell</b>Hőmérséklet-különbségnél mindegy ($\Delta T$ ugyanannyi), de szorzásnál és aránynál csak az abszolút skála ad helyes eredményt.</p>
@@ -406,7 +406,7 @@ KV.lapok('schroeder',String.raw`
   <p class="dropcap">Melegítésre a legtöbb szilárd test és folyadék kitágul: az atomok nagyobb kilengéssel rezegnek, és az aszimmetrikus kötések miatt távolabb kerülnek egymástól. Kis $\Delta T$-re a nyúlás arányos az eredeti hosszal és a melegedéssel:</p>
   <div class="formula">$$\Delta L = \alpha\,L\,\Delta T,\qquad \Delta V = \beta\,V\,\Delta T$$</div>
   <figure class="fig">${tagulas}<figcaption>Balra egy L élű kocka tágulása minden irányban. Jobbra két példa: a folyadékok jóval erősebben tágulnak a szilárd anyagoknál.</figcaption></figure>
-  <p>Mi a kapcsolat az $\alpha$ lineáris és a $\beta$ térfogati tágulási tényező között? Nézzünk meg egy $L$ élű, izotrop kockát ($V=L^3$)! Ha minden éle $L+\Delta L$-re nő, az új térfogata:</p>
+  <p>Mi a kapcsolat az $\alpha$ lineáris és a $\beta$ térfogati tágulási tényező között? Nézzünk meg egy $L$ élű, izotrop kockát ($V=L^3$). Ha minden éle $L+\Delta L$-re nő, az új térfogata:</p>
   <div class="formula">$$V+\Delta V=(L+\Delta L)^3=L^3+3L^2\Delta L+3L(\Delta L)^2+(\Delta L)^3$$</div>
   <p>Mivel $\Delta L\ll L$, a négyzetes és köbös tagok elhanyagolhatók (csak a három külső „laplemez” marad): $\Delta V\approx 3L^2\Delta L = 3L^2(\alpha L\Delta T) = 3\alpha\,V\,\Delta T$, vagyis <b>$\beta=3\alpha$</b>.</p>
   <p class="takeaway"><b>Ugyanez működik üregre is</b>Ha egy fémlapban lyuk van, melegítésre a lyuk nem összeszűkül, hanem az anyaggal együtt kitágul.</p>
@@ -420,7 +420,7 @@ KV.lapok('schroeder',String.raw`
     <li><b>Acélsín és acélkocka (+50 K).</b> Egy $30\;\text{m}$ hosszú acélsín és egy $10\;\text{cm}$ élű acélkocka ($V=1000\;\text{cm}^3$) hőmérséklete −10 °C-ról +40 °C-ra emelkedik ($\alpha=1{,}2\times10^{-5}\;\text{K}^{-1}$ példaadat). Mennyit nyúlik a sín, és mennyit nő a kocka térfogata?<br>
     <i>1. lépés:</i> $\Delta T=40-(-10)=50\;\text{K}$. A sín nyúlása $\Delta L=\alpha L\Delta T=1{,}2\times10^{-5}\cdot30\cdot50=0{,}018\;\text{m}=\mathbf{18{,}0\;\text{mm}}$.<br>
     <i>2. lépés:</i> Térfogati tényező: $\beta=3\alpha=3{,}6\times10^{-5}\;\text{K}^{-1}$. A kocka bővülése: $\Delta V=\beta V\Delta T=3{,}6\times10^{-5}\cdot1000\cdot50=\mathbf{1{,}80\;\text{cm}^3}$.<br>
-    <i>3. lépés (ellenőrzés):</i> A pontos $(1+6\times10^{-4})^3-1$ képlet $1{,}801\;\text{cm}^3$-t ad — a lineáris közelítés hibája kevesebb mint $0{,}1\%$.</li>
+    <i>3. lépés (ellenőrzés):</i> A pontos $(1+6\times10^{-4})^3-1$ képlet $1{,}801\;\text{cm}^3$-t ad; a lineáris közelítés hibája kevesebb mint $0{,}1\%$.</li>
     <li><b>Túlcsorduló lombik.</b> Egy $1{,}00\;\text{l}$-es üveglombik színültig van etanollal 15 °C-on, majd 40 °C-ra melegszik ($\beta_{\text{et}}=1{,}10\times10^{-3}\;\text{K}^{-1}$, $\beta_{\text{üveg}}=2{,}7\times10^{-5}\;\text{K}^{-1}$ példaadatok). Mennyi folyadék folyik ki?<br>
     <i>1. lépés:</i> $\Delta T=25\;\text{K}$. Az etanol tágulása: $\Delta V_{\text{et}}=1{,}10\times10^{-3}\cdot1000\cdot25=27{,}50\;\text{ml}$.<br>
     <i>2. lépés:</i> Az üveg ürege is tágul: $\Delta V_{\text{üveg}}=2{,}7\times10^{-5}\cdot1000\cdot25=0{,}68\;\text{ml}$.<br>
@@ -445,13 +445,13 @@ KV.lapok('schroeder',String.raw`
 <section class="pg chap" data-name="1.2 · Nyomás molekulák ütközéseiből">
   <p class="kicker">1.2, mikroszkopikus levezetés (1/2)</p>
   <h2>Nyomás molekulák ütközéseiből</h2>
-  <p class="dropcap">A gáz nem rugalmas párna, hanem üres tér, benne ütköző molekulák hada. Honnan jön pontosan a $P$ nyomás? Vezessük le az alapoktól egy $L_x$ hosszúságú és $A$ jobb oldali falú dobozban ($V=A\,L_x$)!</p>
+  <p class="dropcap">A gáz nem rugalmas párna, hanem üres tér, benne ütköző molekulák hada. Honnan jön pontosan a $P$ nyomás? Vezessük le az alapoktól egy $L_x$ hosszúságú és $A$ jobb oldali falú dobozban ($V=A\,L_x$).</p>
   <figure class="fig">${utkozes}<figcaption>Egyetlen molekula rugalmasan visszapattan a jobb falról, majd a túloldalról visszatérve újra ütközik.</figcaption></figure>
   <p><b>1. Impulzusátadás egy ütközésben.</b> Egy $m$ tömegű, $+v_x$ sebességű molekula rugalmasan visszapattan $-v_x$-re. Saját impulzusa $\Delta p_x=-2mv_x$-szel változik, így a falnak $+2mv_x$ impulzust ad át.</p>
   <p><b>2. Milyen gyakran ér vissza?</b> A bal falig és vissza $2L_x$ utat tesz meg, tehát két ütközés között $\Delta t=2L_x/v_x$ idő telik el. Az egyetlen molekula által kifejtett átlagos erő: $\bar F_1=\frac{2mv_x}{\Delta t}=\frac{m v_x^2}{L_x}$.</p>
   <p><b>3. Mind az $N$ molekula együtt.</b> Összegezve és elosztva az $A$ felülettel ($A L_x=V$), a négyzetek átlagát $\overline{v_x^2}$-tel jelölve:</p>
   <div class="formula">$$P = \frac{1}{A}\sum_{i=1}^{N}\frac{m v_{ix}^2}{L_x} = \frac{N}{V}\,m\,\overline{v_x^2}$$</div>
-  <p class="takeaway"><b>A nyomás kétszeresen függ a sebességtől</b>Egy gyorsabb molekula erősebben csapódik a falnak, és sűrűbben is ér vissza — ezért áll a képletben $v_x^2$.</p>
+  <p class="takeaway"><b>A nyomás kétszeresen függ a sebességtől</b>Egy gyorsabb molekula erősebben csapódik a falnak, és sűrűbben is ér vissza; ezért áll a képletben $v_x^2$.</p>
   <span class="folio">8</span>
 </section>
 
@@ -462,7 +462,7 @@ KV.lapok('schroeder',String.raw`
   <p>Írjuk ezt be az előző lap $PV=Nm\overline{v_x^2}$ egyenletébe, és vessük össze a kísérleti $PV=NkT$ gáztörvénnyel:</p>
   <div class="formula">$$\begin{aligned}NkT &= \frac{1}{3}Nm\overline{v^2} \;\Longrightarrow\; \overline{K}_{\text{hal}}=\frac{1}{2}m\overline{v^2}=\frac{3}{2}kT,\\ v_{\text{rms}} &= \sqrt{\frac{3kT}{m}} = \sqrt{\frac{3RT}{M}}\end{aligned}$$</div>
   <figure class="fig">${sebesseg}<figcaption>20 °C-on (293 K) a hélium 1352 m/s-mal, a nitrogén 511 m/s-mal, a szén-dioxid 408 m/s-mal száguldozik.</figcaption></figure>
-  <p>Megdöbbentő eredmény: az abszolút hőmérséklet nem más, mint egyetlen molekula átlagos haladó mozgási energiája (20 °C-on $\overline{K}_{\text{hal}}=6{,}07\times10^{-21}\;\text{J}$), teljesen függetlenül attól, milyen gázról van szó!</p>
+  <p>Az abszolút hőmérséklet tehát egyetlen molekula átlagos haladó mozgási energiáját méri (20 °C-on $\overline{K}_{\text{hal}}=6{,}07\times10^{-21}\;\text{J}$), függetlenül attól, milyen gázról van szó.</p>
   <p>Mivel a mozgási energia egyenlő, a könnyebb molekula gyorsabban repül: a hétszer könnyebb hélium $\sqrt{7}\approx2{,}65$-ször gyorsabb a nitrogénnél ($1352$ vs. $511\;\text{m/s}$).</p>
   <p class="takeaway"><b>A gázban nincs „nyugalom”</b>A szoba levegője azért tűnik mozdulatlannak, mert a fél kilométer/másodperces molekulák minden irányban átlagosan kioltják egymást.</p>
   <span class="folio">9</span>
@@ -472,10 +472,10 @@ KV.lapok('schroeder',String.raw`
   <p class="kicker">1.2, kidolgozott feladatok</p>
   <h2>Az ideális gáz: lépésről lépésre</h2>
   <ol class="steps">
-    <li><b>Milyen messze vannak egymástól a levegő molekulái?</b> Számítsd ki az egy molekulára jutó térfogatot és a tipikus távolságot szobalevegőben ($P=1{,}0\;\text{bar}$, $T=293{,}15\;\text{K}$)!<br>
+    <li><b>Milyen messze vannak egymástól a levegő molekulái?</b> Számítsd ki az egy molekulára jutó térfogatot és a tipikus távolságot szobalevegőben ($P=1{,}0\;\text{bar}$, $T=293{,}15\;\text{K}$).<br>
     <i>1. lépés:</i> Az állapotegyenletből $V/N=kT/P=(1{,}381\times10^{-23}\cdot293{,}15)/10^5=4{,}05\times10^{-26}\;\text{m}^3$.<br>
     <i>2. lépés:</i> Ha minden molekula egy apró kocka közepén ül, annak éle $d=(V/N)^{1/3}=(4{,}05\times10^{-26})^{1/3}=\mathbf{3{,}43\;\text{nm}}$.<br>
-    <i>3. lépés (összevetés):</i> Egy nitrogénmolekula átmérője kb. $0{,}3\;\text{nm}$, tehát a szomszédok több mint tízszer olyan messze vannak, mint a saját méretük — a levegő 99,9%-a üres tér!</li>
+    <i>3. lépés (összevetés):</i> Egy nitrogénmolekula átmérője kb. $0{,}3\;\text{nm}$, tehát a szomszédok több mint tízszer olyan messze vannak, mint a saját méretük; a levegő 99,9%-a üres tér.</li>
     <li><b>Milyen hőmérsékleten éri el a nitrogén az $1000\;\text{m/s}$-ot?</b> ($M_{\text{N}_2}=0{,}02801\;\text{kg/mol}$.)<br>
     <i>1. lépés:</i> Emeljük négyzetre a $v_{\text{rms}}=\sqrt{3RT/M}$ képletet: $T=M v_{\text{rms}}^2/(3R)$.<br>
     <i>2. lépés:</i> Behelyettesítve: $T=0{,}02801\cdot10^6/(3\cdot8{,}314)=\mathbf{1123\;\text{K}}$ (<b>850 °C</b>).<br>
@@ -492,17 +492,17 @@ KV.lapok('schroeder',String.raw`
   <div class="formula">$$U = \frac{f}{2}\,N k T = \frac{f}{2}\,n R T$$</div>
   <figure class="fig">${ekviU}<figcaption>Balra egy molekula energiazsebei, jobbra egy mól belső energiája 3, 5 és 6 szabadsági fok esetén.</figcaption></figure>
   <p>Az <i>ekvipartíció tétele</i> kimondja: a molekulák energiájában minden olyan független tag, amely valamelyik koordináta vagy sebesség <b>négyzetével</b> arányos ($\frac{1}{2}mv^2$, $\frac{1}{2}I\omega^2$, $\frac{1}{2}k_r x^2$), egyensúlyban átlagosan $\frac{1}{2}kT$ energiát kap. Ezek a <i>szabadsági fokok</i> ($f$).</p>
-  <p>Egyatomos gáznál csak a haladás számít ($f=3$; 1 mól 20 °C-on $3{,}66\;\text{kJ}$). Kétatomos levegőnél szobahőn két forgástengely is aktív ($f=5$; $6{,}09\;\text{kJ/mol}$). Szilárd kristályban minden atom három irányban rezeg — ez 3 mozgási és 3 rugalmas tag, összesen $f=6$ ($7{,}31\;\text{kJ/mol}$).</p>
+  <p>Egyatomos gáznál csak a haladás számít ($f=3$; 1 mól 20 °C-on $3{,}66\;\text{kJ}$). Kétatomos levegőnél szobahőn két forgástengely is aktív ($f=5$; $6{,}09\;\text{kJ/mol}$). Szilárd kristályban minden atom három irányban rezeg: ez 3 mozgási és 3 rugalmas tag, összesen $f=6$ ($7{,}31\;\text{kJ/mol}$).</p>
   <p class="takeaway"><b>A 3. fejezetben be is bizonyítjuk</b>Most még csak használjuk az ekvipartíciót; később a puszta mikroállapot-számlálásból le fogjuk vezetni.</p>
   <span class="folio">11</span>
 </section>
 
 <section class="pg chap" data-name="1.3 · Amikor a mozgás befagy: kvantumlépcsők">
   <p class="kicker">1.3, szabadsági fokok befagyása</p>
-  <h2>Miért nem 7 a levegőnél — és miért nem végtelen?</h2>
-  <p class="dropcap">Ha minden belső mozgás kapna $\frac{1}{2}kT$-t, a kétatomos gáznak a rezgés miatt $f=7$-tel kellene rendelkeznie — sőt az atommagokban élő protonok miatt végtelen sok szabadsági foka lenne! Mégis, szobahőmérsékleten a levegőnél $f=5$.</p>
+  <h2>Miért nem 7 a levegőnél, és miért nem végtelen?</h2>
+  <p class="dropcap">Ha minden belső mozgás kapna $\frac{1}{2}kT$-t, a kétatomos gáznak a rezgés miatt $f=7$-tel kellene rendelkeznie, sőt az atommagok protonjai miatt végtelen sok szabadsági foka lenne. Mégis, szobahőmérsékleten a levegőnél $f=5$.</p>
   <figure class="fig">${kvantum}<figcaption>Balra a hidrogéngáz moláris hőkapacitásának kvantumos lépcsői (logaritmikus T-skálán). Jobbra szilárd kristályok: alacsony T-n minden rezgés befagy.</figcaption></figure>
-  <p>A kulcs a kvantummechanika. Egy rezgés vagy forgás nem vehet fel tetszőlegesen pici energiát: van egy legkisebb megengedett energiaadag ($\Delta E$). Ha a hőmozgás jellemző energiája jóval kisebb ennél ($kT\ll\Delta E$), az ütközések egyszerűen nem tudják „beindítani” azt a mozgást — a szabadsági fok <i>befagy</i>.</p>
+  <p>A kulcs a kvantummechanika. Egy rezgés vagy forgás nem vehet fel tetszőlegesen pici energiát: van egy legkisebb megengedett energiaadag ($\Delta E$). Ha a hőmozgás jellemző energiája jóval kisebb ennél ($kT\ll\Delta E$), az ütközések nem tudják beindítani azt a mozgást: a szabadsági fok <i>befagy</i>.</p>
   <p>A hidrogéngáz ($H_2$) mérésein mindkét lépcső látszik: $100\;\text{K}$ alatt még a forgás is befagy ($f=3$), szobahőn a forgás felébred ($f=5$), és csak $1000\;\text{K}$ fölött kapcsol be a rezgés ($f\to7$). Ugyanez történik a kristályokban is: szobahőn az ólom már eléri a $3R$ (Dulong–Petit) határt, míg a kemény kötések miatt a gyémánt rezgései javarészt be vannak fagyva.</p>
   <p class="takeaway"><b>A hőmérséklet nyitja ki a zsebeket</b>Az ekvipartíció klasszikus közelítés: csak azokra a szabadsági fokokra érvényes, ahol $kT\gg\Delta E$.</p>
   <span class="folio">12</span>
@@ -515,11 +515,11 @@ KV.lapok('schroeder',String.raw`
     <li><b>Levegő vs. hélium a pumpában (+50 J).</b> A fél literes pumpában ($P_1V_1=50\;\text{J}$, 20 °C) mennyi a belső energia levegővel ($f=5$) és héliummal ($f=3$)? Hány fokot melegszenek, ha mindkettőbe $+50\;\text{J}$-t viszünk be (tágulás nélkül)?<br>
     <i>1. lépés:</i> $U=\frac{f}{2}NkT=\frac{f}{2}PV$. Levegőnél $U_{\text{lev}}=\frac{5}{2}\cdot50=\mathbf{125\;\text{J}}$; héliumnál $U_{\text{He}}=\frac{3}{2}\cdot50=\mathbf{75\;\text{J}}$.<br>
     <i>2. lépés:</i> Mivel $U\propto T$, $\Delta T/T_1=\Delta U/U_1$. Levegőnél $\Delta T=293{,}15\cdot(50/125)=\mathbf{117{,}3\;\text{K}}$ (137,3 °C-ra).<br>
-    <i>3. lépés:</i> Héliumnál $\Delta T=293{,}15\cdot(50/75)=\mathbf{195{,}4\;\text{K}}$ (215,4 °C-ra) — mert a hélium nem tud forgásba rejteni energiát!</li>
-    <li><b>Vas és ólom fajhője az ekvipartícióból.</b> Becsüld meg $1\;\text{kg}$ vas ($M=55{,}85\;\text{g/mol}$) és $1\;\text{kg}$ ólom ($M=207{,}2\;\text{g/mol}$) fajhőjét a kristály $f=6$ ($3R/\text{mol}$) törvényéből!<br>
+    <i>3. lépés:</i> Héliumnál $\Delta T=293{,}15\cdot(50/75)=\mathbf{195{,}4\;\text{K}}$ (215,4 °C-ra), mert a hélium nem tud forgásba rejteni energiát.</li>
+    <li><b>Vas és ólom fajhője az ekvipartícióból.</b> Becsüld meg $1\;\text{kg}$ vas ($M=55{,}85\;\text{g/mol}$) és $1\;\text{kg}$ ólom ($M=207{,}2\;\text{g/mol}$) fajhőjét a kristály $f=6$ ($3R/\text{mol}$) törvényéből.<br>
     <i>1. lépés:</i> Egy mól kristály hőkapacitása $C_{\text{mol}}=3R=3\cdot8{,}314=24{,}94\;\text{J/(mol}\cdot\text{K)}$.<br>
     <i>2. lépés:</i> Egy kilogrammban $1/M$ mól van, így $c=3R/M$. Vasra: $24{,}94/0{,}05585\approx\mathbf{447\;\text{J/(kg}\cdot\text{K)}}$.<br>
-    <i>3. lépés:</i> Ólomra: $24{,}94/0{,}2072\approx\mathbf{120\;\text{J/(kg}\cdot\text{K)}}$ — majdnem négyszer kisebb, pusztán mert az ólomatom közel négyszer nehezebb!</li>
+    <i>3. lépés:</i> Ólomra: $24{,}94/0{,}2072\approx\mathbf{120\;\text{J/(kg}\cdot\text{K)}}$, majdnem négyszer kisebb, mert az ólomatom közel négyszer nehezebb.</li>
   </ol>
   <p class="takeaway"><b>A nehéz atomok „olcsón” melegszenek</b>Egy kilogramm ólomban közel négyszer kevesebb atom van, mint egy kilogramm vasban, ezért sokkal kevesebb hő kell neki.</p>
   <span class="folio">13</span>
@@ -533,14 +533,14 @@ KV.lapok('schroeder',String.raw`
   <figure class="fig">${joule}<figcaption>Balra Joule keverőlapátja: a mechanikai munka hőbevezetés nélkül is növeli a víz belső energiáját. Jobbra a könyv előjel-megállapodása.</figcaption></figure>
   <p>Ez a <i>termodinamika első főtétele</i>, az energiamegmaradás törvénye. Az $U$ belső energiát két csatornán változtathatod meg: <i>hővel</i> ($Q$, spontán átadás hőmérséklet-különbség miatt) vagy <i>munkával</i> ($W$, bármilyen más, makroszkopikus erővel történő energiaátadás).</p>
   <p>A könyvben minden befelé érkező energia pozitív: ha összenyomod a gázt, $W\gt0$; ha a gáz tágul, $W\lt0$. Sok gépészeti tankönyv fordítva választja ($W_{\text{ki}}=-W$), ott $\Delta U=Q-W_{\text{ki}}$ áll. A fizika ugyanaz, csak az előjelet kell következetesen tartani.</p>
-  <p class="takeaway"><b>$4{,}18\;\text{kJ}$ munka = $1\;\text{kg}$ víz +$1\;\text{K}$</b>A hő és a munka ugyanannak az energiának a két átadási módja — a mértékegységük is közös (joule).</p>
+  <p class="takeaway"><b>$4{,}18\;\text{kJ}$ munka = $1\;\text{kg}$ víz +$1\;\text{K}$</b>A hő és a munka ugyanannak az energiának a két átadási módja, a mértékegységük is közös (joule).</p>
   <span class="folio">14</span>
 </section>
 
 <section class="pg chap" data-name="1.4 · Miért nincs a testnek hőtartalma?">
   <p class="kicker">1.4, állapotfüggvény és útfüggvény</p>
   <h2>Miért nincs a testnek „hőtartalma”?</h2>
-  <p class="dropcap">Képzeld el a pumpa $125\;\text{J}$ belső energiájú levegőjét (20 °C). Vigyük fel a hőmérsékletét 137,3 °C-ra ($410{,}4\;\text{K}$)! Mivel $U=\frac{5}{2}nRT$, a végállapot belső energiája biztosan $175\;\text{J}$, vagyis $\Delta U=+50\;\text{J}$ — bármilyen úton jutunk oda.</p>
+  <p class="dropcap">Képzeld el a pumpa $125\;\text{J}$ belső energiájú levegőjét (20 °C). Vigyük fel a hőmérsékletét 137,3 °C-ra ($410{,}4\;\text{K}$). Mivel $U=\frac{5}{2}nRT$, a végállapot belső energiája biztosan $175\;\text{J}$, vagyis $\Delta U=+50\;\text{J}$, bármilyen úton jutunk oda.</p>
   <figure class="fig">${fotetel}<figcaption>Három különböző út a 20 °C-os izotermáról a 137 °C-osra. Mindháromnál más a Q és a W, de az összegük pontosan +50 J.</figcaption></figure>
   <p>Nézd meg a három utat az ábrán:</p>
   <ol class="steps">
@@ -548,7 +548,7 @@ KV.lapok('schroeder',String.raw`
     <li><b>Gyors összenyomás ($Q=0$):</b> hő nem lép be, a dugattyút $0{,}216\;\text{l}$-ig nyomva tisztán munkából nő az energia ($W=+50\;\text{J}$).</li>
     <li><b>Szabad dugattyú ($P$ állandó):</b> melegítés közben a gáz $0{,}70\;\text{l}$-re tágul, közben $20\;\text{J}$ munkát végez kifelé ($W=-20\;\text{J}$), ezért $Q=+70\;\text{J}$ hő kell.</li>
   </ol>
-  <p class="takeaway"><b>$U$ a bankszámla, $Q$ és $W$ az utalások</b>A végállapotból lehetetlen megmondani, mennyi „hő” vagy „munka” van a gázban — csak az számít, mennyi belső energiája van.</p>
+  <p class="takeaway"><b>$U$ a bankszámla, $Q$ és $W$ az utalások</b>A végállapotból nem mondható meg, mennyi „hő” vagy „munka” van a gázban; csak az számít, mennyi a belső energiája.</p>
   <span class="folio">15</span>
 </section>
 
@@ -559,7 +559,7 @@ KV.lapok('schroeder',String.raw`
     <li><b>Vízesés melegedése.</b> Egy $100\;\text{m}$ magas vízesés alján a lezuhanó víz mozgási energiája teljesen belső energiává alakul (hőveszteség nincs, $c_{\text{víz}}=4180\;\text{J/(kg}\cdot\text{K)}$, $g=9{,}81\;\text{m/s}^2$). Mennyivel melegebb a víz lent, mint fent?<br>
     <i>1. lépés:</i> $1\;\text{kg}$ víz helyzeti energiája $mgh=1\cdot9{,}81\cdot100=981\;\text{J}$. Ez alakul $\Delta U=981\;\text{J}$-ra.<br>
     <i>2. lépés:</i> A melegedés $\Delta T=\Delta U/(mc)=981/4180=\mathbf{0{,}235\;\text{K}}$.<br>
-    <i>3. lépés (érzet):</i> A víz fajhője hatalmas! Ezért nehéz egy keverővel látványosan felmelegíteni a vizet — Joule-nak is tizedfokokat kellett mérnie.</li>
+    <i>3. lépés (nagyságrend):</i> A víz fajhője nagy, ezért nehéz keverővel számottevően felmelegíteni; Joule-nak is tizedfokokat kellett mérnie.</li>
     <li><b>Zárt körfolyamat könyvelése.</b> Egy gáz három szakaszban tér vissza a kiindulási állapotba: $A\to B$-ben $Q=+120\;\text{J}$, $W=-40\;\text{J}$; $B\to C$-ben $Q=0$, $W=-30\;\text{J}$; $C\to A$-ban $W=+50\;\text{J}$. Mennyi $Q_{CA}$ és a nettó munka?<br>
     <i>1. lépés:</i> $\Delta U_{AB}=120-40=+80\;\text{J}$; $\Delta U_{BC}=0-30=-30\;\text{J}$.<br>
     <i>2. lépés:</i> Körfolyamatnál az össz-$\Delta U=0$, tehát $\Delta U_{CA}=-(80-30)=-50\;\text{J}$.<br>
@@ -571,12 +571,12 @@ KV.lapok('schroeder',String.raw`
 
 <section class="pg chap" data-name="1.5 · Összenyomási munka: terület és korlátai">
   <p class="kicker">1.5, összenyomási munka</p>
-  <h2>A $P$–$V$ görbe alatti terület — és mikor nem igaz</h2>
+  <h2>A $P$–$V$ görbe alatti terület, és mikor nem igaz</h2>
   <p class="dropcap">Ha egy $A$ felületű dugattyút lassan, apró $\Delta x$ úton benyomsz, hogy a gáz közben végig egyensúlyban maradjon (<i>kvázisztatikus</i> folyamat), a dugattyút nyomó erő $F=PA$, a gázon végzett elemi munka pedig:</p>
   <div class="formula">$$dW = F\,dx = P A\,dx = -P\,dV \quad\Longrightarrow\quad W = -\int_{V_1}^{V_2} P\,dV$$</div>
   <figure class="fig">${munkaTer}<figcaption>Balra lassú folyamatban a munka a görbe alatti terület. Jobbra szabad tágulásnál nincs ellennyomás, így W = 0.</figcaption></figure>
   <p>A mínuszjel azért kell, mert összenyomáskor a térfogat csökken ($dV\lt0$), a gázon végzett munka viszont pozitív ($dW\gt0$). Táguláskor fordítva: $dV\gt0$, így $W\lt0$ (a gáz végez munkát kifelé).</p>
-  <p><b>Vigyázz a korlátra!</b> A $W=-\int P\,dV$ képlet csak akkor érvényes, ha a gáz nyomása egyenletes, és megegyezik a külső ellennyomással. Ha átszakítasz egy válaszfalat, és a gáz <i>vákuumba tágul</i> (szabad tágulás), semmit nem tol el maga előtt: $W=0$, hiába nőtt meg $V$!</p>
+  <p><b>A képlet korlátja.</b> A $W=-\int P\,dV$ képlet csak akkor érvényes, ha a gáz nyomása egyenletes, és megegyezik a külső ellennyomással. Ha átszakítasz egy válaszfalat, és a gáz <i>vákuumba tágul</i> (szabad tágulás), semmit nem tol el maga előtt: $W=0$, hiába nőtt meg $V$.</p>
   <p class="takeaway"><b>Munka csak ellenállással szemben van</b>Lassú nyomásnál a terület megadja a munkát; hirtelen ütésnél vagy szabad tágulásnál a $P$ nincs is jól definiálva.</p>
   <span class="folio">17</span>
 </section>
@@ -584,11 +584,11 @@ KV.lapok('schroeder',String.raw`
 <section class="pg chap" data-name="1.5 · Lassú, izotermikus összenyomás">
   <p class="kicker">1.5, izotermikus folyamat</p>
   <h2>Lassú, izotermikus összenyomás</h2>
-  <p class="dropcap">Nyomjuk össze a fél literes pumpát egészen lassan, hogy a levegő hőmérséklete végig 20 °C ($293{,}15\;\text{K}$) maradjon! Mennyi munkát végzünk, és mennyi hő távozik a fémfalon át?</p>
+  <p class="dropcap">Nyomjuk össze a fél literes pumpát egészen lassan, hogy a levegő hőmérséklete végig 20 °C ($293{,}15\;\text{K}$) maradjon. Mennyi munkát végzünk, és mennyi hő távozik a fémfalon át?</p>
   <figure class="fig">${izoGorbe}<figcaption>Ötszörös izotermikus összenyomásnál a nyomás 1-ről 5 bar-ra emelkedik, a terület pontosan 80,5 J.</figcaption></figure>
   <p>Mivel $T$ állandó, az ideális gáz nyomása $P(V)=NkT/V$. Helyettesítsük be a munkaintegrálba, emeljük ki a konstans $NkT$-t, és integráljuk $1/V$-t (aminek primitív függvénye $\ln V$):</p>
   <div class="formula">$$W = -\int_{V_1}^{V_2}\frac{NkT}{V}\,dV = -NkT\ln\frac{V_2}{V_1} = P_1 V_1 \ln\frac{V_1}{V_2}$$</div>
-  <p>A pumpa ötszörös sűrítésénél ($V_1/V_2=5$, $P_1V_1=50\;\text{J}$): a végnyomás $P_2=5{,}0\;\text{bar}$, a munka $W=50\cdot\ln 5=\mathbf{80{,}5\;\text{J}}$. Mivel $T$ nem változott, az ideális gáz belső energiája sem változott ($\Delta U=0$), ezért az első főtételből $Q=-W=\mathbf{-80{,}5\;\text{J}}$: pontosan ennyi hő szökött ki a falon át!</p>
+  <p>A pumpa ötszörös sűrítésénél ($V_1/V_2=5$, $P_1V_1=50\;\text{J}$): a végnyomás $P_2=5{,}0\;\text{bar}$, a munka $W=50\cdot\ln 5=\mathbf{80{,}5\;\text{J}}$. Mivel $T$ nem változott, az ideális gáz belső energiája sem változott ($\Delta U=0$), ezért az első főtételből $Q=-W=\mathbf{-80{,}5\;\text{J}}$: pontosan ennyi hő szökött ki a falon át.</p>
   <p class="takeaway"><b>Izotermikus gáz = energia-átfolyás</b>Minden bevitt joule munka azonnal hőként távozik a környezetbe, hogy a hőmérséklet ne emelkedjen.</p>
   <span class="folio">18</span>
 </section>
@@ -596,12 +596,12 @@ KV.lapok('schroeder',String.raw`
 <section class="pg chap" data-name="1.5 · Gyors, adiabatikus összenyomás">
   <p class="kicker">1.5, adiabatikus levezetés</p>
   <h2>Gyors, adiabatikus összenyomás</h2>
-  <p class="dropcap">Most nyomjuk le a pumpát villámgyorsan, hogy ne legyen idő hőleadásra ($Q=0$)! Ekkor az első főtétel $dU=dW$. Helyettesítsük be $dU=\frac{f}{2}Nk\,dT$-t és $dW=-P\,dV=-\frac{NkT}{V}\,dV$-t, majd osszuk el $NkT$-vel:</p>
+  <p class="dropcap">Most nyomjuk le a pumpát gyorsan, hogy ne legyen idő hőleadásra ($Q=0$). Ekkor az első főtétel $dU=dW$. Helyettesítsük be $dU=\frac{f}{2}Nk\,dT$-t és $dW=-P\,dV=-\frac{NkT}{V}\,dV$-t, majd osszuk el $NkT$-vel:</p>
   <div class="formula">$$\frac{f}{2}\frac{dT}{T}=-\frac{dV}{V} \;\Longrightarrow\; \frac{f}{2}\ln T+\ln V=\text{áll.} \;\Longrightarrow\; T\,V^{2/f}=\text{áll.}$$</div>
   <figure class="fig">${surites}<figcaption>A pumpa ötszörös összenyomása levegővel (γ = 7/5 = 1,4). Az adiabatikus görbe meredekebb, a munka 40%-kal nagyobb.</figcaption></figure>
   <p>Ha $T=PV/(Nk)$-t visszaírjuk, és bevezetjük a $\gamma\equiv\frac{f+2}{f}$ <i>adiabatikus kitevőt</i> (levegőre $f=5\implies\gamma=7/5=1{,}4$; egyatomos héliumra $f=3\implies\gamma=5/3\approx1{,}67$), megkapjuk a klasszikus törvényt:</p>
   <div class="formula">$$P V^\gamma = \text{áll.},\qquad T V^{\gamma-1} = \text{áll.}$$</div>
-  <p>A pumpánál ($5\times$ sűrítés, $f=5$): $P_2=1\cdot5^{1{,}4}=\mathbf{9{,}52\;\text{bar}}$, $T_2=293{,}15\cdot5^{0{,}4}=558{,}1\;\text{K}$ (<b>285 °C</b>), a munka $W=\Delta U=\frac{5}{2}P_1V_1(5^{0{,}4}-1)=\mathbf{113\;\text{J}}$. Héliummal ugyanez <b>584 °C</b> és $144\;\text{J}$ lenne! Valódi pumpában a fémfal hűt, így a 285 °C felső becslés.</p>
+  <p>A pumpánál ($5\times$ sűrítés, $f=5$): $P_2=1\cdot5^{1{,}4}=\mathbf{9{,}52\;\text{bar}}$, $T_2=293{,}15\cdot5^{0{,}4}=558{,}1\;\text{K}$ (<b>285 °C</b>), a munka $W=\Delta U=\frac{5}{2}P_1V_1(5^{0{,}4}-1)=\mathbf{113\;\text{J}}$. Héliummal ugyanez <b>584 °C</b> és $144\;\text{J}$ lenne. Valódi pumpában a fémfal hűt, így a 285 °C felső becslés.</p>
   <p class="takeaway"><b>Ezért nehezebb gyorsan pumpálni</b>A bennragadó munka felmelegíti a gázt, a forró gáz erősebben nyom vissza, ezért többet kell rajta dolgoznod.</p>
   <span class="folio">19</span>
 </section>
@@ -617,7 +617,7 @@ KV.lapok('schroeder',String.raw`
     <li><b>Dízelmotor gyújtógyertya nélkül.</b> Egy dízelhenger $1{,}0\;\text{bar}$, 20 °C-os levegőt ($\gamma=1{,}4$) adiabatikusan $18$-szorosára sűrít össze. Milyen forró és mekkora nyomású lesz a levegő a felső holtponton?<br>
     <i>1. lépés:</i> $T_2=T_1\cdot18^{\gamma-1}=293{,}15\cdot18^{0{,}4}=\mathbf{931\;\text{K}}$ (<b>658 °C</b>).<br>
     <i>2. lépés:</i> $P_2=P_1\cdot18^{\gamma}=1{,}0\cdot18^{1{,}4}=\mathbf{57{,}2\;\text{bar}}$.<br>
-    <i>3. lépés (következmény):</i> A befecskendezett gázolaj 658 °C-on azonnal öngyullad — pontosan ez a kerékpárpumpa-hatás felnagyítva!</li>
+    <i>3. lépés (következmény):</i> A befecskendezett gázolaj 658 °C-on öngyullad: pontosan ez a kerékpárpumpa-hatás felnagyítva.</li>
   </ol>
   <p class="takeaway"><b>Adiabatikus munka gyorsan</b>Ideális gáznál nem is kell integrálni $PV^\gamma$-t: mivel $Q=0$, egyszerűen $W=\Delta U=\frac{f}{2}nR(T_2-T_1)$.</p>
   <span class="folio">20</span>
@@ -630,8 +630,8 @@ KV.lapok('schroeder',String.raw`
   <figure class="fig">${entalpia}<figcaption>Levegőnél (f = 5) állandó nyomáson 40%-kal több hő kell ugyanakkora melegedéshez, mint rögzített dugattyúnál.</figcaption></figure>
   <p>Állandó térfogaton nincs tágulási munka ($W=0$), tehát $Q=\Delta U$, és ideális gázra:</p>
   <div class="formula">$$\begin{aligned}C_V &= \left(\frac{\partial U}{\partial T}\right)_V=\frac{f}{2}\,nR,\\ C_P &= \left(\frac{\partial U}{\partial T}\right)_P+P\left(\frac{\partial V}{\partial T}\right)_P=C_V+nR\end{aligned}$$</div>
-  <p>Honnan jött az extra $+nR$? Állandó nyomáson melegítve a gáz kitágul: $P\Delta V=nR\Delta T$ munkát végez a légkör ellen, és ezt is a melegítő lángnak kell kifizetnie! Egy mól egyatomos gáznál $C_V=12{,}5$, $C_P=20{,}8\;\text{J/(mol}\cdot\text{K)}$; kétatomos levegőnél $20{,}8$ és $29{,}1$. A hányadosuk pontosan a már ismert adiabatikus kitevő: $C_P/C_V=(f+2)/f=\gamma$.</p>
-  <p class="takeaway"><b>Szilárdaknál és folyadékoknál majdnem egyenlők</b>Mert alig tágulnak, így a $P\Delta V$ munka elenyésző. Gázoknál viszont $C_P$ akár $40\text{–}67\%$-kal nagyobb!</p>
+  <p>Honnan jött az extra $+nR$? Állandó nyomáson melegítve a gáz kitágul: $P\Delta V=nR\Delta T$ munkát végez a légkör ellen, és ezt is a melegítő lángnak kell kifizetnie. Egy mól egyatomos gáznál $C_V=12{,}5$, $C_P=20{,}8\;\text{J/(mol}\cdot\text{K)}$; kétatomos levegőnél $20{,}8$ és $29{,}1$. A hányadosuk pontosan a már ismert adiabatikus kitevő: $C_P/C_V=(f+2)/f=\gamma$.</p>
+  <p class="takeaway"><b>Szilárdaknál és folyadékoknál majdnem egyenlők</b>Mert alig tágulnak, így a $P\Delta V$ munka elenyésző. Gázoknál viszont $C_P$ akár $40\text{–}67\%$-kal nagyobb.</p>
   <span class="folio">21</span>
 </section>
 
@@ -641,7 +641,7 @@ KV.lapok('schroeder',String.raw`
   <p class="dropcap">A legtöbb kémiai reakció, a kazán és a konyhai lábas nyitott légkörben, állandó $P$ nyomáson zajlik. Hogy ne kelljen minden alkalommal külön számolni a légkör arrébb tolásának $P\Delta V$ munkáját, bevezetünk egy új állapotfüggvényt, az <i>entalpiát</i>:</p>
   <div class="formula">$$H \equiv U + P V \quad\Longrightarrow\quad \Delta H = \Delta U + P\Delta V = Q_P$$</div>
   <figure class="fig">${reakcio}<figcaption>Folyékony víz képződése hidrogénből és oxigénből (298 K, 1 bar): a légkör összenyomási munkája 3,7 kJ-lal toldja meg a felszabaduló hőt.</figcaption></figure>
-  <p>Lépjünk végig a levezetésen! Állandó nyomáson $\Delta H=\Delta U+P\Delta V$. Ha csak tágulási munka történik ($W=-P\Delta V$), akkor $\Delta U=Q_P-P\Delta V$, tehát a két $P\Delta V$ tag kiejti egymást, és marad <b>$\Delta H=Q_P$</b> (ha más, pl. elektromos munka is van, akkor $\Delta H=Q_P+W_{\text{egyéb}}$).</p>
+  <p>Lépjünk végig a levezetésen. Állandó nyomáson $\Delta H=\Delta U+P\Delta V$. Ha csak tágulási munka történik ($W=-P\Delta V$), akkor $\Delta U=Q_P-P\Delta V$, tehát a két $P\Delta V$ tag kiejti egymást, és marad <b>$\Delta H=Q_P$</b> (ha más, pl. elektromos munka is van, akkor $\Delta H=Q_P+W_{\text{egyéb}}$).</p>
   <p>Nézd meg $1\;\text{mol}$ folyékony víz képződését ($H_2+\frac{1}{2}O_2\to H_2O$, $298\;\text{K}$): a reakcióban $1{,}5\;\text{mol}$ gáz tűnik el, így a légkör $P\Delta V=-\frac{3}{2}RT=-3{,}7\;\text{kJ}$ munkával „rásegít”. A felszabaduló hő $\Delta H=-286\;\text{kJ/mol}$, amiből $\Delta U=-282{,}3\;\text{kJ/mol}$ a kötések energiája.</p>
   <p class="takeaway"><b>Mit tábláznak a kémikusok?</b>Szinte mindig $\Delta H$-t, mert nyitott edényben ez egyezik meg a kaloriméterrel mért hővel.</p>
   <span class="folio">22</span>
@@ -650,10 +650,10 @@ KV.lapok('schroeder',String.raw`
 <section class="pg chap" data-name="1.6 · Látens hő: amikor megáll a hőmérő">
   <p class="kicker">1.6, látens hő</p>
   <h2>Amikor megáll a hőmérő</h2>
-  <p class="dropcap">Melegíts egy fazék jeget állandó lángon! Mínusz húszról hamar fölér nullára, aztán a hőmérő megáll. A láng megy tovább, mégis marad 0 °C, amíg az utolsó jégdarab el nem olvad. Száz fokon ugyanez ismétlődik.</p>
+  <p class="dropcap">Melegíts egy fazék jeget állandó lángon. Mínusz húszról hamar fölér nullára, aztán a hőmérő megáll. A láng megy tovább, mégis marad 0 °C, amíg az utolsó jégdarab el nem olvad. Száz fokon ugyanez ismétlődik.</p>
   <figure class="fig">${latens}<figcaption>Egy kilogramm víz melegítése légköri nyomáson (−20 °C-tól 100 °C gőzig). A két vízszintes szakasz a két fázisváltás.</figcaption></figure>
   <div class="formula">$$Q = m\,L,\qquad c_{\text{víz}} = 4{,}18\;\text{kJ/(kg}\cdot\text{K)}$$</div>
-  <p>Fázisváltáskor a hő nem a molekulák sebességét növeli, hanem a közöttük lévő kötéseket bontja. Ezt a rejtett energiát <i>látens hőnek</i> hívják. Egy kilogramm víz adatai: a jég melegítése −20 → 0 °C ($42\;\text{kJ}$), olvadás ($334\;\text{kJ}$), víz melegítése 0 → 100 °C ($418\;\text{kJ}$), elforralás ($\mathbf{2257\;\text{kJ}}$ — $5{,}4$-szer több, mint a forrásig melegítés!).</p>
+  <p>Fázisváltáskor a hő nem a molekulák sebességét növeli, hanem a közöttük lévő kötéseket bontja. Ezt a rejtett energiát <i>látens hőnek</i> hívják. Egy kilogramm víz adatai: a jég melegítése −20 → 0 °C ($42\;\text{kJ}$), olvadás ($334\;\text{kJ}$), víz melegítése 0 → 100 °C ($418\;\text{kJ}$), elforralás ($\mathbf{2257\;\text{kJ}}$, $5{,}4$-szer több, mint a forrásig melegítés).</p>
   <p>Mivel a forrás állandó nyomáson történik, $2257\;\text{kJ}$ a forrási entalpia ($\Delta H$). Ebből $P\Delta V\approx nRT=55{,}5\cdot8{,}314\cdot373{,}15\approx\mathbf{172\;\text{kJ}}$ ($7{,}6\%$) arra megy, hogy a gőz kiszorítsa a levegőt; a maradék $2085\;\text{kJ}$ a vízmolekulák szétválasztása.</p>
   <p class="takeaway"><b>A forrás a legdrágább lépés</b>Amíg forr a leves, fölösleges nagy lángon tartani: nem lesz 100 °C-nál melegebb, csak gyorsabban elforr.</p>
   <span class="folio">23</span>
@@ -666,8 +666,8 @@ KV.lapok('schroeder',String.raw`
     <li><b>Jégből gőz egy $2\;\text{kW}$-os vízforralóban.</b> Mennyi idő alatt olvad el, melegszik 100 °C-ra, majd forr el teljesen $0{,}50\;\text{kg}$ 0 °C-os jég (veszteség nélkül)?<br>
     <i>1. lépés (olvadás):</i> $Q_1=0{,}50\cdot334=167\;\text{kJ}\implies t_1=167/2=\mathbf{84\;\text{s}}$.<br>
     <i>2. lépés (melegítés):</i> $Q_2=0{,}50\cdot4{,}18\cdot100=209\;\text{kJ}\implies t_2=209/2=\mathbf{104\;\text{s}}$ (forrásig összesen $3{,}13\;\text{perc}$).<br>
-    <i>3. lépés (elforralás):</i> $Q_3=0{,}50\cdot2257=1128{,}5\;\text{kJ}\implies t_3=1128{,}5/2=564\;\text{s}=\mathbf{9{,}4\;\text{perc}}$ — háromszor tovább tart, mint a jégtől a forrásig!</li>
-    <li><b>Egy mól levegő $+100\;\text{K}$ melegítése ($f=5$).</b> Számítsd ki $\Delta U$-t, $Q$-t, $W$-t és $\Delta H$-t állandó térfogaton és állandó nyomáson is!<br>
+    <i>3. lépés (elforralás):</i> $Q_3=0{,}50\cdot2257=1128{,}5\;\text{kJ}\implies t_3=1128{,}5/2=564\;\text{s}=\mathbf{9{,}4\;\text{perc}}$, háromszor tovább tart, mint a jégtől a forrásig.</li>
+    <li><b>Egy mól levegő $+100\;\text{K}$ melegítése ($f=5$).</b> Számítsd ki $\Delta U$-t, $Q$-t, $W$-t és $\Delta H$-t állandó térfogaton és állandó nyomáson is.<br>
     <i>1. lépés ($\Delta U$ mindkettőnél azonos):</i> $\Delta U=\frac{5}{2}R\Delta T=2{,}5\cdot8{,}314\cdot100=\mathbf{2{,}08\;\text{kJ}}$.<br>
     <i>2. lépés ($V$ állandó):</i> $W=0$, $Q_V=\Delta U=\mathbf{2{,}08\;\text{kJ}}$.<br>
     <i>3. lépés ($P$ állandó):</i> $Q_P=\Delta H=\frac{7}{2}R\Delta T=\mathbf{2{,}91\;\text{kJ}}$, a tágulási munka $W=-R\Delta T=\mathbf{-0{,}83\;\text{kJ}}$. Ellenőrzés: $2{,}91-0{,}83=2{,}08\;\text{kJ}=\Delta U$.</li>
@@ -679,49 +679,49 @@ KV.lapok('schroeder',String.raw`
 <section class="pg chap" data-name="Mérnöki kitérő · Hővezetés és szigetelés">
   <p class="kicker">1.7, mérnöki kitérő</p>
   <h2>Hővezetés és szigetelés: Fourier törvénye</h2>
-  <p class="dropcap">Az első főtétel nem árulja el, milyen <i>gyorsan</i> szökik el a hő — pedig a pumpánál is, a fűtésnél is ez dönt. A hőáram ($\dot Q$, wattban) a felülettel és a hőmérséklet-esés meredekségével arányos (<i>Fourier törvénye</i>):</p>
+  <p class="dropcap">Az első főtétel nem árulja el, milyen <i>gyorsan</i> szökik el a hő, pedig a pumpánál is, a fűtésnél is ez dönt. A hőáram ($\dot Q$, wattban) a felülettel és a hőmérséklet-esés meredekségével arányos (<i>Fourier törvénye</i>):</p>
   <div class="formula">$$\dot Q=-\lambda A\frac{dT}{dx},\qquad R_{\text{th}}=\sum\frac{d_i}{\lambda_i},\qquad \dot Q=\frac{A\,\Delta T}{R_{\text{th}}}$$</div>
   <figure class="fig">${fal}<figcaption>10 m² fal, 20 °C bent és 0 °C kint (példaadatokkal). A hőmérséklet-esés 5/6-a a vékony szigetelésben történik.</figcaption></figure>
   <p>Miért adódnak össze a rétegek $d_i/\lambda_i$ hőellenállásai? Mert állandósult állapotban ugyanannyi $\dot Q$ hőáram halad át a téglán és a szigetelésen is: $\Delta T_1=\frac{\dot Q}{A}R_1$, $\Delta T_2=\frac{\dot Q}{A}R_2$, így a teljes $\Delta T=\frac{\dot Q}{A}(R_1+R_2)$.</p>
-  <p>Példaadatokkal ($10\;\text{m}^2$, $\Delta T=20\;\text{K}$): $30\;\text{cm}$ tégla ($\lambda=0{,}60\;\text{W/(m}\cdot\text{K)}$) ellenállása $R_1=0{,}50\;\text{m}^2\text{K/W}$, a veszteség $400\;\text{W}$. Ha ráteszel $10\;\text{cm}$ szigetelést ($\lambda=0{,}04$), $R_2=2{,}50$, együtt $3{,}00$: a veszteség a hatodára ($\mathbf{66{,}7\;\text{W}}$) esik, a tégla külseje pedig $20-20\cdot(0{,}50/3{,}00)=$ <b>16,7 °C</b>-on marad! (Pontos méretezéshez a két felületi hőátadási ellenállást is hozzáadják.)</p>
-  <p class="takeaway"><b>A réz 15 000× jobban vezet a levegőnél</b>Mért $\lambda$ értékek [W/(m·K)]: levegő $0{,}026$, fa $0{,}08$, víz $0{,}6$, üveg $0{,}8$, vas $80$, réz $400$. A jó szigetelő valójában csapdába ejtett levegő!</p>
+  <p>Példaadatokkal ($10\;\text{m}^2$, $\Delta T=20\;\text{K}$): $30\;\text{cm}$ tégla ($\lambda=0{,}60\;\text{W/(m}\cdot\text{K)}$) ellenállása $R_1=0{,}50\;\text{m}^2\text{K/W}$, a veszteség $400\;\text{W}$. Ha ráteszel $10\;\text{cm}$ szigetelést ($\lambda=0{,}04$), $R_2=2{,}50$, együtt $3{,}00$: a veszteség a hatodára ($\mathbf{66{,}7\;\text{W}}$) esik, a tégla külseje pedig $20-20\cdot(0{,}50/3{,}00)=$ <b>16,7 °C</b>-on marad. (Pontos méretezéshez a két felületi hőátadási ellenállást is hozzáadják.)</p>
+  <p class="takeaway"><b>A réz 15 000× jobban vezet a levegőnél</b>Mért $\lambda$ értékek [W/(m·K)]: levegő $0{,}026$, fa $0{,}08$, víz $0{,}6$, üveg $0{,}8$, vas $80$, réz $400$. A jó szigetelő valójában csapdába ejtett levegő.</p>
   <span class="folio">25</span>
 </section>
 
 <section class="pg chap" data-name="1.7 · Szabad úthossz és a gáz hővezetése">
   <p class="kicker">1.7, kinetikus levezetés</p>
   <h2>Szabad úthossz és a meglepő gáz-hővezetés</h2>
-  <p class="dropcap">Honnan jön a levegő $\lambda=0{,}026\;\text{W/(m}\cdot\text{K)}$ hővezetése? Becsüljük meg molekulák ütközéseiből! Egy $r$ sugarú molekula repülés közben minden másiknak nekimegy, amelynek a középpontja $2r$-en belülre esik — így $\sigma=\pi(2r)^2=4\pi r^2$ keresztmetszetű „ütközési hengert” söpör végig.</p>
-  <figure class="fig">${uthossz}<figcaption>Balra az ütközési henger, amelyben átlagosan 1 molekula van. Jobbra a kinetikus elmélet egyik legnagyobb meglepetése.</figcaption></figure>
-  <p>Akkor történik egy ütközés, amikor a henger $\sigma\ell$ térfogata eléri az egy molekulára jutó $V/N$ térfogatot. Ebből a <i>közepes szabad úthossz</i>: $\ell\approx\frac{V}{N\sigma}$. Szobalevegőben ($r\approx1{,}5\times10^{-10}\;\text{m}$, $V/N=4{,}05\times10^{-26}\;\text{m}^3$) $\ell\approx\mathbf{143\;\text{nm}}$ ($42$-szer nagyobb a molekulák távolságánál!), két ütközés között $\Delta t=\ell/\bar v\approx3\times10^{-10}\;\text{s}$ telik el.</p>
+  <p class="dropcap">Honnan jön a levegő $\lambda=0{,}026\;\text{W/(m}\cdot\text{K)}$ hővezetése? Becsüljük meg molekulák ütközéseiből. Egy $r$ sugarú molekula repülés közben minden másiknak nekimegy, amelynek a középpontja $2r$-en belülre esik, így $\sigma=\pi(2r)^2=4\pi r^2$ keresztmetszetű „ütközési hengert” söpör végig.</p>
+  <figure class="fig">${uthossz}<figcaption>Balra az ütközési henger, amelyben átlagosan 1 molekula van. Jobbra: miért nem függ a hővezetés a nyomástól.</figcaption></figure>
+  <p>Akkor történik egy ütközés, amikor a henger $\sigma\ell$ térfogata eléri az egy molekulára jutó $V/N$ térfogatot. Ebből a <i>közepes szabad úthossz</i>: $\ell\approx\frac{V}{N\sigma}$. Szobalevegőben ($r\approx1{,}5\times10^{-10}\;\text{m}$, $V/N=4{,}05\times10^{-26}\;\text{m}^3$) $\ell\approx\mathbf{143\;\text{nm}}$ ($42$-szer nagyobb a molekulák távolságánál), két ütközés között $\Delta t=\ell/\bar v\approx3\times10^{-10}\;\text{s}$ telik el.</p>
   <p>A hőszállítás közben a molekulák egy $\ell$ vastag rétegen át viszik az energiát $\bar v$ sebességgel; háromdimenziós átlagolással a gáz hővezetési tényezője:</p>
   <div class="formula">$$\ell \approx \frac{1}{4\pi r^2}\frac{V}{N},\qquad \lambda \approx \frac{1}{3}\,\frac{C_V}{V}\,\ell\,\bar v$$</div>
-  <p>Behelyettesítve levegőre ($C_V/V=853\;\text{J/(m}^3\cdot\text{K)}$, $\bar v=471\;\text{m/s}$) $\lambda\approx0{,}019\;\text{W/(m}\cdot\text{K)}$ jön ki — nagyságrendre telitalálat a mért $0{,}026$-hoz! És nézd a csattanót: $C_V/V\propto N/V$, míg $\ell\propto V/N$, tehát a nyomás <b>kiesik</b>! A ritkább gáz ugyanolyan jól vezet hőt — egészen addig, amíg $\ell$ el nem éri az edény méretét (termosz vákuumfala).</p>
-  <p class="takeaway"><b>A termosz csak nagy vákuumban működik</b>Ha csak a felére csökkented a légnyomást a két fal között, semmit nem nyersz — egészen addig kell szivattyúzni, míg $\ell$ nagyobb nem lesz a falak távolságánál.</p>
+  <p>Behelyettesítve levegőre ($C_V/V=853\;\text{J/(m}^3\cdot\text{K)}$, $\bar v=471\;\text{m/s}$) $\lambda\approx0{,}019\;\text{W/(m}\cdot\text{K)}$ jön ki, nagyságrendre közel a mért $0{,}026$-hoz. Mivel $C_V/V\propto N/V$ és $\ell\propto V/N$, a nyomás <b>kiesik</b>: a ritkább gáz ugyanolyan jól vezet hőt, amíg $\ell$ el nem éri az edény méretét (termosz vákuumfala).</p>
+  <p class="takeaway"><b>A termosz csak nagy vákuumban működik</b>Ha csak a felére csökkented a légnyomást a két fal között, semmit nem nyersz: addig kell szivattyúzni, míg $\ell$ nagyobb nem lesz a falak távolságánál.</p>
   <span class="folio">26</span>
 </section>
 
 <section class="pg chap" data-name="1.7 · Viszkozitás: impulzus szállítása">
   <p class="kicker">1.7, viszkozitás</p>
   <h2>Viszkozitás: amikor a gáz lendületet szállít</h2>
-  <p class="dropcap">Húzz el egy sima lapot egy álló lap fölött! A köztes levegő vagy víz fékezi a mozgást: ez a belső súrlódás, vagyis a <i>viszkozitás</i> ($\eta$). Gázban pontosan ugyanazok a cikázó molekulák okozzák, mint a hővezetést — csak most nem energiát, hanem vízszintes lendületet ($m u_x$) visznek át a gyorsabb rétegből a lassabba.</p>
+  <p class="dropcap">Húzz el egy sima lapot egy álló lap fölött. A köztes levegő vagy víz fékezi a mozgást: ez a belső súrlódás, vagyis a <i>viszkozitás</i> ($\eta$). Gázban pontosan ugyanazok a mozgó molekulák okozzák, mint a hővezetést, csak most nem energiát, hanem vízszintes lendületet ($m u_x$) visznek át a gyorsabb rétegből a lassabba.</p>
   <figure class="fig">${viszkoz}<figcaption>Balra a rétegek közötti impulzuscsere. Jobbra ellentétes viselkedés: a víz melegen hígul, a levegő viszkozitása nő.</figcaption></figure>
   <div class="formula">$$\frac{F_x}{A} = -\eta\,\frac{du_x}{dz},\qquad \eta \approx \frac{1}{3}\,\rho\,\ell\,\bar v$$</div>
   <p>A levezetés szó szerint az előző lap másolata, csak a $C_V/V$ fajlagos hőkapacitás helyére a $\rho=Nm/V$ tömegsűrűség lép. Szobalevegőre ($\rho=1{,}15\;\text{kg/m}^3$, $\ell=143\;\text{nm}$, $\bar v=471\;\text{m/s}$) $\eta\approx26\;\mu\text{Pa}\cdot\text{s}$ adódik (a mért érték $19\;\mu\text{Pa}\cdot\text{s}$).</p>
-  <p>Itt is kiesik a nyomás ($\rho\ell=\text{áll.}$), a hőmérséklettel viszont $\eta\propto\bar v\propto\sqrt{T}$ <b>nő</b>: a forró gáz „ragadósabb”, mert gyorsabban cserél lendületet! Folyadékban (pl. méz, víz) épp fordítva: ott a molekulák egymáshoz tapadnak, és melegítéskor könnyebben kiszabadulnak, ezért a víz viszkozitása 0 → 100 °C között a hatodára csökken.</p>
-  <p class="takeaway"><b>Ugyanaz a kinetikus minta</b>Energia szállítása: $\lambda\approx\frac{1}{3}(C_V/V)\ell\bar v$. Lendület szállítása: $\eta\approx\frac{1}{3}\rho\ell\bar v$. Mindkettő nyomásfüggetlen gázban!</p>
+  <p>Itt is kiesik a nyomás ($\rho\ell=\text{áll.}$), a hőmérséklettel viszont $\eta\propto\bar v\propto\sqrt{T}$ <b>nő</b>: a forró gáz viszkózusabb, mert gyorsabban cserél lendületet. Folyadékban (pl. méz, víz) épp fordítva: ott a molekulák egymáshoz tapadnak, és melegítéskor könnyebben kiszabadulnak, ezért a víz viszkozitása 0 → 100 °C között a hatodára csökken.</p>
+  <p class="takeaway"><b>Ugyanaz a kinetikus minta</b>Energia szállítása: $\lambda\approx\frac{1}{3}(C_V/V)\ell\bar v$. Lendület szállítása: $\eta\approx\frac{1}{3}\rho\ell\bar v$. Mindkettő nyomásfüggetlen gázban.</p>
   <span class="folio">27</span>
 </section>
 
 <section class="pg chap" data-name="1.7 · Diffúzió és véletlen bolyongás">
   <p class="kicker">1.7, diffúzió</p>
   <h2>Diffúzió: miért csak $\sqrt{t}$ a távolság?</h2>
-  <p class="dropcap">Nyiss ki egy parfümös üveget egy teljesen huzatmentes szobában! A részecskék a sűrűbb helyről a ritkább felé vándorolnak: ez <i>Fick törvénye</i> ($J_x=-D\,dn/dx$, ahol $J_x$ a részecskeáram, $n$ a sűrűség). Harmadszor is ugyanaz a kinetikus séma adja a $D$ <i>diffúziós együtthatót</i>:</p>
+  <p class="dropcap">Nyiss ki egy parfümös üveget egy huzatmentes szobában. A részecskék a sűrűbb helyről a ritkább felé vándorolnak: ez <i>Fick törvénye</i> ($J_x=-D\,dn/dx$, ahol $J_x$ a részecskeáram, $n$ a sűrűség). Harmadszor is ugyanaz a kinetikus séma adja a $D$ <i>diffúziós együtthatót</i>:</p>
   <figure class="fig">${diffuzio}<figcaption>Ugyanaz a jelenség, mint a kötet főoldali porfelhője: négyszeres idő alatt a szétterjedés csak a kétszeresére nő.</figcaption></figure>
   <div class="formula">$$J_x = -D\,\frac{dn}{dx},\qquad D \approx \frac{1}{3}\,\ell\,\bar v,\qquad x_{\text{rms}} = \sqrt{2 D t}$$</div>
   <p>Honnan jön a négyzetgyökös skála? A részecske minden ütközés után véletlen irányba pattan ($\pm\ell$). Ha $N_{\text{lép}}=t/\Delta t$ független véletlen lépést tesz, az elmozdulások előjele nagyrészt kioltja egymást, a négyzetes közepük viszont összeadódik: $\overline{x^2}=N_{\text{lép}}\ell^2\propto t$, tehát $x_{\text{rms}}\propto\sqrt{t}$.</p>
-  <p>Levegőben ($D\approx2\times10^{-5}\;\text{m}^2/\text{s}$; a mi becslésünk $\frac{1}{3}\ell\bar v=2{,}2\times10^{-5}$): $1\;\text{mm}$-hez $0{,}025\;\text{s}$, $1\;\text{cm}$-hez $2{,}5\;\text{s}$, de $1\;\text{m}$-hez már $25\,000\;\text{s}\approx\mathbf{6{,}9\;\text{óra}}$ kell! Ezért terjed a kávé illata a szobában légáramlással, míg a tüdő apró léghólyagjaiban (tizedmillimétereken) a diffúzió villámgyors.</p>
-  <p class="takeaway"><b>A $D$ viszont függ a nyomástól!</b>Mivel $D\approx\frac{1}{3}\ell\bar v$ képletében nincs előtte $N/V$, ritkább gázban a diffúzió gyorsabb ($D\propto 1/P$).</p>
+  <p>Levegőben ($D\approx2\times10^{-5}\;\text{m}^2/\text{s}$; a mi becslésünk $\frac{1}{3}\ell\bar v=2{,}2\times10^{-5}$): $1\;\text{mm}$-hez $0{,}025\;\text{s}$, $1\;\text{cm}$-hez $2{,}5\;\text{s}$, de $1\;\text{m}$-hez már $25\,000\;\text{s}\approx\mathbf{6{,}9\;\text{óra}}$ kell. Ezért terjed a kávé illata a szobában légáramlással, míg a tüdő apró léghólyagjaiban (tizedmillimétereken) a diffúzió gyors.</p>
+  <p class="takeaway"><b>A $D$ függ a nyomástól</b>Mivel $D\approx\frac{1}{3}\ell\bar v$ képletében nincs előtte $N/V$, ritkább gázban a diffúzió gyorsabb ($D\propto 1/P$).</p>
   <span class="folio">28</span>
 </section>
 
@@ -731,7 +731,7 @@ KV.lapok('schroeder',String.raw`
   <ol class="steps">
     <li><b>Vastagabb szigetelés a téglafalon.</b> A 25. lap $10\;\text{m}^2$-es téglafalára ($R_1=0{,}50\;\text{m}^2\text{K/W}$, $\Delta T=20\;\text{K}$) $10\;\text{cm}$ helyett $15\;\text{cm}$ szigetelés kerül ($\lambda=0{,}04$ példaadat). Mennyi lesz a hőveszteség és a tégla külső hőmérséklete?<br>
     <i>1. lépés:</i> $R_2=0{,}15/0{,}04=3{,}75\;\text{m}^2\text{K/W}$, összellenállás $R_{\text{össz}}=0{,}50+3{,}75=4{,}25\;\text{m}^2\text{K/W}$.<br>
-    <i>2. lépés:</i> Hőveszteség: $\dot Q=10\cdot20/4{,}25=\mathbf{47{,}1\;\text{W}}$ (a csupasz $400\;\text{W}$-ból $353\;\text{W}$ bent marad!).<br>
+    <i>2. lépés:</i> Hőveszteség: $\dot Q=10\cdot20/4{,}25=\mathbf{47{,}1\;\text{W}}$ (a csupasz $400\;\text{W}$-ból $353\;\text{W}$ bent marad).<br>
     <i>3. lépés:</i> A téglán eső hőmérséklet $20\cdot(0{,}50/4{,}25)=2{,}4\;\text{K}$, tehát a tégla külseje <b>17,6 °C</b>-os.</li>
     <li><b>Szabad úthossz vákuumban és diffúzió $10\;\text{cm}$-re.</b> Mekkora a levegő szabad úthossza $1\;\text{mbar}$ ($10^{-3}\;\text{bar}$) nyomáson 20 °C-on, és mennyi idő alatt diffundál át egy illatmolekula $10\;\text{cm}$-t normál levegőben ($D=2\times10^{-5}\;\text{m}^2/\text{s}$)?<br>
     <i>1. lépés:</i> Mivel $\ell\propto1/P$, az $1\;\text{bar}$-os $143\;\text{nm}$ ezerszeresére nő: $\ell=143\times10^{-6}\;\text{m}=\mathbf{0{,}14\;\text{mm}}$.<br>
@@ -744,14 +744,14 @@ KV.lapok('schroeder',String.raw`
 <section class="pg chap" data-name="1. fejezet · Összekötő feladat">
   <p class="kicker">1. fejezet, összekötő feladat</p>
   <h2>A fejezet eszközei egyetlen feladatban</h2>
-  <p class="dropcap">Térjünk vissza a nyitólap befogott kerékpárpumpájához ($V_1=0{,}50\;\text{l}$, $P_1=1{,}0\;\text{bar}$, 20 °C, $f=5$), és zárjunk be vele egy teljes háromlépéses körfolyamatot! Kövessük végig $\Delta U$-t, $Q$-t és $W$-t minden szakaszon!</p>
+  <p class="dropcap">Térjünk vissza a nyitólap befogott kerékpárpumpájához ($V_1=0{,}50\;\text{l}$, $P_1=1{,}0\;\text{bar}$, 20 °C, $f=5$), és zárjunk be vele egy háromlépéses körfolyamatot. Kövessük végig $\Delta U$-t, $Q$-t és $W$-t minden szakaszon.</p>
   <figure class="fig">${ciklus}<figcaption>A háromlépéses pumpaciklus bezárt területe +32,5 J: ennyivel több munkát tettünk bele, mint amennyit visszakaptunk.</figcaption></figure>
   <ol class="steps">
     <li><b>1. Gyors adiabatikus $5\times$ összenyomás ($0{,}5\to0{,}1\;\text{l}$):</b> $Q_1=0$. A 19. lap szerint $P_2=9{,}52\;\text{bar}$, $T_2=285$ °C, és $W_1=\Delta U_1=\mathbf{+113{,}0\;\text{J}}$.</li>
     <li><b>2. Rögzített dugattyúval lehűlés (285 → 20 °C):</b> $V$ állandó, így $W_2=0$. A gáz visszahűl a kiindulási hőmérsékletre: $P_3=5{,}0\;\text{bar}$, $\Delta U_2=-113{,}0\;\text{J}\implies Q_2=\mathbf{-113{,}0\;\text{J}}$ hő távozik a falon át.</li>
     <li><b>3. Lassú izotermikus visszaengedés ($0{,}1\to0{,}5\;\text{l}$, 20 °C):</b> $\Delta U_3=0$. A 18. lap integráljának ellentettje: a gáz munkát végez rajtunk, $W_3=\mathbf{-80{,}5\;\text{J}}$, miközben $Q_3=\mathbf{+80{,}5\;\text{J}}$ hőt vesz fel a szobából.</li>
   </ol>
-  <p><b>Mérleg:</b> a levegő pontosan visszatért a kiindulási állapotba ($\Delta U_{\text{össz}}=0$), mégis $W_{\text{nettó}}=113{,}0-80{,}5=\mathbf{+32{,}5\;\text{J}}$ munkánk eltűnt, és $Q_{\text{nettó}}=-32{,}5\;\text{J}$ hőként a szobába távozott! Fordítva (hőből munkát nyerni) miért nem megy ilyen könnyen? Erről szól a 2. fejezet!</p>
+  <p><b>Mérleg:</b> a levegő pontosan visszatért a kiindulási állapotba ($\Delta U_{\text{össz}}=0$), mégis $W_{\text{nettó}}=113{,}0-80{,}5=\mathbf{+32{,}5\;\text{J}}$ munkánk eltűnt, és $Q_{\text{nettó}}=-32{,}5\;\text{J}$ hőként a szobába távozott. Fordítva (hőből munkát nyerni) miért nem megy ugyanígy? Erről szól a 2. fejezet.</p>
   <span class="folio">30</span>
 </section>
 
@@ -777,7 +777,7 @@ KV.lapok('schroeder',String.raw`
       <tr><td><b>Diffúzió</b></td><td>részecskéket</td><td>$D\approx\frac{1}{3}\ell\bar v,\quad x_{\text{rms}}=\sqrt{2Dt}$</td></tr>
     </tbody>
   </table>
-  <p class="takeaway"><b>A recept minden feladathoz</b>1. Írd fel, mi állandó. 2. Számold ki $\Delta U=\frac{f}{2}nR\Delta T$-t. 3. A fenti sorból add meg $W$-t és $Q$-t!</p>
+  <p class="takeaway"><b>A recept minden feladathoz</b>1. Írd fel, mi állandó. 2. Számold ki $\Delta U=\frac{f}{2}nR\Delta T$-t. 3. A fenti sorból add meg $W$-t és $Q$-t.</p>
   <span class="folio">31</span>
 </section>
 
@@ -813,7 +813,7 @@ KV.lapok('schroeder',String.raw`
     <li><b>Lassan, majd gyorsan.</b> Válaszd az <i>Izotermikus</i>, aztán az <i>Adiabatikus</i> gombot, és húzd balra a térfogat csúszkát $0{,}1\;\text{l}$-ig. Nézd meg, mennyivel meredekebb a vörös görbe, és mennyi plusz munka kell ($80{,}5$ vs. $113\;\text{J}$).</li>
     <li><b>Több zseb, kisebb forróság.</b> Adiabatikus módban válts $f=5$-ről $f=3$-ra. A molekulák már nem forognak, ezért ugyanakkorára nyomva jóval magasabbra ugrik a hőmérséklet (285 → 584 °C).</li>
     <li><b>$C_V$ és $C_P$.</b> <i>Állandó térfogat</i>, majd <i>Állandó nyomás</i> módban emeld a hőmérsékletet ugyanannyival. A kijelzőn látszik, hogy állandó nyomáson negyven százalékkal több hő kell, mert a gáz közben tágul.</li>
-    <li><b>Körfolyamat.</b> Indítsd el a <i>Körfolyamat</i> gombot: a gáz visszaér az elejére ($\Delta U=0$), mégis marad nettó munka és hő a bezárt területből — akárcsak a 30. lap pumpaciklusában.</li>
+    <li><b>Körfolyamat.</b> Indítsd el a <i>Körfolyamat</i> gombot: a gáz visszaér az elejére ($\Delta U=0$), mégis marad nettó munka és hő a bezárt területből, akárcsak a 30. lap pumpaciklusában.</li>
   </ol>
   <p class="takeaway"><b>Az előjel a kijelzőn</b>$W\gt0$, amikor te nyomod össze a gázt; $W\lt0$, amikor a gáz tágul. Minden pillanatban ellenőrizhető: $\Delta U=Q+W$.</p>
   <span class="folio">33</span>

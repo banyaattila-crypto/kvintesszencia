@@ -121,7 +121,7 @@ const paraS=(()=>{
   `<path class="fax" d="M${X(0).toFixed(1)} 128V38" style="stroke-dasharray:3 3;opacity:.55"/>`+
   `${vonal(ut(P,q=>X(q[0]),q=>Y(q[1])),V,2.3)}`+
   `<circle cx="${X(0).toFixed(1)}" cy="${Y(Math.log(2)).toFixed(1)}" r="3.4" fill="#8c1d1d"/>`+
-  `${fl(66,54,'∂S/∂U > 0 (T > 0)')}${fl(332,54,'∂S/∂U < 0 (T < 0!)')}${fl(X(0)+8,Y(Math.log(2))-3,'ln 2 ≈ 0,693')}`+
+  `${fl(66,54,'∂S/∂U > 0 (T > 0)')}${fl(332,54,'∂S/∂U < 0 (T < 0)')}${fl(X(0)+8,Y(Math.log(2))-3,'ln 2 ≈ 0,693')}`+
   `${ft(X(-1),139,'−NμB')}${ft(X(0),139,'0','middle')}${ft(X(1),139,'+NμB','end')}`)})();
 
 /* 81. lap: mágnesezettség M/Mmax és Curie-törvény */
@@ -148,7 +148,7 @@ const schottky=(()=>{
   `${fl(X(.833)+12,Y(.439)+4,'csúcs: 0,44 Nk (kT = 0,83 μB)')}${fl(256,96,'túl forró: U nem nőhet tovább')}`+
   `${ft(50,Y(.44)+3,'0,44','end')}${ft(X(0),139,'0')}${ft(X(1),139,'1','middle')}${ft(X(2),139,'2','middle')}${ft(X(4),139,'kT / μB = 4','end')}`)})();
 
-/* 83. lap: negatív hőmérséklet – 1/T az energia függvényében (folytonos átmenet 0-n!) */
+/* 83. lap: negatív hőmérséklet – 1/T az energia függvényében (folytonos átmenet 0-n) */
 const negT=(()=>{
  const X=e=>56+(e+1)/2*388,Y=b=>82-b/2.6*42;
  const P=sor(.05,.95,70,u=>[1-2*u,xT(u)]);
@@ -157,7 +157,7 @@ const negT=(()=>{
   `<path class="fax faxa" d="M56 82H450"/><path class="fax faxa" d="M${X(0).toFixed(1)} 132V34"/>`+
   `${vonal(ut(P,q=>X(q[0]),q=>Y(q[1])),V,2.3)}`+
   `<circle cx="${X(0).toFixed(1)}" cy="82" r="3.4" fill="#8c1d1d"/>`+
-  `${fl(76,56,'T > 0 (hidegtől +∞-ig)')}${fl(270,114,'T < 0: melegebb a +∞-nél!')}`+
+  `${fl(76,56,'T > 0 (hidegtől +∞-ig)')}${fl(270,114,'T < 0: melegebb a +∞-nél')}`+
   `${ft(X(-1),139,'−NμB (T=+0)')}${ft(X(0),139,'U = 0 (T=±∞)','middle')}${ft(X(1),139,'+NμB (T=−0)','end')}`)})();
 
 /* 84. lap: mágneses hűtés (két S(T) görbe B1 = 4 T és B2 = 0,1 T esetén) */
@@ -172,7 +172,7 @@ const magHut=(()=>{
   `<path d="M${X(2.0).toFixed(1)} ${Y(sC).toFixed(1)}H${X(tV).toFixed(1)}" style="stroke:#3a2c1c;stroke-width:1.8;stroke-dasharray:4 3"/>`+
   `<circle cx="${X(2.0).toFixed(1)}" cy="${Y(sC).toFixed(1)}" r="3.4" fill="#8c1d1d"/>`+
   `<circle cx="${X(tV).toFixed(1)}" cy="${Y(sC).toFixed(1)}" r="3.4" fill="#a87420"/>`+
-  `${fl(218,Y(sC)-8,'B csökken, S állandó → T leesik!','middle')}${fl(352,108,'nagy B')}${fl(110,48,'kis B')}`+
+  `${fl(218,Y(sC)-8,'B csökken, S állandó → T leesik','middle')}${fl(352,108,'nagy B')}${fl(110,48,'kis B')}`+
   `${ft(X(tV),139,'T₂','middle')}${ft(X(2.0),139,'T₁','middle')}${ft(50,42,'S','end')}`)})();
 
 /* 88. lap: reverzibilis vs szabad tágulás ugyanabba a végpontba */
@@ -188,7 +188,7 @@ const utAzon=(()=>{
   `${fl(92,114,'lassú: Q = TΔS, W = −PΔV')}${fl(246,56,'szabad tágulás: Q = 0, W = 0')}`+
   `${ft(X(1),139,'V₁','middle')}${ft(X(3),139,'V₂','middle')}${ft(50,42,'P','end')}`)})();
 
-/* 92. lap: μ = (∂U/∂N)_{S,V} a kis Einstein-szilárdtesten (N=3,q=3 -> N=4,q=2, Ω=10!) */
+/* 92. lap: μ = (∂U/∂N)_{S,V} a kis Einstein-szilárdtesten (N=3,q=3 -> N=4,q=2, Ω=10) */
 const muEinst=(()=>{
  const rajz=(x0,s,cimT)=>s.map((db,i)=>{
   const x=x0+i*38,p=[...Array(db)].map((_,j)=>`<circle cx="${x+15}" cy="${98-j*11}" r="3.6" fill="#8c1d1d"/>`).join('');
@@ -261,7 +261,7 @@ KV.lapok('schroeder',String.raw`
   <figure class="fig">${meredek}<figcaption>A 240+160 oszcillátoros rendszer entrópiái. A maximum helyén az össz-görbe érintője vízszintes.</figcaption></figure>
   <p>Egy sima függvény maximumánál a deriváltja nulla. Deriváljuk $S_{\text{össz}}$-et $U_A$ szerint: $\frac{\partial S_A}{\partial U_A}+\frac{\partial S_B}{\partial U_A}=0$. Mivel ha $A$ nyer $dU_A$ energiát, $B$ pontosan ugyanennyit veszít ($dU_B=-dU_A$), ezért $\frac{\partial S_B}{\partial U_A}=-\frac{\partial S_B}{\partial U_B}$:</p>
   <div class="formula">$$\left(\frac{\partial S_A}{\partial U_A}\right)_{N,V} = \left(\frac{\partial S_B}{\partial U_B}\right)_{N,V}$$</div>
-  <p>Vagyis termikus egyensúlyban a két test $S(U)$ görbéjének <b>meredeksége</b> egyenlő. Ha nem egyenlő, akkor egy kis $dU$ energia átlépésével nő az összentrópia — pontosan addig, míg a két meredekség össze nem ér.</p>
+  <p>Vagyis termikus egyensúlyban a két test $S(U)$ görbéjének <b>meredeksége</b> egyenlő. Ha nem egyenlő, akkor egy kis $dU$ energia átlépésével nő az összentrópia, pontosan addig, míg a két meredekség össze nem ér.</p>
   <p class="takeaway"><b>A két alsó index számít</b>A parciális derivált közben $N$-et és $V$-t szigorúan rögzítve tartjuk, mert most csak energia cserélődik.</p>
   <span class="folio">70</span>
 </section>
@@ -269,9 +269,9 @@ KV.lapok('schroeder',String.raw`
 <section class="pg chap" data-name="3.1 · Miért a meredekség reciproka a hőmérséklet?">
   <p class="kicker">3.1, a hőmérséklet definíciója</p>
   <h2>Miért a meredekség reciproka?</h2>
-  <p class="dropcap">Már tudjuk, hogy egyensúlyban $\partial S/\partial U$ egyenlő — akárcsak a hőmérséklet. De maga a meredekség a hőmérséklet, vagy a reciproka? Nézzük meg, merre folyik a hő, ha a két meredekség <i>eltér</i>.</p>
+  <p class="dropcap">Már tudjuk, hogy egyensúlyban $\partial S/\partial U$ egyenlő, akárcsak a hőmérséklet. De maga a meredekség a hőmérséklet, vagy a reciproka? Nézzük meg, merre folyik a hő, ha a két meredekség <i>eltér</i>.</p>
   <figure class="fig">${homMer}<figcaption>Balra egy tipikus, felfelé domború S(U) görbe. Jobbra a hő mindig a kisebb meredekségű testből a nagyobb felé áramlik.</figcaption></figure>
-  <p>Tegyük fel, hogy $A$ görbéje lapos ($\partial S_A/\partial U_A$ kicsi), $B$-é meredek ($\partial S_B/\partial U_B$ nagy). Ha 1 joule átmegy $A$-ból $B$-be, $A$ kevés entrópiát veszít, $B$ viszont sokat nyer: az összentrópia nő! A hő tehát spontán a <b>kisebb</b> meredekségű testből folyik a <b>nagyobb</b> felé.</p>
+  <p>Tegyük fel, hogy $A$ görbéje lapos ($\partial S_A/\partial U_A$ kicsi), $B$-é meredek ($\partial S_B/\partial U_B$ nagy). Ha 1 joule átmegy $A$-ból $B$-be, $A$ kevés entrópiát veszít, $B$ viszont sokat nyer: az összentrópia nő. A hő tehát spontán a <b>kisebb</b> meredekségű testből folyik a <b>nagyobb</b> felé.</p>
   <p>A hőmérsékletről viszont azt szoktuk meg, hogy a hő a <i>nagyobb</i> $T$-től a <i>kisebb</i> $T$ felé folyik. Ezért a hőmérséklet pontosan a meredekség reciproka (és az egysége is stimmel: $\text{J}/(\text{J/K})=\text{K}$):</p>
   <div class="formula">$$\frac{1}{T} \equiv \left(\frac{\partial S}{\partial U}\right)_{N,V}$$</div>
   <p class="takeaway"><b>Meredek görbe = hideg test</b>Egy hideg test „hálásabb” minden új joule-ért: sokkal több új mikroállapot nyílik meg neki, mint egy forró testnek.</p>
@@ -280,14 +280,14 @@ KV.lapok('schroeder',String.raw`
 
 <section class="pg chap" data-name="3.1 · Próba két ismert rendszeren">
   <p class="kicker">3.1, levezetések</p>
-  <h2>Próba: visszakapjuk az 1. fejezetet!</h2>
-  <p class="dropcap">Ha a $\frac{1}{T}=(\partial S/\partial U)_{N,V}$ definíció valóban jó, akkor a 2. fejezet entrópia-képleteiből vissza kell adnia az 1. fejezet ekvipartícióját. Próbáljuk ki mindkét ismert rendszeren, lépésről lépésre!</p>
+  <h2>Próba: visszakapjuk az 1. fejezetet</h2>
+  <p class="dropcap">Ha a $\frac{1}{T}=(\partial S/\partial U)_{N,V}$ definíció valóban jó, akkor a 2. fejezet entrópia-képleteiből vissza kell adnia az 1. fejezet ekvipartícióját. Próbáljuk ki mindkét ismert rendszeren, lépésről lépésre.</p>
   <p><b>1. Nagy Einstein-szilárdtest ($q\gg N$).</b> A 47. lapon levezettük: $S=Nk\ln\frac{eq}{N}=Nk\bigl(\ln U-\ln(N\varepsilon)+1\bigr)$, hiszen $U=q\varepsilon$. Deriváljuk $U$ szerint (a többi tag állandó, kiesik):</p>
   <div class="formula">$$\frac{1}{T}=\left(\frac{\partial S}{\partial U}\right)_{N}=\frac{Nk}{U} \quad\Longrightarrow\quad U = N k T$$</div>
-  <p>Mivel egy atom 3 oszcillátor ($N=3N_{\text{atom}}$), ez $U=3N_{\text{atom}}kT=\frac{6}{2}N_{\text{atom}}kT$ — pontosan a szilárd test $f=6$ szabadsági foka!</p>
+  <p>Mivel egy atom 3 oszcillátor ($N=3N_{\text{atom}}$), ez $U=3N_{\text{atom}}kT=\frac{6}{2}N_{\text{atom}}kT$: pontosan a szilárd test $f=6$ szabadsági foka.</p>
   <p><b>2. Egyatomos ideális gáz.</b> Az 57. lap Sackur–Tetrode-egyenletében $U$ egyetlen helyen szerepel: $S=Nk\bigl[\frac{3}{2}\ln U + \text{állandó}(N,V)\bigr]$. Deriváljuk $U$ szerint:</p>
   <div class="formula">$$\frac{1}{T}=\left(\frac{\partial S}{\partial U}\right)_{N,V}=\frac{3}{2}\frac{Nk}{U} \quad\Longrightarrow\quad U = \frac{3}{2}\,N k T$$</div>
-  <p class="takeaway"><b>Minden összeért</b>Az 1. fejezetben még csak kimondtuk az ekvipartíciót — itt a puszta mikroállapot-számlálásból levezettük.</p>
+  <p class="takeaway"><b>Minden összeért</b>Az 1. fejezetben még csak kimondtuk az ekvipartíciót; itt a puszta mikroállapot-számlálásból levezettük.</p>
   <span class="folio">72</span>
 </section>
 
@@ -311,9 +311,9 @@ KV.lapok('schroeder',String.raw`
       <i>1. lépés ($400\to300\;\text{K}$):</i> $\Delta S_A=-1000/400=-2{,}500\;\text{J/K}$, $\Delta S_B=+1000/300=+3{,}333\;\text{J/K}$, így $\Delta S_1=+0{,}833\;\text{J/K}$.<br>
       <i>2. lépés ($310\to300\;\text{K}$):</i> $\Delta S_A=-1000/310=-3{,}226\;\text{J/K}$, $\Delta S_B=+3{,}333\;\text{J/K}$, így $\Delta S_2=+0{,}108\;\text{J/K}$.<br>
       <i>3. lépés (arány):</i> $0{,}833/0{,}108=7{,}75$-ször több entrópia születik a nagyobb hőmérséklet-ugrásnál.</li>
-    <li><b>Egy fotongáz (hősugárzás) entrópiája $S(U,V)=a\,V^{1/4}U^{3/4}$ alakú ($a$ állandó). Add meg $U(T)$-t!</b><br>
+    <li><b>Egy fotongáz (hősugárzás) entrópiája $S(U,V)=a\,V^{1/4}U^{3/4}$ alakú ($a$ állandó). Add meg $U(T)$-t.</b><br>
       <i>1. lépés (deriválás $U$ szerint, $V$ rögzítve):</i> $\frac{1}{T}=\left(\frac{\partial S}{\partial U}\right)_V=\frac{3}{4}\,a\,V^{1/4}U^{-1/4}$.<br>
-      <i>2. lépés (kifejezzük $U$-t):</i> $U^{1/4}=\frac{3}{4}\,a\,V^{1/4}T$, negyedik hatványra emelve $U=\left(\frac{3a}{4}\right)^4 V\,T^4$ — ez a Stefan–Boltzmann-féle $T^4$-es törvény alapja!</li>
+      <i>2. lépés (kifejezzük $U$-t):</i> $U^{1/4}=\frac{3}{4}\,a\,V^{1/4}T$, negyedik hatványra emelve $U=\left(\frac{3a}{4}\right)^4 V\,T^4$: ez a Stefan–Boltzmann-féle $T^4$-es törvény alapja.</li>
   </ol>
   <p class="takeaway"><b>Az entrópia mindent tud</b>Ha megadod $S(U,V)$-t, egyetlen deriválással rögtön megkapod az $U(T)$ energiatörvényt.</p>
   <span class="folio">74</span>
@@ -322,12 +322,12 @@ KV.lapok('schroeder',String.raw`
 <section class="pg chap" data-name="3.2 · Entrópia és hőkapacitás">
   <p class="kicker">3.2, entrópia és hő</p>
   <h2>Entrópia és hőkapacitás</h2>
-  <p class="dropcap">Az 1. fejezetből ismerjük az állandó térfogatú hőkapacitást: $C_V=(\partial U/\partial T)_V$. Most kössük össze az entrópiával! Mivel állandó $V$-n és $N$-en $dU=T\,dS$, a láncszabály egyetlen sorban összeköti őket:</p>
+  <p class="dropcap">Az 1. fejezetből ismerjük az állandó térfogatú hőkapacitást: $C_V=(\partial U/\partial T)_V$. Most kössük össze az entrópiával. Mivel állandó $V$-n és $N$-en $dU=T\,dS$, a láncszabály egyetlen sorban összeköti őket:</p>
   <div class="formula">$$C_V = \left(\frac{\partial U}{\partial T}\right)_{N,V} = T\left(\frac{\partial S}{\partial T}\right)_{N,V} \;\Rightarrow\; \left(\frac{\partial S}{\partial T}\right)_{N,V}=\frac{C_V}{T}$$</div>
-  <p>Nézd meg, mit mond a jobb oldali egyenlet. Ha egy testnek állandó a hőkapacitása, akkor $1\;\text{K}$ melegítésre ugyanannyi hő ($C_V$) kell hidegen és melegen is — de a hozzá tartozó entrópiaváltozás ($C_V/T$) <b>kisebb</b>, minél melegebb a test.</p>
+  <p>Nézd meg, mit mond a jobb oldali egyenlet. Ha egy testnek állandó a hőkapacitása, akkor $1\;\text{K}$ melegítésre ugyanannyi hő ($C_V$) kell hidegen és melegen is, de a hozzá tartozó entrópiaváltozás ($C_V/T$) <b>kisebb</b>, minél melegebb a test.</p>
   <p>Ugyanez a kapcsolat megfordítható: ha egy anyag hőkapacitását megméred kaloriméterben (mennyi elektromos energia kell egy fok melegítéshez), akkor $C_V/T$-t megismerve közvetlenül megkapod, milyen meredeken nő az entrópiája a hőmérséklettel.</p>
-  <p>Kicsit később (a 89. lapon) látni fogjuk, hogy állandó nyomáson ugyanez él: $C_P=T(\partial S/\partial T)_{N,P}$ — márpedig a laborban szinte mindent nyitott légkörben, állandó nyomáson mérnek.</p>
-  <p class="takeaway"><b>A híd a méréshez</b>A mikroállapotokat nem tudod megszámolni a laborban, de a $C(T)$ hőkapacitást igen — és ebből kijön $S$.</p>
+  <p>A 89. lapon látni fogjuk, hogy állandó nyomáson ugyanez él: $C_P=T(\partial S/\partial T)_{N,P}$, márpedig a laborban szinte mindent nyitott légkörben, állandó nyomáson mérnek.</p>
+  <p class="takeaway"><b>A híd a méréshez</b>A mikroállapotokat nem tudod megszámolni a laborban, de a $C(T)$ hőkapacitást igen, és ebből kijön $S$.</p>
   <span class="folio">75</span>
 </section>
 
@@ -339,7 +339,7 @@ KV.lapok('schroeder',String.raw`
   <figure class="fig">${kalor}<figcaption>1 kg víz felmelegítése 0-ról 100 °C-ra: a C/T görbe alatti terület pontosan 4180 · ln(373,15/273,15) = 1304 J/K.</figcaption></figure>
   <p>Ha a hőkapacitás nem állandó, az integrált numerikusan vagy grafikonról számolják ki (a $C(T)/T$ görbe alatti területként). Ha egy szakaszon állandó (mint a folyékony víznél jó közelítéssel $C=4180\;\text{J/K}$), az integrál azonnal zárt alakot ad: $C\ln(T_2/T_1)$.</p>
   <p>Mi történik fázisváltáskor (olvadáskor vagy forráskor)? Akkor a hőmérséklet végig állandó ($T_{\text{fagy}}$ vagy $T_{\text{forr}}$), így az egész $Q=mL$ látens hőt eloszthatod vele: $\Delta S = mL/T$.</p>
-  <p class="takeaway"><b>Két szabály a számoláshoz</b>Változó hőmérsékletnél logaritmus ($C\ln(T_2/T_1)$), fázisváltásnál egyszerű osztás ($mL/T$) — és mindig kelvinben!</p>
+  <p class="takeaway"><b>Két szabály a számoláshoz</b>Változó hőmérsékletnél logaritmus ($C\ln(T_2/T_1)$), fázisváltásnál egyszerű osztás ($mL/T$), és mindig kelvinben.</p>
   <span class="folio">76</span>
 </section>
 
@@ -348,9 +348,9 @@ KV.lapok('schroeder',String.raw`
   <h2>A harmadik főtétel: az abszolút nulla</h2>
   <p class="dropcap">Az előző lap képletével $S(T_2)-S(T_1)$-et tudsz mérni. Ha $T_1=0\;\text{K}$-ről indulsz, megkapod az <i>abszolút entrópiát</i>: $S(T)=S(0)+\int_0^T\frac{C(T')}{T'}\,dT'$. De mi a helyzet $T\to 0$-nál?</p>
   <figure class="fig">${vizS}<figcaption>1 kg víz entrópiája 0 °C-os jégtől 100 °C-os gőzig: a forrás ugrása egymaga több mint kétszerese az addiginak.</figcaption></figure>
-  <p>Ha a hőkapacitás nem tartana nullához $T\to 0$-nál, a $\int_0^T (C/T)\,dT$ integrál a végtelenbe szaladna! A valóságban kvantummechanikai okból minden anyag hőkapacitása nullához tart az abszolút nulla közelében (befagynak a szabadsági fokok), így az integrál véges.</p>
+  <p>Ha a hőkapacitás nem tartana nullához $T\to 0$-nál, a $\int_0^T (C/T)\,dT$ integrál a végtelenbe szaladna. A valóságban kvantummechanikai okból minden anyag hőkapacitása nullához tart az abszolút nulla közelében (befagynak a szabadsági fokok), így az integrál véges.</p>
   <p>Tökéletes, tiszta kristályban $T=0$-nál egyetlen legalacsonyabb energiájú alapállapot van: $\Omega=1$, tehát $S(0)=k\ln 1=0$. Ez a <i>termodinamika harmadik főtétele</i> (gyakorlatban üvegeknél vagy rendezetlen ötvözeteknél maradhat pici maradék entrópia). A mérésekből így minden anyag abszolút entrópiája táblázatba foglalható.</p>
-  <p class="takeaway"><b>A víz három ugrása</b>1 kg 0 °C-os jégből 100 °C-os gőzig: olvadás $+1{,}22$, melegítés $+1{,}30$, forrás $+6{,}05\;\text{kJ/K}$ — együtt $8{,}58\;\text{kJ/K}$.</p>
+  <p class="takeaway"><b>A víz három ugrása</b>1 kg 0 °C-os jégből 100 °C-os gőzig: olvadás $+1{,}22$, melegítés $+1{,}30$, forrás $+6{,}05\;\text{kJ/K}$, együtt $8{,}58\;\text{kJ/K}$.</p>
   <span class="folio">77</span>
 </section>
 
@@ -361,7 +361,7 @@ KV.lapok('schroeder',String.raw`
   <figure class="fig">${keverViz}<figcaption>A hideg víz több entrópiát nyer, mint amennyit a meleg veszít, mert alacsonyabb hőmérsékleten vette fel ugyanazt a hőt.</figcaption></figure>
   <p>Bár a keveredés gyors és visszafordíthatatlan, az entrópia <i>állapotfüggvény</i>: csak a kezdő- és végállapot számít. Kiszámolhatjuk mindkét fél $\Delta S$-jét a 76. lap képletével ($C=0{,}5\cdot4180=2090\;\text{J/K}$):</p>
   <div class="formula">$$\begin{aligned}\Delta S_{\text{meleg}} &= 2090\ln\frac{323{,}15}{353{,}15} = -185{,}5\;\text{J/K}\\ \Delta S_{\text{hideg}} &= 2090\ln\frac{323{,}15}{293{,}15} = +203{,}6\;\text{J/K}\end{aligned}$$</div>
-  <p>Összeadva: $\Delta S_{\text{össz}}=+18{,}1\;\text{J/K}\gt0$. Miért nagyobb a nyereség a veszteségnél? Mert ugyanannyi hő ($62{,}7\;\text{kJ}$) távozott a melegből, mint amennyi bement a hidegbe, de a kisebb nevező ($T$) miatt több entrópiát hozott létre!</p>
+  <p>Összeadva: $\Delta S_{\text{össz}}=+18{,}1\;\text{J/K}\gt0$. Miért nagyobb a nyereség a veszteségnél? Mert ugyanannyi hő ($62{,}7\;\text{kJ}$) távozott a melegből, mint amennyi bement a hidegbe, de a kisebb nevező ($T$) miatt több entrópiát hozott létre.</p>
   <p class="takeaway"><b>Az állapotfüggvény trükkje</b>Irreverzibilis folyamat $\Delta S$-jét mindig egy ugyanoda vezető reverzibilis úton számoljuk ki.</p>
   <span class="folio">78</span>
 </section>
@@ -370,7 +370,7 @@ KV.lapok('schroeder',String.raw`
   <p class="kicker">3.2, kidolgozott feladatok</p>
   <h2>Kalorimetria és entrópia: lépésről lépésre</h2>
   <ol class="steps">
-    <li><b>1 kg 0 °C-os jégből 100 °C-os gőz: számold ki $\Delta S$-t szakaszról szakaszra!</b><br>
+    <li><b>1 kg 0 °C-os jégből 100 °C-os gőz: számold ki $\Delta S$-t szakaszról szakaszra.</b><br>
       <i>1. szakasz (olvadás 273,15 K-en):</i> $\Delta S_1=mL_{\text{olv}}/T=334\,000/273{,}15=1222{,}8\;\text{J/K}$.<br>
       <i>2. szakasz (víz melegítése $273{,}15\to373{,}15\;\text{K}$):</i> $\Delta S_2=4180\ln(373{,}15/273{,}15)=4180\cdot0{,}31197=1304{,}0\;\text{J/K}$.<br>
       <i>3. szakasz (forrás 373,15 K-en):</i> $\Delta S_3=2\,257\,000/373{,}15=6048{,}5\;\text{J/K}$.<br>
@@ -388,22 +388,22 @@ KV.lapok('schroeder',String.raw`
   <h2>A kétállapotú paramágnes entrópiája</h2>
   <p class="dropcap">Vegyük elő újra a 38. lap kétállapotú paramágnesét: $N$ elemi mágnes (dipólus) egy külső $B$ mágneses térben. Egy felfelé álló dipólus energiája $-\mu B$, egy lefelé állóé $+\mu B$ (ahol $\mu$ a mágneses momentum). Ha $N_\uparrow$ áll felfelé, az összenergia:</p>
   <div class="formula">$$U = -\mu B\,(N_\uparrow - N_\downarrow) = \mu B\,(N - 2N_\uparrow)$$</div>
-  <figure class="fig">${paraS}<figcaption>A paramágnes entrópiája felső és alsó korlátos: az energia növelése a felén túl csökkenti a lehetőségek számát!</figcaption></figure>
-  <p>A multiplicitást már ismerjük: $\Omega=\binom{N}{N_\uparrow}$. Alkalmazzuk Stirling képletét ($\ln M!\approx M\ln M-M$) az $S=k\ln\Omega$-ra! Jelöljük $u=N_\uparrow/N$-nel a felfelé állók arányát (így $1-u=N_\downarrow/N$):</p>
+  <figure class="fig">${paraS}<figcaption>A paramágnes entrópiája felső és alsó korlátos: az energia növelése a felén túl csökkenti a lehetőségek számát.</figcaption></figure>
+  <p>A multiplicitást már ismerjük: $\Omega=\binom{N}{N_\uparrow}$. Alkalmazzuk Stirling képletét ($\ln M!\approx M\ln M-M$) az $S=k\ln\Omega$-ra. Jelöljük $u=N_\uparrow/N$-nel a felfelé állók arányát (így $1-u=N_\downarrow/N$):</p>
   <div class="formula">$$\begin{aligned}S/k &\approx N\ln N - N_\uparrow\ln N_\uparrow - (N-N_\uparrow)\ln(N-N_\uparrow)\\ &= -N\bigl[u\ln u + (1-u)\ln(1-u)\bigr]\end{aligned}$$</div>
-  <p>Nézd meg a görbét: $U=-N\mu B$-nél minden dipólus felfelé áll ($u=1$, $S=0$). $U=0$-nál fele-fele az arány ($u=\tfrac12$, $S=Nk\ln 2$ maximum). $U=+N\mu B$-nél minden lefelé áll ($u=0$, megint $S=0$)!</p>
+  <p>Nézd meg a görbét: $U=-N\mu B$-nél minden dipólus felfelé áll ($u=1$, $S=0$). $U=0$-nál fele-fele az arány ($u=\tfrac12$, $S=Nk\ln 2$ maximum). $U=+N\mu B$-nél minden lefelé áll ($u=0$, megint $S=0$).</p>
   <span class="folio">80</span>
 </section>
 
 <section class="pg chap" data-name="3.3 · Hőmérséklet, mágnesezettség és Curie-törvény">
   <p class="kicker">3.3, Curie-törvény</p>
   <h2>Mágnesezettség és Curie-törvény</h2>
-  <p class="dropcap">Most alkalmazzuk a hőmérséklet definícióját ($\frac{1}{T}=\frac{\partial S}{\partial U}$) a paramágnes előző lapon levezetett entrópiájára! A láncszabály szerint $\frac{\partial S}{\partial U}=\frac{\partial S}{\partial N_\uparrow}\cdot\frac{\partial N_\uparrow}{\partial U}$, ahol $U=\mu B(N-2N_\uparrow)$-ből $\frac{\partial N_\uparrow}{\partial U}=-\frac{1}{2\mu B}$:</p>
+  <p class="dropcap">Most alkalmazzuk a hőmérséklet definícióját ($\frac{1}{T}=\frac{\partial S}{\partial U}$) a paramágnes előző lapon levezetett entrópiájára. A láncszabály szerint $\frac{\partial S}{\partial U}=\frac{\partial S}{\partial N_\uparrow}\cdot\frac{\partial N_\uparrow}{\partial U}$, ahol $U=\mu B(N-2N_\uparrow)$-ből $\frac{\partial N_\uparrow}{\partial U}=-\frac{1}{2\mu B}$:</p>
   <div class="formula">$$\frac{1}{T}=\frac{k}{2\mu B}\ln\frac{N_\uparrow}{N-N_\uparrow} \quad\Longrightarrow\quad \frac{N_\uparrow}{N_\downarrow}=e^{2\mu B/(kT)}$$</div>
   <figure class="fig">${curie}<figcaption>A mágnesezettség pontos görbéje (vörös) és a kis mezőre érvényes egyenes Curie-törvény (arany szaggatott).</figcaption></figure>
   <p>Ebből egy kis algebrával megkapjuk a fel- és le-dipólusok különbségét, vagyis az energiát ($U$) és a teljes mágnesezettséget ($M=\mu(N_\uparrow-N_\downarrow)=-U/B$):</p>
   <div class="formula">$$U(T) = -N\mu B\tanh\frac{\mu B}{kT},\qquad M(T) = N\mu\tanh\frac{\mu B}{kT}$$</div>
-  <p>Magas hőmérsékleten vagy gyenge mezőben ($\mu B\ll kT$) $\tanh x\approx x$, ezért $M\approx \frac{N\mu^2 B}{kT}$ — ez a kísérletből 1895 óta ismert <i>Curie-törvény</i>: a mágnesezettség $B$-vel egyenesen, $T$-vel fordítottan arányos. Hidegben vagy erős mezőben $\tanh x\to 1$, a kristály telítődik.</p>
+  <p>Magas hőmérsékleten vagy gyenge mezőben ($\mu B\ll kT$) $\tanh x\approx x$, ezért $M\approx \frac{N\mu^2 B}{kT}$. Ez a kísérletből 1895 óta ismert <i>Curie-törvény</i>: a mágnesezettség $B$-vel egyenesen, $T$-vel fordítottan arányos. Hidegben vagy erős mezőben $\tanh x\to 1$, a kristály telítődik.</p>
   <span class="folio">81</span>
 </section>
 
@@ -413,19 +413,19 @@ KV.lapok('schroeder',String.raw`
   <p class="dropcap">Ideális gáznál a hőkapacitás állandó volt ($\tfrac32 Nk$). Mi történik egy paramágnesnél? Deriváljuk $U(T)=-N\mu B\tanh(\mu B/kT)$-t $T$ szerint (mivel $\frac{d}{dx}\tanh x=\frac{1}{\cosh^2 x}$ és $\frac{d}{dT}(\frac{\mu B}{kT})=-\frac{\mu B}{kT^2}$):</p>
   <div class="formula">$$C_B = \left(\frac{\partial U}{\partial T}\right)_B = N k\,\frac{(\mu B/kT)^2}{\cosh^2(\mu B/kT)}$$</div>
   <figure class="fig">${schottky}<figcaption>A Schottky-púp. A maximuma kT = 0,833 μB-nél van, értéke 0,439 Nk; mindkét végén nullához simul.</figcaption></figure>
-  <p>Miért nulla a hőkapacitás <b>nagyon hidegben</b>? Mert az átfordításhoz $2\mu B$ energiakvantum kell, a hideg környezetben viszont szinte egyetlen ütközésnek sincs ekkora energiája — a szabadsági fok befagyott (akárcsak a nitrogén rezgése az 1. fejezetben).</p>
-  <p>És miért esik vissza nullára <b>nagyon melegen</b> is? Mert a paramágnes energiájának felső korlátja van ($U\to 0$, amikor már fele-fele az arány): hiába emeled tovább $T$-t, a dipólusok nem tudnak több energiát elnyelni! A kettő között alakul ki a jellegzetes <i>Schottky-púp</i>.</p>
+  <p>Miért nulla a hőkapacitás <b>nagyon hidegben</b>? Mert az átfordításhoz $2\mu B$ energiakvantum kell, a hideg környezetben viszont szinte egyetlen ütközésnek sincs ekkora energiája, a szabadsági fok befagyott (akárcsak a nitrogén rezgése az 1. fejezetben).</p>
+  <p>És miért esik vissza nullára <b>nagyon melegen</b> is? Mert a paramágnes energiájának felső korlátja van ($U\to 0$, amikor már fele-fele az arány): hiába emeled tovább $T$-t, a dipólusok nem tudnak több energiát elnyelni. A kettő között alakul ki a jellegzetes <i>Schottky-púp</i>.</p>
   <p class="takeaway"><b>Minden kétállapotú rendszer jele</b>Ha egy kísérleti hőkapacitás-görbén ilyen púp jelenik meg, egy véges energiaközű kétállapotú átmenetet látsz.</p>
   <span class="folio">82</span>
 </section>
 
 <section class="pg chap" data-name="3.3 · Negatív abszolút hőmérséklet">
   <p class="kicker">3.3, negatív hőmérséklet</p>
-  <h2>Negatív abszolút hőmérséklet!</h2>
-  <p class="dropcap">Nézz vissza a 80. lap $S(U)$ görbéjének jobb oldalára ($U\gt0$, vagyis több dipólus áll a mezővel szemben, mint vele egyezően). Itt ha energiát adsz a rendszernek, az entrópia <i>csökken</i>: $\partial S/\partial U\lt0$!</p>
-  <figure class="fig">${negT}<figcaption>Az 1/T görbe simán áthalad nullán (T = ±∞). A negatív hőmérséklet nem hidegebb az abszolút nullánál, hanem melegebb a végtelennél!</figcaption></figure>
-  <p>A hőmérséklet definíciója ($\frac{1}{T}=\frac{\partial S}{\partial U}$) szerint itt <b>$T\lt0$</b>! Hogyan lehetséges ez? Két feltétel kell: a rendszer energiájának legyen <i>felső korlátja</i> (gáznál nincs, mert a sebesség akármekkora lehet, ott nincs negatív $T$), és a spinrendszer legyen átmenetileg elszigetelve a rács rezgéseitől.</p>
-  <p>És merre folyik a hő, ha egy negatív $T$-jű spinrendszert összeérintesz egy pozitív $T$-jű testtel? Mindig a kisebb $1/T$-től a nagyobb $1/T$ felé (71. lap)! Mivel minden negatív szám kisebb minden pozitívnál, a hő mindig a <b>$T\lt0$</b> rendszerből áramlik a <b>$T\gt0$</b> rendszerbe. A valódi hideg–meleg sorrend tehát: $+0\;\text{K} \to +300\;\text{K} \to +\infty \equiv -\infty \to -300\;\text{K} \to -0\;\text{K}$!</p>
+  <h2>Negatív abszolút hőmérséklet</h2>
+  <p class="dropcap">Nézz vissza a 80. lap $S(U)$ görbéjének jobb oldalára ($U\gt0$, vagyis több dipólus áll a mezővel szemben, mint vele egyezően). Itt ha energiát adsz a rendszernek, az entrópia <i>csökken</i>: $\partial S/\partial U\lt0$.</p>
+  <figure class="fig">${negT}<figcaption>Az 1/T görbe simán áthalad nullán (T = ±∞). A negatív hőmérséklet nem hidegebb az abszolút nullánál, hanem melegebb a végtelennél.</figcaption></figure>
+  <p>A hőmérséklet definíciója ($\frac{1}{T}=\frac{\partial S}{\partial U}$) szerint itt <b>$T\lt0$</b>. Hogyan lehetséges ez? Két feltétel kell: a rendszer energiájának legyen <i>felső korlátja</i> (gáznál nincs, mert a sebesség akármekkora lehet, ott nincs negatív $T$), és a spinrendszer legyen átmenetileg elszigetelve a rács rezgéseitől.</p>
+  <p>És merre folyik a hő, ha egy negatív $T$-jű spinrendszert összeérintesz egy pozitív $T$-jű testtel? Mindig a kisebb $1/T$-től a nagyobb $1/T$ felé (71. lap). Mivel minden negatív szám kisebb minden pozitívnál, a hő mindig a <b>$T\lt0$</b> rendszerből áramlik a <b>$T\gt0$</b> rendszerbe. A valódi hideg–meleg sorrend tehát: $+0\;\text{K} \to +300\;\text{K} \to +\infty \equiv -\infty \to -300\;\text{K} \to -0\;\text{K}$.</p>
   <p class="takeaway"><b>Az 1/T a természetes skála</b>A mínusz jel csak a $1/T$ reciprok miatt tűnik ugrásnak: valójában $1/T$ teljesen simán megy át nullán.</p>
   <span class="folio">83</span>
 </section>
@@ -433,7 +433,7 @@ KV.lapok('schroeder',String.raw`
 <section class="pg chap" data-name="3.3 · Mágneses hűtés">
   <p class="kicker">3.3, adiabatikus demagnetizálás</p>
   <h2>Hűtés mágneses térrel</h2>
-  <p class="dropcap">Hogyan jutnak el a laboratóriumokban a folyékony hélium ~1–2 K-es hőmérséklete alá, millikelvinekig? A paramágnes entrópiájával! Nézd meg a 80–81. lap képleteit: az $S$ kizárólag a $\mu B/(kT)$ aránytól függ.</p>
+  <p class="dropcap">Hogyan jutnak el a laboratóriumokban a folyékony hélium ~1–2 K-es hőmérséklete alá, millikelvinekig? A paramágnes entrópiájával. Nézd meg a 80–81. lap képleteit: az $S$ kizárólag a $\mu B/(kT)$ aránytól függ.</p>
   <figure class="fig">${magHut}<figcaption>Előbb erős mezőben (B₁) lehűtik a sót, ezzel rendezik a spineket; majd elszigetelve lassan leveszik a mezőt (B₂): S állandó, így T is arányosan leesik.</figcaption></figure>
   <p>A <i>mágneses hűtés</i> (adiabatikus demagnetizálás) két lépése:<br>
   <b>1. Izotermikus mágnesezés:</b> a paramágneses sót $T_1$ hőmérsékleten (pl. $2\;\text{K}$-en) erős $B_1$ mezőbe teszik. A dipólusok beállnak, az entrópia lecsökken, a felszabaduló hőt elviszi a héliumfürdő.<br>
@@ -447,9 +447,9 @@ KV.lapok('schroeder',String.raw`
   <p class="kicker">3.3, kidolgozott feladatok</p>
   <h2>Paramágnes és hűtés: lépésről lépésre</h2>
   <ol class="steps">
-    <li><b>Egy paramágnesnél $x=\mu B/(kT)=0{,}5$, majd $2{,}0$. Számold ki a fel-dipólusok arányát, a mágnesezettséget és a hőkapacitást!</b><br>
+    <li><b>Egy paramágnesnél $x=\mu B/(kT)=0{,}5$, majd $2{,}0$. Számold ki a fel-dipólusok arányát, a mágnesezettséget és a hőkapacitást.</b><br>
       <i>1. eset ($x=0{,}5$):</i> $M/M_{\max}=\tanh(0{,}5)=0{,}462$. A fel-arány $u=\frac{1+0{,}462}{2}=73{,}1\%$. A hőkapacitás $C/(Nk)=(0{,}5/\cosh 0{,}5)^2=(0{,}5/1{,}128)^2=0{,}197$.<br>
-      <i>2. eset ($x=2{,}0$):</i> $M/M_{\max}=\tanh(2{,}0)=0{,}964$ (szinte telített!), $u=98{,}2\%$. A hőkapacitás $(2{,}0/\cosh 2{,}0)^2=(2{,}0/3{,}762)^2=0{,}283$ — már túljutott a $0{,}439$-es csúcson, elkezdett befagyni!</li>
+      <i>2. eset ($x=2{,}0$):</i> $M/M_{\max}=\tanh(2{,}0)=0{,}964$ (szinte telített), $u=98{,}2\%$. A hőkapacitás $(2{,}0/\cosh 2{,}0)^2=(2{,}0/3{,}762)^2=0{,}283$; már túljutott a $0{,}439$-es csúcson, elkezdett befagyni.</li>
     <li><b>Adiabatikus demagnetizálás: egy só $T_1=2{,}0\;\text{K}$-en, $B_1=4{,}0\;\text{T}$ mezőben van, majd elszigetelve $B_2=0{,}10\;\text{T}$-re csökkentjük a mezőt.</b><br>
       <i>1. lépés (feltétel):</i> lassú, hőszigetelt folyamatban $S$ állandó, tehát $B/T$ is állandó.<br>
       <i>2. lépés (számolás):</i> $T_2=T_1\cdot\frac{B_2}{B_1}=2{,}0\cdot\frac{0{,}10}{4{,}0}=0{,}050\;\text{K}=50\;\text{mK}$ (feltéve, hogy a belső dipólusmező jóval kisebb $0{,}10\;\text{T}$-nél).</li>
@@ -463,10 +463,10 @@ KV.lapok('schroeder',String.raw`
   <h2>A nyomás mint entrópia-derivált</h2>
   <p class="dropcap">Most oldjuk fel a második falat: a válaszfal szabadon elmozdulhat két tartály között, miközben hő is átmehet rajta ($U_A+U_B$ és $V_A+V_B$ állandó). Az összentrópia maximumánál mindkét változó szerinti derivált nulla: $\partial S_A/\partial U_A=\partial S_B/\partial U_B$ (vagyis $T_A=T_B$) <i>és</i>:</p>
   <div class="formula">$$\left(\frac{\partial S_A}{\partial V_A}\right)_{U,N}=\left(\frac{\partial S_B}{\partial V_B}\right)_{U,N} \quad\Longrightarrow\quad P \equiv T\left(\frac{\partial S}{\partial V}\right)_{U,N}$$</div>
-  <p>Miért szorozzuk meg $T$-vel? Egyrészt egyensúlyban $T_A=T_B$, így az egyenlőség megmarad; másrészt ellenőrizd az egységet: $\text{K}\cdot(\text{J/K})/\text{m}^3=\text{J/m}^3=\text{N/m}^2=\text{Pa}$ — pontosan a nyomás egysége!</p>
-  <p><b>Próba ideális gázon!</b> Az 57. lap Sackur–Tetrode-egyenletében a térfogat egyetlen tagban áll: $S=Nk\ln V+\text{állandó}(U,N)$. Deriváljuk $V$ szerint, és szorozzuk meg $T$-vel:</p>
+  <p>Miért szorozzuk meg $T$-vel? Egyrészt egyensúlyban $T_A=T_B$, így az egyenlőség megmarad; másrészt ellenőrizd az egységet: $\text{K}\cdot(\text{J/K})/\text{m}^3=\text{J/m}^3=\text{N/m}^2=\text{Pa}$, pontosan a nyomás egysége.</p>
+  <p><b>Próba ideális gázon.</b> Az 57. lap Sackur–Tetrode-egyenletében a térfogat egyetlen tagban áll: $S=Nk\ln V+\text{állandó}(U,N)$. Deriváljuk $V$ szerint, és szorozzuk meg $T$-vel:</p>
   <div class="formula">$$P = T\left(\frac{\partial S}{\partial V}\right)_{U,N} = T\,\frac{Nk}{V} \quad\Longrightarrow\quad P V = N k T$$</div>
-  <p>Az ideális gáz állapotegyenlete egyetlen sor deriválással kijött a mikroállapotok számából! A nyomás azért tolja a dugattyút, mert a tágulás több helycellát (nagyobb entrópiát) nyit meg a gáznak.</p>
+  <p>Az ideális gáz állapotegyenlete egyetlen sor deriválással kijött a mikroállapotok számából. A nyomás azért tolja a dugattyút, mert a tágulás több helycellát (nagyobb entrópiát) nyit meg a gáznak.</p>
   <span class="folio">86</span>
 </section>
 
@@ -475,9 +475,9 @@ KV.lapok('schroeder',String.raw`
   <h2>A termodinamikai azonosság levezetése</h2>
   <p class="dropcap">Most már ismerjük az $S(U,V)$ függvény mindkét parciális deriváltját rögzített $N$ mellett: $(\partial S/\partial U)_V=1/T$ és $(\partial S/\partial V)_U=P/T$. Írjuk fel az entrópia teljes megváltozását, ha $U$ és $V$ egyszerre változik kicsit ($dU$ és $dV$):</p>
   <div class="formula">$$dS = \left(\frac{\partial S}{\partial U}\right)_V dU + \left(\frac{\partial S}{\partial V}\right)_U dV = \frac{1}{T}\,dU + \frac{P}{T}\,dV$$</div>
-  <p>Szorozzuk meg mindkét oldalt $T$-vel, és rendezzük át $dU$-ra! Így kapjuk a termodinamika egyik legtöbbet használt egyenletét, a <i>termodinamikai azonosságot</i>:</p>
+  <p>Szorozzuk meg mindkét oldalt $T$-vel, és rendezzük át $dU$-ra. Így kapjuk a termodinamika egyik legtöbbet használt egyenletét, a <i>termodinamikai azonosságot</i>:</p>
   <div class="formula">$$dU = T\,dS - P\,dV$$</div>
-  <p><b>Rendkívül fontos finomság:</b> ez az egyenlet tiszta matematikai következménye annak, hogy $S$ az $(U,V)$ állapot függvénye. Ezért <b>bármely</b> két egymáshoz közeli egyensúlyi állapot között igaz — teljesen mindegy, hogyan jutottál el az egyikből a másikba (akár súrlódással vagy szabad tágulással is)!</p>
+  <p><b>Fontos megjegyzés:</b> ez az egyenlet pusztán abból következik, hogy $S$ az $(U,V)$ állapot függvénye. Ezért <b>bármely</b> két egymáshoz közeli egyensúlyi állapot között igaz, függetlenül attól, hogyan jutottál el az egyikből a másikba (akár súrlódással vagy szabad tágulással is).</p>
   <p class="takeaway"><b>Azonnal visszaad mindent</b>Ha $dV=0$: $dU=T\,dS\Rightarrow \frac{1}{T}=(\frac{\partial S}{\partial U})_V$. Ha $dU=0$: $0=T\,dS-P\,dV\Rightarrow \frac{P}{T}=(\frac{\partial S}{\partial V})_U$.</p>
   <span class="folio">87</span>
 </section>
@@ -485,10 +485,10 @@ KV.lapok('schroeder',String.raw`
 <section class="pg chap" data-name="3.4 · Mikor Q = T dS, és mikor nem?">
   <p class="kicker">3.4, reverzibilis vs. irreverzibilis</p>
   <h2>Mikor igaz $Q = T\,dS$, és mikor nem?</h2>
-  <p class="dropcap">Vesd össze az első főtételt ($dU=Q+W$) az előző lap termodinamikai azonosságával ($dU=T\,dS-P\,dV$). Kísértésbe eshetsz, hogy mindig $Q=T\,dS$-t és $W=-P\,dV$-t írj — de ez csapda!</p>
-  <figure class="fig">${utAzon}<figcaption>A két végállapot azonos, ezért ΔU és ΔS mindkét úton megegyezik — de a Q és a W teljesen más!</figcaption></figure>
+  <p class="dropcap">Vesd össze az első főtételt ($dU=Q+W$) az előző lap termodinamikai azonosságával ($dU=T\,dS-P\,dV$). Kísértésbe eshetsz, hogy mindig $Q=T\,dS$-t és $W=-P\,dV$-t írj, ez azonban félrevezető.</p>
+  <figure class="fig">${utAzon}<figcaption>A két végállapot azonos, ezért ΔU és ΔS mindkét úton megegyezik, de a Q és a W más.</figcaption></figure>
   <p><b>Kvázisztatikus, súrlódásmentes folyamatban</b> (nincs más munka, csak dugattyú) valóban $W=-P\,dV$. Ha ezt behelyettesíted az első főtételbe és összeveted a $dU=T\,dS-P\,dV$ azonossággal, akkor valóban kijön: <b>$Q = T\,dS$</b>.</p>
-  <p><b>De nézd meg a szabad tágulást vákuumba</b> ($V_1\to V_2$, állandó $T$, ideális gáz)! Itt $Q=0$ és $W=0$, tehát $dU=0$. Mégis $T\,dS = +P\,dV \gt 0$ (mert az entrópia nő!), tehát $Q=0 \lt T\,dS$ és $W=0 \gt -P\,dV$. A $dU=T\,dS-P\,dV$ egyenlet ennek ellenére pontosan teljesül ($0 = P\,dV - P\,dV$)!</p>
+  <p><b>Nézd meg ezzel szemben a vákuumba történő szabad tágulást</b> ($V_1\to V_2$, állandó $T$, ideális gáz). Itt $Q=0$ és $W=0$, tehát $dU=0$. Mégis $T\,dS = +P\,dV \gt 0$ (mert az entrópia nő), tehát $Q=0 \lt T\,dS$ és $W=0 \gt -P\,dV$. A $dU=T\,dS-P\,dV$ egyenlet ennek ellenére pontosan teljesül ($0 = P\,dV - P\,dV$).</p>
   <p class="takeaway"><b>A szabály röviden</b>$dU=T\,dS-P\,dV$ mindig igaz két közeli egyensúly között; $Q=T\,dS$ csak reverzibilis, súrlódásmentes folyamatban.</p>
   <span class="folio">88</span>
 </section>
@@ -498,9 +498,9 @@ KV.lapok('schroeder',String.raw`
   <h2>Hőkapacitás állandó nyomáson és a gumiszalag</h2>
   <p class="dropcap">A termodinamikai azonosságból ($dU=T\,dS-P\,dV$) két sor alatt megkapjuk az állandó nyomású hőkapacitást is. Osszuk el $dT$-vel rögzített $P$ mellett:</p>
   <div class="formula">$$C_P = \left(\frac{\partial U}{\partial T}\right)_P + P\left(\frac{\partial V}{\partial T}\right)_P = T\left(\frac{\partial S}{\partial T}\right)_P$$</div>
-  <p>Ezért állandó nyomású mérésnél is ugyanúgy működik a kalorimetria: $\Delta S=\int (C_P/T)\,dT$ — ezt használtuk már a víz fűtésénél a 76–78. lapon is! Ideális gáznál $C_P=C_V+nR$, így állandó nyomáson $T_1\to T_2$ melegítéskor $nR\ln(T_2/T_1)$-nel nagyobb az entrópianövekedés, mint rögzített térfogaton — pontosan a közbeni tágulás miatt.</p>
-  <p><b>Meglepő rokon: a gumiszalag.</b> Egy 1D-s gumiszalagban a $-P\,dV$ helyére $+F\,dL$ lép ($dU=T\,dS+F\,dL$), ahol $F$ a húzóerő, $L$ a hossz. Mivel a gumiláncok összegabalyodva több mikroállapotot (nagyobb entrópiát) adnak, mint kifeszítve, a húzóerő főként <i>entrópia-erő</i>: $F=-T(\partial S/\partial L)_U\propto T$. Ezért van az, hogy egy megfeszített gumiszalag melegítésre <b>összehúzódik</b> (ellentétben a fémekkel!), hirtelen megnyújtva pedig érezhetően felmelegszik.</p>
-  <p class="takeaway"><b>Próbáld ki otthon!</b>Húzz ki gyorsan egy vastag befőttesgumit és érintsd az ajkadhoz: meleg lesz; engedd vissza: hűvös.</p>
+  <p>Ezért állandó nyomású mérésnél is ugyanúgy működik a kalorimetria: $\Delta S=\int (C_P/T)\,dT$, ahogy a víz melegítésénél a 76–78. lapon is tettük. Ideális gáznál $C_P=C_V+nR$, így állandó nyomáson $T_1\to T_2$ melegítéskor $nR\ln(T_2/T_1)$-nel nagyobb az entrópianövekedés, mint rögzített térfogaton, a közbeni tágulás miatt.</p>
+  <p><b>Meglepő rokon: a gumiszalag.</b> Egy 1D-s gumiszalagban a $-P\,dV$ helyére $+F\,dL$ lép ($dU=T\,dS+F\,dL$), ahol $F$ a húzóerő, $L$ a hossz. Mivel a gumiláncok összegabalyodva több mikroállapotot (nagyobb entrópiát) adnak, mint kifeszítve, a húzóerő főként <i>entrópia-erő</i>: $F=-T(\partial S/\partial L)_U\propto T$. Ezért van az, hogy egy megfeszített gumiszalag melegítésre <b>összehúzódik</b> (ellentétben a fémekkel), hirtelen megnyújtva pedig érezhetően felmelegszik.</p>
+  <p class="takeaway"><b>Próbáld ki otthon</b>Húzz ki gyorsan egy vastag befőttesgumit és érintsd az ajkadhoz: meleg lesz; engedd vissza: hűvös.</p>
   <span class="folio">89</span>
 </section>
 
@@ -508,14 +508,14 @@ KV.lapok('schroeder',String.raw`
   <p class="kicker">3.4, kidolgozott feladatok</p>
   <h2>Nyomás és azonosság: lépésről lépésre</h2>
   <ol class="steps">
-    <li><b>1 mol ideális gáz 20 °C-on (293,15 K) lassan, izotermikusan háromszoros térfogatra tágul. Ellenőrizd $Q=T\Delta S$-t!</b><br>
+    <li><b>1 mol ideális gáz 20 °C-on (293,15 K) lassan, izotermikusan háromszoros térfogatra tágul. Ellenőrizd $Q=T\Delta S$-t.</b><br>
       <i>1. lépés (hő az 1. fejezetből):</i> állandó $T$-n $\Delta U=0$, így $Q=-W=RT\ln(V_2/V_1)=8{,}314\cdot293{,}15\cdot\ln 3=2677{,}7\;\text{J}$.<br>
       <i>2. lépés (entrópia a 2. fejezetből):</i> $\Delta S=R\ln 3=8{,}314\cdot1{,}0986=9{,}13\;\text{J/K}$.<br>
-      <i>3. lépés (összevetés):</i> $Q/T=2677{,}7/293{,}15=9{,}13\;\text{J/K}=\Delta S$ — a reverzibilis úton hajszálpontosan egyezik!</li>
+      <i>3. lépés (összevetés):</i> $Q/T=2677{,}7/293{,}15=9{,}13\;\text{J/K}=\Delta S$; a reverzibilis úton pontosan egyezik.</li>
     <li><b>1 mol levegő ($f=5$) melegítése $300\;\text{K}$-ről $600\;\text{K}$-re állandó $V$-n és állandó $P$-n.</b><br>
       <i>1. lépés (hőkapacitások):</i> $C_V=\tfrac52 R=20{,}79\;\text{J/K}$, $C_P=\tfrac72 R=29{,}10\;\text{J/K}$.<br>
       <i>2. lépés (állandó $V$):</i> $\Delta S_V=C_V\ln(600/300)=20{,}79\cdot\ln 2=14{,}41\;\text{J/K}$.<br>
-      <i>3. lépés (állandó $P$):</i> $\Delta S_P=C_P\ln 2=29{,}10\cdot0{,}6931=20{,}17\;\text{J/K}$. A különbség $20{,}17-14{,}41=5{,}76\;\text{J/K}=R\ln 2$, mert állandó nyomáson a térfogat megduplázódott!</li>
+      <i>3. lépés (állandó $P$):</i> $\Delta S_P=C_P\ln 2=29{,}10\cdot0{,}6931=20{,}17\;\text{J/K}$. A különbség $20{,}17-14{,}41=5{,}76\;\text{J/K}=R\ln 2$, mert állandó nyomáson a térfogat megduplázódott.</li>
   </ol>
   <p class="takeaway"><b>A kettős ellenőrzés szépsége</b>Az állandó $P$ út felbontható egy állandó $V$ melegítésre ($14{,}41$) meg egy $2\times$ izotermikus tágulásra ($5{,}76$).</p>
   <span class="folio">90</span>
@@ -527,9 +527,9 @@ KV.lapok('schroeder',String.raw`
   <p class="dropcap">Most nyissuk ki az utolsó korlátot is: két rendszer energiát és <b>részecskéket</b> is cserélhet egymással ($U_A+U_B$ és $N_A+N_B$ állandó, $V$-k rögzítve). A szokásos maximumfeltételből ($T_A=T_B$ mellett) következik:</p>
   <div class="formula">$$\left(\frac{\partial S_A}{\partial N_A}\right)_{U,V}=\left(\frac{\partial S_B}{\partial N_B}\right)_{U,V} \quad\Longrightarrow\quad \mu \equiv -T\left(\frac{\partial S}{\partial N}\right)_{U,V}$$</div>
   <p>Ezt a $\mu$ mennyiséget hívjuk <i>kémiai potenciálnak</i>. Miért tettünk elé <b>mínuszjelet</b> (és miért szoroztuk meg $T$-vel)? Két okból.</p>
-  <p>Először az irány miatt: ha két rendszer nincs egyensúlyban, a részecskék oda áramlanak, ahol egy új részecske <i>több</i> entrópiát hoz (ahol $\partial S/\partial N$ nagyobb). A mínuszjel miatt pontosan ott <i>kisebb</i> $\mu$! Így a részecskék mindig a <b>nagyobb $\mu$ felől a kisebb $\mu$ felé</b> áramlanak — akárcsak a hő a nagyobb $T$-ből a kisebbe, vagy a gáz a nagyobb $P$-ből a kisebbe.</p>
-  <p>Másodszor az egység miatt: $T\cdot(\text{J/K})/\text{db}=\text{J}$ — a kémiai potenciál energiát mér (részecskénként joule-ban vagy eV-ban; a kémiában mólra, kJ/mol-ban adják meg).</p>
-  <p class="takeaway"><b>Egyensúlyi szabály</b>Diffúziós egyensúlyban $\mu_A=\mu_B$. Vigyázz: gázoknál $\mu$ rendszerint negatív, a „nagyobb” ekkor a kevésbé negatívat jelenti (pl. $-0{,}26\;\text{eV}\gt-0{,}32\;\text{eV}$)!</p>
+  <p>Először az irány miatt: ha két rendszer nincs egyensúlyban, a részecskék oda áramlanak, ahol egy új részecske <i>több</i> entrópiát hoz (ahol $\partial S/\partial N$ nagyobb). A mínuszjel miatt pontosan ott <i>kisebb</i> $\mu$. Így a részecskék mindig a <b>nagyobb $\mu$ felől a kisebb $\mu$ felé</b> áramlanak, akárcsak a hő a nagyobb $T$-ből a kisebbe, vagy a gáz a nagyobb $P$-ből a kisebbe.</p>
+  <p>Másodszor az egység miatt: $T\cdot(\text{J/K})/\text{db}=\text{J}$, tehát a kémiai potenciál energiát mér (részecskénként joule-ban vagy eV-ban; a kémiában mólra, kJ/mol-ban adják meg).</p>
+  <p class="takeaway"><b>Egyensúlyi szabály</b>Diffúziós egyensúlyban $\mu_A=\mu_B$. Vigyázz: gázoknál $\mu$ rendszerint negatív, a „nagyobb” ekkor a kevésbé negatívat jelenti (pl. $-0{,}26\;\text{eV}\gt-0{,}32\;\text{eV}$).</p>
   <span class="folio">91</span>
 </section>
 
@@ -539,7 +539,7 @@ KV.lapok('schroeder',String.raw`
   <p class="dropcap">Ha egyszerre változhat $U$, $V$ és $N$, írjuk fel az entrópia teljes megváltozását mindhárom változóban: $dS=\frac{1}{T}dU+\frac{P}{T}dV-\frac{\mu}{T}dN$. Átrendezve $dU$-ra kapjuk az <i>általános termodinamikai azonosságot</i>:</p>
   <div class="formula">$$dU = T\,dS - P\,dV + \mu\,dN \quad\Longrightarrow\quad \mu = \left(\frac{\partial U}{\partial N}\right)_{S,V}$$</div>
   <figure class="fig">${muEinst}<figcaption>A 40. lap 3 oszcillátorához teszünk egy negyediket: hogy a multiplicitás maradjon Ω = 10, egy energiaadagot el kell venni, tehát μ = −ε.</figcaption></figure>
-  <p>Nézd meg a jobb oldali képletet: $\mu$ pontosan annyi energia, amennyivel a rendszer energiája változik, ha beteszel 1 új részecskét úgy, hogy a térfogat és az <b>entrópia</b> változatlan maradjon!</p>
+  <p>Nézd meg a jobb oldali képletet: $\mu$ pontosan annyi energia, amennyivel a rendszer energiája változik, ha beteszel 1 új részecskét úgy, hogy a térfogat és az <b>entrópia</b> változatlan maradjon.</p>
   <p>Ez azonnal megmagyarázza, miért <b>negatív</b> szinte mindig $\mu$ egy gáznál vagy oszcillátornál. Ha beteszel egy új részecskét, több mikroállapot nyílik meg, nőne az entrópia. Hogy $S$ mégis állandó maradjon, <i>el kell venned</i> energiát a rendszerből ($\Delta U\lt0$), ahogy a fenti ábrán is $3\to 2$ adagra csökkentettük $q$-t.</p>
   <p>Ha több különböző anyag van jelen, mindegyiknek saját kémiai potenciálja van: $dU=T\,dS-P\,dV+\sum_i\mu_i\,dN_i$.</p>
   <span class="folio">92</span>
@@ -548,22 +548,22 @@ KV.lapok('schroeder',String.raw`
 <section class="pg chap" data-name="3.5 · Az ideális gáz kémiai potenciálja">
   <p class="kicker">3.5, levezetés</p>
   <h2>Az ideális gáz kémiai potenciálja</h2>
-  <p class="dropcap">Számoljuk ki $\mu$-t egyatomos ideális gázra az 57. lap Sackur–Tetrode-egyenletéből! Írjuk át úgy, hogy látszódjon, hol áll $N$: $S=Nk\bigl[\ln V+\tfrac32\ln(4\pi m U/(3h^2))-\tfrac52\ln N+\tfrac52\bigr]$. Deriváljuk $N$ szerint rögzített $U, V$ mellett (szorzatderiválás: a második tagból $-Nk\cdot\frac52\frac1N=-\frac52 k$ jön, amely pontosan kiejti a $+\frac52 k$-t!):</p>
+  <p class="dropcap">Számoljuk ki $\mu$-t egyatomos ideális gázra az 57. lap Sackur–Tetrode-egyenletéből. Írjuk át úgy, hogy látszódjon, hol áll $N$: $S=Nk\bigl[\ln V+\tfrac32\ln(4\pi m U/(3h^2))-\tfrac52\ln N+\tfrac52\bigr]$. Deriváljuk $N$ szerint rögzített $U, V$ mellett (szorzatderiválás: a második tagból $-Nk\cdot\frac52\frac1N=-\frac52 k$ jön, amely pontosan kiejti a $+\frac52 k$-t):</p>
   <div class="formula">$$\begin{aligned}\mu &= -T\left(\frac{\partial S}{\partial N}\right)_{U,V} = -kT\ln\left[\frac{V}{N}\left(\frac{4\pi m U}{3 N h^2}\right)^{3/2}\right]\\ &= -kT\ln\left[\frac{V}{N}\left(\frac{2\pi m k T}{h^2}\right)^{3/2}\right] = -kT\ln\frac{V/N}{v_Q}\end{aligned}$$</div>
   <figure class="fig">${muGaz}<figcaption>Hélium és argon kémiai potenciálja 20 °C-on. Tízszeres nyomásnövelés +0,058 eV-vel emeli μ-t (kevésbé negatív lesz).</figcaption></figure>
-  <p>Az utolsó sorban beírtuk $U=\tfrac32 NkT$-t, és $v_Q=\bigl(\frac{h^2}{2\pi m k T}\bigr)^{3/2}$ a részecske <i>kvantumtérfogata</i>. Szobahőn és 1 bar-on $V/N=4{,}05\times10^{-26}\;\text{m}^3$, míg héliumra $v_Q=1{,}32\times10^{-31}\;\text{m}^3$ (háromszázezerszer kisebb!). A logaritmus $12{,}63$, így $\mu=-0{,}319\;\text{eV}$ ($-30{,}8\;\text{kJ/mol}$). Ha növeled a sűrűséget ($N/V$), $V/N$ csökken, $\mu$ nő — a sűrűbb gáz szívesebben ad le részecskéket.</p>
+  <p>Az utolsó sorban beírtuk $U=\tfrac32 NkT$-t, és $v_Q=\bigl(\frac{h^2}{2\pi m k T}\bigr)^{3/2}$ a részecske <i>kvantumtérfogata</i>. Szobahőn és 1 bar-on $V/N=4{,}05\times10^{-26}\;\text{m}^3$, míg héliumra $v_Q=1{,}32\times10^{-31}\;\text{m}^3$ (háromszázezerszer kisebb). A logaritmus $12{,}63$, így $\mu=-0{,}319\;\text{eV}$ ($-30{,}8\;\text{kJ/mol}$). Ha növeled a sűrűséget ($N/V$), $V/N$ csökken, $\mu$ nő; a sűrűbb gáz szívesebben ad le részecskéket.</p>
   <span class="folio">93</span>
 </section>
 
 <section class="pg chap" data-name="3.5 · Barometrikus formula a kémiai potenciálból">
   <p class="kicker">3.5, alkalmazás</p>
   <h2>A légkör ritkulása: barometrikus formula</h2>
-  <p class="dropcap">Mi van, ha a részecskéknek külső helyzeti energiájuk is van — például egy izotermikus légkör molekuláinak $mgz$ gravitációs energiája $z$ magasságban? A 92. lap $\mu=(\partial U/\partial N)_{S,V}$ jelentése szerint egy új molekula elhelyezése $z$ magasságban pontosan $+mgz$-vel több energiába kerül:</p>
+  <p class="dropcap">Mi van, ha a részecskéknek külső helyzeti energiájuk is van, például egy izotermikus légkör molekuláinak $mgz$ gravitációs energiája $z$ magasságban? A 92. lap $\mu=(\partial U/\partial N)_{S,V}$ jelentése szerint egy új molekula elhelyezése $z$ magasságban pontosan $+mgz$-vel több energiába kerül:</p>
   <div class="formula">$$\mu(z) = -kT\ln\frac{1}{n(z)\,v_Q} + mgz = kT\ln\bigl(n(z)\,v_Q\bigr) + mgz$$</div>
   <figure class="fig">${barom}<figcaption>Nitrogén-légkör sűrűsége 20 °C-on: a felezési magasság 6,15 km, a skálamagasság kT/(mg) = 8,87 km.</figcaption></figure>
   <p>Diffúziós egyensúlyban a kémiai potenciál minden magasságban azonos: $\mu(z)=\mu(0)$. Írjuk fel az egyenlőséget, a $kT\ln v_Q$ tag mindkét oldalról kiesik:</p>
   <div class="formula">$$kT\ln n(z) + mgz = kT\ln n(0) \quad\Longrightarrow\quad n(z) = n(0)\,e^{-mgz/(kT)}$$</div>
-  <p>Három sor alatt megkaptuk a <i>barometrikus formulát</i>! Nitrogénre ($M=28{,}01\;\text{g/mol}$) 20 °C-on a skálamagasság $H=RT/(Mg)=8{,}87\;\text{km}$, tehát $6{,}15\;\text{km}$-en feleződik a sűrűség, $10\;\text{km}$-en (repülőgép utazómagassága) már csak a $32{,}4\%$-a marad (a valódi légkörben a magassággal hűlő hőmérséklet ezt módosítja).</p>
+  <p>Három sor alatt megkaptuk a <i>barometrikus formulát</i>. Nitrogénre ($M=28{,}01\;\text{g/mol}$) 20 °C-on a skálamagasság $H=RT/(Mg)=8{,}87\;\text{km}$, tehát $6{,}15\;\text{km}$-en feleződik a sűrűség, $10\;\text{km}$-en (repülőgép utazómagassága) már csak a $32{,}4\%$-a marad (a valódi légkörben a magassággal hűlő hőmérséklet ezt módosítja).</p>
   <span class="folio">94</span>
 </section>
 
@@ -579,18 +579,18 @@ KV.lapok('schroeder',String.raw`
       <i>1. lépés (skálamagasság):</i> $H=\frac{RT}{Mg}=\frac{8{,}314\cdot293{,}15}{0{,}028014\cdot9{,}807}=8870\;\text{m}=8{,}87\;\text{km}$.<br>
       <i>2. lépés (felezés, $e^{-z/H}=1/2$):</i> $z=H\ln 2=8{,}87\cdot0{,}6931=6{,}15\;\text{km}$.</li>
   </ol>
-  <p class="takeaway"><b>A nyomás hatása gyorsan</b>Állandó $T$-n ideális gáz kémiai potenciálja egyszerűen $\Delta\mu = kT\ln(P_2/P_1)$ — mólra $RT\ln(P_2/P_1)$.</p>
+  <p class="takeaway"><b>A nyomás hatása gyorsan</b>Állandó $T$-n ideális gáz kémiai potenciálja egyszerűen $\Delta\mu = kT\ln(P_2/P_1)$, mólra $RT\ln(P_2/P_1)$.</p>
   <span class="folio">95</span>
 </section>
 
 <section class="pg chap" data-name="Mérnöki kitérő · Hőcserélők és elveszett munka">
   <p class="kicker">3. fejezet, mérnöki kitérő</p>
   <h2>Mennyi watt vész el az entrópiával?</h2>
-  <p class="dropcap">A 2. fejezet végén kiszámoltuk, hány $\text{W/K}$ entrópia születik egy fojtószelepen, de ott még nem tudtuk forintosítani wattban. Most, hogy megvan a $T$ és a hőáramlás képlete, megvan a hiányzó szorzó is: a környezet $T_0$ hőmérséklete!</p>
+  <p class="dropcap">A 2. fejezet végén kiszámoltuk, hány $\text{W/K}$ entrópia születik egy fojtószelepen, de ott még nem tudtuk forintosítani wattban. Most, hogy megvan a $T$ és a hőáramlás képlete, megvan a hiányzó szorzó is: a környezet $T_0$ hőmérséklete.</p>
   <figure class="fig">${hocser}<figcaption>10 kW hő átadása egy 50 °C-os közegnek (T₀ = 20 °C mellett): 100 K ugrásnál 2,14 kW munkalehetőség vész el, 20 K-nél csak 0,53 kW.</figcaption></figure>
   <p>A mérnöki termodinamika alapszabálya (Gouy–Stodola-tétel, amelyet a 4. fejezet hőerőgépeivel le is vezetünk) szerint minden $\dot S_{\text{term}}$ entrópiatermelés pontosan <b>$\dot W_{\text{veszt}}=T_0\,\dot S_{\text{term}}$</b> hasznosítható munkateljesítmény elvesztését jelenti:</p>
   <div class="formula">$$\dot S_{\text{term}} = \dot Q\left(\frac{1}{T_{\text{hideg}}}-\frac{1}{T_{\text{forró}}}\right),\qquad \dot W_{\text{veszt}} = T_0\,\dot S_{\text{term}}$$</div>
-  <p>Ezért terveznek a mérnökök nagy felületű, <i>ellenáramú</i> hőcserélőket: minél kisebb a két folyadék közti $\Delta T$ ugrás, annál kisebb $\dot S_{\text{term}}$ — viszont nagyobb és drágább hőcserélő kell hozzá. A jó tervezés ennek a kettőnek a kompromisszuma.</p>
+  <p>Ezért terveznek a mérnökök nagy felületű, <i>ellenáramú</i> hőcserélőket: minél kisebb a két folyadék közti $\Delta T$ ugrás, annál kisebb $\dot S_{\text{term}}$, viszont nagyobb és drágább hőcserélő kell hozzá. A jó tervezés ennek a kettőnek a kompromisszuma.</p>
   <p class="takeaway"><b>A nagy ΔT láthatatlan ára</b>Az energia ugyan megmarad a hőcserélőben (10 kW be, 10 kW ki), de a munkavégző képesség egy része visszafordíthatatlanul elveszik.</p>
   <span class="folio">96</span>
 </section>
@@ -599,12 +599,12 @@ KV.lapok('schroeder',String.raw`
   <p class="kicker">3. fejezet, mérnöki feladatok</p>
   <h2>Hőcserélő és fojtószelep wattban</h2>
   <ol class="steps">
-    <li><b>$\dot Q=10\;\text{kW}$ hőt adunk át egy 50 °C-os (323,15 K) vízáramnak 20 °C-os ($T_0=293{,}15\;\text{K}$) környezetben. Vesd össze a 150 °C-os és a 70 °C-os hőforrást!</b><br>
+    <li><b>$\dot Q=10\;\text{kW}$ hőt adunk át egy 50 °C-os (323,15 K) vízáramnak 20 °C-os ($T_0=293{,}15\;\text{K}$) környezetben. Vesd össze a 150 °C-os és a 70 °C-os hőforrást.</b><br>
       <i>1. eset (150 °C = 423,15 K):</i> $\dot S_{\text{term}}=10\,000\cdot\bigl(\frac{1}{323{,}15}-\frac{1}{423{,}15}\bigr)=7{,}31\;\text{W/K}$. Elveszett munkateljesítmény: $\dot W_{\text{veszt}}=293{,}15\cdot7{,}31=2144\;\text{W}=2{,}14\;\text{kW}.$<br>
-      <i>2. eset (70 °C = 343,15 K):</i> $\dot S_{\text{term}}=10\,000\cdot\bigl(\frac{1}{323{,}15}-\frac{1}{343{,}15}\bigr)=1{,}80\;\text{W/K}$. Elveszett munka: $293{,}15\cdot1{,}80=529\;\text{W}=0{,}53\;\text{kW}$ — negyedannyi veszteség!</li>
+      <i>2. eset (70 °C = 343,15 K):</i> $\dot S_{\text{term}}=10\,000\cdot\bigl(\frac{1}{323{,}15}-\frac{1}{343{,}15}\bigr)=1{,}80\;\text{W/K}$. Elveszett munka: $293{,}15\cdot1{,}80=529\;\text{W}=0{,}53\;\text{kW}$, negyedannyi veszteség.</li>
     <li><b>Vissza a 64. lap fojtószelepéhez: $\dot n=10\;\text{mol/s}$ gáz, 5 bar → 1 bar, $T_0=293{,}15\;\text{K}$.</b><br>
       <i>1. lépés (a 64. lapról):</i> $\dot S_{\text{term}}=10\cdot R\ln 5=133{,}8\;\text{W/K}$.<br>
-      <i>2. lépés (wattba átszámolva):</i> $\dot W_{\text{veszt}}=293{,}15\cdot133{,}8=39\,200\;\text{W}=39{,}2\;\text{kW}$! Egy ekkora szelep folyamatosan egy kisautó motorjának megfelelő munkalehetőséget pazarol el.</li>
+      <i>2. lépés (wattba átszámolva):</i> $\dot W_{\text{veszt}}=293{,}15\cdot133{,}8=39\,200\;\text{W}=39{,}2\;\text{kW}$. Egy ekkora szelep folyamatosan egy kisautó motorjának megfelelő munkalehetőséget pazarol el.</li>
   </ol>
   <p class="takeaway"><b>Mikor éri meg a turbina?</b>Az ilyen $T_0\dot S$ becslés perceken belül megmutatja, mekkora teljesítmény nyerhető vissza egy nyomáscsökkentőből.</p>
   <span class="folio">97</span>
@@ -613,7 +613,7 @@ KV.lapok('schroeder',String.raw`
 <section class="pg chap" data-name="3.6 · A három kölcsönhatás egy lapon">
   <p class="kicker">3.6, az egységes kép</p>
   <h2>A klasszikus termodinamika alapja</h2>
-  <p class="dropcap">Ezzel befejeztük a hőfizika alapelveinek felépítését. Egyetlen központi elvből — az elszigetelt rendszer entrópiája a maximumára törekszik — levezettük mindhárom egyensúlyi törvényt.</p>
+  <p class="dropcap">Ezzel befejeztük a hőfizika alapelveinek felépítését. Egyetlen központi elvből (az elszigetelt rendszer entrópiája a maximumára törekszik) levezettük mindhárom egyensúlyi törvényt.</p>
   <table class="mtab">
     <tr><th>Kölcsönhatás</th><th>Csere → egyensúly</th><th>Definíció</th></tr>
     <tr><td>termikus</td><td>energia ($U$) → $T$</td><td>$\frac{1}{T}=\left(\frac{\partial S}{\partial U}\right)_{V,N}$</td></tr>
@@ -629,11 +629,11 @@ KV.lapok('schroeder',String.raw`
 <section class="pg chap" data-name="Összekötő feladat · A három fal sorban">
   <p class="kicker">3. fejezet, összekötő feladat</p>
   <h2>Három fal kinyitása egymás után</h2>
-  <p class="dropcap">Két szigetelt kamrában 1-1 mol hélium van. Kezdetben $A$: $V_A=10\;\text{l}, T_A=400\;\text{K}$; $B$: $V_B=30\;\text{l}, T_B=200\;\text{K}$. Nyissuk ki sorban a 69. lap három falát, és kövessük végig az állapotot és $\Delta S$-t!</p>
+  <p class="dropcap">Két szigetelt kamrában 1-1 mol hélium van. Kezdetben $A$: $V_A=10\;\text{l}, T_A=400\;\text{K}$; $B$: $V_B=30\;\text{l}, T_B=200\;\text{K}$. Nyissuk ki sorban a 69. lap három falát, és kövessük végig az állapotot és $\Delta S$-t.</p>
   <ol class="steps">
     <li><b>1. fal (csak hővezető, $V_A, V_B$ rögzített):</b> egyatomos gáznál $U=\frac32 RT$; mivel $n_A=n_B=1\;\text{mol}$, a közös hőmérséklet $T=\frac{400+200}{2}=300\;\text{K}$. A nyomások még nem egyenlők: $P_A=\frac{RT}{0{,}01}=2{,}49\;\text{bar}$, $P_B=\frac{RT}{0{,}03}=0{,}83\;\text{bar}$. Entrópianövekedés: $\Delta S_1=\frac32 R\ln\frac{300}{400}+\frac32 R\ln\frac{300}{200}=+1{,}47\;\text{J/K}$.</li>
-    <li><b>2. fal (a fal elmozdulhat, hővezető):</b> $T=300\;\text{K}$ marad ($U_{\text{össz}}$ állandó!), a dugattyú $P_A=P_B$-ig tolódik: $V_A=V_B=20\;\text{l}$, $P=1{,}25\;\text{bar}$. Térfogati entrópianövekedés: $\Delta S_2=R\ln\frac{20}{10}+R\ln\frac{20}{30}=+2{,}39\;\text{J/K}$.</li>
-    <li><b>3. fal (lyukak nyílnak a falon):</b> mindkét oldalon azonos a gáz (He), a $T=300\;\text{K}$ és a sűrűség ($1\;\text{mol}/20\;\text{l}$), tehát $\mu_A=\mu_B$ már teljesül! Nem születik új entrópia ($\Delta S_3=0$). Összesen $\Delta S=1{,}47+2{,}39=3{,}86\;\text{J/K}$.</li>
+    <li><b>2. fal (a fal elmozdulhat, hővezető):</b> $T=300\;\text{K}$ marad ($U_{\text{össz}}$ állandó), a dugattyú $P_A=P_B$-ig tolódik: $V_A=V_B=20\;\text{l}$, $P=1{,}25\;\text{bar}$. Térfogati entrópianövekedés: $\Delta S_2=R\ln\frac{20}{10}+R\ln\frac{20}{30}=+2{,}39\;\text{J/K}$.</li>
+    <li><b>3. fal (lyukak nyílnak a falon):</b> mindkét oldalon azonos a gáz (He), a $T=300\;\text{K}$ és a sűrűség ($1\;\text{mol}/20\;\text{l}$), tehát $\mu_A=\mu_B$ már teljesül. Nem születik új entrópia ($\Delta S_3=0$). Összesen $\Delta S=1{,}47+2{,}39=3{,}86\;\text{J/K}$.</li>
   </ol>
   <span class="folio">99</span>
 </section>
@@ -663,12 +663,12 @@ KV.lapok('schroeder',String.raw`
 <section class="pg chap" data-name="Kísérlet · útmutató (3. fejezet)">
   <p class="kicker">kísérlet, útmutató</p>
   <h2>Mire figyelj a kísérletben?</h2>
-  <p class="dropcap">Balra $N$ elemi mágnes (fel: arany, le: kék) egy $B$ mágneses térben. Jobbra a paramágnes $S(U)$ görbéje látható, rajta a jelenlegi állapot és a mozgó <i>érintő</i> — ennek a meredeksége maga az $1/T$!</p>
+  <p class="dropcap">Balra $N$ elemi mágnes (fel: arany, le: kék) egy $B$ mágneses térben. Jobbra a paramágnes $S(U)$ görbéje látható, rajta a jelenlegi állapot és a mozgó <i>érintő</i>; ennek a meredeksége maga az $1/T$.</p>
   <ol class="steps">
     <li><b>Kövesd az érintőt.</b> Válaszd a <i>Hideg</i>, majd a <i>Közepes</i> gombot, és húzd lassan jobbra az energia csúszkát. Az érintő egyre laposabb lesz: $1/T$ csökken, $T$ nő.</li>
-    <li><b>Lépj át a végtelenen!</b> Kattints a <i>Végtelen T</i> gombra (fele-fele fel/le): az érintő vízszintes ($1/T=0$). Most húzd kicsit tovább jobbra (vagy nyomd meg a <i>Negatív T</i> gombot): az érintő lefelé billen, a kijelzőn megjelenik a negatív abszolút hőmérséklet!</li>
+    <li><b>Lépj át a végtelenen.</b> Kattints a <i>Végtelen T</i> gombra (fele-fele fel/le): az érintő vízszintes ($1/T=0$). Most húzd kicsit tovább jobbra (vagy nyomd meg a <i>Negatív T</i> gombot): az érintő lefelé billen, a kijelzőn megjelenik a negatív abszolút hőmérséklet.</li>
     <li><b>Schottky-púp és Curie.</b> Kapcsold be a <i>C(T) és M(T)</i> nézetet, és mozgasd a mágneses tér ($B$) csúszkát. Nézd meg, hogyan tolódik el a hőkapacitás csúcsa és a mágnesezettség telítődése.</li>
-    <li><b>Mágneses hűtés.</b> Jegyezd meg $T$-t erős mezőnél ($B=4\;\text{T}$), majd csökkentsd $B$-t állandó fel-arány (állandó $S$) mellett $1\;\text{T}$-ra: $T$ pontosan a negyedére esik!</li>
+    <li><b>Mágneses hűtés.</b> Jegyezd meg $T$-t erős mezőnél ($B=4\;\text{T}$), majd csökkentsd $B$-t állandó fel-arány (állandó $S$) mellett $1\;\text{T}$-ra: $T$ pontosan a negyedére esik.</li>
   </ol>
   <p class="takeaway"><b>A szemmel látható derivált</b>Az érintő dőlése szó szerint a $1/T$: meredeken felfelé hideg, vízszintesen $\pm\infty$, lefelé negatív hőmérséklet.</p>
   <span class="folio">101</span>
