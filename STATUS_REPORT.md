@@ -1,6 +1,6 @@
-# Állapotjelentés: v0.34.0
+# Állapotjelentés: v0.34.1
 
-**Dátum:** 2026-12-31 · **Élő (main):** v0.33.0 · https://banyaattila-crypto.github.io/kvintesszencia/
+**Dátum:** 2026-12-31 · **Élő (main):** v0.34.0 · https://banyaattila-crypto.github.io/kvintesszencia/
 
 Arculat, felépítés, szabályok, munkamenet: [PROJEKT.md](PROJEKT.md). Tesztek: [teszt/README.md](teszt/README.md).
 
