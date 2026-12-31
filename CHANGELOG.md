@@ -1,5 +1,11 @@
 # Változások
 
+## v0.35.0 — Üzenet a zajban (MacKay), 2. fejezet: Adattömörítés
+
+- Üzenet a zajban (MacKay), 2. fejezet (*Adattömörítés*, I. rész / 4–7. fej., 20 lap, 27–46. lap) a mély, tanító felépítés és a higgadt, tömör szövegstílus szerint: a 12 golyó és a kétkarú mérleg ($\log_2 24$ vs. $3\log_2 3$, miért a 4 vs. 4 optimális), a lényegi bittartalom ($H_\delta(X)$), a tipikus halmaz ($|T_{N\beta}|\approx 2^{NH(X)}$) és Shannon forráskódolási tétele, szimbólumkódok és a Kraft–McMillan-egyenlőtlenség ($\sum 2^{-\ell_i}\le 1$) fás bizonyítása, az $L\ge H(X)$ alsó korlát bizonyítása Gibbs-egyenlőtlenséggel és a Shannon-kód $L\lt H(X)+1$ korlátja, a Huffman-kód algoritmusa és három korlátja (blokkosítási számításokkal), folyamkódok és aritmetikai kódolás ($[0,1)$ intervallum-szűkítés lépésenként), Lempel–Ziv (LZ77/LZ78) szótáras tömörítés, egész számok önhatároló kódjai (unáris és Elias-gamma), mérnöki kitérő a DEFLATE (ZIP/PNG, RFC 1951) kétlépéses felépítéséről és a skatulyaelvről, 10 számolt ábra (`ABRA`), 10 lépésenként megoldott feladat (köztük egy négybetűs forrást összefogó feladat), áttekintő táblázat, összefoglaló és útmutató.
+- Új interaktív kísérlet: *A tömörítőgép* (`mackay-b`, `assets/demo-mackay-2.js`). Négy szimbólum valószínűségei csúszkákkal és 4 kész profillal, élőben újraépülő Huffman-kódfa, négybetűs aritmetikai intervallum-szűkítés, $H(X)$ vs. $L_{\text{Huffman}}$ összehasonlítás és Kraft-ellenőrzés.
+- Új független számítási ellenőrzés: `teszt/szamok/mackay-2.py` (26 egyezés).
+
 ## v0.34.1 — Lapozási ugrás javítása
 
 - Javítva a lapozás végén jelentkező bal oldali lap-felugrás az `assets/kv.js` `lapoz()` függvényében: az átforduló lapok (`#ff`, `#fb`) korábban még `display: none` állapotban futtatták a méretillesztést (`illeszt()`), ezért `zoom = 1`-en maradtak, majd a fordítás végén hirtelen összementek a valódi nagyításra. Most a már látható oldal megőrzi a saját `zoom` értékét, a beérkező oldal a `.flipper` megjelenítése után illeszkedik, a csere pedig a CSS `animationend` eseményére (biztonsági időkorláttal) történik, hogy ne vágja el korán az animációt.

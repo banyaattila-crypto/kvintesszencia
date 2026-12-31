@@ -8,7 +8,7 @@ Arculat, felépítés, szabályok, munkamenet: [PROJEKT.md](PROJEKT.md). Pillana
 |---|---|---|---|
 | I. A rend ára | Schroeder: Thermal Physics | szétterjedő por | 3 fejezet, 102 lap |
 | II. A tér nyelve | Strang: Linear Algebra | összeadódó körök | 4 fejezet, 112 lap |
-| III. Üzenet a zajban | MacKay: Information Theory | utak A és B között | 1 fejezet, 26 lap |
+| III. Üzenet a zajban | MacKay: Information Theory | utak A és B között | 2 fejezet, 46 lap |
 | IV. A hajló tér | do Carmo: Differential Geometry | hajló felület | címlap és témák |
 | V. A káosz rendje | Strogatz: Nonlinear Dynamics | Lorenz-attraktor | 12 fejezet, 220 lap, kész |
 | VI. A szimmetria arca | Carter: Visual Group Theory | forgó gyűrűk | címlap és témák |
