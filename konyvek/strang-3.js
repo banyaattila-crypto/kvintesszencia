@@ -1,6 +1,6 @@
-/* A tér nyelve, 3. fejezet (41–50. lap). */
+/* A tér nyelve, 3. fejezet (59–68. lap). */
 KV.lapok("strang", String.raw`
-  <!-- ===== 41. lap (bal): 3. fejezet nyitó ===== -->
+  <!-- ===== 59. lap (bal): 3. fejezet nyitó ===== -->
   <section class="pg chap" data-name="3. fejezet · A négy altér">
     <p class="kicker">3. fejezet, altér, rang, megoldás</p>
     <h2>A négy altér</h2>
@@ -31,10 +31,10 @@ KV.lapok("strang", String.raw`
     </figure>
     <p>Strang kedvenc képe négy térből áll. A bemeneten a sortér és a nulltér, a kimeneten az oszloptér és a bal oldali nulltér. Mindegyik altér, és a méretük szorosan összefügg.</p>
     <p>Egy szerkezetnél ez kézzelfogható. Ha a merevségi mátrixnak van nulltere, akkor létezik olyan elmozdulás, amelyhez nem kell erő: a szerkezet labilis, vagy nincs rendesen megtámasztva. A program ilyenkor írja ki, hogy szinguláris a mátrix.</p>
-    <span class="folio">41</span>
+    <span class="folio">59</span>
   </section>
 
-  <!-- ===== 42. lap (jobb): 3.1 altér ===== -->
+  <!-- ===== 60. lap (jobb): 3.1 altér ===== -->
   <section class="pg chap" data-name="3.1 · Mi az altér?">
     <p class="kicker">3.1, altér</p>
     <h2>Mi az altér?</h2>
@@ -66,10 +66,10 @@ KV.lapok("strang", String.raw`
     <p>Az origó mindig benne van, hiszen nullával is szorozhatsz. Ezért az $y=x+1$ egyenes nem altér. Két pontjának összege már nem esik rá: a (0, 1) és az (1, 2) összege (1, 3), pedig az 1 fölött a 2 jönne.</p>
     <p>A <i>dimenzió</i> azt számolja, hány független irányban mozoghatsz benne. A pontban nulla, az egyenesen egy, a síkon kettő.</p>
     <p class="takeaway"><b>Miért éppen ez a szabály?</b>Mert a mátrix is csak ezt a két műveletet tiszteli. Amit egy lineáris feladat előállít vagy eltüntet, az mindig altér lesz, sosem egy görbe vagy egy véletlen folt.</p>
-    <span class="folio">42</span>
+    <span class="folio">60</span>
   </section>
 
-  <!-- ===== 43. lap (bal): 3.2 oszloptér ===== -->
+  <!-- ===== 61. lap (bal): 3.2 oszloptér ===== -->
   <section class="pg chap" data-name="3.2 · Az oszloptér">
     <p class="kicker">3.2, az oszloptér</p>
     <h2>Amit a mátrix előállít</h2>
@@ -101,10 +101,10 @@ KV.lapok("strang", String.raw`
     <p>A példa mátrixa $\left(\begin{smallmatrix}2&4\\1&2\end{smallmatrix}\right)$. A második oszlop kétszerese az elsőnek, tehát hiába van kettő, csak egy irány jön ki belőlük. Az egész sík egy egyenesre lapul.</p>
     <p>Ha a két oszlop különböző irányba mutat, a teljes sík előáll, és minden $b$-hez van megoldás. Hogy melyik eset áll fenn, azt a determináns jelzi: nem nullánál sík, nullánál legfeljebb egyenes.</p>
     <p class="takeaway"><b>Fordítsd meg a kérdést</b>Ne azt nézd, hogyan oldd meg az egyenletet, hanem azt, hogy $b$ elérhető-e. Ha nem, a 4. fejezet megkeresi a hozzá legközelebbi elérhető pontot.</p>
-    <span class="folio">43</span>
+    <span class="folio">61</span>
   </section>
 
-  <!-- ===== 44. lap (jobb): 3.3 nulltér ===== -->
+  <!-- ===== 62. lap (jobb): 3.3 nulltér ===== -->
   <section class="pg chap" data-name="3.3 · A nulltér">
     <p class="kicker">3.3, a nulltér</p>
     <h2>Amit a mátrix eltüntet</h2>
@@ -136,10 +136,10 @@ KV.lapok("strang", String.raw`
     <p>A $\left(\begin{smallmatrix}2&4\\1&2\end{smallmatrix}\right)$ mátrixnál a feltétel $2x+4y=0,$ vagyis $x=-2y.$ A (−2, 1) és minden számszorosa eltűnik. A második sor ugyanezt mondja, nem ad új feltételt.</p>
     <p>Ha a determináns nem nulla, csak az origó tűnik el. Ilyenkor a képből visszaszámolható, mi volt a bemenet. A nulltér mérete azt mutatja, mennyi információ veszett el közben.</p>
     <p class="takeaway"><b>Amit a műszer nem lát</b>Egy mérőrendszer nulltere az, amit nem vesz észre. Ha a két ismeretlenedet két olyan érzékelő figyeli, amelyik ugyanazt méri, lesz olyan mozgás, amelyről egyik sem szól.</p>
-    <span class="folio">44</span>
+    <span class="folio">62</span>
   </section>
 
-  <!-- ===== 45. lap (bal): 3.4 rang ===== -->
+  <!-- ===== 63. lap (bal): 3.4 rang ===== -->
   <section class="pg chap" data-name="3.4 · Mekkora a kép?">
     <p class="kicker">3.4, rang</p>
     <h2>Mekkora a kép?</h2>
@@ -175,10 +175,10 @@ KV.lapok("strang", String.raw`
     <p>A képlet mérleg. Két irány jön be. Amelyik nem jelenik meg a kimeneten, az a nulltérben van. Semmi nem vész el nyomtalanul, és semmi nem lesz a semmiből. Nagyobb mátrixnál a 2 helyére az oszlopok száma kerül.</p>
     <p>Van benne egy meglepetés. Ha a sorok közül válogatod ki a függetleneket, ugyanennyit kapsz. Két egyenlet, amelyik ugyanazt mondja, és két oszlop, amelyik ugyanarra mutat, egyazon hiány két oldala.</p>
     <p class="takeaway"><b>A mérésnél vigyázz</b>Kerekített számoknál a rang ritkán látszik tisztán. Két majdnem párhuzamos oszlop papíron kettes rang, a gyakorlatban inkább egyes.</p>
-    <span class="folio">45</span>
+    <span class="folio">63</span>
   </section>
 
-  <!-- ===== 46. lap (jobb): 3.5 bázis és dimenzió ===== -->
+  <!-- ===== 64. lap (jobb): 3.5 bázis és dimenzió ===== -->
   <section class="pg chap" data-name="3.5 · Független irányok">
     <p class="kicker">3.5, bázis és dimenzió</p>
     <h2>Független irányok</h2>
@@ -214,10 +214,10 @@ KV.lapok("strang", String.raw`
     <p>A (2, 1) és az (1, 2) bázis a síkban. Egyik sem számszorosa a másiknak, és ketten mindent kikevernek. Az (1, 1), a (2, 1) és a (3, 2) együtt nem az, mert a harmadik az első kettő összege.</p>
     <p>Bázisból végtelen sok van, a darabszámuk viszont mindig egyforma. Ez a szám a <i>dimenzió</i>. Az egyenesé egy, a síké kettő, az origóé nulla, a bázisa pedig üres.</p>
     <p class="takeaway"><b>Válassz jól</b>Egy rossz bázisban minden számolás kusza, egy jóban majdnem magától megy. A 2. fejezet sajátvektorai is ezért hasznosak: ott a mátrix egyszerű szorzássá válik.</p>
-    <span class="folio">46</span>
+    <span class="folio">64</span>
   </section>
 
-  <!-- ===== 47. lap (bal): 3.6 teljes megoldás ===== -->
+  <!-- ===== 65. lap (bal): 3.6 teljes megoldás ===== -->
   <section class="pg chap" data-name="3.6 · A teljes megoldás">
     <p class="kicker">3.6, a teljes megoldás</p>
     <h2>Egy pont és a nulltér</h2>
@@ -254,10 +254,10 @@ KV.lapok("strang", String.raw`
     <p>Legyen a mátrix $\left(\begin{smallmatrix}2&4\\1&2\end{smallmatrix}\right)$ és $b=(4,2).$ Egy megoldás a (0, 1), a nulltér iránya a (−2, 1). A többi megoldás $(0,1)+t\,(-2,1).$ Ha $t=-1,$ ez a (2, 0). Behelyettesítve is jó: $2\cdot2=4$ és $1\cdot2=2.$</p>
     <p>Azért jó mind, mert $A(x_p+x_n)=b+0.$ És más nincs: két megoldás különbségét a mátrix nullába viszi, tehát a nulltérben van.</p>
     <p class="takeaway"><b>Ismerős lesz</b>A differenciálegyenleteknél ugyanez a szerkezet: egy partikuláris megoldás, plusz a homogén egyenlet összes megoldása. Ott is lineáris a feladat, ezért ott is ez a válasz.</p>
-    <span class="folio">47</span>
+    <span class="folio">65</span>
   </section>
 
-  <!-- ===== 48. lap (jobb): összefoglaló 3 ===== -->
+  <!-- ===== 66. lap (jobb): összefoglaló 3 ===== -->
   <section class="pg chap" data-name="Összefoglaló · 3. fejezet">
     <p class="kicker">3. fejezet, összefoglaló</p>
     <h2>Ami ebből megmarad</h2>
@@ -274,13 +274,13 @@ KV.lapok("strang", String.raw`
       <ol>
         <li>A $\left(\begin{smallmatrix}2&4\\1&2\end{smallmatrix}\right)$ mátrixban írd át az egyik számot úgy, hogy a rang kettő legyen. Mi lett a nulltérrel?</li>
         <li>Két különböző, origón átmenő egyenes közös része is altér. Melyik?</li>
-        <li>A 47. lap egyenletében mi a megoldás $t=1$-nél? Ellenőrizd, hogy ennek is (4, 2) a képe.</li>
+        <li>A 65. lap egyenletében mi a megoldás $t=1$-nél? Ellenőrizd, hogy ennek is (4, 2) a képe.</li>
       </ol>
     </div>
-    <span class="folio">48</span>
+    <span class="folio">66</span>
   </section>
 
-  <!-- ===== 49. lap (bal): kísérlet útmutató 3 ===== -->
+  <!-- ===== 67. lap (bal): kísérlet útmutató 3 ===== -->
   <section class="pg chap" data-name="Kísérlet · útmutató (3. fejezet)">
     <p class="kicker">kísérlet, útmutató</p>
     <h2>Mire figyelj a kísérletben?</h2>
@@ -293,10 +293,10 @@ KV.lapok("strang", String.raw`
     </ol>
     <p>Figyeld meg az Összenyomott esetnél a bal oldalt: a vörös és az arany vonal merőleges egymásra. Mindig így van. Az $Ax=0$ éppen azt mondja ki, hogy az $x$ merőleges minden sorra.</p>
     <p class="takeaway"><b>Mérleg</b>A rang meg a nulltér dimenziója minden állásban kettő. Próbáld elrontani.</p>
-    <span class="folio">49</span>
+    <span class="folio">67</span>
   </section>
 
-  <!-- ===== 50. lap (jobb): kísérlet ===== -->
+  <!-- ===== 68. lap (jobb): kísérlet ===== -->
   <section class="pg demo-page" data-name="Kísérlet · A négy altér">
     <div class="demo-head"><h3>A négy altér</h3><span>húzd a csúszkákat</span></div>
     <div class="demo" data-demo="strang-c">
@@ -318,7 +318,7 @@ KV.lapok("strang", String.raw`
       </div>
     </div>
     <p class="demo-note">Balra a bemenet: vörös szaggatott a nulltér, arany a sortér. Jobbra a kimenet: arany az oszloptér, vörös szaggatott a bal oldali nulltér, vörös nyíl a b.</p>
-    <span class="folio">50</span>
+    <span class="folio">68</span>
   </section>
 
 `, 3);

@@ -1,5 +1,11 @@
 # Változások
 
+## v0.27.0 — A tér nyelve, 2. fejezet mély, tanító átdolgozása
+
+- A tér nyelve (Strang), 2. fejezet (*A sajátvektorok*) teljes átdolgozása 10 lapról 28 lapra (31–58. lap) a mély, tanító felépítés szerint: sajátvektor és sajátérték geometriája, 5 különleges mátrix ránézésre, a karakterisztikus egyenlet ($\det(A-\lambda I)=0$), a nyom és determináns összefüggésének bizonyítása, a három eset (valós, kétszeres hiányos nyírás, komplex forgatás), szimmetrikus mátrixok spektráltétele (merőlegesség bizonyítása), pozitív definit mátrixok és az energia-tál 4 egyenértékű tesztje, diagonalizálás ($A=S\Lambda S^{-1}$) és mátrixhatványok ($A^k=S\Lambda^k S^{-1}$), csatolt differenciálegyenletek ($du/dt=Au$), mérnöki kitérő két rugóval csatolt tömeg lengésmódusairól, a Fibonacci-számok Binet-képletének teljes levezetése, Markov-mátrixok ($\lambda_1=1$ bizonyítása, város–vidék felezési idő, 3 oldalas Google PageRank), 14 számolt ábra (`ABRA`), 13 lépésenként megoldott feladat (köztük egy teljes összekötő feladat), áttekintő táblázat, összefoglaló, útmutató és a meglévő *A hatványok* (`strang-b`) kísérlet.
+- A 3–4. fejezet lapszámai, belső hivatkozásai és tartalomjegyzék-mutatói frissítve (59–78. lap, összesen 78 lap a Strang-kötetben).
+- Bővített független számítások: `teszt/szamok/strang.py` (111 egyezés).
+
 ## v0.26.0 — A tér nyelve, 1. fejezet mély, tanító átdolgozása
 
 - A tér nyelve (Strang), 1. fejezet (*A mátrix mint mozgás*) teljes átdolgozása 10 lapról 28 lapra (3–30. lap) a mély, tanító felépítés szerint: vektorok és lineáris kombinációk, egyenletrendszerek sor-képe és oszlop-képe, a mátrix két oszlopa és $Ax$ kétféle kiszámítása, Gauss-elimináció és $A=LU$ felbontás ($2\times2$ és $3\times3$), a $2\times2$ determináns ($ad-bc$) teljes geometriai levezetése téglalapból levágva, előjel/szinguláris eset és $3\times3$ térfogat/kofaktor, az inverz mátrix levezetése, Gauss–Jordan eljárás és $(AB)^{-1}=B^{-1}A^{-1}$, a forgatási mátrix $R(\theta)$ levezetése és tükrözés, mérnöki kitérő kétcsuklós robotkarról, a mátrixszorzás $(BA)x=B(Ax)$ levezetése és négy nézőpontja, 18 számolt ábra (`ABRA`), 13 lépésenként megoldott feladat (köztük a 3. lap nyitómátrixát bezáró összekötő feladat), áttekintő táblázat, összefoglaló, útmutató és a meglévő *A mátrix mozgása* (`strang-a`) kísérlet.

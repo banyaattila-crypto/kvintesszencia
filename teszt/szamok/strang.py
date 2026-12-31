@@ -116,60 +116,114 @@ egyezik('26. lap visszaút', np.linalg.inv(C_ossze) @ [3, 1], [1, 1])
 # 29. lap: kísérleti gombok
 egyezik('29. lap det', [1.8 * .7, 1.8 ** 2, .87 ** 2 + .25], [1.26, 3.24, 1.007])
 
-# --- 2. fejezet (31–40. lap) ---
+# --- 2. fejezet (mély, tanító változat, 31–58. lap) ---
 S = A([[2, 1], [1, 2]])
-egyezik('32. lap', S @ A([[1, 1, 1], [1, -1, 0]]), [[3, 1, 2], [3, -1, 1]])
+egyezik('32. lap S·v', S @ A([[1, 1, 1], [1, -1, 0]]), [[3, 1, 2], [3, -1, 1]])
+# 34. lap: 2.1 feladatok
+A34 = A([[4, 2], [0, -1]])
+egyezik('34. lap 1. fel. eig', sorted(np.linalg.eigvals(A34)), [-1, 4])
+egyezik('34. lap 1. fel. vec', A34 @ A([[1, -2], [0, 5]]), [[4, 2], [0, -5]])
+P34 = A([[0.5, 0.5], [0.5, 0.5]])
+egyezik('34. lap 2. fel. P^2=P', P34 @ P34, P34)
+egyezik('34. lap 2. fel. eig', sorted(np.linalg.eigvals(P34)), [0, 1])
+
+# 35–37. lap: karakterisztikus egyenlet, nyom, det, feladatok
 C = A([[3, 1], [2, 4]])
-egyezik('33. lap gyökök', sorted(np.linalg.eigvals(C)), [2, 5])
-egyezik('33. lap sajátvektorok', C @ A([[1, 1], [2, -1]]), [[5, 2], [10, -2]])
-egyezik('34. lap nyírás', np.linalg.eigvals(B), [1, 1])
-egyezik('34. lap forgatás', sorted(np.linalg.eigvals([[0, -1], [1, 0]]).imag), [-1, 1])
+egyezik('35. lap gyökök', sorted(np.linalg.eigvals(C)), [2, 5])
+egyezik('36. lap sajátvektorok', C @ A([[1, 1], [2, -1]]), [[5, 2], [10, -2]])
+A37 = A([[5, 2], [2, 2]])
+egyezik('37. lap 1. fel. eig', sorted(np.linalg.eigvals(A37)), [1, 6])
+egyezik('37. lap 1. fel. vec', A37 @ A([[2, -1], [1, 2]]), [[12, -1], [6, 2]])
+egyezik('37. lap 1. fel. ortog', A([2, 1]) @ [-1, 2], 0)
+B37 = A([[2, 0, 0], [1, 3, 1], [0, 2, 4]])
+egyezik('37. lap 2. fel. 3x3 eig', sorted(np.linalg.eigvals(B37)), [2, 2, 5])
+
+# 38–41. lap: három eset, szimmetrikus, pozitív definit, feladatok
+egyezik('38. lap nyírás', np.linalg.eigvals(B), [1, 1])
+egyezik('38. lap forgatás', sorted(np.linalg.eigvals([[0, -1], [1, 0]]).imag), [-1, 1])
+PD = A([[2, -1], [-1, 2]])
+egyezik('40. lap PD eig', sorted(np.linalg.eigvals(PD)), [1, 3])
+M41_1, M41_2 = A([[2, 2], [2, 5]]), A([[2, 3], [3, 2]])
+egyezik('41. lap 1. fel. M1 eig', sorted(np.linalg.eigvals(M41_1)), [1, 6])
+egyezik('41. lap 1. fel. M2 eig', sorted(np.linalg.eigvals(M41_2)), [-1, 5])
+egyezik('41. lap 2. fel. |eig R(45)|', np.abs(np.linalg.eigvals(R(45))), [1, 1])
+
+# 42–46. lap: diagonalizálás, hatványok, ODE, csatolt lengés, feladatok
+V42 = A([[1, 1], [1, -1]])
+Lam42 = A([[3, 0], [0, 1]])
+egyezik('42. lap S·Λ·S^-1 = A', V42 @ Lam42 @ np.linalg.inv(V42), S)
 v = A([1, 0]); L = []
 for _ in range(8): v = S @ v; L.append(v)
-egyezik('35. lap lépések', L[:3], [[2, 1], [5, 4], [14, 13]])
-egyezik('35. lap arány 8 lépés után', L[7][0] / L[7][1], 1.0003, 1e-4)
+egyezik('43. lap lépések', L[:3], [[2, 1], [5, 4], [14, 13]])
+egyezik('43. lap arány 8 lépés után', L[7][0] / L[7][1], 1.0003, 1e-4)
+A44 = A([[-2, 1], [1, -2]])
+egyezik('44. lap ODE eig', sorted(np.linalg.eigvals(A44)), [-3, -1])
+K45 = A([[2, -1], [-1, 2]])
+egyezik('45. lap rugó módusok', sorted(np.linalg.eigvals(K45)), [1, 3])
+egyezik('46. lap 1. fel. S^8(1,0)', np.linalg.matrix_power(S, 8) @ [1, 0], [3281, 3280])
+u46_1 = 2 * np.exp(-1) * A([1, 1]) + 2 * np.exp(-3) * A([1, -1])
+egyezik('46. lap 2. fel. u(1)', u46_1, [0.8353, 0.6362], 1e-3)
+
+# 47–49. lap: Fibonacci, Binet-képlet, feladatok
 F = A([[1, 1], [1, 0]]); f = (1 + sqrt(5)) / 2
-egyezik('36. lap A^k', [np.linalg.matrix_power(F, k) @ [1, 0] for k in (1, 2, 3, 4, 8)], [[1, 1], [2, 1], [3, 2], [5, 3], [34, 21]])
-egyezik('36. lap φ', sorted(np.linalg.eigvals(F)), [1 - f, f])
-egyezik('36. lap arányok', [13 / 8, 21 / 13, 34 / 21], [1.625, 1.615, 1.619], 6e-4)
+egyezik('47. lap F^k', [np.linalg.matrix_power(F, k) @ [1, 0] for k in (1, 2, 3, 4, 8)], [[1, 1], [2, 1], [3, 2], [5, 3], [34, 21]])
+egyezik('47. lap φ', sorted(np.linalg.eigvals(F)), [1 - f, f])
+egyezik('48. lap arányok', [13 / 8, 21 / 13, 34 / 21], [1.625, 1.615, 1.619], 6e-4)
+egyezik('49. lap 1. fel. Binet F10', (f**10 - (1 - f)**10) / sqrt(5), 55)
+G49 = A([[1, 2], [1, 0]])
+egyezik('49. lap 2. fel. eig', sorted(np.linalg.eigvals(G49)), [-1, 2])
+egyezik('49. lap 2. fel. g_k', [(2**k - (-1)**k) / 3 for k in range(6)], [0, 1, 1, 3, 5, 11])
+
+# 50–53. lap: Markov, PageRank, feladatok
 K = A([[.9, .2], [.1, .8]]); P = lambda k: np.linalg.matrix_power(K, k) @ [1, 0]
-egyezik('37. lap sajátértékek', sorted(np.linalg.eigvals(K)), [.7, 1])
-egyezik('37. lap 1 és 10 év', [P(1), P(10)], [[.9, .1], [.68, .32]])
-egyezik('37. lap egyensúly', P(200), [2 / 3, 1 / 3])
-print('       37. lap felezési idő', log(.5) / log(.7), 'év')
-egyezik('38. lap kérdés', np.linalg.matrix_power(A([[.8, .2], [.2, .8]]), 99) @ [1, 0], [.5, .5])
+egyezik('51. lap sajátértékek', sorted(np.linalg.eigvals(K)), [.7, 1])
+egyezik('51. lap 1 és 10 év', [P(1), P(10)], [[.9, .1], [.68, .32]])
+egyezik('51. lap egyensúly', P(200), [2 / 3, 1 / 3])
+print('       51. lap felezési idő', log(.5) / log(.7), 'év')
+PR = A([[0, 0, 1], [0.5, 0, 0], [0.5, 1, 0]])
+egyezik('52. lap PageRank stac.', PR @ [0.4, 0.2, 0.4], [0.4, 0.2, 0.4])
+M53 = A([[0.8, 0.4], [0.2, 0.6]])
+egyezik('53. lap 1. fel. eig', sorted(np.linalg.eigvals(M53)), [0.4, 1.0])
+egyezik('53. lap 1. fel. stac.', M53 @ [2 / 3, 1 / 3], [2 / 3, 1 / 3])
+egyezik('53. lap 2. fel. szimm.', np.linalg.matrix_power(A([[.8, .2], [.2, .8]]), 99) @ [1, 0], [.5, .5])
 
-# --- 3. fejezet (41–50. lap) ---
+# 54. lap: összekötő feladat C = [[3,1],[2,4]], v0 = (3,0)
+S54 = A([[1, 1], [2, -1]])
+egyezik('54. lap S^-1', np.linalg.inv(S54), A([[1, 1], [2, -1]]) / 3)
+for k in (0, 1, 2):
+    egyezik(f'54. lap C^{k}(3,0)', np.linalg.matrix_power(C, k) @ [3, 0], (5**k) * A([1, 2]) + (2**k) * A([2, -2]))
+
+# --- 3. fejezet (59–68. lap) ---
 D = A([[2, 4], [1, 2]])
-egyezik('44. lap nulla tér', D @ [-2, 1], [0, 0])
-egyezik('45. lap rang', np.linalg.matrix_rank(D), 1)
-egyezik('43. lap b=(2,1)', D @ [1, 0], [2, 1]); assert np.linalg.matrix_rank(np.c_[D, [1, 1]]) == 2
-egyezik('46. lap', np.linalg.det([[2, 1], [1, 2]]), 3)
-egyezik('47. lap', [D @ [0, 1], D @ [2, 0], D @ [-2, 2]], [[4, 2]] * 3)
+egyezik('62. lap nulla tér', D @ [-2, 1], [0, 0])
+egyezik('63. lap rang', np.linalg.matrix_rank(D), 1)
+egyezik('61. lap b=(2,1)', D @ [1, 0], [2, 1]); assert np.linalg.matrix_rank(np.c_[D, [1, 1]]) == 2
+egyezik('64. lap', np.linalg.det([[2, 1], [1, 2]]), 3)
+egyezik('65. lap', [D @ [0, 1], D @ [2, 0], D @ [-2, 2]], [[4, 2]] * 3)
 
-# --- 4. fejezet (51–60. lap) ---
+# --- 4. fejezet (69–78. lap) ---
 a, b = A([3, 1]), A([2, 4])
-egyezik('52. lap szög', np.degrees(np.arccos(a @ b / sqrt((a @ a) * (b @ b)))), 45)
+egyezik('70. lap szög', np.degrees(np.arccos(a @ b / sqrt((a @ a) * (b @ b)))), 45)
 b = A([4, 8]); p = (b @ a) / (a @ a) * a
-egyezik('53. lap p, r', [p, b - p], [[6, 2], [-2, 6]])
-egyezik('53. lap r·a', (b - p) @ a, 0)
+egyezik('71. lap p, r', [p, b - p], [[6, 2], [-2, 6]])
+egyezik('71. lap r·a', (b - p) @ a, 0)
 Q = np.outer(a, a) / (a @ a)
-egyezik('54. lap P', Q, A([[9, 3], [3, 1]]) / 10)
-egyezik('54. lap P²=P', Q @ Q, Q)
-egyezik('54. lap Pb', [Q @ b, Q @ p], [p, p])
+egyezik('72. lap P', Q, A([[9, 3], [3, 1]]) / 10)
+egyezik('72. lap P²=P', Q @ Q, Q)
+egyezik('72. lap Pb', [Q @ b, Q @ p], [p, p])
 X, y = np.c_[np.ones(4), range(4)], A([1, 3, 4, 4]); c = np.linalg.solve(X.T @ X, X.T @ y)
-egyezik('55. lap normálegyenlet', np.c_[X.T @ X, X.T @ y], [[4, 6, 12], [6, 14, 23]])
-egyezik('55. lap C, D', c, [1.5, 1])
-egyezik('55. lap hibák', y - X @ c, [-.5, .5, .5, -.5])
-egyezik('55. lap hiba ⟂ oszlopok', X.T @ (y - X @ c), [0, 0])
-print('       55. lap négyzetösszeg', ((y - X @ c) ** 2).sum())
-egyezik('56. lap QR', np.abs(np.linalg.qr(np.c_[a, b])[0]), A([[3, 1], [1, 3]]) / sqrt(10))
-egyezik('56. lap R', np.abs(np.linalg.qr(np.c_[a, b])[1]), [[sqrt(10), 2 * sqrt(10)], [0, 2 * sqrt(10)]])
+egyezik('73. lap normálegyenlet', np.c_[X.T @ X, X.T @ y], [[4, 6, 12], [6, 14, 23]])
+egyezik('73. lap C, D', c, [1.5, 1])
+egyezik('73. lap hibák', y - X @ c, [-.5, .5, .5, -.5])
+egyezik('73. lap hiba ⟂ oszlopok', X.T @ (y - X @ c), [0, 0])
+print('       73. lap négyzetösszeg', ((y - X @ c) ** 2).sum())
+egyezik('74. lap QR', np.abs(np.linalg.qr(np.c_[a, b])[0]), A([[3, 1], [1, 3]]) / sqrt(10))
+egyezik('74. lap R', np.abs(np.linalg.qr(np.c_[a, b])[1]), [[sqrt(10), 2 * sqrt(10)], [0, 2 * sqrt(10)]])
 G = A([[3, -4], [4, 3]]) / 5
-egyezik('57. lap', [G @ [5, 10], [np.hypot(5, 10) ** 2, 125]], [[-5, 10], [125, 125]])
-egyezik('57. lap QᵀQ', G.T @ G, np.eye(2))
-egyezik('58. lap (2,1)·(1,−2)', A([2, 1]) @ [1, -2], 0)
+egyezik('75. lap', [G @ [5, 10], [np.hypot(5, 10) ** 2, 125]], [[-5, 10], [125, 125]])
+egyezik('75. lap QᵀQ', G.T @ G, np.eye(2))
+egyezik('76. lap (2,1)·(1,−2)', A([2, 1]) @ [1, -2], 0)
 for nev, t, b in (('általános', 20, (2, 2)), ('merőleges', 45, (1, -1)), ('párhuzamos', 30, (2, 1)), ('45°', 45, (2, 2))):
     u = A([np.cos(np.radians(t)), np.sin(np.radians(t))]); q = A(b) @ u
-    print('       59. lap', nev, 'b·u', round(q, 2), '|r|', round(np.hypot(*(A(b) - q * u)), 2))
+    print('       77. lap', nev, 'b·u', round(q, 2), '|r|', round(np.hypot(*(A(b) - q * u)), 2))
 print(n, 'egyezés')
