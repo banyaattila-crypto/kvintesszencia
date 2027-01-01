@@ -1,12 +1,12 @@
-# Állapotjelentés: v0.46.0
+# Állapotjelentés: v0.47.0
 
-**Dátum:** 2027-01-01 · **Élő (main):** v0.45.0 · https://banyaattila-crypto.github.io/kvintesszencia/
+**Dátum:** 2027-01-01 · **Élő (main):** v0.46.0 · https://banyaattila-crypto.github.io/kvintesszencia/
 
 Arculat, felépítés, szabályok, munkamenet: [PROJEKT.md](PROJEKT.md). Tesztek: [teszt/README.md](teszt/README.md).
 
 ## Összkép
 
-A hét kötetből hatnak vannak kész fejezetei, összesen 726 lappal és 32 interaktív kísérlettel. A Strogatz-kötet mind a 12 fejezete kész (az 1–4. fejezet mély, tanító felépítésű), a MacKay-kötet (7/7) és a do Carmo-kötet (5/5) teljes mély, tanító felépítésben elkészült, és megnyílt a Kittel-kötet 1. fejezete. A Carter-kötetnek címlapja és témalistája van.
+A hét kötetből hatnak vannak kész fejezetei, összesen 750 lappal és 33 interaktív kísérlettel. A Strogatz-kötet mind a 12 fejezete kész (az 1–4. fejezet mély, tanító felépítésű), a MacKay-kötet (7/7) és a do Carmo-kötet (5/5) teljes mély, tanító felépítésben elkészült, a Kittel-kötetnek pedig az első két fejezete kész. A Carter-kötetnek címlapja és témalistája van.
 
 | Kötet | Kész | Hátravan |
 |---|---|---|
@@ -16,7 +16,7 @@ A hét kötetből hatnak vannak kész fejezetei, összesen 726 lappal és 32 int
 | IV. A hajló tér (do Carmo) | 5 fejezet, 120 lap, 5 kísérlet (1–5. fej. mély tanító, kész) | — |
 | V. A káosz rendje (Strogatz) | 12 fejezet, 220 lap, 12 kísérlet (1–4. fej. mély tanító) | 5–12. fejezet mély tanító átdolgozása |
 | VI. A szimmetria arca (Carter) | címlap, témák | minden fejezet |
-| VII. A kristály belseje (Kittel) | 1 fejezet, 26 lap, 1 kísérlet (1. fej. mély tanító) | 2–10. fejezet |
+| VII. A kristály belseje (Kittel) | 2 fejezet, 50 lap, 2 kísérlet (1–2. fej. mély tanító) | 3–10. fejezet |
 
 ## A káosz rendje fejezetenként
 
@@ -43,7 +43,7 @@ Az 1–4. fejezet szövege a v0.12.1-ben kapta meg az 5. fejezet óta használt 
 
 - A kész kötetek (Schroeder, Strang, MacKay, do Carmo, Strogatz, Kittel) lapjai 1440×860, 1536×695 és 1920×1080 ablakban kiférnek. Kis ablakban a sűrűbb lapok arányosan kicsinyülnek.
 - Mobilnézetben (390×844, szimulált) a lapok és a vezérlősáv nem csúsznak oldalra; a szélesebb képletek a saját dobozukban görgethetők. Hibás képlet nincs.
-- Mind a 32 kísérlet elindul, rajzol, a gombjai és csúszkái nem okoznak hibát.
+- Mind a 33 kísérlet elindul, rajzol, a gombjai és csúszkái nem okoznak hibát.
 - A szövegben szereplő számított értékeket külön program is kiszámolta. A kísérletek kijelzett értékeit a képletekkel összevetettük.
 - Élesítés után minden verzióból néhány lapot Chrome-ban, az élő oldalon is megnéztünk.
 
@@ -61,6 +61,7 @@ Az 1–4. fejezet szövege a v0.12.1-ben kapta meg az 5. fejezet óta használt 
 - A MacKay 7. fejezetben szereplő történeti évszámok és irodalmi mérföldkövek (Gallager 1962, Berrou és társai 1993, MacKay–Neal 1996, a 2001-es $0{,}0045\;\text{dB}$-es szabálytalan LDPC eredmény, valamint a 140. lap áttekintő $E_b/N_0$ tájékoztató értékei) a forráskönyvből és szakirodalmi összefoglalókból származnak, az eredeti szabványdokumentumokat (DVB-S2, 5G NR, IEEE 802.11ax/be, RFC 6330) külön nem ellenőriztük.
 - A do Carmo 1. fejezetben szereplő történeti évszámok (Mukhopadhyaya 1909, Erhard Schmidt 1939) a forráskönyvből származnak, külön történeti forrásból nincsenek ellenőrizve.
 - A Kittel 1. fejezetben az 1984-es kvázikristály-felfedezés évszáma, a vas $a=2{,}87\;\text{\AA}$ rácsállandója, valamint a Mg ($c/a\approx 1{,}62$) és Zn ($c/a\approx 1{,}86$) adatai a forráskönyv táblázatából/szakirodalomból valók, külön forrásból nincsenek összevetve.
+- A Kittel 2. fejezetben a Bragg 1913-as és az 1952-es DNS 51-es fotó történeti évszámai általános szakirodalmi adatok, külön történeti forrásból nincsenek ellenőrizve.
 
 ## Nyitott döntések
 
@@ -68,7 +69,7 @@ Az 1–4. fejezet szövege a v0.12.1-ben kapta meg az 5. fejezet óta használt 
 
 ## Következő lépések
 
-1. A Kittel-kötet 2–10. fejezetei (*Hullámelhajlás és reciprokrács* stb.), majd a fennmaradó kötetek (VI. Carter, I. Schroeder 4–8. fejezet) és a Strogatz 5–12. fejezet mély tanító átdolgozása a tulajdonos ütemezése szerint.
+1. A Kittel-kötet 3–10. fejezetei (*Kristálykötés és rugalmas állandók* stb.), majd a fennmaradó kötetek (VI. Carter, I. Schroeder 4–8. fejezet) és a Strogatz 5–12. fejezet mély tanító átdolgozása a tulajdonos ütemezése szerint.
 
 ## Munkarend
 
