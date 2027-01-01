@@ -1,18 +1,18 @@
-# Állapotjelentés: v0.39.0
+# Állapotjelentés: v0.40.0
 
-**Dátum:** 2027-01-01 · **Élő (main):** v0.38.0 · https://banyaattila-crypto.github.io/kvintesszencia/
+**Dátum:** 2027-01-01 · **Élő (main):** v0.39.0 · https://banyaattila-crypto.github.io/kvintesszencia/
 
 Arculat, felépítés, szabályok, munkamenet: [PROJEKT.md](PROJEKT.md). Tesztek: [teszt/README.md](teszt/README.md).
 
 ## Összkép
 
-A hét kötetből négynek vannak kész fejezetei, összesen 562 lappal és 25 interaktív kísérlettel. A Strogatz-kötet mind a 12 fejezete kész (az 1–4. fejezet mély, tanító felépítésű), a MacKay-kötet 1–6. fejezete elkészült. A másik három kötetnek címlapja és témalistája van.
+A hét kötetből négynek vannak kész fejezetei, összesen 580 lappal és 26 interaktív kísérlettel. A Strogatz-kötet mind a 12 fejezete kész (az 1–4. fejezet mély, tanító felépítésű), a MacKay-kötet mind a 7 fejezete elkészült mély, tanító felépítésben. A másik három kötetnek címlapja és témalistája van.
 
 | Kötet | Kész | Hátravan |
 |---|---|---|
 | I. A rend ára (Schroeder) | 3 fejezet, 102 lap, 3 kísérlet (1–3. fej. mély tanító) | további 5 fejezet |
 | II. A tér nyelve (Strang) | 4 fejezet, 112 lap, 4 kísérlet (1–4. fej. mély tanító) | további fejezetek |
-| III. Üzenet a zajban (MacKay) | 6 fejezet, 128 lap, 6 kísérlet (1–6. fej. mély tanító) | 7. fejezet (VI. rész) |
+| III. Üzenet a zajban (MacKay) | 7 fejezet, 146 lap, 7 kísérlet (1–7. fej. mély tanító, kész) | — |
 | IV. A hajló tér (do Carmo) | címlap, témák | minden fejezet |
 | V. A káosz rendje (Strogatz) | 12 fejezet, 220 lap, 12 kísérlet (1–4. fej. mély tanító) | 5–12. fejezet mély tanító átdolgozása |
 | VI. A szimmetria arca (Carter) | címlap, témák | minden fejezet |
@@ -43,7 +43,7 @@ Az 1–4. fejezet szövege a v0.12.1-ben kapta meg az 5. fejezet óta használt 
 
 - A Strogatz-kötet lapjai 1440×860, 1536×695 és 1920×1080 ablakban kiférnek. Kis ablakban a sűrűbb lapok arányosan kicsinyülnek.
 - Mobilnézetben (390×844, szimulált) a lap nem csúszik oldalra. Hat lapon egy-egy széles képlet a saját dobozában görgethető (6.3, 7.1, 7.6, 9.1, 9.2, 10.7). Hibás képlet nincs.
-- Mind a 25 kísérlet elindul, rajzol, a gombjai és csúszkái nem okoznak hibát.
+- Mind a 26 kísérlet elindul, rajzol, a gombjai és csúszkái nem okoznak hibát.
 - A szövegben szereplő számított értékeket külön program is kiszámolta. A kísérletek kijelzett értékeit a képletekkel összevetettük.
 - Élesítés után minden verzióból néhány lapot Chrome-ban, az élő oldalon is megnéztünk.
 
@@ -58,6 +58,7 @@ Az 1–4. fejezet szövege a v0.12.1-ben kapta meg az 5. fejezet óta használt 
 - A Schroeder 1. fejezetben a víz ($\Delta H=-286\;\text{kJ/mol}$, olvadás-/forráshő), a hővezetési tényezők, a viszkozitás és a diffúzió mért adatai a forráskönyvvel (1.6–1.7) egyeztetve; az olvadás- és forráshő kerekítése 0,1–0,3%-ban tér el (334/2257 vs. 333/2260 kJ/kg). Az acél/etanol/üveg hőtágulási adatai és a téglafal hővezetési tényezői példaadatként szerepelnek.
 - A Schroeder 2. fejezetben Maxwell démona 1867-es évszáma a forráskönyvből (76. oldal) való, külön történeti forrásból nincs ellenőrizve.
 - A Schroeder 3. fejezetben a Curie-törvény 1895-ös évszáma történeti adat, külön forrásból nincs ellenőrizve; a Gouy–Stodola-tétel levezetése a 4. fejezetre van hagyva.
+- A MacKay 7. fejezetben szereplő történeti évszámok és irodalmi mérföldkövek (Gallager 1962, Berrou és társai 1993, MacKay–Neal 1996, a 2001-es $0{,}0045\;\text{dB}$-es szabálytalan LDPC eredmény, valamint a 140. lap áttekintő $E_b/N_0$ tájékoztató értékei) a forráskönyvből és szakirodalmi összefoglalókból származnak, az eredeti szabványdokumentumokat (DVB-S2, 5G NR, IEEE 802.11ax/be, RFC 6330) külön nem ellenőriztük.
 
 ## Nyitott döntések
 
@@ -65,7 +66,7 @@ Az 1–4. fejezet szövege a v0.12.1-ben kapta meg az 5. fejezet óta használt 
 
 ## Következő lépések
 
-1. A MacKay-kötet záró, 7. fejezete (*Ritka gráfokon alapuló kódok*), a Strogatz 5–12. fejezetek mély átdolgozása és a Schroeder 4. fejezet (*Hőerőgépek és hűtőgépek*).
+1. A következő kötet kiválasztása a tulajdonos döntése szerint (IV. do Carmo, VI. Carter, VII. Kittel megnyitása, vagy a Strogatz 5–12. fejezetek mély átdolgozása / Schroeder 4. fejezet folytatása).
 
 ## Munkarend
 
