@@ -1,6 +1,6 @@
-# Állapotjelentés: v0.40.0
+# Állapotjelentés: v0.40.1
 
-**Dátum:** 2027-01-01 · **Élő (main):** v0.39.0 · https://banyaattila-crypto.github.io/kvintesszencia/
+**Dátum:** 2027-01-01 · **Élő (main):** v0.40.0 · https://banyaattila-crypto.github.io/kvintesszencia/
 
 Arculat, felépítés, szabályok, munkamenet: [PROJEKT.md](PROJEKT.md). Tesztek: [teszt/README.md](teszt/README.md).
 
@@ -41,8 +41,8 @@ Az 1–4. fejezet szövege a v0.12.1-ben kapta meg az 5. fejezet óta használt 
 
 ## Ellenőrizve
 
-- A Strogatz-kötet lapjai 1440×860, 1536×695 és 1920×1080 ablakban kiférnek. Kis ablakban a sűrűbb lapok arányosan kicsinyülnek.
-- Mobilnézetben (390×844, szimulált) a lap nem csúszik oldalra. Hat lapon egy-egy széles képlet a saját dobozában görgethető (6.3, 7.1, 7.6, 9.1, 9.2, 10.7). Hibás képlet nincs.
+- A kész kötetek (Schroeder, Strang, MacKay, Strogatz) lapjai 1440×860, 1536×695 és 1920×1080 ablakban kiférnek. Kis ablakban a sűrűbb lapok arányosan kicsinyülnek.
+- Mobilnézetben (390×844, szimulált) a lapok és a vezérlősáv nem csúsznak oldalra; a szélesebb képletek a saját dobozukban görgethetők. Hibás képlet nincs.
 - Mind a 26 kísérlet elindul, rajzol, a gombjai és csúszkái nem okoznak hibát.
 - A szövegben szereplő számított értékeket külön program is kiszámolta. A kísérletek kijelzett értékeit a képletekkel összevetettük.
 - Élesítés után minden verzióból néhány lapot Chrome-ban, az élő oldalon is megnéztünk.

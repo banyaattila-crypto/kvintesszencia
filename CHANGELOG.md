@@ -1,5 +1,9 @@
 # Változások
 
+## v0.40.1 — Valódi oldalszámozás a láblécben
+
+- Az olvasó alsó vezérlősávjában (`#count`, `assets/kv.js`) a terjedelemszám (`72 / 73`) helyett a látható valódi oldalpár jelenik meg (`143–144 / 146`), így egyezik a lapok alján álló oldalszámokkal. Az URL-címzés (`#mackay-72`) és a lapozás működése változatlan.
+
 ## v0.40.0 — Üzenet a zajban (MacKay), 7. fejezet: Ritka gráfokon alapuló kódok (kötetzárás)
 
 - Elkészült a **III. Üzenet a zajban** (MacKay) záró, 7. fejezete (*Ritka gráfokon alapuló kódok*, VI. rész / 47–50. fej., 18 lap, 129–146. lap) a mély, tanító felépítés és a higgadt, tömör szövegstílus szerint: ritka $(j,k)$ LDPC paritásmátrix ($R\ge 1-j/k$) és páros Tanner-gráf, hurkos összeg–szorzat dekódolás log-esélyhányadosokkal (LLR és $\tanh$-szabály), BEC hámozásos (*peeling*) dekóder és a szabálytalan LDPC $0{,}0045\;\text{dB}$-es eredménye, konvolúciós kódok és turbókódok (külső üzenetcsere), Repeat–Accumulate kódok ($O(N)$ ismétlés–keverés–futó XOR), sebesség nélküli digitális szökőkút és a kupon-gyűjtő csapdája ($K H_K$ vs. $\approx 1{,}05\,K$), Luby-transzformáció (LT) és az ideális szoliton-eloszlás ($\rho(1)=1/K,\;\rho(d)=\frac{1}{d(d-1)}$), a Shannon-fal meghódításának összehasonlító skálája, mérnöki kitérő (5G NR, Wi-Fi 6/7, DVB-S2 LDPC és RaptorQ), 9 számolt ábra (`ABRA`), 9 lépésenként megoldott feladat (köztük egy műholdas átvitelt négy eszközzel összefogó feladat), áttekintő táblázat, összefoglaló és a teljes kötet ívének lezárása.
