@@ -1,18 +1,18 @@
-# Állapotjelentés: v0.38.0
+# Állapotjelentés: v0.39.0
 
-**Dátum:** 2027-01-01 · **Élő (main):** v0.37.0 · https://banyaattila-crypto.github.io/kvintesszencia/
+**Dátum:** 2027-01-01 · **Élő (main):** v0.38.0 · https://banyaattila-crypto.github.io/kvintesszencia/
 
 Arculat, felépítés, szabályok, munkamenet: [PROJEKT.md](PROJEKT.md). Tesztek: [teszt/README.md](teszt/README.md).
 
 ## Összkép
 
-A hét kötetből négynek vannak kész fejezetei, összesen 542 lappal és 24 interaktív kísérlettel. A Strogatz-kötet mind a 12 fejezete kész (az 1–4. fejezet mély, tanító felépítésű), a MacKay-kötet 1–5. fejezete elkészült. A másik három kötetnek címlapja és témalistája van.
+A hét kötetből négynek vannak kész fejezetei, összesen 562 lappal és 25 interaktív kísérlettel. A Strogatz-kötet mind a 12 fejezete kész (az 1–4. fejezet mély, tanító felépítésű), a MacKay-kötet 1–6. fejezete elkészült. A másik három kötetnek címlapja és témalistája van.
 
 | Kötet | Kész | Hátravan |
 |---|---|---|
 | I. A rend ára (Schroeder) | 3 fejezet, 102 lap, 3 kísérlet (1–3. fej. mély tanító) | további 5 fejezet |
 | II. A tér nyelve (Strang) | 4 fejezet, 112 lap, 4 kísérlet (1–4. fej. mély tanító) | további fejezetek |
-| III. Üzenet a zajban (MacKay) | 5 fejezet, 108 lap, 5 kísérlet (1–5. fej. mély tanító) | 6–7. fejezet (V–VI. rész) |
+| III. Üzenet a zajban (MacKay) | 6 fejezet, 128 lap, 6 kísérlet (1–6. fej. mély tanító) | 7. fejezet (VI. rész) |
 | IV. A hajló tér (do Carmo) | címlap, témák | minden fejezet |
 | V. A káosz rendje (Strogatz) | 12 fejezet, 220 lap, 12 kísérlet (1–4. fej. mély tanító) | 5–12. fejezet mély tanító átdolgozása |
 | VI. A szimmetria arca (Carter) | címlap, témák | minden fejezet |
@@ -43,7 +43,7 @@ Az 1–4. fejezet szövege a v0.12.1-ben kapta meg az 5. fejezet óta használt 
 
 - A Strogatz-kötet lapjai 1440×860, 1536×695 és 1920×1080 ablakban kiférnek. Kis ablakban a sűrűbb lapok arányosan kicsinyülnek.
 - Mobilnézetben (390×844, szimulált) a lap nem csúszik oldalra. Hat lapon egy-egy széles képlet a saját dobozában görgethető (6.3, 7.1, 7.6, 9.1, 9.2, 10.7). Hibás képlet nincs.
-- Mind a 24 kísérlet elindul, rajzol, a gombjai és csúszkái nem okoznak hibát.
+- Mind a 25 kísérlet elindul, rajzol, a gombjai és csúszkái nem okoznak hibát.
 - A szövegben szereplő számított értékeket külön program is kiszámolta. A kísérletek kijelzett értékeit a képletekkel összevetettük.
 - Élesítés után minden verzióból néhány lapot Chrome-ban, az élő oldalon is megnéztünk.
 
@@ -65,7 +65,7 @@ Az 1–4. fejezet szövege a v0.12.1-ben kapta meg az 5. fejezet óta használt 
 
 ## Következő lépések
 
-1. A MacKay-kötet 6–7. fejezetei (*Neurális hálózatok*, *Ritka gráfokon alapuló kódok*), a Strogatz 5–12. fejezetek mély átdolgozása és a Schroeder 4. fejezet (*Hőerőgépek és hűtőgépek*).
+1. A MacKay-kötet záró, 7. fejezete (*Ritka gráfokon alapuló kódok*), a Strogatz 5–12. fejezetek mély átdolgozása és a Schroeder 4. fejezet (*Hőerőgépek és hűtőgépek*).
 
 ## Munkarend
 
