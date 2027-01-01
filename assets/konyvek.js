@@ -23,7 +23,7 @@ const KONYVEK=[
  eq:TEX`\int_S K\,dA=2\pi\,\chi(S)`,felirat:'Hajló felület csúccsal és gödörrel: a csúcsnál pozitív, a lejtőn negatív a görbület',
  lead:'Honnan tudná egy hangya, hogy gömbön él, ha sosem hagyhatja el a felületet? Megméri egy háromszög szögeit. A görbület belülről is látszik.',
  mondat:'A felület mindent tud a saját alakjáról.',cimkek:['Görbék','Gauss-görbület','Geodetikusok','Gauss–Bonnet-tétel','Párhuzamos eltolás'],
- tema:['Görbék','Reguláris felületek','A Gauss-leképezés geometriája','A felületek belső geometriája','Globális differenciálgeometria'],kesz:[['Görbék',1],['Reguláris felületek',11]],lapszam:46},
+ tema:['Görbék','Reguláris felületek','A Gauss-leképezés geometriája','A felületek belső geometriája','Globális differenciálgeometria'],kesz:[['Görbék',1],['Reguláris felületek',11],['A Gauss-leképezés geometriája',23]],lapszam:70},
 {id:'strogatz',alak:5,cim:'A káosz rendje',targy:'Nemlineáris dinamika',szerzo:'Steven H. Strogatz',eredeti:'Nonlinear Dynamics and Chaos',forras:'2. kiadás, a megoldáskötettel',gerinc:'#4a2160',
  eq:TEX`\dot x=\sigma(y-x),\quad \dot y=rx-y-xz,\quad \dot z=xy-bz`,felirat:'A Lorenz-attraktor: 65 536 kiszámolt pont egyetlen pályán',
  lead:'Három rövid egyenlet, és a jövő kiszámíthatatlanná válik. A képletek mégis elárulják, hol van nyugalom, hol születik ritmus, és hol kezdődik a káosz.',

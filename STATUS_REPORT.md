@@ -1,19 +1,19 @@
-# Állapotjelentés: v0.42.0
+# Állapotjelentés: v0.43.0
 
-**Dátum:** 2027-01-01 · **Élő (main):** v0.41.0 · https://banyaattila-crypto.github.io/kvintesszencia/
+**Dátum:** 2027-01-01 · **Élő (main):** v0.42.0 · https://banyaattila-crypto.github.io/kvintesszencia/
 
 Arculat, felépítés, szabályok, munkamenet: [PROJEKT.md](PROJEKT.md). Tesztek: [teszt/README.md](teszt/README.md).
 
 ## Összkép
 
-A hét kötetből ötnek vannak kész fejezetei, összesen 626 lappal és 28 interaktív kísérlettel. A Strogatz-kötet mind a 12 fejezete kész (az 1–4. fejezet mély, tanító felépítésű), a MacKay-kötet mind a 7 fejezete elkészült mély, tanító felépítésben, és a do Carmo-kötet első két fejezete kész. A másik két kötetnek címlapja és témalistája van.
+A hét kötetből ötnek vannak kész fejezetei, összesen 650 lappal és 29 interaktív kísérlettel. A Strogatz-kötet mind a 12 fejezete kész (az 1–4. fejezet mély, tanító felépítésű), a MacKay-kötet mind a 7 fejezete elkészült mély, tanító felépítésben, és a do Carmo-kötet első három fejezete kész. A másik két kötetnek címlapja és témalistája van.
 
 | Kötet | Kész | Hátravan |
 |---|---|---|
 | I. A rend ára (Schroeder) | 3 fejezet, 102 lap, 3 kísérlet (1–3. fej. mély tanító) | további 5 fejezet |
 | II. A tér nyelve (Strang) | 4 fejezet, 112 lap, 4 kísérlet (1–4. fej. mély tanító) | további fejezetek |
 | III. Üzenet a zajban (MacKay) | 7 fejezet, 146 lap, 7 kísérlet (1–7. fej. mély tanító, kész) | — |
-| IV. A hajló tér (do Carmo) | 2 fejezet, 46 lap, 2 kísérlet (1–2. fej. mély tanító) | 3–5. fejezet |
+| IV. A hajló tér (do Carmo) | 3 fejezet, 70 lap, 3 kísérlet (1–3. fej. mély tanító) | 4–5. fejezet |
 | V. A káosz rendje (Strogatz) | 12 fejezet, 220 lap, 12 kísérlet (1–4. fej. mély tanító) | 5–12. fejezet mély tanító átdolgozása |
 | VI. A szimmetria arca (Carter) | címlap, témák | minden fejezet |
 | VII. A kristály belseje (Kittel) | címlap, témák | minden fejezet |
@@ -43,7 +43,7 @@ Az 1–4. fejezet szövege a v0.12.1-ben kapta meg az 5. fejezet óta használt 
 
 - A kész kötetek (Schroeder, Strang, MacKay, do Carmo, Strogatz) lapjai 1440×860, 1536×695 és 1920×1080 ablakban kiférnek. Kis ablakban a sűrűbb lapok arányosan kicsinyülnek.
 - Mobilnézetben (390×844, szimulált) a lapok és a vezérlősáv nem csúsznak oldalra; a szélesebb képletek a saját dobozukban görgethetők. Hibás képlet nincs.
-- Mind a 28 kísérlet elindul, rajzol, a gombjai és csúszkái nem okoznak hibát.
+- Mind a 29 kísérlet elindul, rajzol, a gombjai és csúszkái nem okoznak hibát.
 - A szövegben szereplő számított értékeket külön program is kiszámolta. A kísérletek kijelzett értékeit a képletekkel összevetettük.
 - Élesítés után minden verzióból néhány lapot Chrome-ban, az élő oldalon is megnéztünk.
 
@@ -67,7 +67,7 @@ Az 1–4. fejezet szövege a v0.12.1-ben kapta meg az 5. fejezet óta használt 
 
 ## Következő lépések
 
-1. A do Carmo-kötet 3–5. fejezetei (*A Gauss-leképezés geometriája*, *A felületek belső geometriája*, *Globális differenciálgeometria*), majd a fennmaradó kötetek és átdolgozások a tulajdonos ütemezése szerint.
+1. A do Carmo-kötet 4–5. fejezetei (*A felületek belső geometriája*, *Globális differenciálgeometria*), majd a fennmaradó kötetek és átdolgozások a tulajdonos ütemezése szerint.
 
 ## Munkarend
 
