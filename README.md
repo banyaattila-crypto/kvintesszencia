@@ -12,7 +12,7 @@ Arculat, felépítés, szabályok, munkamenet: [PROJEKT.md](PROJEKT.md). Pillana
 | IV. A hajló tér | do Carmo: Differential Geometry | hajló felület | 5 fejezet, 120 lap, kész |
 | V. A káosz rendje | Strogatz: Nonlinear Dynamics | Lorenz-attraktor | 12 fejezet, 220 lap, kész |
 | VI. A szimmetria arca | Carter: Visual Group Theory | forgó gyűrűk | címlap és témák |
-| VII. A kristály belseje | Kittel: Solid State Physics | elektronpálya | 4 fejezet, 98 lap |
+| VII. A kristály belseje | Kittel: Solid State Physics | elektronpálya | 5 fejezet, 122 lap |
 
 ## Fájlok
 
