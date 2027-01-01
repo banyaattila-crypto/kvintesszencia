@@ -38,7 +38,7 @@ const KONYVEK=[
  eq:TEX`\psi_{\mathbf k}(\mathbf r)=u_{\mathbf k}(\mathbf r)\,e^{i\mathbf k\cdot\mathbf r}`,felirat:'A hidrogénatom 5f állapota, |ψ|² szerint mintavételezve',
  lead:'Miért vezet a réz, miért nem az üveg, és miért éppen annyira a szilícium? Az atomok rácsba rendeződnek, az elektron pedig hullámként járja be a rácsot.',
  mondat:'Az anyag tulajdonságai a rács ritmusában vannak megírva.',cimkek:['Kristályrács','Reciprokrács','Fononok','Energiasávok','Szupravezetés'],
- tema:['Kristályszerkezet','Hullámelhajlás és reciprokrács','Kristálykötés és rugalmas állandók','Fononok','A szabad elektronok Fermi-gáza','Energiasávok','Félvezető kristályok','Fermi-felületek és fémek','Szupravezetés','Mágneses jelenségek'],kesz:[['Kristályszerkezet',1],['Hullámelhajlás és reciprokrács',13],['Kristálykötés és rugalmas állandók',25],['Fononok',37],['A szabad elektronok Fermi-gáza',49]],lapszam:122}];
+ tema:['Kristályszerkezet','Hullámelhajlás és reciprokrács','Kristálykötés és rugalmas állandók','Fononok','A szabad elektronok Fermi-gáza','Energiasávok','Félvezető kristályok','Fermi-felületek és fémek','Szupravezetés','Mágneses jelenségek'],kesz:[['Kristályszerkezet',1],['Hullámelhajlás és reciprokrács',13],['Kristálykötés és rugalmas állandók',25],['Fononok',37],['A szabad elektronok Fermi-gáza',49],['Energiasávok',61]],lapszam:146}];
 /* átjárók: [egyik, másik kötet sorszáma, cím, képlet, szöveg] */
 const ATJAROK=[
 [0,2,'Ugyanaz az entrópia',TEX`S=-k\sum_i p_i\ln p_i\quad\longleftrightarrow\quad H=-\sum_i p_i\log_2p_i`,'A gőzgép és a fájltömörítő képlete csak egy állandóban és a logaritmus alapjában tér el. A bit és a joule/kelvin ugyanazt méri: hány lehetőség maradt nyitva.'],
