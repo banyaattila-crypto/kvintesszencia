@@ -1,5 +1,11 @@
 # Változások
 
+## v0.41.0 — A hajló tér (do Carmo), 1. fejezet: Görbék
+
+- Új kötet megnyitása: **IV. A hajló tér** (Manfredo P. do Carmo: *Differential Geometry of Curves and Surfaces* nyomán), 1. fejezet (*Görbék*, 20 lap, 3–22. lap) a mély, tanító felépítés és a higgadt, tömör szövegstílus szerint: paraméterezett és reguláris görbék ($\alpha'\ne\mathbf 0$, szinguláris csücsök $(t^3,t^2)$), ívhossz és természetes paraméterezés (csavarvonal és végtelen menetű logaritmikus spirál), görbület $\kappa(s)$, főnormális $\mathbf n$ és simulókör ($R=1/\kappa$), binormális $\mathbf b$, csavarodás $\tau(s)$ és a Frenet–Serret ferdeszimmetrikus mátrixegyenletei, általános paraméterezés képletei és a térgörbék alaptétele (egyértelműségi bizonyítással), lokális kanonikus alak (Taylor-sor a Frenet-keretben), síkgörbék globális tételei: előjeles görbület és Hopf fordulási tétele ($\oint\kappa_s\,ds=2\pi$), az izoperimetrikus egyenlőtlenség ($L^2\ge 4\pi A$, Schmidt bizonyítása), a négycsúcs-tétel és a Cauchy–Crofton-képlet ($\iint n\,dp\,d\theta=2L$), mérnöki kitérő a klotoid (Euler-spirál) vasúti és közúti átmeneti ívekről, 11 számolt ábra (`ABRA`), 9 lépésenként megoldott feladat (köztük egy csavarvonalat és síkvetületét összekötő feladat), áttekintő táblázat, összefoglaló és útmutató.
+- Új interaktív kísérlet: *A mozgó keret* (`docarmo-a`, `assets/demo-docarmo-1.js`). Négy görbe (*Ellipszis*, *Klotoid*, *Csavarvonal (3D)*, *Háromlevelű*) mozgó Frenet-kerettel, élő simulókörrel, 3D $(\mathbf t,\mathbf n,\mathbf b)$ triéderrel, görbület-grafikonnal (az ellipszis 4 arany csúcsával) és kapcsolható animációval.
+- Új független számítási ellenőrzés: `teszt/szamok/docarmo-1.py` (8 egyezés).
+
 ## v0.40.1 — Valódi oldalszámozás a láblécben
 
 - Az olvasó alsó vezérlősávjában (`#count`, `assets/kv.js`) a terjedelemszám (`72 / 73`) helyett a látható valódi oldalpár jelenik meg (`143–144 / 146`), így egyezik a lapok alján álló oldalszámokkal. Az URL-címzés (`#mackay-72`) és a lapozás működése változatlan.

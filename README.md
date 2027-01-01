@@ -9,7 +9,7 @@ Arculat, felépítés, szabályok, munkamenet: [PROJEKT.md](PROJEKT.md). Pillana
 | I. A rend ára | Schroeder: Thermal Physics | szétterjedő por | 3 fejezet, 102 lap |
 | II. A tér nyelve | Strang: Linear Algebra | összeadódó körök | 4 fejezet, 112 lap |
 | III. Üzenet a zajban | MacKay: Information Theory | utak A és B között | 7 fejezet, 146 lap, kész |
-| IV. A hajló tér | do Carmo: Differential Geometry | hajló felület | címlap és témák |
+| IV. A hajló tér | do Carmo: Differential Geometry | hajló felület | 1 fejezet, 22 lap |
 | V. A káosz rendje | Strogatz: Nonlinear Dynamics | Lorenz-attraktor | 12 fejezet, 220 lap, kész |
 | VI. A szimmetria arca | Carter: Visual Group Theory | forgó gyűrűk | címlap és témák |
 | VII. A kristály belseje | Kittel: Solid State Physics | elektronpálya | címlap és témák |
@@ -27,11 +27,13 @@ assets/kv.css        borító és olvasó (papír)
 assets/demo-01.js         a Strang-kötet kísérletei
 assets/demo-schroeder-*.js  a Schroeder-kötet kísérletei, fejezetenként
 assets/demo-mackay-*.js     a MacKay-kötet kísérletei, fejezetenként
+assets/demo-docarmo-*.js    a do Carmo-kötet kísérletei, fejezetenként
 assets/abra.js            közös segédek a számolt ábrákhoz
 assets/demo-strogatz*.js  a Strogatz-kötet kísérletei, fejezetenként
 konyvek/schroeder*.js     a Schroeder-kötet lapjai fejezetenként
 konyvek/strang*.js        a Strang-kötet lapjai fejezetenként
 konyvek/mackay*.js        a MacKay-kötet lapjai fejezetenként
+konyvek/docarmo*.js       a do Carmo-kötet lapjai fejezetenként
 konyvek/strogatz*.js a Strogatz-kötet lapjai fejezetenként, az ábrákat betöltéskor számolja
 teszt/               lapellenőrzés, kísérletek próbája, független számítások (a weboldalhoz nem kell)
 ```
