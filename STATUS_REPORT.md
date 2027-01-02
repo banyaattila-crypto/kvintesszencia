@@ -1,12 +1,12 @@
-# Állapotjelentés: v0.51.0
+# Állapotjelentés: v0.52.0
 
-**Dátum:** 2027-01-01 · **Élő (main):** v0.50.0 · https://banyaattila-crypto.github.io/kvintesszencia/
+**Dátum:** 2027-01-02 · **Élő (main):** v0.51.0 · https://banyaattila-crypto.github.io/kvintesszencia/
 
 Arculat, felépítés, szabályok, munkamenet: [PROJEKT.md](PROJEKT.md). Tesztek: [teszt/README.md](teszt/README.md).
 
 ## Összkép
 
-A hét kötetből hatnak vannak kész fejezetei, összesen 846 lappal és 37 interaktív kísérlettel. A Strogatz-kötet mind a 12 fejezete kész (az 1–4. fejezet mély, tanító felépítésű), a MacKay-kötet (7/7) és a do Carmo-kötet (5/5) teljes mély, tanító felépítésben elkészült, a Kittel-kötetnek pedig az első hat fejezete kész. A Carter-kötetnek címlapja és témalistája van.
+A hét kötetből hatnak vannak kész fejezetei, összesen 870 lappal és 38 interaktív kísérlettel. A Strogatz-kötet mind a 12 fejezete kész (az 1–4. fejezet mély, tanító felépítésű), a MacKay-kötet (7/7) és a do Carmo-kötet (5/5) teljes mély, tanító felépítésben elkészült, a Kittel-kötetnek pedig az első hét fejezete kész. A Carter-kötetnek címlapja és témalistája van.
 
 | Kötet | Kész | Hátravan |
 |---|---|---|
@@ -16,7 +16,7 @@ A hét kötetből hatnak vannak kész fejezetei, összesen 846 lappal és 37 int
 | IV. A hajló tér (do Carmo) | 5 fejezet, 120 lap, 5 kísérlet (1–5. fej. mély tanító, kész) | — |
 | V. A káosz rendje (Strogatz) | 12 fejezet, 220 lap, 12 kísérlet (1–4. fej. mély tanító) | 5–12. fejezet mély tanító átdolgozása |
 | VI. A szimmetria arca (Carter) | címlap, témák | minden fejezet |
-| VII. A kristály belseje (Kittel) | 6 fejezet, 146 lap, 6 kísérlet (1–6. fej. mély tanító) | 7–10. fejezet |
+| VII. A kristály belseje (Kittel) | 7 fejezet, 170 lap, 7 kísérlet (1–7. fej. mély tanító) | 8–10. fejezet |
 
 ## A káosz rendje fejezetenként
 
@@ -43,7 +43,7 @@ Az 1–4. fejezet szövege a v0.12.1-ben kapta meg az 5. fejezet óta használt 
 
 - A kész kötetek (Schroeder, Strang, MacKay, do Carmo, Strogatz, Kittel) lapjai 1440×860, 1536×695 és 1920×1080 ablakban kiférnek. Kis ablakban a sűrűbb lapok arányosan kicsinyülnek.
 - Mobilnézetben (390×844, szimulált) a lapok és a vezérlősáv nem csúsznak oldalra; a szélesebb képletek a saját dobozukban görgethetők. Hibás képlet nincs.
-- Mind a 37 kísérlet elindul, rajzol, a gombjai és csúszkái nem okoznak hibát.
+- Mind a 38 kísérlet elindul, rajzol, a gombjai és csúszkái nem okoznak hibát.
 - A szövegben szereplő számított értékeket külön program is kiszámolta. A kísérletek kijelzett értékeit a képletekkel összevetettük.
 - Élesítés után minden verzióból néhány lapot Chrome-ban, az élő oldalon is megnéztünk.
 
@@ -66,6 +66,7 @@ Az 1–4. fejezet szövege a v0.12.1-ben kapta meg az 5. fejezet óta használt 
 - A Kittel 4. fejezetben az argon ($\Theta_D=92{,}0\;\text{K}$), a gyémánt ($\Theta_E=1320\;\text{K}$), a kvarc és NaCl szabad úthossza, a zafír $30\;\text{K}$-es csúcsa és a $^{74}\text{Ge}$ izotóphatás a forráskönyv 5. fejezetéből valók; a történeti évszámok (Einstein 1907, Debye 1912, Peierls 1929), valamint a szobahőmérsékleti Si ($\kappa=148$), réz ($\sim 400$) és gyémánt ($\sim 2000$, izotóptiszta $>3000\;\text{W/(m}\cdot\text{K)}$) hővezetési és $\Theta_D$ (Pb 105, Cu 343, Si 645, gyémánt 2230 K) adatok általános szakirodalmi értékek, külön elsődleges forrásból nincsenek ellenőrizve.
 - A Kittel 5. fejezetben a fémek elektronsűrűségei, Hall-együtthatói és Lorenz-számai a forráskönyv 6. fejezetének 1., 4. és 5. táblázatából valók; a Hall-effektus 1879-es évszáma, a szobahőmérsékleti fajlagos ellenállások ($\rho_{\text{Cu}}=1{,}70\times 10^{-8}$, $\rho_{\text{Na}}=4{,}77\times 10^{-8}\;\Omega\cdot\text{m}$) és a 117. lap mért $B_{\text{K}}\approx 3{,}7$, $B_{\text{Na}}\approx 6{,}6\;\text{GPa}$ adatai általános szakirodalmi értékek, külön elsődleges forrásból nincsenek ellenőrizve.
 - A Kittel 6. fejezetben a történeti évszámok (Bloch 1928, Kronig–Penney 1931) és a szobahőmérsékleti tiltott sáv szélességek (gyémánt $5{,}5$, kvarc $\sim 9$, $\text{NaCl}\sim 8{,}5$, Si $1{,}12$, GaAs $1{,}42\;\text{eV}$, valamint $\text{GaAs}\;m^*\approx 0{,}067\,m$) általános szilárdtestfizikai adatok, külön elsődleges forrásból nincsenek ellenőrizve.
+- A Kittel 7. fejezetben a félvezetők tiltott sávjai, effektív tömegei, mozgékonyságai, dielektromos állandói és donor/akceptor ionizációs energiái közvetlenül a forráskönyv 8. fejezetének 1–6. táblázatából valók; a 166. lap kék LED történeti megjegyzése ($\text{GaN}\;E_g\approx 3{,}4\;\text{eV}$, 2014-es Nobel-díj) és a 162. lap 9N szilícium-tisztasági adat általános szakirodalmi tény, külön forrásból nincs ellenőrizve.
 
 ## Nyitott döntések
 
@@ -73,7 +74,7 @@ Az 1–4. fejezet szövege a v0.12.1-ben kapta meg az 5. fejezet óta használt 
 
 ## Következő lépések
 
-1. A Kittel-kötet 7–10. fejezetei (*Félvezető kristályok* stb.), majd a fennmaradó kötetek (VI. Carter, I. Schroeder 4–8. fejezet) és a Strogatz 5–12. fejezet mély tanító átdolgozása a tulajdonos ütemezése szerint.
+1. A Kittel-kötet 8–10. fejezetei (*Fermi-felületek és fémek*, *Szupravezetés*, *Mágneses jelenségek*), majd a fennmaradó kötetek (VI. Carter, I. Schroeder 4–8. fejezet) és a Strogatz 5–12. fejezet mély tanító átdolgozása a tulajdonos ütemezése szerint.
 
 ## Munkarend
 
